@@ -1,0 +1,133 @@
+{
+  "paper_id": "input_pdf_8fb19c972833c6a8",
+  "extraction_contract_version": "3.2",
+  "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+  "year": null,
+  "venue": null,
+  "contributions": [
+    {
+      "contribution_id": "primary",
+      "contribution_scope": "primary",
+      "centrality_rationale": "The paper's principal research claim is that sparse, class-dependent asymmetric label corruption can be recovered from noisy-data statistics and explicitly corrected during training. The combination of label-marginal analysis, pilot-model confusion matrices, and forward loss correction constitutes the central technical contribution. Experiments demonstrate substantial improvements over cross-entropy, augmentation-only, and structure-agnostic robust-learning baselines. CutMix, the clean-accuracy estimator, and out-of-fold refinement support or evaluate this contribution rather than constituting independent contributions. The negative result for symmetric-pair correction establishes the boundary of the proposed approach.",
+      "problem": {
+        "label": "Learning under recoverable class-dependent asymmetric label noise",
+        "definition": "Image classification with structured, class-dependent label corruption in which specific classes are confused asymmetrically, causing conventional training objectives and structure-agnostic robustness methods to learn from systematically incorrect labels. The research problem is to identify the underlying sparse label-transition structure without relying on clean training labels and determine how to exploit that structure to reduce classification errors.",
+        "summary": "Class-dependent label noise is not necessarily random or symmetric. Specific classes may be systematically mislabeled as particular other classes, producing directed transitions that distort the observed label distribution and encourage models to memorize corrupted annotations. Generic regularization and augmentation can suppress memorization but do not explicitly identify or reverse the underlying corruption process. The paper investigates how to recover the directed corruption structure from noisy-label statistics and use it to improve classification accuracy, while distinguishing directed corruption that benefits from correction from symmetric corruption that does not show measurable improvement.",
+        "evidence": [
+          {
+            "paper_id": "input_pdf_8fb19c972833c6a8",
+            "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+            "year": null,
+            "venue": null,
+            "source_location": "1 INTRODUCTION",
+            "quote": "When the corruption process is class-dependent, the noisy label distribution still contains a signature of the process"
+          },
+          {
+            "paper_id": "input_pdf_8fb19c972833c6a8",
+            "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+            "year": null,
+            "venue": null,
+            "source_location": "ABSTRACT",
+            "quote": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment."
+          },
+          {
+            "paper_id": "input_pdf_8fb19c972833c6a8",
+            "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+            "year": null,
+            "venue": null,
+            "source_location": "ABSTRACT",
+            "quote": "From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover three directed flips"
+          }
+        ]
+      },
+      "solution": {
+        "label": "Sparse transition-matrix recovery with forward loss correction",
+        "definition": "A structure-aware noisy-label learning approach that estimates a sparse class-transition matrix from observed label marginals and a pilot model's confusion matrix, with an EM refinement stage, and incorporates the recovered directed transitions into training through forward loss correction. The approach explicitly distinguishes directed transitions, which are corrected using the estimated transition matrix, from a bidirectional symmetric transition that is not shown to benefit from explicit correction. CutMix is incorporated as complementary augmentation, while an unbiased clean-accuracy estimator supports model selection under noisy validation labels.",
+        "summary": "The method exploits the statistical fingerprint of structured label corruption. Label marginals identify three directed transitions (bird→airplane, truck→automobile, and deer→horse), while a pilot network's confusion matrix reveals the otherwise unidentifiable cat↔dog bidirectional pair. The recovered directed transition structure is incorporated into the training loss through forward correction. CutMix provides complementary regularization, yielding 0.968 clean-subset accuracy compared with 0.852 for plain cross-entropy. The same transition matrix also improves ELR by 4.2 percentage points, supporting the conclusion that the improvement comes from exploiting corruption structure rather than exclusively from the training recipe. Explicit correction of the symmetric pair produces no measurable improvement, and the proposed out-of-fold refinement does not establish a statistically resolved additional gain.",
+        "evidence": [
+          {
+            "paper_id": "input_pdf_8fb19c972833c6a8",
+            "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+            "year": null,
+            "venue": null,
+            "source_location": "ABSTRACT",
+            "quote": "Combining label marginals with a pilot model's confusion matrix and an EM refinement, we recover a sparse transition matrix"
+          },
+          {
+            "paper_id": "input_pdf_8fb19c972833c6a8",
+            "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+            "year": null,
+            "venue": null,
+            "source_location": "ABSTRACT",
+            "quote": "Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy) to 0.956"
+          },
+          {
+            "paper_id": "input_pdf_8fb19c972833c6a8",
+            "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+            "year": null,
+            "venue": null,
+            "source_location": "ABSTRACT",
+            "quote": "adding CutMix takes it to 0.968"
+          },
+          {
+            "paper_id": "input_pdf_8fb19c972833c6a8",
+            "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+            "year": null,
+            "venue": null,
+            "source_location": "ABSTRACT",
+            "quote": "Handing the same recovered matrix to ELR improves it by 4.2 points"
+          },
+          {
+            "paper_id": "input_pdf_8fb19c972833c6a8",
+            "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+            "year": null,
+            "venue": null,
+            "source_location": "ABSTRACT",
+            "quote": "Correcting the symmetric pair explicitly adds nothing measurable"
+          },
+          {
+            "paper_id": "input_pdf_8fb19c972833c6a8",
+            "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+            "year": null,
+            "venue": null,
+            "source_location": "ABSTRACT",
+            "quote": "We give an unbiased clean-accuracy estimator for noisy validation"
+          }
+        ]
+      },
+      "relation_type": "solves",
+      "validation_level": "experimental",
+      "relation_evidence": [
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy) to 0.956, and adding CutMix takes it to 0.968",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "4 EXPERIMENTS",
+          "quote": "against the strongest uncorrected baseline we could build at this budget — cross-entropy with the identical RandAugment + CutMix recipe — the corrected model gains +4.4 points",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "5 RELATED WORK",
+          "quote": "Given T, ELR improves from 0.917 to 0.959 on the clean subset (+4.2 points, p = 3.5 × 10−16), so the transition matrix helps even inside a structure-agnostic objective.",
+          "contribution_id": "primary"
+        }
+      ]
+    }
+  ],
+  "needs_more_evidence": false,
+  "evidence_request": ""
+}

@@ -1,0 +1,2468 @@
+{
+  "schema_version": "1.0",
+  "records": [
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2206_09900v7:primary",
+        "problem:2303_04212v1:primary",
+        "problem:2205_15496v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2206_09900v7:primary",
+          "category_id": "c1",
+          "rationale": "The central obstacle is label-efficient 3D perception from LiDAR; learning is the enabling technique, while the primary research task is perception."
+        },
+        {
+          "item_id": "problem:2303_04212v1:primary",
+          "category_id": "c3",
+          "rationale": "The contribution targets learning continuous navigation control policies that distinguish and avoid unsafe actions, fitting feedback control and physical execution rather than a general learning-resource problem."
+        },
+        {
+          "item_id": "problem:2205_15496v1:primary",
+          "category_id": "c2",
+          "rationale": "The central task is lifelong visual obstacle avoidance and maintaining navigation behavior across environments, which directly fits motion planning and navigation."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 520,
+      "reason": "The primary-task dimension is suitable and category boundaries are generally valid, but three samples in c6 are misassigned because their central tasks are perception, control, and obstacle avoidance rather than general learning or research resources."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2603_08019v1:primary",
+        "problem:2506_17516v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2603_08019v1:primary",
+          "category_id": "c2",
+          "rationale": "The stated objective is high-speed gate traversal with obstacle avoidance, making feasible future motion and collision-free navigation the primary task rather than online physical regulation."
+        },
+        {
+          "item_id": "problem:2506_17516v1:primary",
+          "category_id": "c1",
+          "rationale": "The core unmet need is adaptive event detection, segmentation, tracking, and summarization; action selection is described as supporting the perception loop rather than being the primary task."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 520,
+      "reason": "Most samples match their assigned primary research-task categories, but these two contribution-side problems are misclassified based on their stated central objectives."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 520,
+      "reason": "All populated categories consistently use primary research task as the splitting dimension, follow the parent path, have distinct boundaries, and their assigned contribution-side samples directly match the stated problem definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently use primary research task as the splitting dimension, follow the parent path, have distinct boundaries, and their assigned contribution-side samples directly match the stated problem definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_28ec5360a28f9e2a",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2608_19964v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2608_19964v1:primary",
+          "category_id": "c5",
+          "rationale": "The contribution-side problem concerns preserving shared multi-agent evidence, source-agent provenance, visibility, uncertainty, and disagreement in cooperative perception; it does not primarily target an interaction or event artifact."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 131,
+      "reason": "The item is misassigned to interaction/event state; its target is shared multi-agent perception state and evidence structure."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_28ec5360a28f9e2a",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:w4230766380:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:w4230766380:primary",
+          "category_id": "c3",
+          "rationale": "The contribution explicitly targets reconstructing the environment and maintaining a consistent map, so its primary target artifact includes scene/map structure rather than only the robot's own state."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 131,
+      "reason": "Most categories match the required target-artifact dimension, but this sample combines robot motion estimation with explicit environment reconstruction and is better aligned with scene, surface, and map structure."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_28ec5360a28f9e2a",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2108_08789v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2108_08789v1:primary",
+          "category_id": "c5",
+          "rationale": "The contribution targets jointly inferred spatial states of multiple robots under inter-robot communication, which directly fits shared multi-agent system state rather than single-platform robot state."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 131,
+      "reason": "One sample is misassigned: cooperative multirobot localization is a shared multi-agent state problem, while the remaining category definitions and assignments fit the required target-artifact dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_28ec5360a28f9e2a",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:doi_10_1109_tro_2021_3075644:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:doi_10_1109_tro_2021_3075644:primary",
+          "category_id": "c3",
+          "rationale": "The contribution-side problem explicitly targets building and reusing environmental maps in addition to trajectory estimation; its stated SLAM objective and map artifact fit Scene, Surface, and Map Structure better than the robot-self-state-only boundary of c2."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 131,
+      "reason": "One c2 sample has a mixed trajectory-and-map target that directly fits c3; the remaining populated categories use the required target-artifact dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_28ec5360a28f9e2a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 131,
+      "reason": "All populated categories use the required target-artifact dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_28ec5360a28f9e2a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required target-artifact dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_08e06ce276cf782c",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 74,
+      "reason": "All populated categories use the dominant problem constraint dimension, follow the parent path, have distinct positive boundaries, and their assigned samples provide direct evidence for the stated observation, temporal, resource, knowledge, integration, or intrinsic-variation constraints."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_08e06ce276cf782c",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the dominant problem constraint dimension, follow the parent path, have distinct positive boundaries, and their assigned samples provide direct evidence for the stated observation, temporal, resource, knowledge, integration, or intrinsic-variation constraints."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_3e8e4c85be556e1e",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2403_01978v1:primary",
+        "problem:manual_xlsx_0055:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2403_01978v1:primary",
+          "category_id": "c4",
+          "rationale": "The contribution describes generic LiDAR 3D detection and anchor assignment without an explicit road-vehicle operating setting."
+        },
+        {
+          "item_id": "problem:manual_xlsx_0055:primary",
+          "category_id": "c1",
+          "rationale": "The definition centers on single-vehicle LiDAR perception; communication is described as insufficient rather than as a required cooperative dependency."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 31,
+      "reason": "Two samples do not match their assigned operating-setting categories: one lacks a specified deployment setting, and the other is explicitly single-vehicle rather than cooperation-dependent."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_3e8e4c85be556e1e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 31,
+      "reason": "All populated categories consistently split by operating setting, follow the parent path, have distinct positive boundaries, and their assigned samples match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_3e8e4c85be556e1e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split by operating setting, follow the parent path, have distinct positive boundaries, and their assigned samples match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_da6f625d4d99b62a",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:1906_08070v2:primary",
+        "problem:2103_08294v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:1906_08070v2:primary",
+          "category_id": "c5",
+          "rationale": "The contribution describes autonomous vehicles and mobile robots but provides no road-traffic operating setting; direct evidence supports general-purpose autonomous perception."
+        },
+        {
+          "item_id": "problem:2103_08294v2:primary",
+          "category_id": "c5",
+          "rationale": "The problem is framed across autonomous vehicles, robots, and drones without one dominant road, manipulation, large-scale sensing, or platform-specific setting."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "The populated partition uses primary operating setting appropriately, but two samples lack sufficient road or single-platform evidence for their assigned categories."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_da6f625d4d99b62a",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:1906_08070v2:primary",
+        "problem:2103_08294v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:1906_08070v2:primary",
+          "category_id": "c4",
+          "rationale": "The contribution definition explicitly targets autonomous vehicles and mobile robots, fitting general mobile and embedded robotics rather than environment-agnostic deployment."
+        },
+        {
+          "item_id": "problem:2103_08294v2:primary",
+          "category_id": "c4",
+          "rationale": "The summary explicitly identifies autonomous vehicles, robots, and drones as deployment platforms, matching general mobile and embedded robotics."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "The primary operating-setting dimension is valid, but two samples in c5 explicitly identify mobile, vehicle, or drone platforms and therefore fit c4."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_da6f625d4d99b62a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "All populated categories consistently split by primary operating setting, maintain valid parent paths and distinct boundaries, and their assigned contribution-side samples directly match the stated settings."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_da6f625d4d99b62a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split by primary operating setting, maintain valid parent paths and distinct boundaries, and their assigned contribution-side samples directly match the stated settings."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_fd098ebcef8b1570",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories consistently split the parent problem by operating setting, with distinct boundaries across autonomous driving, manipulation, continual operation, and general embodied/object-centric perception. Each assigned sample directly supports its category’s operating context and no misassignments are evident."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_fd098ebcef8b1570",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split the parent problem by operating setting, with distinct boundaries across autonomous driving, manipulation, continual operation, and general embodied/object-centric perception. Each assigned sample directly supports its category’s operating context and no misassignments are evident."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_bab17c98e0231e50",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories use the required dominant problem-constraint dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated sensing, global-reference, contact/terrain, or calibration/representation constraints."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_bab17c98e0231e50",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dominant problem-constraint dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated sensing, global-reference, contact/terrain, or calibration/representation constraints."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_4334ada1d9bf84b1",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:w4230766380:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:w4230766380:primary",
+          "category_id": "c2",
+          "rationale": "The evidence centers on visual-inertial state estimation, sensor-state correlations, unobservability, and long-horizon drift; computational tractability is secondary rather than the dominant problem constraint."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 19,
+      "reason": "Most assignments match their dominant problem constraints, but the visual-inertial localization and mapping sample is primarily a geometric alignment and state-estimation problem, not a computation-limit problem."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_4334ada1d9bf84b1",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 19,
+      "reason": "All populated categories partition the parent by dominant problem constraint, follow the stated path, have distinct positive boundaries, and their assigned samples directly support the corresponding observation, alignment, semantic-structural, or resource-limit definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_4334ada1d9bf84b1",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the parent by dominant problem constraint, follow the stated path, have distinct positive boundaries, and their assigned samples directly support the corresponding observation, alignment, semantic-structural, or resource-limit definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_9c18d3169b7546ba",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2404_18411v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2404_18411v3:primary",
+          "category_id": "c2",
+          "rationale": "The evidence emphasizes missing multimodal, ego-centric maritime coverage across heterogeneous objects and environmental conditions, not annotation cost or label scarcity as the primary bottleneck."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 17,
+      "reason": "One c1 sample is primarily a coverage and representativeness gap; the remaining category boundaries and assignments fit the required constraint dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_9c18d3169b7546ba",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 17,
+      "reason": "All populated categories split by the primary problem constraint on sensing or evaluation resources, follow the parent path, have distinct boundaries, and their assigned contribution-side samples directly support the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_9c18d3169b7546ba",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories split by the primary problem constraint on sensing or evaluation resources, follow the parent path, have distinct boundaries, and their assigned contribution-side samples directly support the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_66ff7959d50b3202",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2409_13865v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2409_13865v2:primary",
+          "category_id": "c4",
+          "rationale": "The stated central challenge is computationally efficient shape representation and real-time planning; physical feasibility is not the primary obstacle."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 136,
+      "reason": "Most assignments match primary problem constraints, but the continuum-robot sample is primarily a real-time computational scalability problem rather than a kinematic or dynamic feasibility problem."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_66ff7959d50b3202",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c5"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 136,
+      "reason": "c5 combines distinct primary constraints—task objectives, social comfort, and multi-agent coordination—under one boundary, so it does not provide a distinct positive split on the required primary problem constraint dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_66ff7959d50b3202",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 136,
+      "reason": "All populated categories partition the parent by primary problem constraint, maintain distinct positive boundaries, follow the parent path, and have assigned samples with direct evidence supporting their category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_66ff7959d50b3202",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the parent by primary problem constraint, maintain distinct positive boundaries, follow the parent path, and have assigned samples with direct evidence supporting their category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_6f75df91f329760e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 35,
+      "reason": "All populated categories consistently split by target artifact or platform type, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_6f75df91f329760e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split by target artifact or platform type, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_fa1b60bec9d1c792",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories consistently split by operating environment regime, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly support the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_fa1b60bec9d1c792",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split by operating environment regime, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly support the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_e59d332e9acdc7c4",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2005_12599v1:primary",
+        "problem:2011_06748v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2005_12599v1:primary",
+          "category_id": "c5",
+          "rationale": "The contribution-side definition and evidence center on unknown mass, unknown friction-like dynamics, and trajectory deviation from intrinsic robot dynamics, which fits dynamics-constrained robot systems rather than geometry-dominated environments."
+        },
+        {
+          "item_id": "problem:2011_06748v3:primary",
+          "category_id": "c5",
+          "rationale": "The contribution-side definition and summary emphasize omitted dynamic and kinematic constraints, CBF-constrained planning, and dynamic robotics; intrinsic robot dynamics are more central than environmental uncertainty."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "Most categories match the operating-setting dimension, but two samples assigned to geometry or uncertainty are directly dominated by intrinsic robot dynamics and should move to c5."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_e59d332e9acdc7c4",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "All populated categories use the required operating-setting dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_e59d332e9acdc7c4",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required operating-setting dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_f2972c62f5574ca6",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2406_05572v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2406_05572v2:primary",
+          "category_id": "c5",
+          "rationale": "The contribution describes generic constraint-aware long-horizon robotic planning with continuous skill parameters, but does not identify an articulated manipulator as the primary constrained artifact."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 37,
+      "reason": "c1 is valid for the remaining manipulation-specific samples, but this item is artifact-agnostic and fits c5."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_f2972c62f5574ca6",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 37,
+      "reason": "All populated categories use the required primary constrained physical artifact dimension, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_f2972c62f5574ca6",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary constrained physical artifact dimension, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_acb6395b31dc9421",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c5"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "c5 is defined by variation across robot embodiments, objects, and tasks, which is diversity of scope rather than operating environment context; its sample matches that definition, so the category boundary must be revised to fit the required dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_acb6395b31dc9421",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories consistently split by operating environment context, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly support the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_acb6395b31dc9421",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split by operating environment context, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly support the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_23e93fcd952d88cb",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2504_18057v1:primary",
+        "problem:2108_06533v2:primary",
+        "problem:2112_13034v2:primary",
+        "problem:2208_03038v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2504_18057v1:primary",
+          "category_id": "c6",
+          "rationale": "The problem jointly involves perception uncertainty, unknown-object state, vehicle-dynamics constraints, and communication/computation tradeoffs without one clearly dominant uncertainty source."
+        },
+        {
+          "item_id": "problem:2108_06533v2:primary",
+          "category_id": "c6",
+          "rationale": "The contribution explicitly treats both dynamics uncertainty and measurement uncertainty as material planning constraints, matching coupled multi-source uncertainty."
+        },
+        {
+          "item_id": "problem:2112_13034v2:primary",
+          "category_id": "c6",
+          "rationale": "The problem combines robot, obstacle, lane-boundary, state, velocity, and actuator uncertainties rather than isolating platform dynamics."
+        },
+        {
+          "item_id": "problem:2208_03038v2:primary",
+          "category_id": "c6",
+          "rationale": "The problem jointly combines robot-state, obstacle-motion, sensing, and non-Gaussian distributional uncertainty, with no single source clearly dominant."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 31,
+      "reason": "Most categories use the required primary-source-of-uncertainty dimension, but four samples explicitly describe inseparable uncertainty across multiple sources and fit the supplied coupled multi-source category better."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_23e93fcd952d88cb",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 31,
+      "reason": "All populated categories use the required primary source of uncertainty dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples provide direct evidence for the stated environment, agent behavior, platform dynamics, perception/map, transfer-context, or coupled multi-source uncertainty."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_23e93fcd952d88cb",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary source of uncertainty dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples provide direct evidence for the stated environment, agent behavior, platform dynamics, perception/map, transfer-context, or coupled multi-source uncertainty."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_9b19833b1d6dc70b",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:w2981759303:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:w2981759303:primary",
+          "category_id": "c5",
+          "rationale": "The contribution concerns a single unspecified robot navigating among pedestrians, explicitly matching platform-agnostic pedestrian-aware navigation rather than coordinated multi-agent planning."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 26,
+      "reason": "One sample violates c1's positive boundary by describing single-agent navigation near pedestrians without coordination among autonomous agents; the remaining category definitions and assignments match the primary target artifact dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_9b19833b1d6dc70b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 26,
+      "reason": "All populated categories consistently split by primary target artifact or planning system, follow the parent path, have distinct positive boundaries, and their assigned samples directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_9b19833b1d6dc70b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split by primary target artifact or planning system, follow the parent path, have distinct positive boundaries, and their assigned samples directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_128715893b7b0f6d",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2310_01363v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2310_01363v3:primary",
+          "category_id": "c3",
+          "rationale": "The problem explicitly concerns autonomous mobile robots navigating with static and moving obstacles, which directly fits single ground vehicles and mobile robots rather than a platform-agnostic control framework."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 72,
+      "reason": "One sample is assigned to the generic category despite explicitly naming autonomous mobile robots, a supported c3 platform family."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_128715893b7b0f6d",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 72,
+      "reason": "All populated categories consistently split by primary controlled artifact and platform family, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_128715893b7b0f6d",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split by primary controlled artifact and platform family, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c9f16608cdf5aa6a",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2609_13289v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2609_13289v1:primary",
+          "category_id": "c2",
+          "rationale": "Its stated bottleneck is actuator nonlinearities, torque-speed limits, and hardware feasibility near terminal velocities; the sim-to-real gap is secondary to physical execution constraints."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 41,
+      "reason": "Category definitions use the dominant problem constraint appropriately, but this sample is assigned to reality and information gaps despite direct evidence that physical actuator limits and feasibility are the primary obstacle."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c9f16608cdf5aa6a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 41,
+      "reason": "All populated categories use the dominant problem constraint dimension, follow the parent path, have distinct positive boundaries, and their assigned samples directly match the stated constraints. Overlaps are resolved by each sample's primary bottleneck."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_c9f16608cdf5aa6a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the dominant problem constraint dimension, follow the parent path, have distinct positive boundaries, and their assigned samples directly match the stated constraints. Overlaps are resolved by each sample's primary bottleneck."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_a80c2ea293118b55",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2605_13058v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2605_13058v1:primary",
+          "category_id": "c4",
+          "rationale": "The contribution primarily targets multi-skill, multi-mode locomotion and task transitions, which directly fit changing-environment and multi-behavior deployment; partial proprioceptive information is a secondary constraint."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "Most categories and samples match the required operating-setting dimension, but this item is better supported by the supplied multi-behavior deployment category than by partial-information onboard control."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_a80c2ea293118b55",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories use the required primary operating-setting dimension, follow the parent path, have distinct boundaries, and their samples match the assigned mechanisms: simulation-to-physical transfer, partial-information onboard control, or changing-environment and multi-behavior deployment."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_a80c2ea293118b55",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary operating-setting dimension, follow the parent path, have distinct boundaries, and their samples match the assigned mechanisms: simulation-to-physical transfer, partial-information onboard control, or changing-environment and multi-behavior deployment."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_40c53e5a3fd191b1",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 136,
+      "reason": "All populated categories consistently partition by the primary coordination artifact, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_40c53e5a3fd191b1",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently partition by the primary coordination artifact, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_3777c0bbd001ad6b",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2411_10699v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2411_10699v1:primary",
+          "category_id": "c3",
+          "rationale": "The contribution definition makes uncertain object properties, terrain interaction, and obstacle conditions central to the coordination problem, matching adaptation- and uncertainty-constrained coordination more directly than safety feasibility."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 49,
+      "reason": "Most samples match their assigned dominant constraint, but this item is primarily uncertainty- and changing-condition-driven rather than safety-feasibility-driven."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_3777c0bbd001ad6b",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:1709_07114v2:primary",
+        "problem:2411_10699v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:1709_07114v2:primary",
+          "category_id": "c3",
+          "rationale": "The defining obstacle is that changing network delays, heterogeneous capabilities, and environmental conditions make a fixed coordination objective ineffective; this is adaptation/uncertainty rather than primarily information access."
+        },
+        {
+          "item_id": "problem:2411_10699v1:primary",
+          "category_id": "c1",
+          "rationale": "The contribution is explicitly safety-critical and centers on feasible, collision-free transport under uncertain object, terrain, and obstacle conditions; hard safety and feasibility are the primary constraint."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 49,
+      "reason": "Most categories use the required dominant-constraint dimension, but two samples are mismatched: one is primarily adaptation-constrained and one is primarily safety/feasibility-constrained."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_3777c0bbd001ad6b",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2601_08327v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2601_08327v1:primary",
+          "category_id": "c2",
+          "rationale": "The contribution explicitly identifies limited communication and partial observability alongside safety, and the stated barrier is decentralized information access rather than safety alone."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 49,
+      "reason": "Most categories match the dominant problem-constraint dimension, but this sample is assigned to safety despite direct evidence that communication and partial observability are co-defining barriers."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_3777c0bbd001ad6b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 49,
+      "reason": "All populated categories consistently split by dominant problem constraint, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples provide direct evidence for safety/feasibility, information/communication, adaptation/uncertainty, or scale/resource constraints."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_3777c0bbd001ad6b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split by dominant problem constraint, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples provide direct evidence for safety/feasibility, information/communication, adaptation/uncertainty, or scale/resource constraints."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_4b1f7ee249bf594f",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c3"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "c3 is supported by swarm, rigid-formation, and platoon samples, but item problem:2303_06957v1:primary is generic constraint-aware multi-agent coordination under communication limits; its evidence does not positively establish a persistent formation, convoy, flocking, or swarm-structure setting."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_4b1f7ee249bf594f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "All populated categories consistently split by operating setting, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_4b1f7ee249bf594f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split by operating setting, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c2bea9180d530243",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories use the required operating-environment and physical-platform dimension, follow the coordination problem path, have distinct positive boundaries, and their assigned samples match the aerial, terrestrial, maritime, or platform-agnostic definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_c2bea9180d530243",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required operating-environment and physical-platform dimension, follow the coordination problem path, have distinct positive boundaries, and their assigned samples match the aerial, terrestrial, maritime, or platform-agnostic definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_915b8393c7e489e4",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "All populated categories consistently split by operating setting, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly match the stated aerial, roadway, human-shared, structured-workspace, or generic/platform-agnostic settings."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_915b8393c7e489e4",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split by operating setting, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly match the stated aerial, roadway, human-shared, structured-workspace, or generic/platform-agnostic settings."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_d8377b451b7d2c25",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 18,
+      "reason": "All populated categories use the required dimension of the dominant constraint governing information exchange, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem samples directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_d8377b451b7d2c25",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of the dominant constraint governing information exchange, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem samples directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_78ccf5b4b694150e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 48,
+      "reason": "All populated categories use the dominant problem-constraint dimension, follow the parent path, have distinct positive boundaries, and their samples directly match the assigned definitions. The c5 representational-bottleneck sample is supported by its explicit cross-agent action dependencies and global coordination constraints, which fit structurally distinct coordination dependencies."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_78ccf5b4b694150e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the dominant problem-constraint dimension, follow the parent path, have distinct positive boundaries, and their samples directly match the assigned definitions. The c5 representational-bottleneck sample is supported by its explicit cross-agent action dependencies and global coordination constraints, which fit structurally distinct coordination dependencies."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_0ad5dfb8d7255dbd",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2501_08778v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2501_08778v1:primary",
+          "category_id": "c3",
+          "rationale": "The contribution explicitly involves peer-to-peer communication over a switching topology, unreliable message delivery, and distributed system information, which directly fits networked cyber-physical coordination rather than an abstract multi-agent environment."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "One c1 sample is defined by explicit network topology and unreliable communication, so it belongs in c3 under the operating-setting dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_0ad5dfb8d7255dbd",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "All populated categories consistently split by operating setting: abstract partially observable environments, embodied physical-agent environments, and networked cyber-physical resource systems. Each category has a distinct positive boundary, follows the parent path, and its assigned samples directly match the stated setting."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_0ad5dfb8d7255dbd",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split by operating setting: abstract partially observable environments, embodied physical-agent environments, and networked cyber-physical resource systems. Each category has a distinct positive boundary, follows the parent path, and its assigned samples directly match the stated setting."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_b02aaade4f8d525e",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c1"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 18,
+      "reason": "The operating-setting split is suitable and c2–c4 have positive evidence for networked, embodied, and game-theoretic environments, but c1 requires an abstract formal decision-process setting that its assigned samples do not positively establish; the samples mainly state generic scalability, partial observability, and non-stationarity challenges."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_b02aaade4f8d525e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "All populated categories consistently split by operating setting and environment structure, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem records directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_b02aaade4f8d525e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split by operating setting and environment structure, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem records directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_e781ee841f87ab64",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 38,
+      "reason": "All populated categories partition the parent space by the primary locus of the research bottleneck, maintain valid parent alignment, have distinct positive boundaries, and their assigned contribution-side problems directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_e781ee841f87ab64",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the parent space by the primary locus of the research bottleneck, maintain valid parent alignment, have distinct positive boundaries, and their assigned contribution-side problems directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2608_09303v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2608_09303v1:primary",
+          "category_id": "c1",
+          "rationale": "The primary mechanism is an ensemble recurrent imitation-learning controller; uncertainty is used as a switching signal, not as the main probabilistic inference output."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 518,
+      "reason": "One sample is misassigned: the uncertainty-aware policy switching method is primarily a learned control model, while the remaining category assignments match the primary computational mechanism dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c5"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 518,
+      "reason": "c5 is defined around deterministic sensor-to-scene perception and tracking, but its assigned Synchronous nonlinear observer sample is primarily deterministic robot-state estimation and localization. The current boundary does not positively cover that mechanism, while no other supplied category fits without changing its dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 518,
+      "reason": "All populated categories use the required primary computational mechanism dimension, follow the solution-space parent path, have distinct positive boundaries, and their assigned samples directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary computational mechanism dimension, follow the solution-space parent path, have distinct positive boundaries, and their assigned samples directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1cd0011601264e00",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2006_09447v4:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2006_09447v4:primary",
+          "category_id": "c1",
+          "rationale": "The contribution primarily learns latent representations of other agents from local observation-action history and uses those representations to condition the policy; it does not primarily predict future environment or agent evolution."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 197,
+      "reason": "LIAM is misassigned to predictive world models because its learned mechanism is representation inference with reconstruction used as training supervision, which directly fits learned perception and representation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1cd0011601264e00",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 197,
+      "reason": "All populated categories use the primary learned operating mechanism dimension, follow the Learned Models parent path, have distinct positive boundaries, and their assigned contribution-side samples match the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_1cd0011601264e00",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the primary learned operating mechanism dimension, follow the Learned Models parent path, have distinct positive boundaries, and their assigned contribution-side samples match the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_5707dad893ef847a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 74,
+      "reason": "All populated categories use the required primary learned operating mechanism dimension, follow the parent path, have distinct boundaries, and their supplied contribution-side samples directly match the assigned definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_5707dad893ef847a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary learned operating mechanism dimension, follow the parent path, have distinct boundaries, and their supplied contribution-side samples directly match the assigned definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_2845110a3f3c092f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 26,
+      "reason": "All populated categories use the dominant computational representation form, follow the parent path, have distinct positive boundaries, and their assigned solution mechanisms match the definitions with direct support for each split."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_2845110a3f3c092f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the dominant computational representation form, follow the parent path, have distinct positive boundaries, and their assigned solution mechanisms match the definitions with direct support for each split."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_23eb0c5568f05d72",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2408_14941v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2408_14941v1:primary",
+          "category_id": "c3",
+          "rationale": "The contribution explicitly uses a three-layer ordered pipeline: 2D detection and projection, 3D box generation, then cross-scan box pairing, merging, and refinement. This matches cascaded stage fusion more directly than entity-aligned association fusion."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 17,
+      "reason": "BOX3D is primarily defined by sequential stage handoffs and downstream refinement, which conflicts with c2's exclusion of fusion primarily occurring through complete processing stages."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_23eb0c5568f05d72",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 17,
+      "reason": "All populated categories use the required fusion information-flow dimension, follow the parent path, have distinct positive boundaries, and their assigned samples directly support joint latent, entity-aligned, cascaded-stage, or closed-loop adaptive fusion."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_23eb0c5568f05d72",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required fusion information-flow dimension, follow the parent path, have distinct positive boundaries, and their assigned samples directly support joint latent, entity-aligned, cascaded-stage, or closed-loop adaptive fusion."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_144a748064b01512",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All populated categories use the required external-signal injection mode dimension, follow the parent path, have distinct positive boundaries, and their assigned samples directly match the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_144a748064b01512",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required external-signal injection mode dimension, follow the parent path, have distinct positive boundaries, and their assigned samples directly match the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_273e9731401a5e08",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:w2604873668:primary",
+        "solution:2512_00727v2:primary",
+        "solution:2609_13289v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:w2604873668:primary",
+          "category_id": "c4",
+          "rationale": "The contribution explicitly distills a set of task-specific learned DRQNs into a unified policy, so its defining mechanism is multi-policy composition/distillation rather than value-based action selection."
+        },
+        {
+          "item_id": "solution:2512_00727v2:primary",
+          "category_id": "c3",
+          "rationale": "The defining mechanism is an explicit morphology- and topology-structured policy design that constrains policy/value functions by construction, fitting structured direct policies rather than ordinary direct action mapping."
+        },
+        {
+          "item_id": "solution:2609_13289v1:primary",
+          "category_id": "c3",
+          "rationale": "The contribution is a direct learned locomotion policy shaped by explicit actuator constraints, physics-grounded modeling, and adaptive curriculum/command scheduling."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 75,
+      "reason": "The category partition uses the required primary policy execution architecture, but three samples are assigned inconsistently with their defining mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_273e9731401a5e08",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2507_04452v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2507_04452v1:primary",
+          "category_id": "c2",
+          "rationale": "The policy supplies action proposals, while critic-based value estimates guide exploration and target bootstrapping rather than primarily selecting the executed action; this fits direct action-mapping policies."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 75,
+      "reason": "SchedCP, DFAC, and D3QN use value-based action selection or factorization, but SimLauncher uses value estimates as auxiliary training/exploration guidance rather than as the primary execution pathway."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_273e9731401a5e08",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 75,
+      "reason": "The populated partition is not consistently based on primary policy execution architecture: c3 is defined and populated mainly by training, representation, reward, actuator, and physics structures, while c2 also mixes direct execution with representation and sim-to-real recipe contributions. The evidence supports a broader dimension such as primary learned operating mechanism or defining policy mechanism."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_273e9731401a5e08",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:manual_xlsx_0263:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:manual_xlsx_0263:primary",
+          "category_id": "c3",
+          "rationale": "The contribution uses two coordinated Q-learning policy layers—global and local—whose hierarchical interaction determines behavior, matching composed learned controllers rather than a single value-selected controller."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 73,
+      "reason": "One sample is misassigned: its two coordinated learned planning layers fit composed learned controllers (c3), while the remaining assignments match the primary action-determination mechanism."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_273e9731401a5e08",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 73,
+      "reason": "All populated categories use the required primary action-determination mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_273e9731401a5e08",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary action-determination mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_7c3390541ac235be",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2512_01996v1:primary",
+        "solution:w2981759303:primary",
+        "solution:2605_15559v1:primary",
+        "solution:2609_13289v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2512_01996v1:primary",
+          "category_id": "c6",
+          "rationale": "The defining mechanism is predeployment sim-to-real training, reward design, and domain randomization rather than instantaneous policy execution."
+        },
+        {
+          "item_id": "solution:w2981759303:primary",
+          "category_id": "c1",
+          "rationale": "The evidence states that the LSTM encodes spatial rather than temporal representations, so the policy lacks the required cross-step state accumulation."
+        },
+        {
+          "item_id": "solution:2605_15559v1:primary",
+          "category_id": "c6",
+          "rationale": "The contribution uses post-training fine-tuning to adapt pretrained policies; the evidence does not support parameter updates during deployment execution."
+        },
+        {
+          "item_id": "solution:2609_13289v1:primary",
+          "category_id": "c6",
+          "rationale": "The stated actuator constraints and adaptive command scheduling operate during simulation and curriculum training, not as an explicit runtime action-mediating mechanism."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 45,
+      "reason": "Most categories match the required policy execution or adaptation dimension, but four samples are assigned to mechanisms inconsistent with their supplied evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_7c3390541ac235be",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2508_07611v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2508_07611v1:primary",
+          "category_id": "c6",
+          "rationale": "The supplied evidence describes CBF-derived costs within constrained reinforcement-learning training, not a runtime safety filter or action projection; this is predeployment policy shaping."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 45,
+      "reason": "The LiDAR locomotion sample is assigned to runtime safety mediation, but its supplied definition and evidence support training-time constraint shaping instead."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_7c3390541ac235be",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2303_17592v1:primary",
+        "solution:2502_12674v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2303_17592v1:primary",
+          "category_id": "c6",
+          "rationale": "The defining technical mechanism is a staged teacher-student, human-in-the-loop, self-supervised predeployment training procedure that shapes the deployed policy."
+        },
+        {
+          "item_id": "solution:2502_12674v2:primary",
+          "category_id": "c6",
+          "rationale": "The evidence centers on training-time growth adaptation, reward scheduling, control-frequency changes, and torque-limit progression rather than a separate runtime action-mediation mechanism."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 45,
+      "reason": "Most assignments match the required policy execution and adaptation dimension, but these two samples are primarily defined by predeployment training-time shaping rather than instantaneous mapping or runtime constraint mediation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_7c3390541ac235be",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:1911_02875v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:1911_02875v3:primary",
+          "category_id": "c6",
+          "rationale": "The supplied evidence describes Lyapunov and H-infinity analysis, Lagrangian optimization, and maximum-entropy policy training that shape the policy before deployment; it does not show a runtime safety filter, projection, or constraint mechanism mediating executable actions as required by c5."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 45,
+      "reason": "RLAC is assigned to runtime safety-mediated action generation, but its evidence supports training-time policy shaping and robust regularization rather than runtime action mediation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_7c3390541ac235be",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:1911_02875v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:1911_02875v3:primary",
+          "category_id": "c5",
+          "rationale": "The contribution uses Lyapunov and H-infinity stability mechanisms to constrain and mediate policy behavior, matching constraint- or safety-mediated action generation rather than predeployment shaping or calibration."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 45,
+      "reason": "All other populated categories use the required policy execution and adaptation dimension and have matching samples; this item is directly supported by runtime stability/safety mediation evidence for c5."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_7c3390541ac235be",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:1911_02875v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:1911_02875v3:primary",
+          "category_id": "c6",
+          "rationale": "The supplied evidence describes Lyapunov and H-infinity analysis with Lagrangian policy optimization used to learn a robust policy, but does not support a runtime safety filter, projection, or action-mediating constraint mechanism required by c5; it fits predeployment training-time shaping or regularization in c6."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 45,
+      "reason": "All other populated categories have supported execution or adaptation boundaries, but the RLAC sample is assigned to runtime constraint-mediated action generation without evidence of runtime action mediation."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_7c3390541ac235be",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "terminal parent placement requires review: These records provide evidence of learned planning, navigation-plan generation, or VLA fine-tuning, but do not directly establish that a single learned policy is the final mechanism producing executable actions or control commands."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_ce88c429b50ce6a7",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "All populated categories use the required core predictive operating mechanism, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_ce88c429b50ce6a7",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required core predictive operating mechanism, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_79ad1e82839b215b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories use the required dimension of primary generation or control strategy, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_79ad1e82839b215b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of primary generation or control strategy, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_f6cecd33474c2f99",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All populated categories consistently split by the learned component’s primary intervention point within an explicit planning, control, search, or optimization procedure. Each category has a distinct positive boundary, follows the parent path, and all assigned samples directly match their category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_f6cecd33474c2f99",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split by the learned component’s primary intervention point within an explicit planning, control, search, or optimization procedure. Each category has a distinct positive boundary, follows the parent path, and all assigned samples directly match their category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_c32c7eec88d8a6f5",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 150,
+      "reason": "All populated categories consistently split the Optimization and Control parent by primary program representation, have distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_c32c7eec88d8a6f5",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split the Optimization and Control parent by primary program representation, have distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_500773d7539ccfdb",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 60,
+      "reason": "All populated categories use the required core operating mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms match. The decentralized or stochastic aspects are supported without requiring reassignment because no stronger conflicting primary mechanism is evidenced."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_500773d7539ccfdb",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required core operating mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms match. The decentralized or stochastic aspects are supported without requiring reassignment because no stronger conflicting primary mechanism is evidenced."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_c70351888b512440",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 38,
+      "reason": "All populated categories use optimization solve architecture, follow the parent path, have distinct boundaries, and their assigned contribution-side mechanisms match the stated single-shot, iterative, receding-horizon, staged, or sparse-estimation architectures."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_c70351888b512440",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use optimization solve architecture, follow the parent path, have distinct boundaries, and their assigned contribution-side mechanisms match the stated single-shot, iterative, receding-horizon, staged, or sparse-estimation architectures."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_83e0adab4230205b",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:manual_xlsx_0038:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:manual_xlsx_0038:primary",
+          "category_id": "c5",
+          "rationale": "Its defining coordination mechanism is adaptive tube-based MPC with observer-based state estimation and disturbance robustness, which directly fits estimation- and robustness-mediated coordination rather than neighbor-response coordination."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "One item is misassigned: the adaptive tube, observer, and disturbance-management mechanisms make c5 the better-supported category."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_83e0adab4230205b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories split by coordination protocol for decomposed optimization, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_83e0adab4230205b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories split by coordination protocol for decomposed optimization, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_dce55c527a8b9753",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 21,
+      "reason": "All populated categories split by search expansion and selection mechanism, follow the parent path, have distinct positive boundaries, and their assigned solution-side samples directly match the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_dce55c527a8b9753",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories split by search expansion and selection mechanism, follow the parent path, have distinct positive boundaries, and their assigned solution-side samples directly match the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_936071937c4d9842",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories partition the solution space by core operating mechanism, maintain the parent path, have distinct positive boundaries, and their samples provide direct evidence for potential-field, barrier/filter, geometric-obstacle, state-estimation/trigger, or optimization/distribution-matching mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_936071937c4d9842",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the solution space by core operating mechanism, maintain the parent path, have distinct positive boundaries, and their samples provide direct evidence for potential-field, barrier/filter, geometric-obstacle, state-estimation/trigger, or optimization/distribution-matching mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_d270005a1110e0a6",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "All populated categories partition the parent by core operating mechanism, have distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_d270005a1110e0a6",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the parent by core operating mechanism, have distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_2a92afe041dab0c6",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 39,
+      "reason": "All populated categories consistently partition the solution space by dominant coordination authority, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_2a92afe041dab0c6",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently partition the solution space by dominant coordination authority, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_414dd9e4010ad109",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2212_00683v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2212_00683v1:primary",
+          "category_id": "c6",
+          "rationale": "The defining mechanism is online terrain-compliance estimation and control adaptation, making model/controller adaptation authoritative rather than direct feedback regulation."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 24,
+      "reason": "STANCE is assigned to direct feedback regulation, but its supplied definition and evidence make online compliance-model estimation and adaptation the primary operational role."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_414dd9e4010ad109",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 24,
+      "reason": "All populated categories use the required primary operational-role dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_414dd9e4010ad109",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary operational-role dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_4110b695526ef597",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 21,
+      "reason": "All populated categories use the required probabilistic operating-mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_4110b695526ef597",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required probabilistic operating-mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_3d4d8c40c909da9e",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 97,
+      "reason": "The populated partition is coherent and well-supported by the primary computational mechanism dimension, but it does not use the required solution-construction strategy dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_3d4d8c40c909da9e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 95,
+      "reason": "All populated categories use the required core operating mechanism dimension, follow the Multi-Agent Coordination parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms fit the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_3d4d8c40c909da9e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required core operating mechanism dimension, follow the Multi-Agent Coordination parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms fit the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_a277c6e407be4fcb",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 45,
+      "reason": "All populated categories use the required primary coordination mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_a277c6e407be4fcb",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary coordination mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1a37ddeda3a53f77",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2608_00648v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2608_00648v1:primary",
+          "category_id": "c2",
+          "rationale": "The defining mechanism is an edge-aware graph-attention architecture that models local graph structure and produces decisions from relational representations; communication messages are an output, not the primary control locus."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "Most categories use the required interaction-control-locus dimension and have matching samples, but the MDGAM sample is primarily relational-dependency control rather than communication-content control."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1a37ddeda3a53f77",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "All populated categories partition interaction control locus with distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms directly match communication content, relational dependencies, interaction scheduling, or locality scope."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_1a37ddeda3a53f77",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition interaction control locus with distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms directly match communication content, relational dependencies, interaction scheduling, or locality scope."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_659ab597ed2e4e66",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All populated categories partition the solution space by dominant runtime decision operator, with distinct boundaries across direct feedback control, receding-horizon optimization, search, rule-based coordination, and intentional hybrid architectures. Every assigned sample has direct evidence matching its category, and the parent path is consistent."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_659ab597ed2e4e66",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the solution space by dominant runtime decision operator, with distinct boundaries across direct feedback control, receding-horizon optimization, search, rule-based coordination, and intentional hybrid architectures. Every assigned sample has direct evidence matching its category, and the parent path is consistent."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_04f2ac317f55bc60",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 17,
+      "reason": "All populated categories partition coordination mechanisms by primary operation: allocation/order, consensus/agreement, communication regulation/routing, and state/intent signaling. Each category has a distinct positive boundary, follows the parent path, and all assigned samples have direct evidence matching their category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_04f2ac317f55bc60",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition coordination mechanisms by primary operation: allocation/order, consensus/agreement, communication regulation/routing, and state/intent signaling. Each category has a distinct positive boundary, follows the parent path, and all assigned samples have direct evidence matching their category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_b9757ee742fe746f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories partition the shared or predictive-model mechanisms by the required dimension: primary functional operation. Assigned samples directly support distinct aggregation, latent-state prediction, action abstraction/translation, or coordination-problem compression boundaries and remain consistent with the parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_b9757ee742fe746f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the shared or predictive-model mechanisms by the required dimension: primary functional operation. Assigned samples directly support distinct aggregation, latent-state prediction, action abstraction/translation, or coordination-problem compression boundaries and remain consistent with the parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_84bc82c98887acb2",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All populated categories partition the solution space by core operating mechanism, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_84bc82c98887acb2",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the solution space by core operating mechanism, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_902ef6581dd592bc",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 37,
+      "reason": "All populated categories use the required core operating-mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_902ef6581dd592bc",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required core operating-mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_a53a5b20b003e98c",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 19,
+      "reason": "All populated categories use the required resource construction mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_a53a5b20b003e98c",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required resource construction mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 1
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 4,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "solution",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 1
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "solution",
+      "round": 1,
+      "proposed_item_count": 2,
+      "approved_item_count": 1
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 2,
+      "proposed_item_count": 4,
+      "approved_item_count": 2
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "solution",
+      "round": 2,
+      "proposed_item_count": 2,
+      "approved_item_count": 2
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "solution",
+      "round": 2,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 4,
+      "proposed_item_count": 2,
+      "approved_item_count": 1
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "solution",
+      "parent_id": "category_1cd0011601264e00",
+      "approved": true,
+      "action": "approve",
+      "reason": "The new category uses the required primary learned operating mechanism dimension, with a distinct positive boundary focused on learned or adaptive reward, objective, penalty, and preference shaping. It is separable from learned policies and value functions, predictive models, perception, generation, planning augmentation, and model adaptation/orchestration. The assigned item directly fits because its principal described contribution includes short-distance goal reward shaping and behavioral penalties that modify the DRL optimization objective rather than directly producing actions or predictions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": true,
+      "action": "approve",
+      "reason": "Both proposed categories use the required primary computational mechanism dimension, establish distinct positive boundaries from all existing and new siblings, and do not overlap materially with existing categories. c1 correctly covers explicit physics-based actuator modeling and excludes learned, control, probabilistic, and perception mechanisms. c2 correctly covers conceptual and taxonomic frameworks, remains distinct from external assessment, and its assigned survey framework directly fits the category and ancestor path."
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "solution",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 2,
+      "proposed_item_count": 1,
+      "approved_item_count": 1
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "solution",
+      "round": 2,
+      "proposed_item_count": 1,
+      "approved_item_count": 1
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "schema_version": "1.0",
+  "pending_branches": [],
+  "reconciliation": {
+    "schema_version": "1.0",
+    "phase": "complete",
+    "initial_review_leaf_count": 14,
+    "initial_rerouted_leaf_count": 8,
+    "locally_expanded_leaf_count": 0,
+    "terminally_placed_leaf_count": 0,
+    "sibling_extended_leaf_count": 3,
+    "post_extension_rerouted_leaf_count": 2,
+    "completed_queue_ids": [
+      "category_22ab88497e58a724",
+      "category_b95427765cf80ac3",
+      "category_965c67c2769aaf35",
+      "category_7ab091094ce261d3",
+      "category_56a7d3578be2f3cb"
+    ],
+    "completed_ancestor_ids": [
+      "category_78ccf5b4b694150e",
+      "category_1cd0011601264e00",
+      "category_273e9731401a5e08",
+      "solution_root"
+    ],
+    "scope_exclusions": [],
+    "scope_decisions": [],
+    "diagnostics": [
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 1,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 4,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 2,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 2,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 1,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 3,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 2,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 2,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 2,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed_item_count": 4,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed": 4,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 2,
+        "items": 4,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 2,
+        "proposed_item_count": 2,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 2,
+        "proposed": 2,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 2,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 2,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 2,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 2,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 3,
+        "items": 2,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 4,
+        "items": 2,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 4,
+        "proposed_item_count": 2,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 4,
+        "proposed": 2,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_ancestor_extension",
+        "tree": "problem",
+        "ancestor_id": "category_78ccf5b4b694150e",
+        "item_count": 1,
+        "outcome": "extension_not_approved"
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "solution",
+        "parent_id": "category_1cd0011601264e00",
+        "approved": true,
+        "action": "approve",
+        "reason": "The new category uses the required primary learned operating mechanism dimension, with a distinct positive boundary focused on learned or adaptive reward, objective, penalty, and preference shaping. It is separable from learned policies and value functions, predictive models, perception, generation, planning augmentation, and model adaptation/orchestration. The assigned item directly fits because its principal described contribution includes short-distance goal reward shaping and behavioral penalties that modify the DRL optimization objective rather than directly producing actions or predictions."
+      },
+      {
+        "stage": "taxonomy_ancestor_extension",
+        "tree": "solution",
+        "ancestor_id": "category_273e9731401a5e08",
+        "item_count": 1,
+        "outcome": "extension_not_approved"
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "solution",
+        "parent_id": "solution_root",
+        "approved": true,
+        "action": "approve",
+        "reason": "Both proposed categories use the required primary computational mechanism dimension, establish distinct positive boundaries from all existing and new siblings, and do not overlap materially with existing categories. c1 correctly covers explicit physics-based actuator modeling and excludes learned, control, probabilistic, and perception mechanisms. c2 correctly covers conceptual and taxonomic frameworks, remains distinct from external assessment, and its assigned survey framework directly fits the category and ancestor path."
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed_item_count": 1,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed": 1,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 2,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 2,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 2,
+        "proposed_item_count": 1,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 2,
+        "proposed": 1,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 3,
+        "items": 1,
+        "proposed": 0
+      }
+    ],
+    "expansion_decisions": [
+      {
+        "tree": "problem",
+        "parent_id": "category_b02aaade4f8d525e",
+        "review_queue_id": "category_22ab88497e58a724",
+        "item_count": 1,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "solution",
+        "parent_id": "solution_root",
+        "review_queue_id": "category_b95427765cf80ac3",
+        "item_count": 2,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "solution",
+        "parent_id": "category_273e9731401a5e08",
+        "review_queue_id": "category_965c67c2769aaf35",
+        "item_count": 1,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "solution",
+        "parent_id": "category_7c3390541ac235be",
+        "review_queue_id": "category_7ab091094ce261d3",
+        "item_count": 1,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "solution",
+        "parent_id": "category_3d4d8c40c909da9e",
+        "review_queue_id": "category_56a7d3578be2f3cb",
+        "item_count": 1,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "solution",
+        "ancestor_id": "category_1cd0011601264e00",
+        "item_count": 1,
+        "assigned_item_count": 1,
+        "outcome": "ancestor_sibling_extension_committed",
+        "splitting_dimension": "primary learned operating mechanism",
+        "revision_count": 0,
+        "reason": "The new category uses the required primary learned operating mechanism dimension, with a distinct positive boundary focused on learned or adaptive reward, objective, penalty, and preference shaping. It is separable from learned policies and value functions, predictive models, perception, generation, planning augmentation, and model adaptation/orchestration. The assigned item directly fits because its principal described contribution includes short-distance goal reward shaping and behavioral penalties that modify the DRL optimization objective rather than directly producing actions or predictions."
+      },
+      {
+        "tree": "solution",
+        "ancestor_id": "solution_root",
+        "item_count": 3,
+        "assigned_item_count": 2,
+        "outcome": "ancestor_sibling_extension_committed",
+        "splitting_dimension": "primary computational mechanism",
+        "revision_count": 0,
+        "reason": "Both proposed categories use the required primary computational mechanism dimension, establish distinct positive boundaries from all existing and new siblings, and do not overlap materially with existing categories. c1 correctly covers explicit physics-based actuator modeling and excludes learned, control, probabilistic, and perception mechanisms. c2 correctly covers conceptual and taxonomic frameworks, remains distinct from external assessment, and its assigned survey framework directly fits the category and ancestor path."
+      }
+    ],
+    "reroute_decisions": [
+      {
+        "tree": "problem",
+        "item_id": "leaf_02965a5eb57b57ce",
+        "target_category_id": "category_ed2dddcd6145a468",
+        "round": 1,
+        "audit_reason": "Directly fits the full path: multi-agent physical coordination under safety and feasibility constraints, with tracking/formation objectives and communication-connectivity structure as defining conditions."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_7ab0867d652734db",
+        "target_category_id": "category_567d8c0c51baf644",
+        "round": 1,
+        "audit_reason": "The contribution explicitly organizes autonomous behavior across three hierarchically interacting control levels—task planning, stability control, and joint control—whose coordinated temporal structure determines actions, directly matching Composed Learned Controllers."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_32a3eae1d054e598",
+        "target_category_id": "category_a277c6e407be4fcb",
+        "round": 1,
+        "audit_reason": "Approve: CoHet directly provides GNN-based intrinsic reward shaping for decentralized heterogeneous policy learning, fitting the category's explicit inclusion of learned reward shaping and learned policy mechanisms."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_1bed9e4ece9a577e",
+        "target_category_id": "category_0ad5dfb8d7255dbd",
+        "round": 2,
+        "audit_reason": "Directly fits: the contribution centers on optimal decentralized control under partial observability, explicitly identified as the source of intractability."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_511dfb263785c46d",
+        "target_category_id": "category_2f4f3d9dadcfed42",
+        "round": 2,
+        "audit_reason": "Directly fits: action-generation order sensitivity is an explicit temporal and synchronization obstacle, alongside evolving multi-agent policies and credit-assignment dependencies."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_a9109d9e3a3487d9",
+        "target_category_id": "category_32834f442c782820",
+        "round": 2,
+        "audit_reason": "The contribution directly adapts and finetunes an existing VLA policy for a new soft-robot embodiment, fitting learned model adaptation."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_064b3485a07a847f",
+        "target_category_id": "category_79ad1e82839b215b",
+        "round": 2,
+        "audit_reason": "The method learns and samples hallucinated obstacle configurations as synthetic training artifacts, directly fitting generative and augmentation mechanisms."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_c3efbc35e6f57f3a",
+        "target_category_id": "category_0340e5d6f5745b93",
+        "round": 4,
+        "audit_reason": "Directly concerns coordination and high-level planning for selecting joint actions under partial observability, matching task-level decision-making and autonomy."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_41932741d4b4f812",
+        "target_category_id": "category_0ad5dfb8d7255dbd",
+        "round": 2,
+        "audit_reason": "The contribution directly addresses decentralized coordination under partial observability, requiring agents to infer teammates’ states while maintaining scalable joint decision policies, which matches the target definition and full path."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_2885dc14f1b047b7",
+        "target_category_id": "category_c32c7eec88d8a6f5",
+        "round": 2,
+        "audit_reason": "The contribution directly synthesizes admissible UAV control commands using explicit swarm-optimization components and control-barrier corrections, fitting the target branch’s optimization and control definition."
+      }
+    ]
+  }
+}

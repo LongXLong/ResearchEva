@@ -1,0 +1,22 @@
+{
+  "planned_experiments": 18,
+  "script_plans": 0,
+  "implemented_scripts": 0,
+  "executed_runs": 0,
+  "successful_runs": 0,
+  "partial_runs": 0,
+  "failed_runs": 0,
+  "transient_failed_runs": 0,
+  "blocked_plans": 0,
+  "valid_results": 0,
+  "valid_metric_count": 0,
+  "blocked_reasons": {},
+  "failed_reasons": {},
+  "phase_checkpoints": {
+    "to_plan": {
+      "status": "completed",
+      "timestamp": "2026-12-06T08:54:26.279545+00:00",
+      "events_in_phase": 1
+    }
+  }
+}

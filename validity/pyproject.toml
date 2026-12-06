@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "effectiveness-eva"
+version = "0.1.0"
+description = "Idea Effectiveness assessment module"
+requires-python = ">=3.10"
+dependencies = [
+  "cryptography>=42",
+  "certifi",
+  "jsonschema>=4.18",
+  "pydantic>=2.0",
+  "pymupdf>=1.23",
+  "python-dotenv>=1.0",
+  "requests>=2.31",
+]
+
+[project.scripts]
+effectiveness-eva = "effectiveness_eva.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

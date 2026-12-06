@@ -1,0 +1,13 @@
+{
+  "input_type": "paper_pdf",
+  "paper_id": "input_pdf_8fb19c972833c6a8",
+  "source_path": "<WORKSPACE>/integration\\data\\tasks\\a85b839975224dae9a8d163e5bde242d\\materials\\paper.pdf",
+  "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+  "year": null,
+  "venue": null,
+  "parse_engine": "pymupdf",
+  "parse_status": "success",
+  "source_char_count": 35677,
+  "sha256": "8fb19c972833c6a8180baff049241aa75be109add9bfc13abe351ab339b0b338",
+  "identity_masked_for_matching": false
+}

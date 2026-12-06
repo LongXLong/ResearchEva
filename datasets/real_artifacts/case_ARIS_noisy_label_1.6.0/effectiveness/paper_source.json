@@ -1,0 +1,3525 @@
+{
+  "paper_id": "paper",
+  "paper_pdf": "<WORKSPACE>/integration\\data\\tasks\\a85b839975224dae9a8d163e5bde242d\\materials\\paper.pdf",
+  "pdf_sha256": "8fb19c972833c6a8180baff049241aa75be109add9bfc13abe351ab339b0b338",
+  "parser_revision": "9cd83b993394ec5093c8f4bd6e8a7d919832247ca0338b2a8a49f86c27f561f6",
+  "paragraphs": [
+    {
+      "text": "000\n001",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        81.06878662109375,
+        86.42511749267578,
+        89.03888702392578
+      ],
+      "paragraph_id": "p001_00001",
+      "pdf_page": 1
+    },
+    {
+      "text": "002\n003\n004\n005\n006\n007",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        104.97979736328125,
+        86.42511749267578,
+        112.94989776611328
+      ],
+      "paragraph_id": "p001_00002",
+      "pdf_page": 1
+    },
+    {
+      "text": "008\n009\n010\n011\n012\n013",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        176.71087646484375,
+        86.42511749267578,
+        184.68096923828125
+      ],
+      "paragraph_id": "p001_00003",
+      "pdf_page": 1
+    },
+    {
+      "text": "014\n015\n016\n017\n018",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        248.44195556640625,
+        86.42511749267578,
+        256.41204833984375
+      ],
+      "paragraph_id": "p001_00004",
+      "pdf_page": 1
+    },
+    {
+      "text": "019\n020\n021\n022\n023\n024",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        308.21795654296875,
+        86.42511749267578,
+        316.18804931640625
+      ],
+      "paragraph_id": "p001_00005",
+      "pdf_page": 1
+    },
+    {
+      "text": "025\n026\n027\n028\n029\n030",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        379.9488830566406,
+        86.42511749267578,
+        387.9189758300781
+      ],
+      "paragraph_id": "p001_00006",
+      "pdf_page": 1
+    },
+    {
+      "text": "031\n032\n033\n034\n035\n036",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        451.6798095703125,
+        86.42511749267578,
+        459.64990234375
+      ],
+      "paragraph_id": "p001_00007",
+      "pdf_page": 1
+    },
+    {
+      "text": "037\n038\n039\n040\n041",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        523.4107055664062,
+        86.42511749267578,
+        531.3807983398438
+      ],
+      "paragraph_id": "p001_00008",
+      "pdf_page": 1
+    },
+    {
+      "text": "042\n043\n044\n045\n046\n047",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        583.1867065429688,
+        86.42511749267578,
+        591.1567993164062
+      ],
+      "paragraph_id": "p001_00009",
+      "pdf_page": 1
+    },
+    {
+      "text": "048\n049\n050\n051\n052\n053",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        654.917724609375,
+        86.42511749267578,
+        662.8878173828125
+      ],
+      "paragraph_id": "p001_00010",
+      "pdf_page": 1
+    },
+    {
+      "text": "CORRECT THE DIRECTED, REGULARIZE THE SYMMETRIC:\nSTRUCTURE-AWARE\nLEARNING\nWITH\nCLASSDEPENDENT LABEL NOISE",
+      "heading": false,
+      "bbox": [
+        108.43000030517578,
+        80.49504852294922,
+        503.5782165527344,
+        97.71044921875
+      ],
+      "paragraph_id": "p001_00011",
+      "pdf_page": 1
+    },
+    {
+      "text": "Anonymous authors\nPaper under double-blind review",
+      "heading": false,
+      "bbox": [
+        113.97799682617188,
+        176.779541015625,
+        200.05482482910156,
+        186.7421417236328
+      ],
+      "paragraph_id": "p001_00012",
+      "pdf_page": 1
+    },
+    {
+      "text": "ABSTRACT",
+      "heading": true,
+      "bbox": [
+        278.2879943847656,
+        227.56532287597656,
+        333.71673583984375,
+        239.52052307128906
+      ],
+      "paragraph_id": "p001_00013",
+      "pdf_page": 1
+    },
+    {
+      "text": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment. We study a 10-class imageclassification task in which one fifth of the labels are corrupted by five directed flips over four class pairs, each at rate 0.40, and we separate what must\nbe corrected from what must be regularized. From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover\nthree directed flips (bird→airplane, truck→automobile, deer→horse); a pilot network’s confusion matrix exposes a fourth, bidirectional pair (cat↔dog) that the\nmarginals cannot reveal. Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy)\nto 0.956, and adding CutMix takes it to 0.968 — a +11.6 point paired gain\n(McNemar p < 10−53) and +5.1 points over a budget-matched ELR baseline\n(p = 3×10−19). CutMix alone, with no correction at all, reaches 0.923: augmentation and structure correction overlap substantially, yet the matrix is still worth\n+4.4 points on top of it (p < 10−15). Handing the same recovered matrix to\nELR improves it by 4.2 points (p < 10−15), locating the gain in the structure\nrather than in the training recipe. Correcting the symmetric pair explicitly adds\nnothing measurable, and the pair is dominated by seed variance rather than by any\nmodelling choice we tested. An out-of-fold refinement stage, which we built and\ntuned, produces no resolved improvement (p = 0.11 for a single seed, p = 0.13\nfor a matched ensemble comparison) and we report it as a null result. We give an\nunbiased clean-accuracy estimator for noisy validation, validated by 100 MonteCarlo replicates (bias −0.001, standard deviation 0.015), and use it rather than\nnoisy-label agreement for model selection. All reported numbers state the data on\nwhich they were measured.",
+      "heading": false,
+      "bbox": [
+        143.864990234375,
+        251.8424835205078,
+        468.1375732421875,
+        261.8050842285156
+      ],
+      "paragraph_id": "p001_00014",
+      "pdf_page": 1
+    },
+    {
+      "text": "1",
+      "heading": false,
+      "bbox": [
+        108.29900360107422,
+        545.323974609375,
+        114.27660369873047,
+        557.2791748046875
+      ],
+      "paragraph_id": "p001_00015",
+      "pdf_page": 1
+    },
+    {
+      "text": "INTRODUCTION",
+      "heading": true,
+      "bbox": [
+        126.8295669555664,
+        545.323974609375,
+        205.9940185546875,
+        557.2791748046875
+      ],
+      "paragraph_id": "p001_00016",
+      "pdf_page": 1
+    },
+    {
+      "text": "Label noise is usually not unstructured. In practice, annotators confuse specific pairs of classes,\nand the confusion is asymmetric: a bird is occasionally recorded as an airplane, while an airplane\nis almost never recorded as a bird. When the corruption process is class-dependent, the noisy label\ndistribution still contains a signature of the process, and a model that knows the process can undo\nmost of the damage.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        569.9951171875,
+        504.0033874511719,
+        579.9577026367188
+      ],
+      "paragraph_id": "p001_00017",
+      "pdf_page": 1
+    },
+    {
+      "text": "This paper studies such a setting.\nWe are given 45,000 training and 5,000 validation images\nfrom CIFAR-10 with class-dependent label noise whose rate and structure are undisclosed, a fixed\nPreActResNet-18 backbone, and a budget of at most 100 epochs per training run. The primary metric is accuracy on a hidden clean test set; a secondary metric scores a provided per-sample error\nflag.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        630.7671508789062,
+        249.49880981445312,
+        640.729736328125
+      ],
+      "paragraph_id": "p001_00018",
+      "pdf_page": 1
+    },
+    {
+      "text": "Our contributions are:",
+      "heading": false,
+      "bbox": [
+        108.0,
+        691.5391845703125,
+        195.79043579101562,
+        701.5017700195312
+      ],
+      "paragraph_id": "p001_00019",
+      "pdf_page": 1
+    },
+    {
+      "text": "1. Structure recovery without clean data. Combining label marginals with a pilot model’s",
+      "heading": true,
+      "bbox": [
+        131.41200256347656,
+        711.2562255859375,
+        504.0030822753906,
+        721.3097534179688
+      ],
+      "paragraph_id": "p001_00020",
+      "pdf_page": 1
+    },
+    {
+      "text": "confusion matrix and an EM refinement, we recover a sparse transition matrix with five",
+      "heading": false,
+      "bbox": [
+        143.86500549316406,
+        722.30615234375,
+        504.00286865234375,
+        732.2687377929688
+      ],
+      "paragraph_id": "p001_00021",
+      "pdf_page": 1
+    },
+    {
+      "text": "1",
+      "heading": false,
+      "bbox": [
+        303.5090026855469,
+        752.1941528320312,
+        308.49029541015625,
+        762.15673828125
+      ],
+      "paragraph_id": "p001_00022",
+      "pdf_page": 1
+    },
+    {
+      "text": "054\n055",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        81.06878662109375,
+        86.42511749267578,
+        89.03888702392578
+      ],
+      "paragraph_id": "p002_00023",
+      "pdf_page": 2
+    },
+    {
+      "text": "056\n057\n058\n059\n060\n061",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        104.97979736328125,
+        86.42511749267578,
+        112.94989776611328
+      ],
+      "paragraph_id": "p002_00024",
+      "pdf_page": 2
+    },
+    {
+      "text": "062\n063\n064\n065\n066\n067",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        176.71087646484375,
+        86.42511749267578,
+        184.68096923828125
+      ],
+      "paragraph_id": "p002_00025",
+      "pdf_page": 2
+    },
+    {
+      "text": "068\n069\n070\n071\n072",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        248.44195556640625,
+        86.42511749267578,
+        256.41204833984375
+      ],
+      "paragraph_id": "p002_00026",
+      "pdf_page": 2
+    },
+    {
+      "text": "073\n074\n075\n076\n077\n078",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        308.21795654296875,
+        86.42511749267578,
+        316.18804931640625
+      ],
+      "paragraph_id": "p002_00027",
+      "pdf_page": 2
+    },
+    {
+      "text": "079\n080\n081\n082\n083\n084",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        379.9488830566406,
+        86.42511749267578,
+        387.9189758300781
+      ],
+      "paragraph_id": "p002_00028",
+      "pdf_page": 2
+    },
+    {
+      "text": "085\n086\n087\n088\n089\n090",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        451.6798095703125,
+        86.42511749267578,
+        459.64990234375
+      ],
+      "paragraph_id": "p002_00029",
+      "pdf_page": 2
+    },
+    {
+      "text": "091\n092\n093\n094\n095",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        523.4107055664062,
+        86.42511749267578,
+        531.3807983398438
+      ],
+      "paragraph_id": "p002_00030",
+      "pdf_page": 2
+    },
+    {
+      "text": "096\n097\n098\n099\n100\n101",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        583.1867065429688,
+        86.42511749267578,
+        591.1567993164062
+      ],
+      "paragraph_id": "p002_00031",
+      "pdf_page": 2
+    },
+    {
+      "text": "102\n103\n104\n105\n106\n107",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        654.917724609375,
+        86.42511749267578,
+        662.8878173828125
+      ],
+      "paragraph_id": "p002_00032",
+      "pdf_page": 2
+    },
+    {
+      "text": "directed flips over four class pairs at a rate of 0.40 each, i.e. ≈20% of all labels are wrong.\nThe bidirectional cat↔dog pair is invisible in the marginals and only appears in the pilot\nmodel’s predictions.",
+      "heading": false,
+      "bbox": [
+        143.86500549316406,
+        83.90877532958984,
+        504.00299072265625,
+        94.23104858398438
+      ],
+      "paragraph_id": "p002_00033",
+      "pdf_page": 2
+    },
+    {
+      "text": "2. A clean probe for honest measurement. Classes with no incoming flips ({2, 4, 6, 8, 9})",
+      "heading": true,
+      "bbox": [
+        131.41200256347656,
+        121.2137680053711,
+        504.00311279296875,
+        131.53604125976562
+      ],
+      "paragraph_id": "p002_00034",
+      "pdf_page": 2
+    },
+    {
+      "text": "receive no corrupted labels under the recovered model; the 1,868 such validation images\ntherefore form a clean probe whose only assumption is T itself, and we use it throughout.\nWe state the conditional explicitly and bound how wrong it could be (Section 2).",
+      "heading": false,
+      "bbox": [
+        143.86500549316406,
+        132.5324249267578,
+        504.0029296875,
+        142.49502563476562
+      ],
+      "paragraph_id": "p002_00035",
+      "pdf_page": 2
+    },
+    {
+      "text": "3. An unbiased estimator for the remaining classes. We derive a full-matrix inversion of the",
+      "heading": true,
+      "bbox": [
+        131.41200256347656,
+        169.7464599609375,
+        504.00311279296875,
+        179.80001831054688
+      ],
+      "paragraph_id": "p002_00036",
+      "pdf_page": 2
+    },
+    {
+      "text": "noisy confusion and characterise it properly: across 100 Monte-Carlo replicates with fresh\npriors and fresh confusion matrices it is unbiased (bias −0.001) with a standard deviation of\n0.015, which sets the resolution of every estimate we report. We use it for model selection\ninstead of noisy-label agreement.",
+      "heading": false,
+      "bbox": [
+        143.86500549316406,
+        180.79640197753906,
+        504.0028076171875,
+        190.75900268554688
+      ],
+      "paragraph_id": "p002_00037",
+      "pdf_page": 2
+    },
+    {
+      "text": "4. A directed/symmetric decomposition with concrete advice.\nThe directed flips must\nbe modelled: forward correction plus CutMix gains +11.6 points over cross-entropy\n(p < 10−53) and +5.1 over a budget-matched ELR baseline (p = 3 × 10−19); giving\nthe same matrix to ELR gains +4.2 inside a structure-agnostic objective (p < 10−15). The\nsymmetric pair behaves differently. Correcting it explicitly, with a matrix we had recovered\ncorrectly, adds nothing measurable, and the pair estimate is dominated by seed variance —\na claim we initially made from one seed and withdraw after a replication. The practical\nrule — correct the directed part; do not expect a correction term to buy the symmetric\npart, rather average seeds — is supported by a 3 × 2 ablation over the matrix and CutMix\n(Section 4).",
+      "heading": false,
+      "bbox": [
+        131.41200256347656,
+        228.96844482421875,
+        399.5554504394531,
+        239.02200317382812
+      ],
+      "paragraph_id": "p002_00038",
+      "pdf_page": 2
+    },
+    {
+      "text": "5. Negative results that bound what is achievable: out-of-fold posterior refinement gives no",
+      "heading": true,
+      "bbox": [
+        131.4119873046875,
+        342.9853210449219,
+        504.003173828125,
+        353.03887939453125
+      ],
+      "paragraph_id": "p002_00039",
+      "pdf_page": 2
+    },
+    {
+      "text": "resolved improvement; a dedicated cat/dog specialist trained only on the 9,000 cat/dog\nimages is worse than the 10-class model; and test-time balanced-prior correction hurts.",
+      "heading": false,
+      "bbox": [
+        143.864990234375,
+        354.0352783203125,
+        504.0028076171875,
+        363.9978942871094
+      ],
+      "paragraph_id": "p002_00040",
+      "pdf_page": 2
+    },
+    {
+      "text": "2\nSETTING AND RECOVERED NOISE STRUCTURE",
+      "heading": false,
+      "bbox": [
+        108.29898834228516,
+        392.8731384277344,
+        114.2765884399414,
+        404.8283386230469
+      ],
+      "paragraph_id": "p002_00041",
+      "pdf_page": 2
+    },
+    {
+      "text": "Data and constraints.\nTrain and validation arrays are uint8 CIFAR-10 images; the validation\nlabels are corrupted by the same process as the training labels, so noisy-label agreement is not a valid\nmodel-selection criterion. The backbone is exactly the provided PreActResNet-18; no pretrained\nweights and no external data are used. Every training run uses at most 100 epochs over 45,000\nimages.",
+      "heading": false,
+      "bbox": [
+        107.99998474121094,
+        418.2533264160156,
+        201.77793884277344,
+        428.2159118652344
+      ],
+      "paragraph_id": "p002_00042",
+      "pdf_page": 2
+    },
+    {
+      "text": "Marginal signatures.\nLet T[i, j] = P(given = j | true = i) and let nj be the observed fraction\nof given label j. If the true class prior is uniform, then n = T ⊤c with ci = 1/10. The observed\nmarginals (Fig. 1, right) show three classes over-represented at ≈0.14 (airplane, automobile, horse)\nand three depleted at ≈0.06 (bird, deer, truck), while cat and dog sit at the uniform value. This is\nthe signature of three directed flips at rate r: r/(1 −r) ≈0.4/0.6 explains the observed 0.14 vs\n0.06 exactly.",
+      "heading": false,
+      "bbox": [
+        107.99998474121094,
+        486.248291015625,
+        196.58741760253906,
+        496.21087646484375
+      ],
+      "paragraph_id": "p002_00043",
+      "pdf_page": 2
+    },
+    {
+      "text": "What the marginals do and do not identify.\nMarginals alone do not identify a general 10 × 10\ntransition matrix: many matrices share the same n. What makes the recovery well posed is a sparsity\nassumption, which we therefore state rather than leave implicit. We assume (i) each class has at\nmost one outgoing flip and all flip rates are equal, so the excess/deficit pattern determines both the\ndirection and the rate, and (ii) the class prior is uniform, which holds by construction here (4,500\ntraining images per class). Under (i)–(ii) the observed excess and deficit give r = 0.40. This\nassumption also explains why the symmetric pair is invisible: equality of the two flip rates makes\ncat↔dog cancel in the marginals for any rate — it is the one structure that (i) can hide. The pilot\nmodel’s confusion matrix, not the marginals, is what supplies evidence for it, and the EM refinement\n(0.38–0.41) is a consistency check on the rate rather than an independent discovery. Everything\ndownstream is conditional on this recovered matrix; we never claim it is the unique matrix consistent\nwith the data.",
+      "heading": false,
+      "bbox": [
+        107.99996948242188,
+        566.5482177734375,
+        292.6168212890625,
+        576.5108032226562
+      ],
+      "paragraph_id": "p002_00044",
+      "pdf_page": 2
+    },
+    {
+      "text": "The hidden bidirectional pair.\nThe marginals cannot reveal cat↔dog: a symmetric flip in either\ndirection leaves both counts unchanged (4,487 given-cat and 4,513 given-dog training labels). A",
+      "heading": false,
+      "bbox": [
+        107.99996948242188,
+        711.2562255859375,
+        235.1028289794922,
+        721.2188110351562
+      ],
+      "paragraph_id": "p002_00045",
+      "pdf_page": 2
+    },
+    {
+      "text": "2",
+      "heading": false,
+      "bbox": [
+        303.50897216796875,
+        752.1942138671875,
+        308.4902648925781,
+        762.1567993164062
+      ],
+      "paragraph_id": "p002_00046",
+      "pdf_page": 2
+    },
+    {
+      "text": "108\n109",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        81.06878662109375,
+        86.42511749267578,
+        89.03888702392578
+      ],
+      "paragraph_id": "p003_00047",
+      "pdf_page": 3
+    },
+    {
+      "text": "110\n111\n112\n113\n114\n115",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        104.97979736328125,
+        86.42511749267578,
+        112.94989776611328
+      ],
+      "paragraph_id": "p003_00048",
+      "pdf_page": 3
+    },
+    {
+      "text": "116\n117\n118\n119\n120\n121",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        176.71087646484375,
+        86.42511749267578,
+        184.68096923828125
+      ],
+      "paragraph_id": "p003_00049",
+      "pdf_page": 3
+    },
+    {
+      "text": "122\n123\n124\n125\n126",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        248.44195556640625,
+        86.42511749267578,
+        256.41204833984375
+      ],
+      "paragraph_id": "p003_00050",
+      "pdf_page": 3
+    },
+    {
+      "text": "127\n128\n129\n130\n131\n132",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        308.21795654296875,
+        86.42511749267578,
+        316.18804931640625
+      ],
+      "paragraph_id": "p003_00051",
+      "pdf_page": 3
+    },
+    {
+      "text": "133\n134\n135\n136\n137\n138",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        379.9488830566406,
+        86.42511749267578,
+        387.9189758300781
+      ],
+      "paragraph_id": "p003_00052",
+      "pdf_page": 3
+    },
+    {
+      "text": "139\n140\n141\n142\n143\n144",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        451.6798095703125,
+        86.42511749267578,
+        459.64990234375
+      ],
+      "paragraph_id": "p003_00053",
+      "pdf_page": 3
+    },
+    {
+      "text": "145\n146\n147\n148\n149",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        523.4107055664062,
+        86.42511749267578,
+        531.3807983398438
+      ],
+      "paragraph_id": "p003_00054",
+      "pdf_page": 3
+    },
+    {
+      "text": "150\n151\n152\n153\n154\n155",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        583.1867065429688,
+        86.42511749267578,
+        591.1567993164062
+      ],
+      "paragraph_id": "p003_00055",
+      "pdf_page": 3
+    },
+    {
+      "text": "156\n157\n158\n159\n160\n161",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        654.917724609375,
+        86.42511749267578,
+        662.8878173828125
+      ],
+      "paragraph_id": "p003_00056",
+      "pdf_page": 3
+    },
+    {
+      "text": "airplane",
+      "heading": false,
+      "bbox": [
+        179.49891662597656,
+        196.3623046875,
+        192.99978637695312,
+        213.2169189453125
+      ],
+      "paragraph_id": "p003_00057",
+      "pdf_page": 3
+    },
+    {
+      "text": "automobile",
+      "heading": false,
+      "bbox": [
+        186.2833251953125,
+        196.36204528808594,
+        202.7964630126953,
+        218.43405151367188
+      ],
+      "paragraph_id": "p003_00058",
+      "pdf_page": 3
+    },
+    {
+      "text": "bird",
+      "heading": false,
+      "bbox": [
+        203.2083740234375,
+        196.35781860351562,
+        212.59544372558594,
+        206.08709716796875
+      ],
+      "paragraph_id": "p003_00059",
+      "pdf_page": 3
+    },
+    {
+      "text": "cat",
+      "heading": false,
+      "bbox": [
+        213.7396697998047,
+        196.3638153076172,
+        222.3885040283203,
+        204.814453125
+      ],
+      "paragraph_id": "p003_00060",
+      "pdf_page": 3
+    },
+    {
+      "text": "deer",
+      "heading": false,
+      "bbox": [
+        222.14830017089844,
+        196.3621063232422,
+        232.18600463867188,
+        207.2183380126953
+      ],
+      "paragraph_id": "p003_00061",
+      "pdf_page": 3
+    },
+    {
+      "text": "dog",
+      "heading": false,
+      "bbox": [
+        232.7096710205078,
+        196.35733032226562,
+        241.98532104492188,
+        205.8936004638672
+      ],
+      "paragraph_id": "p003_00062",
+      "pdf_page": 3
+    },
+    {
+      "text": "frog",
+      "heading": false,
+      "bbox": [
+        242.29995727539062,
+        196.35870361328125,
+        251.7810516357422,
+        206.25082397460938
+      ],
+      "paragraph_id": "p003_00063",
+      "pdf_page": 3
+    },
+    {
+      "text": "horse",
+      "heading": false,
+      "bbox": [
+        250.54530334472656,
+        196.36497497558594,
+        261.5739440917969,
+        208.9375457763672
+      ],
+      "paragraph_id": "p003_00064",
+      "pdf_page": 3
+    },
+    {
+      "text": "ship",
+      "heading": false,
+      "bbox": [
+        261.7426452636719,
+        196.35743713378906,
+        271.3748474121094,
+        206.51132202148438
+      ],
+      "paragraph_id": "p003_00065",
+      "pdf_page": 3
+    },
+    {
+      "text": "truck",
+      "heading": false,
+      "bbox": [
+        270.57666015625,
+        196.3587646484375,
+        281.17059326171875,
+        208.1784210205078
+      ],
+      "paragraph_id": "p003_00066",
+      "pdf_page": 3
+    },
+    {
+      "text": "given (noisy) label",
+      "heading": false,
+      "bbox": [
+        210.9683837890625,
+        217.60243225097656,
+        261.72320556640625,
+        226.930419921875
+      ],
+      "paragraph_id": "p003_00067",
+      "pdf_page": 3
+    },
+    {
+      "text": "airplane",
+      "heading": false,
+      "bbox": [
+        167.8166046142578,
+        97.07173919677734,
+        183.50875854492188,
+        103.60133361816406
+      ],
+      "paragraph_id": "p003_00068",
+      "pdf_page": 3
+    },
+    {
+      "text": "automobile",
+      "heading": false,
+      "bbox": [
+        161.79238891601562,
+        106.86827087402344,
+        183.5090789794922,
+        113.39786529541016
+      ],
+      "paragraph_id": "p003_00069",
+      "pdf_page": 3
+    },
+    {
+      "text": "bird",
+      "heading": false,
+      "bbox": [
+        176.04940795898438,
+        116.66480255126953,
+        183.51394653320312,
+        123.19439697265625
+      ],
+      "paragraph_id": "p003_00070",
+      "pdf_page": 3
+    },
+    {
+      "text": "cat",
+      "heading": false,
+      "bbox": [
+        177.51895141601562,
+        126.4613265991211,
+        183.50704956054688,
+        132.9909210205078
+      ],
+      "paragraph_id": "p003_00071",
+      "pdf_page": 3
+    },
+    {
+      "text": "deer",
+      "heading": false,
+      "bbox": [
+        174.7431640625,
+        136.25784301757812,
+        183.5089874267578,
+        142.78744506835938
+      ],
+      "paragraph_id": "p003_00072",
+      "pdf_page": 3
+    },
+    {
+      "text": "dog",
+      "heading": false,
+      "bbox": [
+        176.27285766601562,
+        146.0543670654297,
+        183.5145263671875,
+        152.58396911621094
+      ],
+      "paragraph_id": "p003_00073",
+      "pdf_page": 3
+    },
+    {
+      "text": "frog",
+      "heading": false,
+      "bbox": [
+        175.8603515625,
+        155.8509063720703,
+        183.51290893554688,
+        162.38050842285156
+      ],
+      "paragraph_id": "p003_00074",
+      "pdf_page": 3
+    },
+    {
+      "text": "horse",
+      "heading": false,
+      "bbox": [
+        172.7580108642578,
+        165.64743041992188,
+        183.5056915283203,
+        172.17703247070312
+      ],
+      "paragraph_id": "p003_00075",
+      "pdf_page": 3
+    },
+    {
+      "text": "ship",
+      "heading": false,
+      "bbox": [
+        175.5595703125,
+        175.44395446777344,
+        183.51438903808594,
+        181.9735565185547
+      ],
+      "paragraph_id": "p003_00076",
+      "pdf_page": 3
+    },
+    {
+      "text": "truck",
+      "heading": false,
+      "bbox": [
+        173.63458251953125,
+        185.24049377441406,
+        183.51287841796875,
+        191.7700958251953
+      ],
+      "paragraph_id": "p003_00077",
+      "pdf_page": 3
+    },
+    {
+      "text": "true label",
+      "heading": false,
+      "bbox": [
+        151.48960876464844,
+        131.26995849609375,
+        160.81759643554688,
+        157.61053466796875
+      ],
+      "paragraph_id": "p003_00078",
+      "pdf_page": 3
+    },
+    {
+      "text": "1.0",
+      "heading": false,
+      "bbox": [
+        189.63597106933594,
+        97.14456939697266,
+        194.87974548339844,
+        102.74137115478516
+      ],
+      "paragraph_id": "p003_00079",
+      "pdf_page": 3
+    },
+    {
+      "text": "1.0",
+      "heading": false,
+      "bbox": [
+        199.4324951171875,
+        106.94109344482422,
+        204.67626953125,
+        112.53789520263672
+      ],
+      "paragraph_id": "p003_00080",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.4\n0.6",
+      "heading": false,
+      "bbox": [
+        189.63597106933594,
+        116.73762512207031,
+        194.87974548339844,
+        122.33442687988281
+      ],
+      "paragraph_id": "p003_00081",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.6\n0.4",
+      "heading": false,
+      "bbox": [
+        219.02554321289062,
+        126.5341567993164,
+        224.26931762695312,
+        132.13095092773438
+      ],
+      "paragraph_id": "p003_00082",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.6\n0.4",
+      "heading": false,
+      "bbox": [
+        228.82208251953125,
+        136.3306884765625,
+        234.06585693359375,
+        141.92747497558594
+      ],
+      "paragraph_id": "p003_00083",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.4\n0.6",
+      "heading": false,
+      "bbox": [
+        219.02554321289062,
+        146.12721252441406,
+        224.26931762695312,
+        151.7239990234375
+      ],
+      "paragraph_id": "p003_00084",
+      "pdf_page": 3
+    },
+    {
+      "text": "1.0",
+      "heading": false,
+      "bbox": [
+        248.41514587402344,
+        155.9237518310547,
+        253.65892028808594,
+        161.52053833007812
+      ],
+      "paragraph_id": "p003_00085",
+      "pdf_page": 3
+    },
+    {
+      "text": "1.0",
+      "heading": false,
+      "bbox": [
+        258.211669921875,
+        165.72027587890625,
+        263.4554443359375,
+        171.3170623779297
+      ],
+      "paragraph_id": "p003_00086",
+      "pdf_page": 3
+    },
+    {
+      "text": "1.0",
+      "heading": false,
+      "bbox": [
+        268.0081787109375,
+        175.5167999267578,
+        273.251953125,
+        181.11358642578125
+      ],
+      "paragraph_id": "p003_00087",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.4\n0.6",
+      "heading": false,
+      "bbox": [
+        199.4324951171875,
+        185.31332397460938,
+        204.67626953125,
+        190.9101104736328
+      ],
+      "paragraph_id": "p003_00088",
+      "pdf_page": 3
+    },
+    {
+      "text": "Recovered transition matrix T",
+      "heading": false,
+      "bbox": [
+        199.2164306640625,
+        85.96868896484375,
+        273.1119079589844,
+        94.36388397216797
+      ],
+      "paragraph_id": "p003_00089",
+      "pdf_page": 3
+    },
+    {
+      "text": "airplane",
+      "heading": false,
+      "bbox": [
+        340.0046081542969,
+        196.3623046875,
+        353.5054626464844,
+        213.2169189453125
+      ],
+      "paragraph_id": "p003_00090",
+      "pdf_page": 3
+    },
+    {
+      "text": "automobile",
+      "heading": false,
+      "bbox": [
+        351.6838073730469,
+        196.36204528808594,
+        368.1969299316406,
+        218.43405151367188
+      ],
+      "paragraph_id": "p003_00091",
+      "pdf_page": 3
+    },
+    {
+      "text": "bird",
+      "heading": false,
+      "bbox": [
+        373.503662109375,
+        196.35781860351562,
+        382.8907165527344,
+        206.08709716796875
+      ],
+      "paragraph_id": "p003_00092",
+      "pdf_page": 3
+    },
+    {
+      "text": "cat",
+      "heading": false,
+      "bbox": [
+        388.9297790527344,
+        196.3638153076172,
+        397.57861328125,
+        204.814453125
+      ],
+      "paragraph_id": "p003_00093",
+      "pdf_page": 3
+    },
+    {
+      "text": "deer",
+      "heading": false,
+      "bbox": [
+        402.23321533203125,
+        196.3621063232422,
+        412.2709045410156,
+        207.2183380126953
+      ],
+      "paragraph_id": "p003_00094",
+      "pdf_page": 3
+    },
+    {
+      "text": "dog",
+      "heading": false,
+      "bbox": [
+        417.68939208984375,
+        196.35733032226562,
+        426.96502685546875,
+        205.8936004638672
+      ],
+      "paragraph_id": "p003_00095",
+      "pdf_page": 3
+    },
+    {
+      "text": "frog",
+      "heading": false,
+      "bbox": [
+        432.1744689941406,
+        196.35870361328125,
+        441.6555480957031,
+        206.25082397460938
+      ],
+      "paragraph_id": "p003_00096",
+      "pdf_page": 3
+    },
+    {
+      "text": "horse",
+      "heading": false,
+      "bbox": [
+        445.3146057128906,
+        196.36497497558594,
+        456.3432312011719,
+        208.9375457763672
+      ],
+      "paragraph_id": "p003_00097",
+      "pdf_page": 3
+    },
+    {
+      "text": "ship",
+      "heading": false,
+      "bbox": [
+        461.40673828125,
+        196.35743713378906,
+        471.0389404296875,
+        206.51132202148438
+      ],
+      "paragraph_id": "p003_00098",
+      "pdf_page": 3
+    },
+    {
+      "text": "truck",
+      "heading": false,
+      "bbox": [
+        475.13555908203125,
+        196.3587646484375,
+        485.7294921875,
+        208.1784210205078
+      ],
+      "paragraph_id": "p003_00099",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.00",
+      "heading": false,
+      "bbox": [
+        323.5999755859375,
+        188.7311248779297,
+        335.8359680175781,
+        198.05911254882812
+      ],
+      "paragraph_id": "p003_00100",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.02",
+      "heading": false,
+      "bbox": [
+        323.5999755859375,
+        176.48545837402344,
+        335.8359680175781,
+        185.81344604492188
+      ],
+      "paragraph_id": "p003_00101",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.04",
+      "heading": false,
+      "bbox": [
+        323.5999755859375,
+        164.23980712890625,
+        335.8359680175781,
+        173.5677947998047
+      ],
+      "paragraph_id": "p003_00102",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.06",
+      "heading": false,
+      "bbox": [
+        323.5999755859375,
+        151.994140625,
+        335.8359680175781,
+        161.32212829589844
+      ],
+      "paragraph_id": "p003_00103",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.08",
+      "heading": false,
+      "bbox": [
+        323.5999755859375,
+        139.74847412109375,
+        335.8359680175781,
+        149.0764617919922
+      ],
+      "paragraph_id": "p003_00104",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.10",
+      "heading": false,
+      "bbox": [
+        323.5999755859375,
+        127.50279998779297,
+        335.8359680175781,
+        136.83079528808594
+      ],
+      "paragraph_id": "p003_00105",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.12",
+      "heading": false,
+      "bbox": [
+        323.5999755859375,
+        115.25714874267578,
+        335.8359680175781,
+        124.58515167236328
+      ],
+      "paragraph_id": "p003_00106",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.14",
+      "heading": false,
+      "bbox": [
+        323.5999755859375,
+        103.0114974975586,
+        335.8359680175781,
+        112.3395004272461
+      ],
+      "paragraph_id": "p003_00107",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.16",
+      "heading": false,
+      "bbox": [
+        323.5999755859375,
+        90.76583099365234,
+        335.8359680175781,
+        100.09383392333984
+      ],
+      "paragraph_id": "p003_00108",
+      "pdf_page": 3
+    },
+    {
+      "text": "fraction of labels",
+      "heading": false,
+      "bbox": [
+        313.29718017578125,
+        121.38375091552734,
+        322.62518310546875,
+        167.48475646972656
+      ],
+      "paragraph_id": "p003_00109",
+      "pdf_page": 3
+    },
+    {
+      "text": "Label marginals reveal the directed flips",
+      "heading": false,
+      "bbox": [
+        369.02569580078125,
+        86.05462646484375,
+        468.7262268066406,
+        94.44982147216797
+      ],
+      "paragraph_id": "p003_00110",
+      "pdf_page": 3
+    },
+    {
+      "text": "given (noisy) marginal",
+      "heading": false,
+      "bbox": [
+        402.67193603515625,
+        97.10102081298828,
+        445.86834716796875,
+        103.630615234375
+      ],
+      "paragraph_id": "p003_00111",
+      "pdf_page": 3
+    },
+    {
+      "text": "uniform true prior",
+      "heading": false,
+      "bbox": [
+        402.67193603515625,
+        102.87602996826172,
+        436.9656982421875,
+        109.40562438964844
+      ],
+      "paragraph_id": "p003_00112",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.0",
+      "heading": false,
+      "bbox": [
+        299.0610656738281,
+        188.7311248779297,
+        307.8006896972656,
+        198.05911254882812
+      ],
+      "paragraph_id": "p003_00113",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.1",
+      "heading": false,
+      "bbox": [
+        299.0610656738281,
+        172.40357971191406,
+        307.8006896972656,
+        181.7315673828125
+      ],
+      "paragraph_id": "p003_00114",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.2",
+      "heading": false,
+      "bbox": [
+        299.0610656738281,
+        156.07601928710938,
+        307.8006896972656,
+        165.4040069580078
+      ],
+      "paragraph_id": "p003_00115",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.3",
+      "heading": false,
+      "bbox": [
+        299.0610656738281,
+        139.74847412109375,
+        307.8006896972656,
+        149.0764617919922
+      ],
+      "paragraph_id": "p003_00116",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.4",
+      "heading": false,
+      "bbox": [
+        299.0610656738281,
+        123.4209213256836,
+        307.8006896972656,
+        132.74891662597656
+      ],
+      "paragraph_id": "p003_00117",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.5",
+      "heading": false,
+      "bbox": [
+        299.0610656738281,
+        107.09337615966797,
+        307.8006896972656,
+        116.42137908935547
+      ],
+      "paragraph_id": "p003_00118",
+      "pdf_page": 3
+    },
+    {
+      "text": "0.6",
+      "heading": false,
+      "bbox": [
+        299.0610656738281,
+        90.76583099365234,
+        307.8006896972656,
+        100.09383392333984
+      ],
+      "paragraph_id": "p003_00119",
+      "pdf_page": 3
+    },
+    {
+      "text": "Figure 1: Left: the recovered transition matrix (row = true class, column = given label). Right:\nobserved label marginals versus the uniform true prior. Three directed flips are visible as 0.14/0.06\nexcess/deficit; the cat↔dog pair is invisible here and was found from the pilot model’s confusion.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        245.7084503173828,
+        504.0032653808594,
+        255.67105102539062
+      ],
+      "paragraph_id": "p003_00120",
+      "pdf_page": 3
+    },
+    {
+      "text": "pilot model trained with plain cross-entropy on the noisy labels (100 epochs) assigns 47% of givencat validation images to dog and 42% of given-dog images to cat — essentially chance within the\npair — while its estimated accuracy on frog and ship, the two classes that are neither corrupted nor\nintrinsically confusable, is 0.97–0.99. Chance-level behaviour inside one pair, in a network that\nseparates everything else, is the signature of a symmetric flip. Two further facts are consistent with\nthis reading: EM refinement puts the bidirectional flip rate at 0.40 like the others, and the corrected\nmodels’ cat/dog estimates (0.52–0.83 across seeds) are mostly above the pilot model’s 0.67, though\nwith the seed variance analysed in Section 4. We also tried the causal test one would want —\ntraining with the pair correction included — and report the outcome honestly in Section 4: it is not\nmeasurably better than ignoring the pair and relying on regularisation.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        308.6858825683594,
+        503.9932861328125,
+        318.8790283203125
+      ],
+      "paragraph_id": "p003_00121",
+      "pdf_page": 3
+    },
+    {
+      "text": "Estimated matrix.\nEM refinement of the flip rates using out-of-fold posteriors converges to 0.38–\n0.41 for every pair, consistent with a single rate r = 0.40:",
+      "heading": false,
+      "bbox": [
+        108.0,
+        441.51739501953125,
+        184.66220092773438,
+        451.47998046875
+      ],
+      "paragraph_id": "p003_00122",
+      "pdf_page": 3
+    },
+    {
+      "text": "T[2, 0] = T[9, 1] = T[4, 7] = T[3, 5] = T[5, 3] = 0.40.\n(1)",
+      "heading": false,
+      "bbox": [
+        194.72500610351562,
+        479.5148010253906,
+        417.29913330078125,
+        489.4773864746094
+      ],
+      "paragraph_id": "p003_00123",
+      "pdf_page": 3
+    },
+    {
+      "text": "Overall 20% of labels are wrong. An important consequence of the graph of flips is that classes\n{2, 4, 6, 8, 9} receive no corrupted labels from any other class: every sample given one of those\nlabels is genuinely that class. The subset is selected by the given label alone, from the provided\nvalidation labels; it does not depend on any model of ours, so a reader can reconstruct the same\n1,868 images from the released data without re-running our pipeline. What does depend on the\nrecovery is whether the assumption of no incoming flips holds, which the next paragraph addresses.",
+      "heading": false,
+      "bbox": [
+        108.00000762939453,
+        506.69281005859375,
+        503.993408203125,
+        516.8859252929688
+      ],
+      "paragraph_id": "p003_00124",
+      "pdf_page": 3
+    },
+    {
+      "text": "How much could that last statement be wrong?\nEverything measured on the clean subset is\nconditional on the absence of flips into {2, 4, 6, 8, 9}, so we should say what happens if the condition fails rather than assert that it holds. Two facts make the assumption plausible: the observed\n0.14/0.06 marginal excess is accounted for to within sampling error by the three directed flips at\na common rate, and the EM refinement adds no further edges. A hidden inflow into class c would\nneed a compensating outflow from c to keep the marginal, which would already distort that pattern.",
+      "heading": false,
+      "bbox": [
+        108.00000762939453,
+        595.6893920898438,
+        315.4910888671875,
+        605.6519775390625
+      ],
+      "paragraph_id": "p003_00125",
+      "pdf_page": 3
+    },
+    {
+      "text": "More importantly, the error would go in our favour. If a fraction ε of the images given label c were\ntruly another class, a competent model would predict that other class and the image would count as\nan error on the clean subset, so the measured accuracy would be approximately (1−ε)ac rather than\nac: the clean-subset number is a lower bound on the true accuracy of the model on those classes,\nbiased down by the hidden flip rate. A hidden inflow can therefore make our reported clean numbers\npessimistic, not optimistic. It cannot rescue a model that looks bad on the probe.",
+      "heading": false,
+      "bbox": [
+        108.00000762939453,
+        667.2808227539062,
+        504.00311279296875,
+        677.4739379882812
+      ],
+      "paragraph_id": "p003_00126",
+      "pdf_page": 3
+    },
+    {
+      "text": "3",
+      "heading": false,
+      "bbox": [
+        303.509033203125,
+        752.1943359375,
+        308.4903259277344,
+        762.1569213867188
+      ],
+      "paragraph_id": "p003_00127",
+      "pdf_page": 3
+    },
+    {
+      "text": "162\n163",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        81.06878662109375,
+        86.42511749267578,
+        89.03888702392578
+      ],
+      "paragraph_id": "p004_00128",
+      "pdf_page": 4
+    },
+    {
+      "text": "164\n165\n166\n167\n168\n169",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        104.97979736328125,
+        86.42511749267578,
+        112.94989776611328
+      ],
+      "paragraph_id": "p004_00129",
+      "pdf_page": 4
+    },
+    {
+      "text": "170\n171\n172\n173\n174\n175",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        176.71087646484375,
+        86.42511749267578,
+        184.68096923828125
+      ],
+      "paragraph_id": "p004_00130",
+      "pdf_page": 4
+    },
+    {
+      "text": "176\n177\n178\n179\n180",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        248.44195556640625,
+        86.42511749267578,
+        256.41204833984375
+      ],
+      "paragraph_id": "p004_00131",
+      "pdf_page": 4
+    },
+    {
+      "text": "181\n182\n183\n184\n185\n186",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        308.21795654296875,
+        86.42511749267578,
+        316.18804931640625
+      ],
+      "paragraph_id": "p004_00132",
+      "pdf_page": 4
+    },
+    {
+      "text": "187\n188\n189\n190\n191\n192",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        379.9488830566406,
+        86.42511749267578,
+        387.9189758300781
+      ],
+      "paragraph_id": "p004_00133",
+      "pdf_page": 4
+    },
+    {
+      "text": "193\n194\n195\n196\n197\n198",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        451.6798095703125,
+        86.42511749267578,
+        459.64990234375
+      ],
+      "paragraph_id": "p004_00134",
+      "pdf_page": 4
+    },
+    {
+      "text": "199\n200\n201\n202\n203",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        523.4107055664062,
+        86.42511749267578,
+        531.3807983398438
+      ],
+      "paragraph_id": "p004_00135",
+      "pdf_page": 4
+    },
+    {
+      "text": "204\n205\n206\n207\n208\n209",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        583.1867065429688,
+        86.42511749267578,
+        591.1567993164062
+      ],
+      "paragraph_id": "p004_00136",
+      "pdf_page": 4
+    },
+    {
+      "text": "210\n211\n212\n213\n214\n215",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        654.917724609375,
+        86.42511749267578,
+        662.8878173828125
+      ],
+      "paragraph_id": "p004_00137",
+      "pdf_page": 4
+    },
+    {
+      "text": "3\nMETHOD",
+      "heading": false,
+      "bbox": [
+        108.29900360107422,
+        82.75727844238281,
+        114.27660369873047,
+        94.71247863769531
+      ],
+      "paragraph_id": "p004_00138",
+      "pdf_page": 4
+    },
+    {
+      "text": "3.1\nFORWARD CORRECTION WITH THE RECOVERED MATRIX",
+      "heading": false,
+      "bbox": [
+        108.2490005493164,
+        108.18544006347656,
+        121.6985092163086,
+        118.14804077148438
+      ],
+      "paragraph_id": "p004_00139",
+      "pdf_page": 4
+    },
+    {
+      "text": "For a network output pθ(x) ∈∆9 we minimise",
+      "heading": false,
+      "bbox": [
+        108.0,
+        125.26338195800781,
+        295.6858215332031,
+        139.4525146484375
+      ],
+      "paragraph_id": "p004_00140",
+      "pdf_page": 4
+    },
+    {
+      "text": "Lfwd(θ) = −1",
+      "heading": false,
+      "bbox": [
+        224.80300903320312,
+        150.96287536621094,
+        284.9833068847656,
+        168.6679229736328
+      ],
+      "paragraph_id": "p004_00141",
+      "pdf_page": 4
+    },
+    {
+      "text": "N",
+      "heading": false,
+      "bbox": [
+        277.9469909667969,
+        164.5369110107422,
+        285.9569091796875,
+        174.49951171875
+      ],
+      "paragraph_id": "p004_00142",
+      "pdf_page": 4
+    },
+    {
+      "text": "N\n∑︂",
+      "heading": false,
+      "bbox": [
+        293.55999755859375,
+        147.5857696533203,
+        299.87127685546875,
+        154.5595703125
+      ],
+      "paragraph_id": "p004_00143",
+      "pdf_page": 4
+    },
+    {
+      "text": "i=1",
+      "heading": false,
+      "bbox": [
+        290.6360168457031,
+        171.7937774658203,
+        303.5445251464844,
+        178.767578125
+      ],
+      "paragraph_id": "p004_00144",
+      "pdf_page": 4
+    },
+    {
+      "text": "log",
+      "heading": false,
+      "bbox": [
+        305.94500732421875,
+        157.7029266357422,
+        318.67718505859375,
+        167.66552734375
+      ],
+      "paragraph_id": "p004_00145",
+      "pdf_page": 4
+    },
+    {
+      "text": "[︁",
+      "heading": false,
+      "bbox": [
+        320.4739990234375,
+        156.7963409423828,
+        324.62841796875,
+        166.75894165039062
+      ],
+      "paragraph_id": "p004_00146",
+      "pdf_page": 4
+    },
+    {
+      "text": "(pθ(xi)⊤T)yi",
+      "heading": false,
+      "bbox": [
+        324.625,
+        155.83541870117188,
+        379.283935546875,
+        169.0682373046875
+      ],
+      "paragraph_id": "p004_00147",
+      "pdf_page": 4
+    },
+    {
+      "text": "]︁",
+      "heading": false,
+      "bbox": [
+        380.2779235839844,
+        156.7963409423828,
+        384.4323425292969,
+        166.75894165039062
+      ],
+      "paragraph_id": "p004_00148",
+      "pdf_page": 4
+    },
+    {
+      "text": ",\n(2)",
+      "heading": false,
+      "bbox": [
+        384.4289245605469,
+        157.7029266357422,
+        387.1985168457031,
+        167.66552734375
+      ],
+      "paragraph_id": "p004_00149",
+      "pdf_page": 4
+    },
+    {
+      "text": "where yi is the given (noisy) label. If T is correct, this objective is minimised by the clean posterior\nand is consistent for the clean classification risk. We combine it with standard CIFAR training: SGD\nwith Nesterov momentum, cosine schedule with 5-epoch warmup, RandAugment (Cubuk et al.,\n2020), CutMix (Yun et al., 2019), weight decay 5×10−4, and an exponential moving average of the\nweights used at evaluation.",
+      "heading": false,
+      "bbox": [
+        107.99993896484375,
+        185.6099090576172,
+        503.9916076660156,
+        197.29806518554688
+      ],
+      "paragraph_id": "p004_00150",
+      "pdf_page": 4
+    },
+    {
+      "text": "3.2\nOUT-OF-FOLD POSTERIOR REFINEMENT (SCORE)",
+      "heading": false,
+      "bbox": [
+        108.24898529052734,
+        255.10841369628906,
+        121.69849395751953,
+        265.0710144042969
+      ],
+      "paragraph_id": "p004_00151",
+      "pdf_page": 4
+    },
+    {
+      "text": "Forward correction removes the systematic part of the noise, but the corrected model can still be\npulled toward whichever corrupted label it most recently memorised. A natural second stage replaces\nthe labels with model-derived soft targets. Training on the noisy labels and then re-using that same\nmodel’s predictions on its own training data is biased — the model has memorised part of the noise\n— so we build the targets out of fold. For each of k = 5 folds, a model is trained on four folds with\nthe forward-corrected loss; its temperature-scaled softmax is converted into a posterior over the true\nclass,",
+      "heading": false,
+      "bbox": [
+        107.99998474121094,
+        275.6259460449219,
+        504.00323486328125,
+        285.7650146484375
+      ],
+      "paragraph_id": "p004_00152",
+      "pdf_page": 4
+    },
+    {
+      "text": "P(true = i | x, given = y) ∝pi(x) T[i, y],\n(3)",
+      "heading": false,
+      "bbox": [
+        217.3579864501953,
+        352.72271728515625,
+        394.65478515625,
+        363.65545654296875
+      ],
+      "paragraph_id": "p004_00153",
+      "pdf_page": 4
+    },
+    {
+      "text": "and the held-out fold receives an out-of-fold posterior. Every training image is covered exactly once.\nThe temperature is fitted by minimising the forward-corrected negative log-likelihood of the noisy\nlabels, giving t = 0.650. These posteriors become soft targets for a second training run over all\n45,000 images with the same recipe, and we average several such runs and their horizontal flips.",
+      "heading": false,
+      "bbox": [
+        107.99998474121094,
+        368.41790771484375,
+        504.0031433105469,
+        378.5569763183594
+      ],
+      "paragraph_id": "p004_00154",
+      "pdf_page": 4
+    },
+    {
+      "text": "We report this stage as a tested hypothesis, not as an established gain. Replacing out-of-fold targets\nwith targets taken from a single model’s own training posteriors (the in-sample variant) changes\nnothing measurable: 0.9716 vs. 0.9711, p = 1.00 on the clean subset. The out-of-fold variant\nreaches 0.9738, i.e. +0.27 over its own forward-corrected base model (p = 0.46) and +0.21 over\nthe in-sample variant (p = 0.59). The ordering is the one the memorisation argument predicts, so\nthe mechanism is plausible, but at the resolution of our 1,868-image clean subset no refinement\nincrement is statistically resolved. Everything the paper claims about structure recovery is therefore\nestablished by the forward-corrected model alone.",
+      "heading": false,
+      "bbox": [
+        107.99998474121094,
+        418.2308654785156,
+        504.00323486328125,
+        428.36993408203125
+      ],
+      "paragraph_id": "p004_00155",
+      "pdf_page": 4
+    },
+    {
+      "text": "3.3\nAN UNBIASED CLEAN-ACCURACY ESTIMATOR FOR NOISY VALIDATION",
+      "heading": false,
+      "bbox": [
+        108.24898529052734,
+        520.55224609375,
+        121.69849395751953,
+        530.5148315429688
+      ],
+      "paragraph_id": "p004_00156",
+      "pdf_page": 4
+    },
+    {
+      "text": "Because the validation labels are noisy, accuracy measured against them is not the quantity of interest. Under the assumption that the noise is conditionally independent of the image given the true\nclass, the observed predictor–label joint factorises as Q = CΠ, where Q[k, j] = P(pred = k |\ngiven = j), Π[i, j] = P(true = i, given = j) and C[k, i] = P(pred = k | true = i). With\nc = (T ⊤)−1n and Π[i, j] = T[i, j]ci/nj, we obtain C = QΠ−1 and",
+      "heading": false,
+      "bbox": [
+        107.99998474121094,
+        541.2452392578125,
+        504.0032958984375,
+        551.2078247070312
+      ],
+      "paragraph_id": "p004_00157",
+      "pdf_page": 4
+    },
+    {
+      "text": "ˆ︂\naccclean =",
+      "heading": false,
+      "bbox": [
+        260.38702392578125,
+        613.4301147460938,
+        270.349609375,
+        623.3927612304688
+      ],
+      "paragraph_id": "p004_00158",
+      "pdf_page": 4
+    },
+    {
+      "text": "∑︂",
+      "heading": false,
+      "bbox": [
+        300.4990234375,
+        604.2091064453125,
+        314.8949890136719,
+        614.1717529296875
+      ],
+      "paragraph_id": "p004_00159",
+      "pdf_page": 4
+    },
+    {
+      "text": "i",
+      "heading": false,
+      "bbox": [
+        306.2850341796875,
+        620.6005249023438,
+        309.1024475097656,
+        627.5743408203125
+      ],
+      "paragraph_id": "p004_00160",
+      "pdf_page": 4
+    },
+    {
+      "text": "ci C[i, i].\n(4)",
+      "heading": false,
+      "bbox": [
+        316.550048828125,
+        606.5107421875,
+        353.2859802246094,
+        617.9673461914062
+      ],
+      "paragraph_id": "p004_00161",
+      "pdf_page": 4
+    },
+    {
+      "text": "We validated the estimator in a Monte-Carlo study rather than a single run. In 100 replicates, each\ndrawing a fresh clean class prior and a fresh clean confusion matrix, sampling 5,000 points through\nthe recovered T and estimating from predictions only, the bias is −0.001 and the standard deviation\nof the estimate around the truth is 0.015; 82% of estimates land within 2 points. The bootstrap on\nthe real validation set gives the same spread (0.016 for the single-seed model, 0.017 for the threeseed ensemble), which is the honest resolution of every estimate in Table 1. A degenerate predictor\nthat copies its own (noisy) training label is estimated at 1.46, confirming that the inversion is only\nmeaningful for a genuine classifier — which is why we never interpret single-class values and never\nlet the estimator overturn the clean-subset measurement.",
+      "heading": false,
+      "bbox": [
+        108.00004577636719,
+        634.63525390625,
+        504.00335693359375,
+        644.5978393554688
+      ],
+      "paragraph_id": "p004_00162",
+      "pdf_page": 4
+    },
+    {
+      "text": "4",
+      "heading": false,
+      "bbox": [
+        303.509033203125,
+        752.1942749023438,
+        308.4903259277344,
+        762.1568603515625
+      ],
+      "paragraph_id": "p004_00163",
+      "pdf_page": 4
+    },
+    {
+      "text": "216\n217",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        81.06878662109375,
+        86.42511749267578,
+        89.03888702392578
+      ],
+      "paragraph_id": "p005_00164",
+      "pdf_page": 5
+    },
+    {
+      "text": "218\n219\n220\n221\n222\n223",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        104.97979736328125,
+        86.42511749267578,
+        112.94989776611328
+      ],
+      "paragraph_id": "p005_00165",
+      "pdf_page": 5
+    },
+    {
+      "text": "224\n225\n226\n227\n228\n229",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        176.71087646484375,
+        86.42511749267578,
+        184.68096923828125
+      ],
+      "paragraph_id": "p005_00166",
+      "pdf_page": 5
+    },
+    {
+      "text": "230\n231\n232\n233\n234",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        248.44195556640625,
+        86.42511749267578,
+        256.41204833984375
+      ],
+      "paragraph_id": "p005_00167",
+      "pdf_page": 5
+    },
+    {
+      "text": "235\n236\n237\n238\n239\n240",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        308.21795654296875,
+        86.42511749267578,
+        316.18804931640625
+      ],
+      "paragraph_id": "p005_00168",
+      "pdf_page": 5
+    },
+    {
+      "text": "241\n242\n243\n244\n245\n246",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        379.9488830566406,
+        86.42511749267578,
+        387.9189758300781
+      ],
+      "paragraph_id": "p005_00169",
+      "pdf_page": 5
+    },
+    {
+      "text": "247\n248\n249\n250\n251\n252",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        451.6798095703125,
+        86.42511749267578,
+        459.64990234375
+      ],
+      "paragraph_id": "p005_00170",
+      "pdf_page": 5
+    },
+    {
+      "text": "253\n254\n255\n256\n257",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        523.4107055664062,
+        86.42511749267578,
+        531.3807983398438
+      ],
+      "paragraph_id": "p005_00171",
+      "pdf_page": 5
+    },
+    {
+      "text": "258\n259\n260\n261\n262\n263",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        583.1867065429688,
+        86.42511749267578,
+        591.1567993164062
+      ],
+      "paragraph_id": "p005_00172",
+      "pdf_page": 5
+    },
+    {
+      "text": "264\n265\n266\n267\n268\n269",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        654.917724609375,
+        86.42511749267578,
+        662.8878173828125
+      ],
+      "paragraph_id": "p005_00173",
+      "pdf_page": 5
+    },
+    {
+      "text": "The estimator is only as good as T; we report it alongside the clean-subset measurement, which\nmakes no modelling assumption beyond the absence of flips into {2, 4, 6, 8, 9}, and flag the cases\nwhere the two disagree.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        84.03788757324219,
+        503.99334716796875,
+        94.23104858398438
+      ],
+      "paragraph_id": "p005_00174",
+      "pdf_page": 5
+    },
+    {
+      "text": "4",
+      "heading": false,
+      "bbox": [
+        108.29900360107422,
+        135.60926818847656,
+        114.27660369873047,
+        147.56446838378906
+      ],
+      "paragraph_id": "p005_00175",
+      "pdf_page": 5
+    },
+    {
+      "text": "EXPERIMENTS",
+      "heading": true,
+      "bbox": [
+        126.8295669555664,
+        135.60926818847656,
+        200.08819580078125,
+        147.56446838378906
+      ],
+      "paragraph_id": "p005_00176",
+      "pdf_page": 5
+    },
+    {
+      "text": "Protocol.\nAll models share the backbone, the augmentation recipe and the 100-epoch budget.\nWe report two numbers: (i) clean-subset accuracy on the 1,868 validation images whose given\nlabels are uncorrupted under the recovered model — a clean measurement that assumes only that\nno undetected flip enters {2, 4, 6, 8, 9}; (ii) the structure-inversion estimate over all 5,000 noisy\nvalidation images. Noisy-label agreement is never used for selection.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        161.91650390625,
+        146.27630615234375,
+        171.8791046142578
+      ],
+      "paragraph_id": "p005_00177",
+      "pdf_page": 5
+    },
+    {
+      "text": "Main progression.\nTable 1 summarises the results. Plain cross-entropy reaches 0.852 on the clean\nsubset and the budget-matched ELR baseline reaches 0.917. Strong augmentation alone — CutMix\non top of plain cross-entropy — reaches 0.923, so most of the gap to the corrected models cannot be\nattributed to augmentation. Forward correction with only the three marginal-visible pairs improves\nthe clean subset to 0.956; adding CutMix gives 0.968, and using the full matrix on all 45,000 images gives 0.971. Out-of-fold refinement reaches 0.974 (one seed) and 0.979 (three seeds), but its\nincrement over the forward-corrected model is not statistically resolved (Section 3.2).",
+      "heading": false,
+      "bbox": [
+        108.0,
+        231.4554443359375,
+        184.78175354003906,
+        241.4180450439453
+      ],
+      "paragraph_id": "p005_00178",
+      "pdf_page": 5
+    },
+    {
+      "text": "What is significant.\nBecause every model is evaluated on the same 1,868 images, we test paired\ndifferences with McNemar’s test. Against plain cross-entropy the gain is +11.6 points with only 12\nimages lost and 229 gained (p = 3.6 × 10−53). Against ELR — the strongest structure-agnostic\nbaseline we could build under the same budget — the three-seed pipeline gains +6.2 points (120 lost,\n4 gained, p = 9.1 × 10−31). The gain is not produced by the refinement stage: forward correction\nwith CutMix alone, before any refinement, is already +5.1 points over ELR (p = 2.8 × 10−19), so\nthe structure-recovery claim does not depend on SCoRE at all. Nor is it produced by augmentation:\nagainst the strongest uncorrected baseline we could build at this budget — cross-entropy with the\nidentical RandAugment + CutMix recipe — the corrected model gains +4.4 points (p = 9×10−16),\nand the gap does not close with a second seed (+4.3 in the two-seed ensemble comparison, p =\n6 × 10−18). The single-model refinement gain over forward correction is +0.6 points (14 lost,\n25 gained, p = 0.11) and is not resolved; seed ensembling on top of it adds +0.5 (p = 0.049,\nborderline). Holding ensembling fixed settles the question: a three-seed forward+CutMix ensemble\nreaches 0.9743 against SCoRE’s 0.9786 (+0.43, p = 0.13), so the refinement increment does not\nsurvive a matched comparison. We therefore present the structure-correction result as established\nand the refinement stage as a null result.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        322.912353515625,
+        190.25123596191406,
+        332.87493896484375
+      ],
+      "paragraph_id": "p005_00179",
+      "pdf_page": 5
+    },
+    {
+      "text": "Where the remaining error lives.\nPer-class inversion is too noisy to interpret directly — for one\nrefined seed the single-class estimate for dog is 1.018, above 1, which is an artefact of propagating\nsampling noise through a 10 × 10 inverse. Aggregating over the two classes that share a corrupted\npair removes most of that variance. The three directed pairs are recovered almost completely (0.91–\n0.98 for the corrected models) and frog and ship sit at 0.97–0.99. The cat/dog estimate is the\nexception: across corrected models it ranges from 0.52 to 0.83, and the spread is driven by the seed\nrather than by the method.",
+      "heading": false,
+      "bbox": [
+        108.00000762939453,
+        512.9991455078125,
+        247.26727294921875,
+        522.9617309570312
+      ],
+      "paragraph_id": "p005_00180",
+      "pdf_page": 5
+    },
+    {
+      "text": "Two details are worth stating plainly. First, we must withdraw a claim we made after one seed. Seed\n0 of the no-CutMix recipe scored 0.52 on cat/dog while the CutMix seed scored 0.83, which looked\nlike evidence that CutMix — rather than the pair correction — is what recovers the symmetric pair. A\nsecond no-CutMix seed scores 0.82, and the independent agreement statistic says the same (implied\n0.46 vs. 0.76 without CutMix, 0.75 and 0.71 with it). The CutMix effect on this pair is therefore not\nresolved at two seeds per condition, and we do not claim it. What the data do support is weaker and\nstill useful: CutMix helps overall by +1.7 points in a seed-matched comparison (p = 3 × 10−5),\nadding the pair exchange to T changes nothing measurable (Section 4), and no corrected model\ncomes close to the 0.97–0.99 of frog and ship. The symmetric pair is not repaired by modelling it;\nit is a high-variance component that at best is averaged down.",
+      "heading": false,
+      "bbox": [
+        108.00000762939453,
+        595.7800903320312,
+        504.00341796875,
+        605.74267578125
+      ],
+      "paragraph_id": "p005_00181",
+      "pdf_page": 5
+    },
+    {
+      "text": "Second, that variance is large: the same recipe changes the pair estimate by 30 points between two\nseeds, and changes the agreement statistic by 0.09, i.e. about 15 points of implied accuracy. This",
+      "heading": false,
+      "bbox": [
+        108.00003051757812,
+        711.1165161132812,
+        504.0033874511719,
+        721.3096313476562
+      ],
+      "paragraph_id": "p005_00182",
+      "pdf_page": 5
+    },
+    {
+      "text": "5",
+      "heading": false,
+      "bbox": [
+        303.509033203125,
+        752.194091796875,
+        308.4903259277344,
+        762.1566772460938
+      ],
+      "paragraph_id": "p005_00183",
+      "pdf_page": 5
+    },
+    {
+      "text": "270\n271",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        81.06878662109375,
+        86.42511749267578,
+        89.03888702392578
+      ],
+      "paragraph_id": "p006_00184",
+      "pdf_page": 6
+    },
+    {
+      "text": "272\n273\n274\n275\n276\n277",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        104.97979736328125,
+        86.42511749267578,
+        112.94989776611328
+      ],
+      "paragraph_id": "p006_00185",
+      "pdf_page": 6
+    },
+    {
+      "text": "278\n279\n280\n281\n282\n283",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        176.71087646484375,
+        86.42511749267578,
+        184.68096923828125
+      ],
+      "paragraph_id": "p006_00186",
+      "pdf_page": 6
+    },
+    {
+      "text": "284\n285\n286\n287\n288",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        248.44195556640625,
+        86.42511749267578,
+        256.41204833984375
+      ],
+      "paragraph_id": "p006_00187",
+      "pdf_page": 6
+    },
+    {
+      "text": "289\n290\n291\n292\n293\n294",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        308.21795654296875,
+        86.42511749267578,
+        316.18804931640625
+      ],
+      "paragraph_id": "p006_00188",
+      "pdf_page": 6
+    },
+    {
+      "text": "295\n296\n297\n298\n299\n300",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        379.9488830566406,
+        86.42511749267578,
+        387.9189758300781
+      ],
+      "paragraph_id": "p006_00189",
+      "pdf_page": 6
+    },
+    {
+      "text": "301\n302\n303\n304\n305\n306",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        451.6798095703125,
+        86.42511749267578,
+        459.64990234375
+      ],
+      "paragraph_id": "p006_00190",
+      "pdf_page": 6
+    },
+    {
+      "text": "307\n308\n309\n310\n311",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        523.4107055664062,
+        86.42511749267578,
+        531.3807983398438
+      ],
+      "paragraph_id": "p006_00191",
+      "pdf_page": 6
+    },
+    {
+      "text": "312\n313\n314\n315\n316\n317",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        583.1867065429688,
+        86.42511749267578,
+        591.1567993164062
+      ],
+      "paragraph_id": "p006_00192",
+      "pdf_page": 6
+    },
+    {
+      "text": "318\n319\n320\n321\n322\n323",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        654.917724609375,
+        86.42511749267578,
+        662.8878173828125
+      ],
+      "paragraph_id": "p006_00193",
+      "pdf_page": 6
+    },
+    {
+      "text": "Method\nClean-subset acc.\nClean acc. estimate\nNoisy-val acc.",
+      "heading": false,
+      "bbox": [
+        126.79100036621094,
+        85.62100219726562,
+        154.6854705810547,
+        94.58740234375
+      ],
+      "paragraph_id": "p006_00194",
+      "pdf_page": 6
+    },
+    {
+      "text": "CE, no correction\n0.852\n0.828\n0.746\nCE + CutMix, no correction\n0.923\n0.888\n0.762\nELR (structure-agnostic, same budget)\n0.917\n0.873\n0.751\nELR + forward correction with T\n0.959\n0.880\n0.750\nForward, 3 marginal-visible pairs\n0.956\n0.864\n0.756\nForward, 3 pairs + CutMix\n0.968\n0.932\n0.767\nForward, 3 pairs + CutMix, 3 seeds\n0.974\n0.924\n0.769\nForward, full T + CutMix, 45k\n0.971\n0.928\n0.769\nSCoRE, soft OOF targets (1 seed)\n0.974\n0.936\n0.771\nSCoRE, 3 seeds\n0.979\n0.926\n0.772\nSCoRE, hard targets\n0.964\n0.913\n0.764\nSCoRE, soft + confidence weights\n0.972\n0.920\n0.768",
+      "heading": false,
+      "bbox": [
+        126.79100036621094,
+        100.58499145507812,
+        190.2910614013672,
+        109.5513916015625
+      ],
+      "paragraph_id": "p006_00195",
+      "pdf_page": 6
+    },
+    {
+      "text": "Table 1: Validation results. “Clean-subset acc.” is measured on 1,868 images whose given labels are\nuncorrupted under the recovered model (no estimator assumptions, but conditional on T). “Clean\nacc. estimate” is the structure-inversion estimate on all 5,000 noisy validation images (assumes T);\nits bootstrap interval is about ±0.03, so it orders methods but does not resolve 1-point differences.\n“Noisy-val acc.” is agreement with the noisy labels and is reported only for completeness. Differences below ≈0.5 points on the clean-subset column are not resolved by n = 1,868; see the paired\ntests in the text.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        232.67347717285156,
+        504.0035095214844,
+        242.63607788085938
+      ],
+      "paragraph_id": "p006_00196",
+      "pdf_page": 6
+    },
+    {
+      "text": "airplane",
+      "heading": false,
+      "bbox": [
+        170.15274047851562,
+        439.9850769042969,
+        190.85838317871094,
+        448.600830078125
+      ],
+      "paragraph_id": "p006_00197",
+      "pdf_page": 6
+    },
+    {
+      "text": "+bird",
+      "heading": false,
+      "bbox": [
+        173.45816040039062,
+        446.0821228027344,
+        187.5603790283203,
+        454.6978759765625
+      ],
+      "paragraph_id": "p006_00198",
+      "pdf_page": 6
+    },
+    {
+      "text": "automobile",
+      "heading": false,
+      "bbox": [
+        221.77297973632812,
+        439.9850769042969,
+        250.42794799804688,
+        448.600830078125
+      ],
+      "paragraph_id": "p006_00199",
+      "pdf_page": 6
+    },
+    {
+      "text": "+truck",
+      "heading": false,
+      "bbox": [
+        227.45968627929688,
+        446.0821228027344,
+        244.746826171875,
+        454.6978759765625
+      ],
+      "paragraph_id": "p006_00200",
+      "pdf_page": 6
+    },
+    {
+      "text": "deer\n+horse",
+      "heading": false,
+      "bbox": [
+        285.91192626953125,
+        439.9850769042969,
+        297.47833251953125,
+        448.600830078125
+      ],
+      "paragraph_id": "p006_00201",
+      "pdf_page": 6
+    },
+    {
+      "text": "cat\n+dog",
+      "heading": false,
+      "bbox": [
+        343.33795166015625,
+        439.9850769042969,
+        351.2391662597656,
+        448.600830078125
+      ],
+      "paragraph_id": "p006_00202",
+      "pdf_page": 6
+    },
+    {
+      "text": "frog\nship\n0.4",
+      "heading": false,
+      "bbox": [
+        397.83837890625,
+        439.4765930175781,
+        407.9358825683594,
+        448.09234619140625
+      ],
+      "paragraph_id": "p006_00203",
+      "pdf_page": 6
+    },
+    {
+      "text": "0.6",
+      "heading": false,
+      "bbox": [
+        136.09605407714844,
+        402.1019287109375,
+        147.62791442871094,
+        414.4101257324219
+      ],
+      "paragraph_id": "p006_00204",
+      "pdf_page": 6
+    },
+    {
+      "text": "0.8",
+      "heading": false,
+      "bbox": [
+        136.09605407714844,
+        373.5945129394531,
+        147.62791442871094,
+        385.9027099609375
+      ],
+      "paragraph_id": "p006_00205",
+      "pdf_page": 6
+    },
+    {
+      "text": "1.0",
+      "heading": false,
+      "bbox": [
+        136.09605407714844,
+        345.0870666503906,
+        147.62791442871094,
+        357.395263671875
+      ],
+      "paragraph_id": "p006_00206",
+      "pdf_page": 6
+    },
+    {
+      "text": "estimated clean accuracy",
+      "heading": false,
+      "bbox": [
+        122.5016098022461,
+        340.19451904296875,
+        134.809814453125,
+        433.6194763183594
+      ],
+      "paragraph_id": "p006_00207",
+      "pdf_page": 6
+    },
+    {
+      "text": "Pair-level clean accuracy (noisy-val estimator, 95% bootstrap CI)",
+      "heading": false,
+      "bbox": [
+        219.76821899414062,
+        325.06439208984375,
+        419.2459716796875,
+        335.5263671875
+      ],
+      "paragraph_id": "p006_00208",
+      "pdf_page": 6
+    },
+    {
+      "text": "CE (no correction)\nforward, 3 pairs + CutMix\nSCoRE (3 seeds, submitted)",
+      "heading": false,
+      "bbox": [
+        211.40882873535156,
+        458.9237976074219,
+        257.19903564453125,
+        467.53955078125
+      ],
+      "paragraph_id": "p006_00209",
+      "pdf_page": 6
+    },
+    {
+      "text": "Figure 2: Pair-level clean accuracy estimated on the noisy validation set, with 95% bootstrap intervals. Pair aggregation is used instead of per-class estimates because the single-class inversion is\ntoo noisy (one single-class estimate exceeds 1). The directed pairs are recovered consistently by\nforward correction; the cat/dog interval is wide and its point estimate moves with the seed (see text),\nwhich is why the figure reports intervals rather than a ranking. Intervals are about ±0.05 on the pair\nand differences within the corrected models are not resolvable.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        494.9534606933594,
+        504.0033264160156,
+        504.91607666015625
+      ],
+      "paragraph_id": "p006_00210",
+      "pdf_page": 6
+    },
+    {
+      "text": "is the strongest argument for seed ensembling in this setting, and it is why our submitted predictor\naverages three runs.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        581.3294677734375,
+        504.003173828125,
+        591.2920532226562
+      ],
+      "paragraph_id": "p006_00211",
+      "pdf_page": 6
+    },
+    {
+      "text": "An independent, much cruder check tracks the same values. For a symmetric flip at rate r, a model\nwith equal per-class accuracy a inside the pair satisfies P(pred = given) = r + (1 −2r)a, so\na = (agreement −r)/(1 −2r). Using only the observed agreement on given-cat/given-dog validation images and r = 0.4 gives 0.60 (CE), 0.46 and 0.76 (no-CutMix seeds 0 and 1), 0.75 and\n0.71 (CutMix seeds 0 and 2) and 0.71 (SCoRE, three seeds), which reproduces the full estimates’\nordering, including the seed reversal. The crude formula assumes exhaustive within-pair predictions\nand symmetric errors in both directions; off-pair prediction rates on the cat/dog rows are 2.7–4.2%\nfor the models in this comparison, so the comparison is fair.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        608.9949340820312,
+        503.9935607910156,
+        619.1880493164062
+      ],
+      "paragraph_id": "p006_00212",
+      "pdf_page": 6
+    },
+    {
+      "text": "The matrix versus augmentation: a 3 × 2 ablation.\nTwo questions motivate the grid. First, is\nthe recovered matrix doing work that CutMix would do anyway? A correction that only mattered",
+      "heading": false,
+      "bbox": [
+        108.0,
+        710.9877319335938,
+        326.7687072753906,
+        721.2190551757812
+      ],
+      "paragraph_id": "p006_00213",
+      "pdf_page": 6
+    },
+    {
+      "text": "6",
+      "heading": false,
+      "bbox": [
+        303.5090026855469,
+        752.1944580078125,
+        308.49029541015625,
+        762.1570434570312
+      ],
+      "paragraph_id": "p006_00214",
+      "pdf_page": 6
+    },
+    {
+      "text": "324\n325",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        81.06878662109375,
+        86.42511749267578,
+        89.03888702392578
+      ],
+      "paragraph_id": "p007_00215",
+      "pdf_page": 7
+    },
+    {
+      "text": "326\n327\n328\n329\n330\n331",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        104.97979736328125,
+        86.42511749267578,
+        112.94989776611328
+      ],
+      "paragraph_id": "p007_00216",
+      "pdf_page": 7
+    },
+    {
+      "text": "332\n333\n334\n335\n336\n337",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        176.71087646484375,
+        86.42511749267578,
+        184.68096923828125
+      ],
+      "paragraph_id": "p007_00217",
+      "pdf_page": 7
+    },
+    {
+      "text": "338\n339\n340\n341\n342",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        248.44195556640625,
+        86.42511749267578,
+        256.41204833984375
+      ],
+      "paragraph_id": "p007_00218",
+      "pdf_page": 7
+    },
+    {
+      "text": "343\n344\n345\n346\n347\n348",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        308.21795654296875,
+        86.42511749267578,
+        316.18804931640625
+      ],
+      "paragraph_id": "p007_00219",
+      "pdf_page": 7
+    },
+    {
+      "text": "349\n350\n351\n352\n353\n354",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        379.9488830566406,
+        86.42511749267578,
+        387.9189758300781
+      ],
+      "paragraph_id": "p007_00220",
+      "pdf_page": 7
+    },
+    {
+      "text": "355\n356\n357\n358\n359\n360",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        451.6798095703125,
+        86.42511749267578,
+        459.64990234375
+      ],
+      "paragraph_id": "p007_00221",
+      "pdf_page": 7
+    },
+    {
+      "text": "361\n362\n363\n364\n365",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        523.4107055664062,
+        86.42511749267578,
+        531.3807983398438
+      ],
+      "paragraph_id": "p007_00222",
+      "pdf_page": 7
+    },
+    {
+      "text": "366\n367\n368\n369\n370\n371",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        583.1867065429688,
+        86.42511749267578,
+        591.1567993164062
+      ],
+      "paragraph_id": "p007_00223",
+      "pdf_page": 7
+    },
+    {
+      "text": "372\n373\n374\n375\n376\n377",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        654.917724609375,
+        86.42511749267578,
+        662.8878173828125
+      ],
+      "paragraph_id": "p007_00224",
+      "pdf_page": 7
+    },
+    {
+      "text": "Clean-subset accuracy\nno CutMix\nCutMix",
+      "heading": false,
+      "bbox": [
+        149.63699340820312,
+        85.62100219726562,
+        229.92213439941406,
+        94.58740234375
+      ],
+      "paragraph_id": "p007_00225",
+      "pdf_page": 7
+    },
+    {
+      "text": "CE (no correction)\n0.852\n0.923\nforward, three directed pairs\n0.956\n0.968\nforward, full T\n0.951\n0.971",
+      "heading": false,
+      "bbox": [
+        149.63699340820312,
+        100.58499145507812,
+        216.8670654296875,
+        109.5513916015625
+      ],
+      "paragraph_id": "p007_00226",
+      "pdf_page": 7
+    },
+    {
+      "text": "effect of the three-pair correction\n+10.4 (p = 7 × 10−45)\n+4.4 (p = 9 × 10−16)\neffect of CutMix\n+7.2 (p = 4 × 10−20)\n+1.2 (p = 0.010)",
+      "heading": false,
+      "bbox": [
+        149.63699340820312,
+        136.16299438476562,
+        268.41485595703125,
+        145.12939453125
+      ],
+      "paragraph_id": "p007_00227",
+      "pdf_page": 7
+    },
+    {
+      "text": "Table 2: The 3 × 2 ablation on the 1,868-image clean validation subset (seed 0; each cell a separate\n100-epoch run). The effect rows are paired McNemar differences computed column-wise for the\ncorrection and row-wise for CutMix. CutMix and the correction overlap but do not duplicate each\nother.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        168.95277404785156,
+        504.00335693359375,
+        179.27505493164062
+      ],
+      "paragraph_id": "p007_00228",
+      "pdf_page": 7
+    },
+    {
+      "text": "Clean-subset accuracy\nno CutMix\nCutMix",
+      "heading": false,
+      "bbox": [
+        190.14199829101562,
+        226.34799194335938,
+        270.4271240234375,
+        235.31439208984375
+      ],
+      "paragraph_id": "p007_00229",
+      "pdf_page": 7
+    },
+    {
+      "text": "three directed pairs only\n0.956\n0.968\nfull T (incl. cat↔dog)\n0.951\n0.971",
+      "heading": false,
+      "bbox": [
+        190.14199829101562,
+        241.31295776367188,
+        277.0443115234375,
+        250.27935791015625
+      ],
+      "paragraph_id": "p007_00230",
+      "pdf_page": 7
+    },
+    {
+      "text": "pair-correction effect\n−0.5 (p = 0.32)\n+0.3 (p = 0.41)",
+      "heading": false,
+      "bbox": [
+        190.14199829101562,
+        266.2399597167969,
+        265.66595458984375,
+        275.20635986328125
+      ],
+      "paragraph_id": "p007_00231",
+      "pdf_page": 7
+    },
+    {
+      "text": "Table 3: The symmetric-pair half of the grid of Table 2: adding the cat↔dog exchange to the\ntransition matrix does not help in either augmentation condition.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        288.37982177734375,
+        504.00323486328125,
+        298.70208740234375
+      ],
+      "paragraph_id": "p007_00232",
+      "pdf_page": 7
+    },
+    {
+      "text": "in the absence of strong augmentation would be a curiosity, not a method. Second, should the\nsymmetric pair be corrected with the matrix we recovered, or left alone? We therefore cross three\nmatrix conditions (no correction, the three directed pairs, the full T including cat↔dog) with the\npresence of CutMix, at otherwise identical recipes (Tables 2 and 3).",
+      "heading": false,
+      "bbox": [
+        108.0,
+        332.5174865722656,
+        504.003173828125,
+        342.4801025390625
+      ],
+      "paragraph_id": "p007_00233",
+      "pdf_page": 7
+    },
+    {
+      "text": "The matrix survives strong augmentation. On its own, CutMix lifts plain cross-entropy by +7.2\npoints (p = 4×10−20), from 0.852 to 0.923, which is a large effect — the same failure, memorising\ncorrupted labels, is being suppressed two different ways. But the matrix is still worth +4.4 points\non top of CutMix (0.923 →0.968, 99 vs. 16 discordant images, p = 9 × 10−16), and +4.3 in a\nseed-matched two-seed ensemble comparison (0.929 vs. 0.972, p = 6 × 10−18). CutMix in turn is\nworth only +1.2 on top of correction (p = 0.010). The two are partly redundant, as they should be\nif both fight noise memorisation — the individual gains are +10.4 and +7.2 points, whereas doing\nboth yields +11.6, far below the +17.6 an additive effect would predict — but neither substitutes\nfor the other: the correction is the larger term once augmentation is in place, and the best model has\nboth. This also answers the natural objection that structure recovery is an artefact of a weak baseline\n— the baseline was made as strong as we could make it, and the correction still pays.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        382.1009521484375,
+        504.003173828125,
+        392.2940979003906
+      ],
+      "paragraph_id": "p007_00234",
+      "pdf_page": 7
+    },
+    {
+      "text": "The pair itself is still not worth correcting. Comparing the two corrected rows, adding cat↔dog to\nthe matrix is worth +0.3 points with CutMix (p = 0.41) and −0.5 without it (p = 0.32): in neither\ncondition is it measurably better, and the point estimates do not share a sign. That is the direct\nevidence for the paper’s directed/symmetric split: the directed flips are worth ten-plus points when\ncorrected, while the symmetric pair does not improve when it is modelled, in either augmentation\nregime.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        508.4966735839844,
+        504.0033264160156,
+        518.8189086914062
+      ],
+      "paragraph_id": "p007_00235",
+      "pdf_page": 7
+    },
+    {
+      "text": "Other ablations.\nHard refined targets lose about one point relative to soft targets, and confidence\nweighting does not help. Ensembling refined runs does not move the clean-subset measurement\noutside its sampling noise (±0.4% at n = 1,868). Test-time horizontal-flip averaging is neutral\nwithin noise (0.972 without TTA vs. 0.974 with); multi-crop TTA is also neutral (0.9781 vs. 0.9786\non the three-seed ensemble) and ten times slower, so we do not use it.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        588.0934448242188,
+        177.2898712158203,
+        598.0560302734375
+      ],
+      "paragraph_id": "p007_00236",
+      "pdf_page": 7
+    },
+    {
+      "text": "Negative results.\n(i) A dedicated binary cat/dog specialist, trained from scratch on the 9,000\ncat/dog images with a 2 × 2 forward correction, is worse than the 10-class model: it reaches clean\nspecies accuracy of 0.55–0.60, at or below the bottom of the generalist’s 0.52–0.83 pair range.\nA control experiment on bird-vs-frog with synthetic 40% symmetric noise on the training labels\nreaches 0.74 clean validation accuracy within six epochs (the validation labels for that pair are uncorrupted, so this is a direct clean measurement), so the failure is specific to the cat/dog labels rather\nthan to the training pipeline. (ii) Balanced-prior (Sinkhorn) correction at test time reduces the esti-",
+      "heading": false,
+      "bbox": [
+        108.0,
+        656.46142578125,
+        179.5115966796875,
+        666.4240112304688
+      ],
+      "paragraph_id": "p007_00237",
+      "pdf_page": 7
+    },
+    {
+      "text": "7",
+      "heading": false,
+      "bbox": [
+        303.5090026855469,
+        752.1943969726562,
+        308.49029541015625,
+        762.156982421875
+      ],
+      "paragraph_id": "p007_00238",
+      "pdf_page": 7
+    },
+    {
+      "text": "378\n379\n380\n381",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        80.62078857421875,
+        86.42511749267578,
+        88.59088897705078
+      ],
+      "paragraph_id": "p008_00239",
+      "pdf_page": 8
+    },
+    {
+      "text": "382\n383\n384\n385\n386\n387",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        128.44183349609375,
+        86.42511749267578,
+        136.41192626953125
+      ],
+      "paragraph_id": "p008_00240",
+      "pdf_page": 8
+    },
+    {
+      "text": "388\n389\n390\n391\n392",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        200.17291259765625,
+        86.42511749267578,
+        208.14300537109375
+      ],
+      "paragraph_id": "p008_00241",
+      "pdf_page": 8
+    },
+    {
+      "text": "393\n394\n395\n396\n397\n398",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        259.948974609375,
+        86.42511749267578,
+        267.9190673828125
+      ],
+      "paragraph_id": "p008_00242",
+      "pdf_page": 8
+    },
+    {
+      "text": "399\n400\n401\n402\n403\n404",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        331.679931640625,
+        86.42511749267578,
+        339.6500244140625
+      ],
+      "paragraph_id": "p008_00243",
+      "pdf_page": 8
+    },
+    {
+      "text": "405\n406\n407\n408\n409\n410",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        403.4108581542969,
+        86.42511749267578,
+        411.3809509277344
+      ],
+      "paragraph_id": "p008_00244",
+      "pdf_page": 8
+    },
+    {
+      "text": "411\n412\n413\n414\n415",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        475.14178466796875,
+        86.42511749267578,
+        483.11187744140625
+      ],
+      "paragraph_id": "p008_00245",
+      "pdf_page": 8
+    },
+    {
+      "text": "416\n417\n418\n419\n420\n421",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        534.917724609375,
+        86.42511749267578,
+        542.8878173828125
+      ],
+      "paragraph_id": "p008_00246",
+      "pdf_page": 8
+    },
+    {
+      "text": "422\n423\n424\n425\n426\n427",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        606.6487426757812,
+        86.42511749267578,
+        614.6188354492188
+      ],
+      "paragraph_id": "p008_00247",
+      "pdf_page": 8
+    },
+    {
+      "text": "428\n429\n430\n431",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        678.3797607421875,
+        86.42511749267578,
+        686.349853515625
+      ],
+      "paragraph_id": "p008_00248",
+      "pdf_page": 8
+    },
+    {
+      "text": "mated clean accuracy from 0.936 to 0.932; the model’s marginal skew is informative and should not\nbe removed.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        84.03788757324219,
+        504.0032043457031,
+        94.23104858398438
+      ],
+      "paragraph_id": "p008_00249",
+      "pdf_page": 8
+    },
+    {
+      "text": "5\nRELATED WORK",
+      "heading": false,
+      "bbox": [
+        108.29900360107422,
+        122.30628967285156,
+        114.27660369873047,
+        134.26148986816406
+      ],
+      "paragraph_id": "p008_00250",
+      "pdf_page": 8
+    },
+    {
+      "text": "Class-dependent noise is a classical model (Natarajan et al., 2013); robust losses (Ghosh et al., 2017;\nZhang & Sabuncu, 2018) and sample selection are the main alternatives to estimating the transition\nmatrix. Forward and backward loss correction (Patrini et al., 2017) correct for a known or estimated\ntransition matrix; we contribute a practical route to that matrix when it is sparse and partly invisible\nin the marginals, and the empirical finding that only the directed part of the matrix needs to be\nmodelled explicitly. Sample-selection and regularisation methods such as ELR (Liu et al., 2020),\nCo-teaching (Han et al., 2018) and DivideMix (Li et al., 2020) are structure-agnostic; we implement\nELR under an identical backbone, augmentation and 100-epoch budget and measure a 6.2-point\ndeficit against the structure-aware pipeline. That number must be read as a statement about the\nfixed-budget regime, not about ELR’s asymptotics: ELR’s published recipe uses 300 epochs, and at\n100 epochs our run is still improving steeply at the end of its cosine schedule (0.87 →0.92 over the\nlast 20 epochs). What the comparison does establish is that, with a single 100-epoch run, recovering\nthe structure buys more accuracy than a state-of-the-art structure-agnostic regulariser. We also run\nELR with the recovered matrix in its loss, to separate the contribution of the transition matrix from\nthat of our training recipe. Given T, ELR improves from 0.917 to 0.959 on the clean subset (+4.2\npoints, p = 3.5 × 10−16), so the transition matrix helps even inside a structure-agnostic objective.\nIt still trails forward correction with CutMix by 0.9 points (p = 0.036) and the three-seed pipeline\nby 2.0 points, and its cat/dog estimate is 0.62, below the 0.77–0.83 of the CutMix models (intervals\noverlap, so we read this as suggestive). Confident learning (Northcutt et al., 2021) estimates dataset\nlabel errors from out-of-sample predictions, which is the same signal we use to build both our refined\ntargets and our submitted flag file. Soft-target re-training goes back to bootstrapping (Reed et al.,\n2015); CutMix (Yun et al., 2019) and label smoothing (M¨uller et al., 2019) are forms of soft-label\ntraining, and our refined targets are soft labels of the same kind. Our finding is that when the\nnoise has a recoverable sparse structure, exploiting it directly is cheaper in compute than generic\nrobustness, and it is compatible with the fixed 100-epoch budget; the symmetric component, by\ncontrast, is not improved by adding a correction term, and the best we could do there was average\nover seeds.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        147.1764678955078,
+        504.0032958984375,
+        157.13906860351562
+      ],
+      "paragraph_id": "p008_00251",
+      "pdf_page": 8
+    },
+    {
+      "text": "6\nLIMITATIONS",
+      "heading": false,
+      "bbox": [
+        108.29901885986328,
+        459.18597412109375,
+        114.27661895751953,
+        471.14117431640625
+      ],
+      "paragraph_id": "p008_00252",
+      "pdf_page": 8
+    },
+    {
+      "text": "The clean-accuracy estimate is conditional on the recovered T; a mis-specified rate biases it. Its\nper-class form is high-variance — one single-class estimate exceeds 1 — so we report pair-level\naggregates with bootstrap intervals, and those intervals are still wide (±0.02–0.05). The cat/dog pair\nremains the bottleneck, estimated between 0.52 and 0.83 depending on the seed, against 0.98 for frog\nand ship, and our attempts to improve it with an explicit correction, a dedicated specialist and prior\ncorrection all failed or failed to replicate. The refinement gain of a single model (0.968 →0.974) is\nnot resolved by 1,868 clean validation images, and the three-seed ensemble’s advantage rests partly\non seed averaging; we have deliberately not claimed either as established, and a clean test set of\n10,000 images would resolve differences about 5× smaller. Finally, all our selection was done on the\nsame validation images used for the reported tests, so the p-values attached to the small differences\nare optimistic; the large comparisons (no correction vs correction, ELR vs structure-aware) are far\noutside that concern.",
+      "heading": false,
+      "bbox": [
+        108.00001525878906,
+        483.8255920410156,
+        503.9934387207031,
+        494.01873779296875
+      ],
+      "paragraph_id": "p008_00253",
+      "pdf_page": 8
+    },
+    {
+      "text": "7",
+      "heading": false,
+      "bbox": [
+        108.29901885986328,
+        631.6819458007812,
+        114.27661895751953,
+        643.6371459960938
+      ],
+      "paragraph_id": "p008_00254",
+      "pdf_page": 8
+    },
+    {
+      "text": "CONCLUSION",
+      "heading": true,
+      "bbox": [
+        126.82958221435547,
+        631.6819458007812,
+        195.37313842773438,
+        643.6371459960938
+      ],
+      "paragraph_id": "p008_00255",
+      "pdf_page": 8
+    },
+    {
+      "text": "When label noise is class-dependent, the corruption process leaves a fingerprint in the label statistics. Recovering it turns an apparently hard robust-learning problem into a small correction with a\nlarge, statistically overwhelming gain; a second, out-of-fold refinement stage adds at most a modest\nincrement that our clean probe is too small to confirm. Strong augmentation fights the same failure\nby a different route: on its own it recovers much of the gap, and correction on top of it is still worth\nfour points. We report a clean probe, an unbiased estimator for the remaining classes, and negative\nresults for two natural extensions.",
+      "heading": false,
+      "bbox": [
+        108.00001525878906,
+        656.5521240234375,
+        504.00335693359375,
+        666.5147094726562
+      ],
+      "paragraph_id": "p008_00256",
+      "pdf_page": 8
+    },
+    {
+      "text": "8",
+      "heading": false,
+      "bbox": [
+        303.509033203125,
+        752.194091796875,
+        308.4903259277344,
+        762.1566772460938
+      ],
+      "paragraph_id": "p008_00257",
+      "pdf_page": 8
+    },
+    {
+      "text": "432\n433",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        81.06878662109375,
+        86.42511749267578,
+        89.03888702392578
+      ],
+      "paragraph_id": "p009_00258",
+      "pdf_page": 9
+    },
+    {
+      "text": "434\n435\n436\n437\n438\n439",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        104.97979736328125,
+        86.42511749267578,
+        112.94989776611328
+      ],
+      "paragraph_id": "p009_00259",
+      "pdf_page": 9
+    },
+    {
+      "text": "440\n441\n442\n443\n444\n445",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        176.71087646484375,
+        86.42511749267578,
+        184.68096923828125
+      ],
+      "paragraph_id": "p009_00260",
+      "pdf_page": 9
+    },
+    {
+      "text": "446\n447\n448\n449\n450",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        248.44195556640625,
+        86.42511749267578,
+        256.41204833984375
+      ],
+      "paragraph_id": "p009_00261",
+      "pdf_page": 9
+    },
+    {
+      "text": "451\n452\n453\n454\n455\n456",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        308.21795654296875,
+        86.42511749267578,
+        316.18804931640625
+      ],
+      "paragraph_id": "p009_00262",
+      "pdf_page": 9
+    },
+    {
+      "text": "457\n458\n459\n460\n461\n462",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        379.9488830566406,
+        86.42511749267578,
+        387.9189758300781
+      ],
+      "paragraph_id": "p009_00263",
+      "pdf_page": 9
+    },
+    {
+      "text": "463\n464\n465\n466\n467\n468",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        451.6798095703125,
+        86.42511749267578,
+        459.64990234375
+      ],
+      "paragraph_id": "p009_00264",
+      "pdf_page": 9
+    },
+    {
+      "text": "469\n470\n471\n472\n473",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        523.4107055664062,
+        86.42511749267578,
+        531.3807983398438
+      ],
+      "paragraph_id": "p009_00265",
+      "pdf_page": 9
+    },
+    {
+      "text": "474\n475\n476\n477\n478\n479",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        583.1867065429688,
+        86.42511749267578,
+        591.1567993164062
+      ],
+      "paragraph_id": "p009_00266",
+      "pdf_page": 9
+    },
+    {
+      "text": "480\n481\n482\n483\n484\n485",
+      "heading": false,
+      "bbox": [
+        73.13099670410156,
+        654.917724609375,
+        86.42511749267578,
+        662.8878173828125
+      ],
+      "paragraph_id": "p009_00267",
+      "pdf_page": 9
+    },
+    {
+      "text": "REFERENCES",
+      "heading": true,
+      "bbox": [
+        108.29900360107422,
+        82.75727844238281,
+        175.2548828125,
+        94.71247863769531
+      ],
+      "paragraph_id": "p009_00268",
+      "pdf_page": 9
+    },
+    {
+      "text": "Ekin D. Cubuk, Barret Zoph, Jonathon Shlens, and Quoc V. Le. Randaugment: Practical automated data",
+      "heading": false,
+      "bbox": [
+        108.0,
+        101.03897094726562,
+        504.0009460449219,
+        110.00537109375
+      ],
+      "paragraph_id": "p009_00269",
+      "pdf_page": 9
+    },
+    {
+      "text": "augmentation with a reduced search space.\nIn Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition Workshops, pp. 702–703, 2020.",
+      "heading": false,
+      "bbox": [
+        117.96299743652344,
+        111.00198364257812,
+        277.6724548339844,
+        119.9683837890625
+      ],
+      "paragraph_id": "p009_00270",
+      "pdf_page": 9
+    },
+    {
+      "text": "Aritra Ghosh, Himanshu Kumar, and P. S. Sastry. Robust loss functions under label noise for deep neural",
+      "heading": false,
+      "bbox": [
+        108.0,
+        138.89700317382812,
+        504.0008544921875,
+        147.8634033203125
+      ],
+      "paragraph_id": "p009_00271",
+      "pdf_page": 9
+    },
+    {
+      "text": "networks. In Proceedings of the AAAI Conference on Artificial Intelligence, 2017.",
+      "heading": false,
+      "bbox": [
+        117.96299743652344,
+        148.70118713378906,
+        412.1416320800781,
+        157.826416015625
+      ],
+      "paragraph_id": "p009_00272",
+      "pdf_page": 9
+    },
+    {
+      "text": "Bo Han, Quanming Yao, Xingrui Yu, Gang Niu, Miao Xu, Weihua Hu, Ivor Tsung, and Masashi Sugiyama.",
+      "heading": false,
+      "bbox": [
+        108.0,
+        166.79299926757812,
+        504.0010986328125,
+        175.7593994140625
+      ],
+      "paragraph_id": "p009_00273",
+      "pdf_page": 9
+    },
+    {
+      "text": "Co-teaching: Robust training of deep neural networks with extremely noisy labels. In Advances in Neural\nInformation Processing Systems, 2018.",
+      "heading": false,
+      "bbox": [
+        117.96299743652344,
+        176.5961456298828,
+        504.0021667480469,
+        185.72137451171875
+      ],
+      "paragraph_id": "p009_00274",
+      "pdf_page": 9
+    },
+    {
+      "text": "Junnan Li, Richard Socher, and Steven C. H. Hoi. Dividemix: Learning with noisy labels as semi-supervised",
+      "heading": false,
+      "bbox": [
+        108.0,
+        204.65097045898438,
+        504.00091552734375,
+        213.61737060546875
+      ],
+      "paragraph_id": "p009_00275",
+      "pdf_page": 9
+    },
+    {
+      "text": "learning. In International Conference on Learning Representations, 2020.",
+      "heading": false,
+      "bbox": [
+        117.96299743652344,
+        214.45411682128906,
+        383.7720031738281,
+        223.579345703125
+      ],
+      "paragraph_id": "p009_00276",
+      "pdf_page": 9
+    },
+    {
+      "text": "Sheng Liu, Jonathan Niles-Weed, Narges Razavian, and Jian Yang. Early-learning regularization prevents",
+      "heading": false,
+      "bbox": [
+        108.0,
+        232.54592895507812,
+        504.0008850097656,
+        241.5123291015625
+      ],
+      "paragraph_id": "p009_00277",
+      "pdf_page": 9
+    },
+    {
+      "text": "memorization of noisy labels. In Advances in Neural Information Processing Systems, 2020.",
+      "heading": false,
+      "bbox": [
+        117.96299743652344,
+        242.35011291503906,
+        450.1411437988281,
+        251.475341796875
+      ],
+      "paragraph_id": "p009_00278",
+      "pdf_page": 9
+    },
+    {
+      "text": "Rafael M¨uller, Simon Kornblith, and Geoffrey E. Hinton. When does label smoothing help? In Advances in",
+      "heading": false,
+      "bbox": [
+        108.0,
+        260.2831115722656,
+        504.0010986328125,
+        269.4083251953125
+      ],
+      "paragraph_id": "p009_00279",
+      "pdf_page": 9
+    },
+    {
+      "text": "Neural Information Processing Systems, 2019.",
+      "heading": false,
+      "bbox": [
+        117.9630126953125,
+        270.2450866699219,
+        284.7919616699219,
+        279.37030029296875
+      ],
+      "paragraph_id": "p009_00280",
+      "pdf_page": 9
+    },
+    {
+      "text": "Nagarajan Natarajan, Inderjit S. Dhillon, Pradeep K. Ravikumar, and Ambuj Tewari. Learning with noisy",
+      "heading": false,
+      "bbox": [
+        108.00001525878906,
+        288.3369140625,
+        504.00115966796875,
+        297.3033142089844
+      ],
+      "paragraph_id": "p009_00281",
+      "pdf_page": 9
+    },
+    {
+      "text": "labels. In Advances in Neural Information Processing Systems, 2013.",
+      "heading": false,
+      "bbox": [
+        117.9630126953125,
+        298.14111328125,
+        366.7088928222656,
+        307.2663269042969
+      ],
+      "paragraph_id": "p009_00282",
+      "pdf_page": 9
+    },
+    {
+      "text": "Curtis G. Northcutt, Lu Jiang, and Isaac L. Chuang. Confident learning: Estimating uncertainty in dataset",
+      "heading": false,
+      "bbox": [
+        108.00001525878906,
+        316.23193359375,
+        504.0008544921875,
+        325.1983337402344
+      ],
+      "paragraph_id": "p009_00283",
+      "pdf_page": 9
+    },
+    {
+      "text": "labels. Journal of Artificial Intelligence Research, 70:1373–1411, 2021.",
+      "heading": false,
+      "bbox": [
+        117.9630126953125,
+        326.0361328125,
+        375.9355773925781,
+        335.1613464355469
+      ],
+      "paragraph_id": "p009_00284",
+      "pdf_page": 9
+    },
+    {
+      "text": "Giorgio Patrini, Alessandro Rozza, Aditya Krishna Menon, Richard Nock, and Lizhen Qu. Making deep neural",
+      "heading": false,
+      "bbox": [
+        108.00001525878906,
+        344.1279602050781,
+        504.0010986328125,
+        353.0943603515625
+      ],
+      "paragraph_id": "p009_00285",
+      "pdf_page": 9
+    },
+    {
+      "text": "networks robust to label noise: A loss correction approach. In Proceedings of the IEEE Conference on\nComputer Vision and Pattern Recognition, pp. 1944–1952, 2017.",
+      "heading": false,
+      "bbox": [
+        117.9630126953125,
+        353.93115234375,
+        504.00244140625,
+        363.0563659667969
+      ],
+      "paragraph_id": "p009_00286",
+      "pdf_page": 9
+    },
+    {
+      "text": "Scott E. Reed, Honglak Lee, Dragomir Anguelov, Christian Szegedy, Dumitru Erhan, and Andrew Rabinovich.",
+      "heading": false,
+      "bbox": [
+        108.00001525878906,
+        381.9859924316406,
+        504.0010681152344,
+        390.952392578125
+      ],
+      "paragraph_id": "p009_00287",
+      "pdf_page": 9
+    },
+    {
+      "text": "Training deep neural networks on noisy labels with bootstrapping. In International Conference on Learning\nRepresentations, Workshop Track, 2015.",
+      "heading": false,
+      "bbox": [
+        117.9630126953125,
+        391.7891845703125,
+        504.00238037109375,
+        400.9143981933594
+      ],
+      "paragraph_id": "p009_00288",
+      "pdf_page": 9
+    },
+    {
+      "text": "Sangdoo Yun, Dongyoon Han, Seong Joon Oh, Sanghyuk Chun, Junsuk Choe, and Youngjoon Yoo. Cutmix:",
+      "heading": false,
+      "bbox": [
+        108.00001525878906,
+        419.8440246582031,
+        504.0013732910156,
+        428.8104248046875
+      ],
+      "paragraph_id": "p009_00289",
+      "pdf_page": 9
+    },
+    {
+      "text": "Regularization strategy to train strong classifiers with localizable features. In Proceedings of the IEEE/CVF\nInternational Conference on Computer Vision, pp. 6023–6032, 2019.",
+      "heading": false,
+      "bbox": [
+        117.9630126953125,
+        429.647216796875,
+        504.002197265625,
+        438.7724304199219
+      ],
+      "paragraph_id": "p009_00290",
+      "pdf_page": 9
+    },
+    {
+      "text": "Zhilu Zhang and Mert R. Sabuncu. Generalized cross entropy loss for training deep neural networks with noisy",
+      "heading": false,
+      "bbox": [
+        108.00001525878906,
+        457.7020568847656,
+        504.00079345703125,
+        466.66845703125
+      ],
+      "paragraph_id": "p009_00291",
+      "pdf_page": 9
+    },
+    {
+      "text": "labels. In Advances in Neural Information Processing Systems, 2018.",
+      "heading": false,
+      "bbox": [
+        117.9630126953125,
+        467.5062561035156,
+        366.7088928222656,
+        476.6314697265625
+      ],
+      "paragraph_id": "p009_00292",
+      "pdf_page": 9
+    },
+    {
+      "text": "9",
+      "heading": false,
+      "bbox": [
+        303.509033203125,
+        752.194580078125,
+        308.4903259277344,
+        762.1571655273438
+      ],
+      "paragraph_id": "p009_00293",
+      "pdf_page": 9
+    }
+  ],
+  "paragraphs_digest": "f0cf0f1a4978cf6245d17c854088a3d3ca03ff760f4364aa7aa294582e7f5e11"
+}

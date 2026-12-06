@@ -1,0 +1,443 @@
+{
+  "research_problem": {
+    "text": "在类别相关、结构化且部分结构（如对称翻转对）在标签边缘分布中不可见的标签噪声下，如何从含噪数据中恢复噪声转移结构，并区分哪些结构需要显式校正、哪些需要正则化处理，从而在固定预算下提升图像分类的干净准确率。",
+    "evidence": [
+      {
+        "paragraph_id": "p001_00014",
+        "quote": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment. We study a 10-class imageclassification task in which one fifth of the labels are corrupted by five directed flips over four class pairs, each at rate 0.40, and we separate what must\nbe corrected from what must be regularized. From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover\nthree directed flips (bird→airplane, truck→automobile, deer→horse); a pilot network’s confusion matrix exposes a fourth, bidirectional pair (cat↔dog) that the\nmarginals cannot reveal. Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy)\nto 0.956, and adding CutMix takes it to 0.968 — a +11.6 point paired gain\n(McNemar p < 10−53) and +5.1 points over a budget-matched ELR baseline\n(p = 3×10−19). CutMix alone, with no correction at all, reaches 0.923: augmentation and structure correction overlap substantially, yet the matrix is still worth\n+4.4 points on top of it (p < 10−15). Handing the same recovered matrix to\nELR improves it by 4.2 points (p < 10−15), locating the gain in the structure\nrather than in the training recipe. Correcting the symmetric pair explicitly adds\nnothing measurable, and the pair is dominated by seed variance rather than by any\nmodelling choice we tested. An out-of-fold refinement stage, which we built and\ntuned, produces no resolved improvement (p = 0.11 for a single seed, p = 0.13\nfor a matched ensemble comparison) and we report it as a null result. We give an\nunbiased clean-accuracy estimator for noisy validation, validated by 100 MonteCarlo replicates (bias −0.001, standard deviation 0.015), and use it rather than\nnoisy-label agreement for model selection. All reported numbers state the data on\nwhich they were measured."
+      },
+      {
+        "paragraph_id": "p001_00017",
+        "quote": "Label noise is usually not unstructured. In practice, annotators confuse specific pairs of classes,\nand the confusion is asymmetric: a bird is occasionally recorded as an airplane, while an airplane\nis almost never recorded as a bird. When the corruption process is class-dependent, the noisy label\ndistribution still contains a signature of the process, and a model that knows the process can undo\nmost of the damage."
+      },
+      {
+        "paragraph_id": "p002_00044",
+        "quote": "What the marginals do and do not identify.\nMarginals alone do not identify a general 10 × 10\ntransition matrix: many matrices share the same n. What makes the recovery well posed is a sparsity\nassumption, which we therefore state rather than leave implicit. We assume (i) each class has at\nmost one outgoing flip and all flip rates are equal, so the excess/deficit pattern determines both the\ndirection and the rate, and (ii) the class prior is uniform, which holds by construction here (4,500\ntraining images per class). Under (i)–(ii) the observed excess and deficit give r = 0.40. This\nassumption also explains why the symmetric pair is invisible: equality of the two flip rates makes\ncat↔dog cancel in the marginals for any rate — it is the one structure that (i) can hide. The pilot\nmodel’s confusion matrix, not the marginals, is what supplies evidence for it, and the EM refinement\n(0.38–0.41) is a consistency check on the rate rather than an independent discovery. Everything\ndownstream is conditional on this recovered matrix; we never claim it is the unique matrix consistent\nwith the data."
+      }
+    ]
+  },
+  "objectives": [
+    {
+      "text": "在无干净验证数据且噪声率和结构未公开的条件下，恢复稀疏的类别相关噪声转移矩阵。",
+      "evidence": [
+        {
+          "paragraph_id": "p001_00018",
+          "quote": "This paper studies such a setting.\nWe are given 45,000 training and 5,000 validation images\nfrom CIFAR-10 with class-dependent label noise whose rate and structure are undisclosed, a fixed\nPreActResNet-18 backbone, and a budget of at most 100 epochs per training run. The primary metric is accuracy on a hidden clean test set; a secondary metric scores a provided per-sample error\nflag."
+        },
+        {
+          "paragraph_id": "p001_00020",
+          "quote": "1. Structure recovery without clean data. Combining label marginals with a pilot model’s"
+        },
+        {
+          "paragraph_id": "p002_00033",
+          "quote": "directed flips over four class pairs at a rate of 0.40 each, i.e. ≈20% of all labels are wrong.\nThe bidirectional cat↔dog pair is invisible in the marginals and only appears in the pilot\nmodel’s predictions."
+        }
+      ]
+    },
+    {
+      "text": "为含噪验证集提供可靠的干净准确率测量手段，包括干净子集探针和无偏估计器。",
+      "evidence": [
+        {
+          "paragraph_id": "p002_00034",
+          "quote": "2. A clean probe for honest measurement. Classes with no incoming flips ({2, 4, 6, 8, 9})"
+        },
+        {
+          "paragraph_id": "p002_00036",
+          "quote": "3. An unbiased estimator for the remaining classes. We derive a full-matrix inversion of the"
+        },
+        {
+          "paragraph_id": "p004_00156",
+          "quote": "3.3\nAN UNBIASED CLEAN-ACCURACY ESTIMATOR FOR NOISY VALIDATION"
+        }
+      ]
+    },
+    {
+      "text": "区分并验证有向翻转与对称翻转对模型性能的不同影响，给出针对性的处理建议。",
+      "evidence": [
+        {
+          "paragraph_id": "p002_00038",
+          "quote": "4. A directed/symmetric decomposition with concrete advice.\nThe directed flips must\nbe modelled: forward correction plus CutMix gains +11.6 points over cross-entropy\n(p < 10−53) and +5.1 over a budget-matched ELR baseline (p = 3 × 10−19); giving\nthe same matrix to ELR gains +4.2 inside a structure-agnostic objective (p < 10−15). The\nsymmetric pair behaves differently. Correcting it explicitly, with a matrix we had recovered\ncorrectly, adds nothing measurable, and the pair estimate is dominated by seed variance —\na claim we initially made from one seed and withdraw after a replication. The practical\nrule — correct the directed part; do not expect a correction term to buy the symmetric\npart, rather average seeds — is supported by a 3 × 2 ablation over the matrix and CutMix\n(Section 4)."
+        },
+        {
+          "paragraph_id": "p007_00235",
+          "quote": "The pair itself is still not worth correcting. Comparing the two corrected rows, adding cat↔dog to\nthe matrix is worth +0.3 points with CutMix (p = 0.41) and −0.5 without it (p = 0.32): in neither\ncondition is it measurably better, and the point estimates do not share a sign. That is the direct\nevidence for the paper’s directed/symmetric split: the directed flips are worth ten-plus points when\ncorrected, while the symmetric pair does not improve when it is modelled, in either augmentation\nregime."
+        }
+      ]
+    },
+    {
+      "text": "在固定骨干网络和100轮训练预算下，比较结构感知校正与结构无关的鲁棒学习方法。",
+      "evidence": [
+        {
+          "paragraph_id": "p001_00018",
+          "quote": "This paper studies such a setting.\nWe are given 45,000 training and 5,000 validation images\nfrom CIFAR-10 with class-dependent label noise whose rate and structure are undisclosed, a fixed\nPreActResNet-18 backbone, and a budget of at most 100 epochs per training run. The primary metric is accuracy on a hidden clean test set; a secondary metric scores a provided per-sample error\nflag."
+        },
+        {
+          "paragraph_id": "p002_00042",
+          "quote": "Data and constraints.\nTrain and validation arrays are uint8 CIFAR-10 images; the validation\nlabels are corrupted by the same process as the training labels, so noisy-label agreement is not a valid\nmodel-selection criterion. The backbone is exactly the provided PreActResNet-18; no pretrained\nweights and no external data are used. Every training run uses at most 100 epochs over 45,000\nimages."
+        },
+        {
+          "paragraph_id": "p008_00251",
+          "quote": "Class-dependent noise is a classical model (Natarajan et al., 2013); robust losses (Ghosh et al., 2017;\nZhang & Sabuncu, 2018) and sample selection are the main alternatives to estimating the transition\nmatrix. Forward and backward loss correction (Patrini et al., 2017) correct for a known or estimated\ntransition matrix; we contribute a practical route to that matrix when it is sparse and partly invisible\nin the marginals, and the empirical finding that only the directed part of the matrix needs to be\nmodelled explicitly. Sample-selection and regularisation methods such as ELR (Liu et al., 2020),\nCo-teaching (Han et al., 2018) and DivideMix (Li et al., 2020) are structure-agnostic; we implement\nELR under an identical backbone, augmentation and 100-epoch budget and measure a 6.2-point\ndeficit against the structure-aware pipeline. That number must be read as a statement about the\nfixed-budget regime, not about ELR’s asymptotics: ELR’s published recipe uses 300 epochs, and at\n100 epochs our run is still improving steeply at the end of its cosine schedule (0.87 →0.92 over the\nlast 20 epochs). What the comparison does establish is that, with a single 100-epoch run, recovering\nthe structure buys more accuracy than a state-of-the-art structure-agnostic regulariser. We also run\nELR with the recovered matrix in its loss, to separate the contribution of the transition matrix from\nthat of our training recipe. Given T, ELR improves from 0.917 to 0.959 on the clean subset (+4.2\npoints, p = 3.5 × 10−16), so the transition matrix helps even inside a structure-agnostic objective.\nIt still trails forward correction with CutMix by 0.9 points (p = 0.036) and the three-seed pipeline\nby 2.0 points, and its cat/dog estimate is 0.62, below the 0.77–0.83 of the CutMix models (intervals\noverlap, so we read this as suggestive). Confident learning (Northcutt et al., 2021) estimates dataset\nlabel errors from out-of-sample predictions, which is the same signal we use to build both our refined\ntargets and our submitted flag file. Soft-target re-training goes back to bootstrapping (Reed et al.,\n2015); CutMix (Yun et al., 2019) and label smoothing (M¨uller et al., 2019) are forms of soft-label\ntraining, and our refined targets are soft labels of the same kind. Our finding is that when the\nnoise has a recoverable sparse structure, exploiting it directly is cheaper in compute than generic\nrobustness, and it is compatible with the fixed 100-epoch budget; the symmetric component, by\ncontrast, is not improved by adding a correction term, and the best we could do there was average\nover seeds."
+        }
+      ]
+    }
+  ],
+  "core_claims": [
+    {
+      "text": "仅利用标签边缘分布，在稀疏转移结构假设下，可以恢复出三个有向翻转（鸟→飞机、卡车→汽车、鹿→马）及其翻转率。",
+      "evidence": [
+        {
+          "paragraph_id": "p001_00014",
+          "quote": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment. We study a 10-class imageclassification task in which one fifth of the labels are corrupted by five directed flips over four class pairs, each at rate 0.40, and we separate what must\nbe corrected from what must be regularized. From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover\nthree directed flips (bird→airplane, truck→automobile, deer→horse); a pilot network’s confusion matrix exposes a fourth, bidirectional pair (cat↔dog) that the\nmarginals cannot reveal. Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy)\nto 0.956, and adding CutMix takes it to 0.968 — a +11.6 point paired gain\n(McNemar p < 10−53) and +5.1 points over a budget-matched ELR baseline\n(p = 3×10−19). CutMix alone, with no correction at all, reaches 0.923: augmentation and structure correction overlap substantially, yet the matrix is still worth\n+4.4 points on top of it (p < 10−15). Handing the same recovered matrix to\nELR improves it by 4.2 points (p < 10−15), locating the gain in the structure\nrather than in the training recipe. Correcting the symmetric pair explicitly adds\nnothing measurable, and the pair is dominated by seed variance rather than by any\nmodelling choice we tested. An out-of-fold refinement stage, which we built and\ntuned, produces no resolved improvement (p = 0.11 for a single seed, p = 0.13\nfor a matched ensemble comparison) and we report it as a null result. We give an\nunbiased clean-accuracy estimator for noisy validation, validated by 100 MonteCarlo replicates (bias −0.001, standard deviation 0.015), and use it rather than\nnoisy-label agreement for model selection. All reported numbers state the data on\nwhich they were measured."
+        },
+        {
+          "paragraph_id": "p002_00043",
+          "quote": "Marginal signatures.\nLet T[i, j] = P(given = j | true = i) and let nj be the observed fraction\nof given label j. If the true class prior is uniform, then n = T ⊤c with ci = 1/10. The observed\nmarginals (Fig. 1, right) show three classes over-represented at ≈0.14 (airplane, automobile, horse)\nand three depleted at ≈0.06 (bird, deer, truck), while cat and dog sit at the uniform value. This is\nthe signature of three directed flips at rate r: r/(1 −r) ≈0.4/0.6 explains the observed 0.14 vs\n0.06 exactly."
+        },
+        {
+          "paragraph_id": "p002_00044",
+          "quote": "What the marginals do and do not identify.\nMarginals alone do not identify a general 10 × 10\ntransition matrix: many matrices share the same n. What makes the recovery well posed is a sparsity\nassumption, which we therefore state rather than leave implicit. We assume (i) each class has at\nmost one outgoing flip and all flip rates are equal, so the excess/deficit pattern determines both the\ndirection and the rate, and (ii) the class prior is uniform, which holds by construction here (4,500\ntraining images per class). Under (i)–(ii) the observed excess and deficit give r = 0.40. This\nassumption also explains why the symmetric pair is invisible: equality of the two flip rates makes\ncat↔dog cancel in the marginals for any rate — it is the one structure that (i) can hide. The pilot\nmodel’s confusion matrix, not the marginals, is what supplies evidence for it, and the EM refinement\n(0.38–0.41) is a consistency check on the rate rather than an independent discovery. Everything\ndownstream is conditional on this recovered matrix; we never claim it is the unique matrix consistent\nwith the data."
+        }
+      ]
+    },
+    {
+      "text": "对称的猫↔狗翻转对在标签边缘分布中不可见，需要借助试点模型的混淆矩阵才能发现。",
+      "evidence": [
+        {
+          "paragraph_id": "p001_00014",
+          "quote": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment. We study a 10-class imageclassification task in which one fifth of the labels are corrupted by five directed flips over four class pairs, each at rate 0.40, and we separate what must\nbe corrected from what must be regularized. From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover\nthree directed flips (bird→airplane, truck→automobile, deer→horse); a pilot network’s confusion matrix exposes a fourth, bidirectional pair (cat↔dog) that the\nmarginals cannot reveal. Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy)\nto 0.956, and adding CutMix takes it to 0.968 — a +11.6 point paired gain\n(McNemar p < 10−53) and +5.1 points over a budget-matched ELR baseline\n(p = 3×10−19). CutMix alone, with no correction at all, reaches 0.923: augmentation and structure correction overlap substantially, yet the matrix is still worth\n+4.4 points on top of it (p < 10−15). Handing the same recovered matrix to\nELR improves it by 4.2 points (p < 10−15), locating the gain in the structure\nrather than in the training recipe. Correcting the symmetric pair explicitly adds\nnothing measurable, and the pair is dominated by seed variance rather than by any\nmodelling choice we tested. An out-of-fold refinement stage, which we built and\ntuned, produces no resolved improvement (p = 0.11 for a single seed, p = 0.13\nfor a matched ensemble comparison) and we report it as a null result. We give an\nunbiased clean-accuracy estimator for noisy validation, validated by 100 MonteCarlo replicates (bias −0.001, standard deviation 0.015), and use it rather than\nnoisy-label agreement for model selection. All reported numbers state the data on\nwhich they were measured."
+        },
+        {
+          "paragraph_id": "p002_00045",
+          "quote": "The hidden bidirectional pair.\nThe marginals cannot reveal cat↔dog: a symmetric flip in either\ndirection leaves both counts unchanged (4,487 given-cat and 4,513 given-dog training labels). A"
+        },
+        {
+          "paragraph_id": "p003_00121",
+          "quote": "pilot model trained with plain cross-entropy on the noisy labels (100 epochs) assigns 47% of givencat validation images to dog and 42% of given-dog images to cat — essentially chance within the\npair — while its estimated accuracy on frog and ship, the two classes that are neither corrupted nor\nintrinsically confusable, is 0.97–0.99. Chance-level behaviour inside one pair, in a network that\nseparates everything else, is the signature of a symmetric flip. Two further facts are consistent with\nthis reading: EM refinement puts the bidirectional flip rate at 0.40 like the others, and the corrected\nmodels’ cat/dog estimates (0.52–0.83 across seeds) are mostly above the pilot model’s 0.67, though\nwith the seed variance analysed in Section 4. We also tried the causal test one would want —\ntraining with the pair correction included — and report the outcome honestly in Section 4: it is not\nmeasurably better than ignoring the pair and relying on regularisation."
+        }
+      ]
+    },
+    {
+      "text": "使用恢复的转移矩阵进行前向损失校正，相比普通交叉熵训练，能显著提升干净验证子集上的准确率。",
+      "evidence": [
+        {
+          "paragraph_id": "p001_00014",
+          "quote": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment. We study a 10-class imageclassification task in which one fifth of the labels are corrupted by five directed flips over four class pairs, each at rate 0.40, and we separate what must\nbe corrected from what must be regularized. From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover\nthree directed flips (bird→airplane, truck→automobile, deer→horse); a pilot network’s confusion matrix exposes a fourth, bidirectional pair (cat↔dog) that the\nmarginals cannot reveal. Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy)\nto 0.956, and adding CutMix takes it to 0.968 — a +11.6 point paired gain\n(McNemar p < 10−53) and +5.1 points over a budget-matched ELR baseline\n(p = 3×10−19). CutMix alone, with no correction at all, reaches 0.923: augmentation and structure correction overlap substantially, yet the matrix is still worth\n+4.4 points on top of it (p < 10−15). Handing the same recovered matrix to\nELR improves it by 4.2 points (p < 10−15), locating the gain in the structure\nrather than in the training recipe. Correcting the symmetric pair explicitly adds\nnothing measurable, and the pair is dominated by seed variance rather than by any\nmodelling choice we tested. An out-of-fold refinement stage, which we built and\ntuned, produces no resolved improvement (p = 0.11 for a single seed, p = 0.13\nfor a matched ensemble comparison) and we report it as a null result. We give an\nunbiased clean-accuracy estimator for noisy validation, validated by 100 MonteCarlo replicates (bias −0.001, standard deviation 0.015), and use it rather than\nnoisy-label agreement for model selection. All reported numbers state the data on\nwhich they were measured."
+        },
+        {
+          "paragraph_id": "p002_00038",
+          "quote": "4. A directed/symmetric decomposition with concrete advice.\nThe directed flips must\nbe modelled: forward correction plus CutMix gains +11.6 points over cross-entropy\n(p < 10−53) and +5.1 over a budget-matched ELR baseline (p = 3 × 10−19); giving\nthe same matrix to ELR gains +4.2 inside a structure-agnostic objective (p < 10−15). The\nsymmetric pair behaves differently. Correcting it explicitly, with a matrix we had recovered\ncorrectly, adds nothing measurable, and the pair estimate is dominated by seed variance —\na claim we initially made from one seed and withdraw after a replication. The practical\nrule — correct the directed part; do not expect a correction term to buy the symmetric\npart, rather average seeds — is supported by a 3 × 2 ablation over the matrix and CutMix\n(Section 4)."
+        },
+        {
+          "paragraph_id": "p005_00179",
+          "quote": "What is significant.\nBecause every model is evaluated on the same 1,868 images, we test paired\ndifferences with McNemar’s test. Against plain cross-entropy the gain is +11.6 points with only 12\nimages lost and 229 gained (p = 3.6 × 10−53). Against ELR — the strongest structure-agnostic\nbaseline we could build under the same budget — the three-seed pipeline gains +6.2 points (120 lost,\n4 gained, p = 9.1 × 10−31). The gain is not produced by the refinement stage: forward correction\nwith CutMix alone, before any refinement, is already +5.1 points over ELR (p = 2.8 × 10−19), so\nthe structure-recovery claim does not depend on SCoRE at all. Nor is it produced by augmentation:\nagainst the strongest uncorrected baseline we could build at this budget — cross-entropy with the\nidentical RandAugment + CutMix recipe — the corrected model gains +4.4 points (p = 9×10−16),\nand the gap does not close with a second seed (+4.3 in the two-seed ensemble comparison, p =\n6 × 10−18). The single-model refinement gain over forward correction is +0.6 points (14 lost,\n25 gained, p = 0.11) and is not resolved; seed ensembling on top of it adds +0.5 (p = 0.049,\nborderline). Holding ensembling fixed settles the question: a three-seed forward+CutMix ensemble\nreaches 0.9743 against SCoRE’s 0.9786 (+0.43, p = 0.13), so the refinement increment does not\nsurvive a matched comparison. We therefore present the structure-correction result as established\nand the refinement stage as a null result."
+        }
+      ]
+    },
+    {
+      "text": "前向校正与CutMix增强在对抗标签噪声记忆上部分重叠但不可互相替代，两者结合能获得最佳性能。",
+      "evidence": [
+        {
+          "paragraph_id": "p001_00014",
+          "quote": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment. We study a 10-class imageclassification task in which one fifth of the labels are corrupted by five directed flips over four class pairs, each at rate 0.40, and we separate what must\nbe corrected from what must be regularized. From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover\nthree directed flips (bird→airplane, truck→automobile, deer→horse); a pilot network’s confusion matrix exposes a fourth, bidirectional pair (cat↔dog) that the\nmarginals cannot reveal. Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy)\nto 0.956, and adding CutMix takes it to 0.968 — a +11.6 point paired gain\n(McNemar p < 10−53) and +5.1 points over a budget-matched ELR baseline\n(p = 3×10−19). CutMix alone, with no correction at all, reaches 0.923: augmentation and structure correction overlap substantially, yet the matrix is still worth\n+4.4 points on top of it (p < 10−15). Handing the same recovered matrix to\nELR improves it by 4.2 points (p < 10−15), locating the gain in the structure\nrather than in the training recipe. Correcting the symmetric pair explicitly adds\nnothing measurable, and the pair is dominated by seed variance rather than by any\nmodelling choice we tested. An out-of-fold refinement stage, which we built and\ntuned, produces no resolved improvement (p = 0.11 for a single seed, p = 0.13\nfor a matched ensemble comparison) and we report it as a null result. We give an\nunbiased clean-accuracy estimator for noisy validation, validated by 100 MonteCarlo replicates (bias −0.001, standard deviation 0.015), and use it rather than\nnoisy-label agreement for model selection. All reported numbers state the data on\nwhich they were measured."
+        },
+        {
+          "paragraph_id": "p007_00234",
+          "quote": "The matrix survives strong augmentation. On its own, CutMix lifts plain cross-entropy by +7.2\npoints (p = 4×10−20), from 0.852 to 0.923, which is a large effect — the same failure, memorising\ncorrupted labels, is being suppressed two different ways. But the matrix is still worth +4.4 points\non top of CutMix (0.923 →0.968, 99 vs. 16 discordant images, p = 9 × 10−16), and +4.3 in a\nseed-matched two-seed ensemble comparison (0.929 vs. 0.972, p = 6 × 10−18). CutMix in turn is\nworth only +1.2 on top of correction (p = 0.010). The two are partly redundant, as they should be\nif both fight noise memorisation — the individual gains are +10.4 and +7.2 points, whereas doing\nboth yields +11.6, far below the +17.6 an additive effect would predict — but neither substitutes\nfor the other: the correction is the larger term once augmentation is in place, and the best model has\nboth. This also answers the natural objection that structure recovery is an artefact of a weak baseline\n— the baseline was made as strong as we could make it, and the correction still pays."
+        }
+      ]
+    },
+    {
+      "text": "将恢复的转移矩阵提供给结构无关的ELR方法，能提升其干净准确率，表明增益主要来自结构信息而非训练配方。",
+      "evidence": [
+        {
+          "paragraph_id": "p001_00014",
+          "quote": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment. We study a 10-class imageclassification task in which one fifth of the labels are corrupted by five directed flips over four class pairs, each at rate 0.40, and we separate what must\nbe corrected from what must be regularized. From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover\nthree directed flips (bird→airplane, truck→automobile, deer→horse); a pilot network’s confusion matrix exposes a fourth, bidirectional pair (cat↔dog) that the\nmarginals cannot reveal. Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy)\nto 0.956, and adding CutMix takes it to 0.968 — a +11.6 point paired gain\n(McNemar p < 10−53) and +5.1 points over a budget-matched ELR baseline\n(p = 3×10−19). CutMix alone, with no correction at all, reaches 0.923: augmentation and structure correction overlap substantially, yet the matrix is still worth\n+4.4 points on top of it (p < 10−15). Handing the same recovered matrix to\nELR improves it by 4.2 points (p < 10−15), locating the gain in the structure\nrather than in the training recipe. Correcting the symmetric pair explicitly adds\nnothing measurable, and the pair is dominated by seed variance rather than by any\nmodelling choice we tested. An out-of-fold refinement stage, which we built and\ntuned, produces no resolved improvement (p = 0.11 for a single seed, p = 0.13\nfor a matched ensemble comparison) and we report it as a null result. We give an\nunbiased clean-accuracy estimator for noisy validation, validated by 100 MonteCarlo replicates (bias −0.001, standard deviation 0.015), and use it rather than\nnoisy-label agreement for model selection. All reported numbers state the data on\nwhich they were measured."
+        },
+        {
+          "paragraph_id": "p002_00038",
+          "quote": "4. A directed/symmetric decomposition with concrete advice.\nThe directed flips must\nbe modelled: forward correction plus CutMix gains +11.6 points over cross-entropy\n(p < 10−53) and +5.1 over a budget-matched ELR baseline (p = 3 × 10−19); giving\nthe same matrix to ELR gains +4.2 inside a structure-agnostic objective (p < 10−15). The\nsymmetric pair behaves differently. Correcting it explicitly, with a matrix we had recovered\ncorrectly, adds nothing measurable, and the pair estimate is dominated by seed variance —\na claim we initially made from one seed and withdraw after a replication. The practical\nrule — correct the directed part; do not expect a correction term to buy the symmetric\npart, rather average seeds — is supported by a 3 × 2 ablation over the matrix and CutMix\n(Section 4)."
+        },
+        {
+          "paragraph_id": "p008_00251",
+          "quote": "Class-dependent noise is a classical model (Natarajan et al., 2013); robust losses (Ghosh et al., 2017;\nZhang & Sabuncu, 2018) and sample selection are the main alternatives to estimating the transition\nmatrix. Forward and backward loss correction (Patrini et al., 2017) correct for a known or estimated\ntransition matrix; we contribute a practical route to that matrix when it is sparse and partly invisible\nin the marginals, and the empirical finding that only the directed part of the matrix needs to be\nmodelled explicitly. Sample-selection and regularisation methods such as ELR (Liu et al., 2020),\nCo-teaching (Han et al., 2018) and DivideMix (Li et al., 2020) are structure-agnostic; we implement\nELR under an identical backbone, augmentation and 100-epoch budget and measure a 6.2-point\ndeficit against the structure-aware pipeline. That number must be read as a statement about the\nfixed-budget regime, not about ELR’s asymptotics: ELR’s published recipe uses 300 epochs, and at\n100 epochs our run is still improving steeply at the end of its cosine schedule (0.87 →0.92 over the\nlast 20 epochs). What the comparison does establish is that, with a single 100-epoch run, recovering\nthe structure buys more accuracy than a state-of-the-art structure-agnostic regulariser. We also run\nELR with the recovered matrix in its loss, to separate the contribution of the transition matrix from\nthat of our training recipe. Given T, ELR improves from 0.917 to 0.959 on the clean subset (+4.2\npoints, p = 3.5 × 10−16), so the transition matrix helps even inside a structure-agnostic objective.\nIt still trails forward correction with CutMix by 0.9 points (p = 0.036) and the three-seed pipeline\nby 2.0 points, and its cat/dog estimate is 0.62, below the 0.77–0.83 of the CutMix models (intervals\noverlap, so we read this as suggestive). Confident learning (Northcutt et al., 2021) estimates dataset\nlabel errors from out-of-sample predictions, which is the same signal we use to build both our refined\ntargets and our submitted flag file. Soft-target re-training goes back to bootstrapping (Reed et al.,\n2015); CutMix (Yun et al., 2019) and label smoothing (M¨uller et al., 2019) are forms of soft-label\ntraining, and our refined targets are soft labels of the same kind. Our finding is that when the\nnoise has a recoverable sparse structure, exploiting it directly is cheaper in compute than generic\nrobustness, and it is compatible with the fixed 100-epoch budget; the symmetric component, by\ncontrast, is not improved by adding a correction term, and the best we could do there was average\nover seeds."
+        }
+      ]
+    },
+    {
+      "text": "显式校正对称的猫↔狗翻转对不能带来可测量的性能提升，该对的估计主要受种子方差支配。",
+      "evidence": [
+        {
+          "paragraph_id": "p001_00014",
+          "quote": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment. We study a 10-class imageclassification task in which one fifth of the labels are corrupted by five directed flips over four class pairs, each at rate 0.40, and we separate what must\nbe corrected from what must be regularized. From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover\nthree directed flips (bird→airplane, truck→automobile, deer→horse); a pilot network’s confusion matrix exposes a fourth, bidirectional pair (cat↔dog) that the\nmarginals cannot reveal. Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy)\nto 0.956, and adding CutMix takes it to 0.968 — a +11.6 point paired gain\n(McNemar p < 10−53) and +5.1 points over a budget-matched ELR baseline\n(p = 3×10−19). CutMix alone, with no correction at all, reaches 0.923: augmentation and structure correction overlap substantially, yet the matrix is still worth\n+4.4 points on top of it (p < 10−15). Handing the same recovered matrix to\nELR improves it by 4.2 points (p < 10−15), locating the gain in the structure\nrather than in the training recipe. Correcting the symmetric pair explicitly adds\nnothing measurable, and the pair is dominated by seed variance rather than by any\nmodelling choice we tested. An out-of-fold refinement stage, which we built and\ntuned, produces no resolved improvement (p = 0.11 for a single seed, p = 0.13\nfor a matched ensemble comparison) and we report it as a null result. We give an\nunbiased clean-accuracy estimator for noisy validation, validated by 100 MonteCarlo replicates (bias −0.001, standard deviation 0.015), and use it rather than\nnoisy-label agreement for model selection. All reported numbers state the data on\nwhich they were measured."
+        },
+        {
+          "paragraph_id": "p002_00038",
+          "quote": "4. A directed/symmetric decomposition with concrete advice.\nThe directed flips must\nbe modelled: forward correction plus CutMix gains +11.6 points over cross-entropy\n(p < 10−53) and +5.1 over a budget-matched ELR baseline (p = 3 × 10−19); giving\nthe same matrix to ELR gains +4.2 inside a structure-agnostic objective (p < 10−15). The\nsymmetric pair behaves differently. Correcting it explicitly, with a matrix we had recovered\ncorrectly, adds nothing measurable, and the pair estimate is dominated by seed variance —\na claim we initially made from one seed and withdraw after a replication. The practical\nrule — correct the directed part; do not expect a correction term to buy the symmetric\npart, rather average seeds — is supported by a 3 × 2 ablation over the matrix and CutMix\n(Section 4)."
+        },
+        {
+          "paragraph_id": "p007_00235",
+          "quote": "The pair itself is still not worth correcting. Comparing the two corrected rows, adding cat↔dog to\nthe matrix is worth +0.3 points with CutMix (p = 0.41) and −0.5 without it (p = 0.32): in neither\ncondition is it measurably better, and the point estimates do not share a sign. That is the direct\nevidence for the paper’s directed/symmetric split: the directed flips are worth ten-plus points when\ncorrected, while the symmetric pair does not improve when it is modelled, in either augmentation\nregime."
+        }
+      ]
+    },
+    {
+      "text": "基于折外后验的细化阶段（SCoRE）在干净子集上未产生统计上可分辨的改进，应作为零结果报告。",
+      "evidence": [
+        {
+          "paragraph_id": "p001_00014",
+          "quote": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment. We study a 10-class imageclassification task in which one fifth of the labels are corrupted by five directed flips over four class pairs, each at rate 0.40, and we separate what must\nbe corrected from what must be regularized. From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover\nthree directed flips (bird→airplane, truck→automobile, deer→horse); a pilot network’s confusion matrix exposes a fourth, bidirectional pair (cat↔dog) that the\nmarginals cannot reveal. Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy)\nto 0.956, and adding CutMix takes it to 0.968 — a +11.6 point paired gain\n(McNemar p < 10−53) and +5.1 points over a budget-matched ELR baseline\n(p = 3×10−19). CutMix alone, with no correction at all, reaches 0.923: augmentation and structure correction overlap substantially, yet the matrix is still worth\n+4.4 points on top of it (p < 10−15). Handing the same recovered matrix to\nELR improves it by 4.2 points (p < 10−15), locating the gain in the structure\nrather than in the training recipe. Correcting the symmetric pair explicitly adds\nnothing measurable, and the pair is dominated by seed variance rather than by any\nmodelling choice we tested. An out-of-fold refinement stage, which we built and\ntuned, produces no resolved improvement (p = 0.11 for a single seed, p = 0.13\nfor a matched ensemble comparison) and we report it as a null result. We give an\nunbiased clean-accuracy estimator for noisy validation, validated by 100 MonteCarlo replicates (bias −0.001, standard deviation 0.015), and use it rather than\nnoisy-label agreement for model selection. All reported numbers state the data on\nwhich they were measured."
+        },
+        {
+          "paragraph_id": "p004_00155",
+          "quote": "We report this stage as a tested hypothesis, not as an established gain. Replacing out-of-fold targets\nwith targets taken from a single model’s own training posteriors (the in-sample variant) changes\nnothing measurable: 0.9716 vs. 0.9711, p = 1.00 on the clean subset. The out-of-fold variant\nreaches 0.9738, i.e. +0.27 over its own forward-corrected base model (p = 0.46) and +0.21 over\nthe in-sample variant (p = 0.59). The ordering is the one the memorisation argument predicts, so\nthe mechanism is plausible, but at the resolution of our 1,868-image clean subset no refinement\nincrement is statistically resolved. Everything the paper claims about structure recovery is therefore\nestablished by the forward-corrected model alone."
+        },
+        {
+          "paragraph_id": "p005_00179",
+          "quote": "What is significant.\nBecause every model is evaluated on the same 1,868 images, we test paired\ndifferences with McNemar’s test. Against plain cross-entropy the gain is +11.6 points with only 12\nimages lost and 229 gained (p = 3.6 × 10−53). Against ELR — the strongest structure-agnostic\nbaseline we could build under the same budget — the three-seed pipeline gains +6.2 points (120 lost,\n4 gained, p = 9.1 × 10−31). The gain is not produced by the refinement stage: forward correction\nwith CutMix alone, before any refinement, is already +5.1 points over ELR (p = 2.8 × 10−19), so\nthe structure-recovery claim does not depend on SCoRE at all. Nor is it produced by augmentation:\nagainst the strongest uncorrected baseline we could build at this budget — cross-entropy with the\nidentical RandAugment + CutMix recipe — the corrected model gains +4.4 points (p = 9×10−16),\nand the gap does not close with a second seed (+4.3 in the two-seed ensemble comparison, p =\n6 × 10−18). The single-model refinement gain over forward correction is +0.6 points (14 lost,\n25 gained, p = 0.11) and is not resolved; seed ensembling on top of it adds +0.5 (p = 0.049,\nborderline). Holding ensembling fixed settles the question: a three-seed forward+CutMix ensemble\nreaches 0.9743 against SCoRE’s 0.9786 (+0.43, p = 0.13), so the refinement increment does not\nsurvive a matched comparison. We therefore present the structure-correction result as established\nand the refinement stage as a null result."
+        }
+      ]
+    },
+    {
+      "text": "所提出的无偏干净准确率估计器在蒙特卡洛模拟中偏差为-0.001、标准差为0.015，可用于含噪验证集上的模型选择。",
+      "evidence": [
+        {
+          "paragraph_id": "p001_00014",
+          "quote": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment. We study a 10-class imageclassification task in which one fifth of the labels are corrupted by five directed flips over four class pairs, each at rate 0.40, and we separate what must\nbe corrected from what must be regularized. From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover\nthree directed flips (bird→airplane, truck→automobile, deer→horse); a pilot network’s confusion matrix exposes a fourth, bidirectional pair (cat↔dog) that the\nmarginals cannot reveal. Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy)\nto 0.956, and adding CutMix takes it to 0.968 — a +11.6 point paired gain\n(McNemar p < 10−53) and +5.1 points over a budget-matched ELR baseline\n(p = 3×10−19). CutMix alone, with no correction at all, reaches 0.923: augmentation and structure correction overlap substantially, yet the matrix is still worth\n+4.4 points on top of it (p < 10−15). Handing the same recovered matrix to\nELR improves it by 4.2 points (p < 10−15), locating the gain in the structure\nrather than in the training recipe. Correcting the symmetric pair explicitly adds\nnothing measurable, and the pair is dominated by seed variance rather than by any\nmodelling choice we tested. An out-of-fold refinement stage, which we built and\ntuned, produces no resolved improvement (p = 0.11 for a single seed, p = 0.13\nfor a matched ensemble comparison) and we report it as a null result. We give an\nunbiased clean-accuracy estimator for noisy validation, validated by 100 MonteCarlo replicates (bias −0.001, standard deviation 0.015), and use it rather than\nnoisy-label agreement for model selection. All reported numbers state the data on\nwhich they were measured."
+        },
+        {
+          "paragraph_id": "p002_00036",
+          "quote": "3. An unbiased estimator for the remaining classes. We derive a full-matrix inversion of the"
+        },
+        {
+          "paragraph_id": "p004_00162",
+          "quote": "We validated the estimator in a Monte-Carlo study rather than a single run. In 100 replicates, each\ndrawing a fresh clean class prior and a fresh clean confusion matrix, sampling 5,000 points through\nthe recovered T and estimating from predictions only, the bias is −0.001 and the standard deviation\nof the estimate around the truth is 0.015; 82% of estimates land within 2 points. The bootstrap on\nthe real validation set gives the same spread (0.016 for the single-seed model, 0.017 for the threeseed ensemble), which is the honest resolution of every estimate in Table 1. A degenerate predictor\nthat copies its own (noisy) training label is estimated at 1.46, confirming that the inversion is only\nmeaningful for a genuine classifier — which is why we never interpret single-class values and never\nlet the estimator overturn the clean-subset measurement."
+        }
+      ]
+    },
+    {
+      "text": "在固定100轮预算下，结构感知的前向校正方法优于结构无关的ELR基线。",
+      "evidence": [
+        {
+          "paragraph_id": "p001_00014",
+          "quote": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment. We study a 10-class imageclassification task in which one fifth of the labels are corrupted by five directed flips over four class pairs, each at rate 0.40, and we separate what must\nbe corrected from what must be regularized. From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover\nthree directed flips (bird→airplane, truck→automobile, deer→horse); a pilot network’s confusion matrix exposes a fourth, bidirectional pair (cat↔dog) that the\nmarginals cannot reveal. Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy)\nto 0.956, and adding CutMix takes it to 0.968 — a +11.6 point paired gain\n(McNemar p < 10−53) and +5.1 points over a budget-matched ELR baseline\n(p = 3×10−19). CutMix alone, with no correction at all, reaches 0.923: augmentation and structure correction overlap substantially, yet the matrix is still worth\n+4.4 points on top of it (p < 10−15). Handing the same recovered matrix to\nELR improves it by 4.2 points (p < 10−15), locating the gain in the structure\nrather than in the training recipe. Correcting the symmetric pair explicitly adds\nnothing measurable, and the pair is dominated by seed variance rather than by any\nmodelling choice we tested. An out-of-fold refinement stage, which we built and\ntuned, produces no resolved improvement (p = 0.11 for a single seed, p = 0.13\nfor a matched ensemble comparison) and we report it as a null result. We give an\nunbiased clean-accuracy estimator for noisy validation, validated by 100 MonteCarlo replicates (bias −0.001, standard deviation 0.015), and use it rather than\nnoisy-label agreement for model selection. All reported numbers state the data on\nwhich they were measured."
+        },
+        {
+          "paragraph_id": "p005_00179",
+          "quote": "What is significant.\nBecause every model is evaluated on the same 1,868 images, we test paired\ndifferences with McNemar’s test. Against plain cross-entropy the gain is +11.6 points with only 12\nimages lost and 229 gained (p = 3.6 × 10−53). Against ELR — the strongest structure-agnostic\nbaseline we could build under the same budget — the three-seed pipeline gains +6.2 points (120 lost,\n4 gained, p = 9.1 × 10−31). The gain is not produced by the refinement stage: forward correction\nwith CutMix alone, before any refinement, is already +5.1 points over ELR (p = 2.8 × 10−19), so\nthe structure-recovery claim does not depend on SCoRE at all. Nor is it produced by augmentation:\nagainst the strongest uncorrected baseline we could build at this budget — cross-entropy with the\nidentical RandAugment + CutMix recipe — the corrected model gains +4.4 points (p = 9×10−16),\nand the gap does not close with a second seed (+4.3 in the two-seed ensemble comparison, p =\n6 × 10−18). The single-model refinement gain over forward correction is +0.6 points (14 lost,\n25 gained, p = 0.11) and is not resolved; seed ensembling on top of it adds +0.5 (p = 0.049,\nborderline). Holding ensembling fixed settles the question: a three-seed forward+CutMix ensemble\nreaches 0.9743 against SCoRE’s 0.9786 (+0.43, p = 0.13), so the refinement increment does not\nsurvive a matched comparison. We therefore present the structure-correction result as established\nand the refinement stage as a null result."
+        },
+        {
+          "paragraph_id": "p008_00251",
+          "quote": "Class-dependent noise is a classical model (Natarajan et al., 2013); robust losses (Ghosh et al., 2017;\nZhang & Sabuncu, 2018) and sample selection are the main alternatives to estimating the transition\nmatrix. Forward and backward loss correction (Patrini et al., 2017) correct for a known or estimated\ntransition matrix; we contribute a practical route to that matrix when it is sparse and partly invisible\nin the marginals, and the empirical finding that only the directed part of the matrix needs to be\nmodelled explicitly. Sample-selection and regularisation methods such as ELR (Liu et al., 2020),\nCo-teaching (Han et al., 2018) and DivideMix (Li et al., 2020) are structure-agnostic; we implement\nELR under an identical backbone, augmentation and 100-epoch budget and measure a 6.2-point\ndeficit against the structure-aware pipeline. That number must be read as a statement about the\nfixed-budget regime, not about ELR’s asymptotics: ELR’s published recipe uses 300 epochs, and at\n100 epochs our run is still improving steeply at the end of its cosine schedule (0.87 →0.92 over the\nlast 20 epochs). What the comparison does establish is that, with a single 100-epoch run, recovering\nthe structure buys more accuracy than a state-of-the-art structure-agnostic regulariser. We also run\nELR with the recovered matrix in its loss, to separate the contribution of the transition matrix from\nthat of our training recipe. Given T, ELR improves from 0.917 to 0.959 on the clean subset (+4.2\npoints, p = 3.5 × 10−16), so the transition matrix helps even inside a structure-agnostic objective.\nIt still trails forward correction with CutMix by 0.9 points (p = 0.036) and the three-seed pipeline\nby 2.0 points, and its cat/dog estimate is 0.62, below the 0.77–0.83 of the CutMix models (intervals\noverlap, so we read this as suggestive). Confident learning (Northcutt et al., 2021) estimates dataset\nlabel errors from out-of-sample predictions, which is the same signal we use to build both our refined\ntargets and our submitted flag file. Soft-target re-training goes back to bootstrapping (Reed et al.,\n2015); CutMix (Yun et al., 2019) and label smoothing (M¨uller et al., 2019) are forms of soft-label\ntraining, and our refined targets are soft labels of the same kind. Our finding is that when the\nnoise has a recoverable sparse structure, exploiting it directly is cheaper in compute than generic\nrobustness, and it is compatible with the fixed 100-epoch budget; the symmetric component, by\ncontrast, is not improved by adding a correction term, and the best we could do there was average\nover seeds."
+        }
+      ]
+    },
+    {
+      "text": "专门的猫/狗二分类专家模型、测试时平衡先验校正等扩展尝试均未带来改进，构成负结果。",
+      "evidence": [
+        {
+          "paragraph_id": "p002_00040",
+          "quote": "resolved improvement; a dedicated cat/dog specialist trained only on the 9,000 cat/dog\nimages is worse than the 10-class model; and test-time balanced-prior correction hurts."
+        },
+        {
+          "paragraph_id": "p007_00237",
+          "quote": "Negative results.\n(i) A dedicated binary cat/dog specialist, trained from scratch on the 9,000\ncat/dog images with a 2 × 2 forward correction, is worse than the 10-class model: it reaches clean\nspecies accuracy of 0.55–0.60, at or below the bottom of the generalist’s 0.52–0.83 pair range.\nA control experiment on bird-vs-frog with synthetic 40% symmetric noise on the training labels\nreaches 0.74 clean validation accuracy within six epochs (the validation labels for that pair are uncorrupted, so this is a direct clean measurement), so the failure is specific to the cat/dog labels rather\nthan to the training pipeline. (ii) Balanced-prior (Sinkhorn) correction at test time reduces the esti-"
+        },
+        {
+          "paragraph_id": "p008_00249",
+          "quote": "mated clean accuracy from 0.936 to 0.932; the model’s marginal skew is informative and should not\nbe removed."
+        }
+      ]
+    }
+  ],
+  "proposed_method": {
+    "text": "本文提出一套结构感知的标签噪声处理方法：首先结合标签边缘分布、试点模型的混淆矩阵和EM细化，恢复稀疏的类别相关转移矩阵；然后利用该矩阵进行前向损失校正，并与标准数据增强（RandAugment、CutMix）结合训练；同时提供基于折外后验的软目标细化阶段（SCoRE）和基于矩阵求逆的无偏干净准确率估计器，用于含噪验证集上的模型评估与选择。",
+    "evidence": [
+      {
+        "paragraph_id": "p001_00014",
+        "quote": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment. We study a 10-class imageclassification task in which one fifth of the labels are corrupted by five directed flips over four class pairs, each at rate 0.40, and we separate what must\nbe corrected from what must be regularized. From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover\nthree directed flips (bird→airplane, truck→automobile, deer→horse); a pilot network’s confusion matrix exposes a fourth, bidirectional pair (cat↔dog) that the\nmarginals cannot reveal. Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy)\nto 0.956, and adding CutMix takes it to 0.968 — a +11.6 point paired gain\n(McNemar p < 10−53) and +5.1 points over a budget-matched ELR baseline\n(p = 3×10−19). CutMix alone, with no correction at all, reaches 0.923: augmentation and structure correction overlap substantially, yet the matrix is still worth\n+4.4 points on top of it (p < 10−15). Handing the same recovered matrix to\nELR improves it by 4.2 points (p < 10−15), locating the gain in the structure\nrather than in the training recipe. Correcting the symmetric pair explicitly adds\nnothing measurable, and the pair is dominated by seed variance rather than by any\nmodelling choice we tested. An out-of-fold refinement stage, which we built and\ntuned, produces no resolved improvement (p = 0.11 for a single seed, p = 0.13\nfor a matched ensemble comparison) and we report it as a null result. We give an\nunbiased clean-accuracy estimator for noisy validation, validated by 100 MonteCarlo replicates (bias −0.001, standard deviation 0.015), and use it rather than\nnoisy-label agreement for model selection. All reported numbers state the data on\nwhich they were measured."
+      },
+      {
+        "paragraph_id": "p002_00038",
+        "quote": "4. A directed/symmetric decomposition with concrete advice.\nThe directed flips must\nbe modelled: forward correction plus CutMix gains +11.6 points over cross-entropy\n(p < 10−53) and +5.1 over a budget-matched ELR baseline (p = 3 × 10−19); giving\nthe same matrix to ELR gains +4.2 inside a structure-agnostic objective (p < 10−15). The\nsymmetric pair behaves differently. Correcting it explicitly, with a matrix we had recovered\ncorrectly, adds nothing measurable, and the pair estimate is dominated by seed variance —\na claim we initially made from one seed and withdraw after a replication. The practical\nrule — correct the directed part; do not expect a correction term to buy the symmetric\npart, rather average seeds — is supported by a 3 × 2 ablation over the matrix and CutMix\n(Section 4)."
+      },
+      {
+        "paragraph_id": "p004_00139",
+        "quote": "3.1\nFORWARD CORRECTION WITH THE RECOVERED MATRIX"
+      },
+      {
+        "paragraph_id": "p004_00151",
+        "quote": "3.2\nOUT-OF-FOLD POSTERIOR REFINEMENT (SCORE)"
+      },
+      {
+        "paragraph_id": "p004_00156",
+        "quote": "3.3\nAN UNBIASED CLEAN-ACCURACY ESTIMATOR FOR NOISY VALIDATION"
+      }
+    ]
+  },
+  "key_method_details": [
+    {
+      "text": "结构恢复：利用标签边缘分布中各类别频率的超出/缺失模式，在“每类至多一个出向翻转且翻转率相等”和“真实类别先验均匀”的假设下，确定有向翻转的方向和速率；再通过试点模型的混淆矩阵发现边缘分布不可见的对称翻转对；最后用EM细化翻转率作为一致性检查。",
+      "evidence": [
+        {
+          "paragraph_id": "p002_00043",
+          "quote": "Marginal signatures.\nLet T[i, j] = P(given = j | true = i) and let nj be the observed fraction\nof given label j. If the true class prior is uniform, then n = T ⊤c with ci = 1/10. The observed\nmarginals (Fig. 1, right) show three classes over-represented at ≈0.14 (airplane, automobile, horse)\nand three depleted at ≈0.06 (bird, deer, truck), while cat and dog sit at the uniform value. This is\nthe signature of three directed flips at rate r: r/(1 −r) ≈0.4/0.6 explains the observed 0.14 vs\n0.06 exactly."
+        },
+        {
+          "paragraph_id": "p002_00044",
+          "quote": "What the marginals do and do not identify.\nMarginals alone do not identify a general 10 × 10\ntransition matrix: many matrices share the same n. What makes the recovery well posed is a sparsity\nassumption, which we therefore state rather than leave implicit. We assume (i) each class has at\nmost one outgoing flip and all flip rates are equal, so the excess/deficit pattern determines both the\ndirection and the rate, and (ii) the class prior is uniform, which holds by construction here (4,500\ntraining images per class). Under (i)–(ii) the observed excess and deficit give r = 0.40. This\nassumption also explains why the symmetric pair is invisible: equality of the two flip rates makes\ncat↔dog cancel in the marginals for any rate — it is the one structure that (i) can hide. The pilot\nmodel’s confusion matrix, not the marginals, is what supplies evidence for it, and the EM refinement\n(0.38–0.41) is a consistency check on the rate rather than an independent discovery. Everything\ndownstream is conditional on this recovered matrix; we never claim it is the unique matrix consistent\nwith the data."
+        },
+        {
+          "paragraph_id": "p003_00121",
+          "quote": "pilot model trained with plain cross-entropy on the noisy labels (100 epochs) assigns 47% of givencat validation images to dog and 42% of given-dog images to cat — essentially chance within the\npair — while its estimated accuracy on frog and ship, the two classes that are neither corrupted nor\nintrinsically confusable, is 0.97–0.99. Chance-level behaviour inside one pair, in a network that\nseparates everything else, is the signature of a symmetric flip. Two further facts are consistent with\nthis reading: EM refinement puts the bidirectional flip rate at 0.40 like the others, and the corrected\nmodels’ cat/dog estimates (0.52–0.83 across seeds) are mostly above the pilot model’s 0.67, though\nwith the seed variance analysed in Section 4. We also tried the causal test one would want —\ntraining with the pair correction included — and report the outcome honestly in Section 4: it is not\nmeasurably better than ignoring the pair and relying on regularisation."
+        }
+      ]
+    },
+    {
+      "text": "前向损失校正：最小化噪声标签上的前向校正损失 L_fwd = -1/N Σ log[(pθ(x_i)^T T)_{y_i}]，其中T为恢复的转移矩阵，y_i为给定噪声标签；若T正确，该目标由干净后验最小化且对干净分类风险一致。",
+      "evidence": [
+        {
+          "paragraph_id": "p004_00139",
+          "quote": "3.1\nFORWARD CORRECTION WITH THE RECOVERED MATRIX"
+        },
+        {
+          "paragraph_id": "p004_00150",
+          "quote": "where yi is the given (noisy) label. If T is correct, this objective is minimised by the clean posterior\nand is consistent for the clean classification risk. We combine it with standard CIFAR training: SGD\nwith Nesterov momentum, cosine schedule with 5-epoch warmup, RandAugment (Cubuk et al.,\n2020), CutMix (Yun et al., 2019), weight decay 5×10−4, and an exponential moving average of the\nweights used at evaluation."
+        }
+      ]
+    },
+    {
+      "text": "训练配方：使用SGD with Nesterov momentum、带5轮热身的余弦学习率调度、RandAugment、CutMix、权重衰减5×10^{-4}，并在评估时使用权重的指数移动平均。",
+      "evidence": [
+        {
+          "paragraph_id": "p004_00150",
+          "quote": "where yi is the given (noisy) label. If T is correct, this objective is minimised by the clean posterior\nand is consistent for the clean classification risk. We combine it with standard CIFAR training: SGD\nwith Nesterov momentum, cosine schedule with 5-epoch warmup, RandAugment (Cubuk et al.,\n2020), CutMix (Yun et al., 2019), weight decay 5×10−4, and an exponential moving average of the\nweights used at evaluation."
+        }
+      ]
+    },
+    {
+      "text": "折外后验细化（SCoRE）：将训练集分为5折，每折用前向校正损失在其余4折上训练模型，对留出折生成温度缩放的软后验 P(true=i|x,given=y) ∝ p_i(x) T[i,y]，温度通过最小化噪声标签的前向校正负对数似然拟合（t=0.650）；这些折外后验作为软目标用于全量数据的第二轮训练，并平均多次运行及其水平翻转。",
+      "evidence": [
+        {
+          "paragraph_id": "p004_00151",
+          "quote": "3.2\nOUT-OF-FOLD POSTERIOR REFINEMENT (SCORE)"
+        },
+        {
+          "paragraph_id": "p004_00152",
+          "quote": "Forward correction removes the systematic part of the noise, but the corrected model can still be\npulled toward whichever corrupted label it most recently memorised. A natural second stage replaces\nthe labels with model-derived soft targets. Training on the noisy labels and then re-using that same\nmodel’s predictions on its own training data is biased — the model has memorised part of the noise\n— so we build the targets out of fold. For each of k = 5 folds, a model is trained on four folds with\nthe forward-corrected loss; its temperature-scaled softmax is converted into a posterior over the true\nclass,"
+        },
+        {
+          "paragraph_id": "p004_00153",
+          "quote": "P(true = i | x, given = y) ∝pi(x) T[i, y],\n(3)"
+        },
+        {
+          "paragraph_id": "p004_00154",
+          "quote": "and the held-out fold receives an out-of-fold posterior. Every training image is covered exactly once.\nThe temperature is fitted by minimising the forward-corrected negative log-likelihood of the noisy\nlabels, giving t = 0.650. These posteriors become soft targets for a second training run over all\n45,000 images with the same recipe, and we average several such runs and their horizontal flips."
+        }
+      ]
+    },
+    {
+      "text": "无偏干净准确率估计器：在噪声条件独立于图像给定真实类别的假设下，观测到的预测-标签联合分布分解为 Q = CΠ，其中Π[i,j]=P(true=i,given=j)，C[k,i]=P(pred=k|true=i)；通过 c=(T^T)^{-1}n 和 Π[i,j]=T[i,j]c_i/n_j 得到 C=QΠ^{-1}，干净准确率估计为 Σ_i c_i C[i,i]。",
+      "evidence": [
+        {
+          "paragraph_id": "p004_00156",
+          "quote": "3.3\nAN UNBIASED CLEAN-ACCURACY ESTIMATOR FOR NOISY VALIDATION"
+        },
+        {
+          "paragraph_id": "p004_00157",
+          "quote": "Because the validation labels are noisy, accuracy measured against them is not the quantity of interest. Under the assumption that the noise is conditionally independent of the image given the true\nclass, the observed predictor–label joint factorises as Q = CΠ, where Q[k, j] = P(pred = k |\ngiven = j), Π[i, j] = P(true = i, given = j) and C[k, i] = P(pred = k | true = i). With\nc = (T ⊤)−1n and Π[i, j] = T[i, j]ci/nj, we obtain C = QΠ−1 and"
+        },
+        {
+          "paragraph_id": "p004_00158",
+          "quote": "ˆ︂\naccclean ="
+        },
+        {
+          "paragraph_id": "p004_00161",
+          "quote": "ci C[i, i].\n(4)"
+        }
+      ]
+    },
+    {
+      "text": "干净子集探针：在恢复的转移矩阵下，类别{2,4,6,8,9}没有来自其他类别的入向翻转，因此给定这些标签的验证图像是干净的；该子集仅由给定标签选择，不依赖模型，用于无估计器假设的干净准确率测量。",
+      "evidence": [
+        {
+          "paragraph_id": "p002_00034",
+          "quote": "2. A clean probe for honest measurement. Classes with no incoming flips ({2, 4, 6, 8, 9})"
+        },
+        {
+          "paragraph_id": "p002_00035",
+          "quote": "receive no corrupted labels under the recovered model; the 1,868 such validation images\ntherefore form a clean probe whose only assumption is T itself, and we use it throughout.\nWe state the conditional explicitly and bound how wrong it could be (Section 2)."
+        },
+        {
+          "paragraph_id": "p003_00124",
+          "quote": "Overall 20% of labels are wrong. An important consequence of the graph of flips is that classes\n{2, 4, 6, 8, 9} receive no corrupted labels from any other class: every sample given one of those\nlabels is genuinely that class. The subset is selected by the given label alone, from the provided\nvalidation labels; it does not depend on any model of ours, so a reader can reconstruct the same\n1,868 images from the released data without re-running our pipeline. What does depend on the\nrecovery is whether the assumption of no incoming flips holds, which the next paragraph addresses."
+        }
+      ]
+    }
+  ],
+  "scope_and_assumptions": [
+    {
+      "text": "结构恢复依赖于稀疏转移结构假设：每个类别至多有一个出向翻转，且所有翻转率相等；同时假设真实类别先验均匀。",
+      "evidence": [
+        {
+          "paragraph_id": "p002_00044",
+          "quote": "What the marginals do and do not identify.\nMarginals alone do not identify a general 10 × 10\ntransition matrix: many matrices share the same n. What makes the recovery well posed is a sparsity\nassumption, which we therefore state rather than leave implicit. We assume (i) each class has at\nmost one outgoing flip and all flip rates are equal, so the excess/deficit pattern determines both the\ndirection and the rate, and (ii) the class prior is uniform, which holds by construction here (4,500\ntraining images per class). Under (i)–(ii) the observed excess and deficit give r = 0.40. This\nassumption also explains why the symmetric pair is invisible: equality of the two flip rates makes\ncat↔dog cancel in the marginals for any rate — it is the one structure that (i) can hide. The pilot\nmodel’s confusion matrix, not the marginals, is what supplies evidence for it, and the EM refinement\n(0.38–0.41) is a consistency check on the rate rather than an independent discovery. Everything\ndownstream is conditional on this recovered matrix; we never claim it is the unique matrix consistent\nwith the data."
+        }
+      ]
+    },
+    {
+      "text": "干净子集探针的有效性条件为：没有未检测到的翻转进入类别{2,4,6,8,9}；若该条件不成立，干净子集准确率是真实准确率的下界（偏悲观）。",
+      "evidence": [
+        {
+          "paragraph_id": "p003_00125",
+          "quote": "How much could that last statement be wrong?\nEverything measured on the clean subset is\nconditional on the absence of flips into {2, 4, 6, 8, 9}, so we should say what happens if the condition fails rather than assert that it holds. Two facts make the assumption plausible: the observed\n0.14/0.06 marginal excess is accounted for to within sampling error by the three directed flips at\na common rate, and the EM refinement adds no further edges. A hidden inflow into class c would\nneed a compensating outflow from c to keep the marginal, which would already distort that pattern."
+        },
+        {
+          "paragraph_id": "p003_00126",
+          "quote": "More importantly, the error would go in our favour. If a fraction ε of the images given label c were\ntruly another class, a competent model would predict that other class and the image would count as\nan error on the clean subset, so the measured accuracy would be approximately (1−ε)ac rather than\nac: the clean-subset number is a lower bound on the true accuracy of the model on those classes,\nbiased down by the hidden flip rate. A hidden inflow can therefore make our reported clean numbers\npessimistic, not optimistic. It cannot rescue a model that looks bad on the probe."
+        }
+      ]
+    },
+    {
+      "text": "无偏干净准确率估计器假设噪声在给定真实类别下条件独立于图像，且其准确性取决于恢复的转移矩阵T的正确性；单类估计方差大，需使用配对聚合。",
+      "evidence": [
+        {
+          "paragraph_id": "p004_00157",
+          "quote": "Because the validation labels are noisy, accuracy measured against them is not the quantity of interest. Under the assumption that the noise is conditionally independent of the image given the true\nclass, the observed predictor–label joint factorises as Q = CΠ, where Q[k, j] = P(pred = k |\ngiven = j), Π[i, j] = P(true = i, given = j) and C[k, i] = P(pred = k | true = i). With\nc = (T ⊤)−1n and Π[i, j] = T[i, j]ci/nj, we obtain C = QΠ−1 and"
+        },
+        {
+          "paragraph_id": "p005_00174",
+          "quote": "The estimator is only as good as T; we report it alongside the clean-subset measurement, which\nmakes no modelling assumption beyond the absence of flips into {2, 4, 6, 8, 9}, and flag the cases\nwhere the two disagree."
+        },
+        {
+          "paragraph_id": "p008_00253",
+          "quote": "The clean-accuracy estimate is conditional on the recovered T; a mis-specified rate biases it. Its\nper-class form is high-variance — one single-class estimate exceeds 1 — so we report pair-level\naggregates with bootstrap intervals, and those intervals are still wide (±0.02–0.05). The cat/dog pair\nremains the bottleneck, estimated between 0.52 and 0.83 depending on the seed, against 0.98 for frog\nand ship, and our attempts to improve it with an explicit correction, a dedicated specialist and prior\ncorrection all failed or failed to replicate. The refinement gain of a single model (0.968 →0.974) is\nnot resolved by 1,868 clean validation images, and the three-seed ensemble’s advantage rests partly\non seed averaging; we have deliberately not claimed either as established, and a clean test set of\n10,000 images would resolve differences about 5× smaller. Finally, all our selection was done on the\nsame validation images used for the reported tests, so the p-values attached to the small differences\nare optimistic; the large comparisons (no correction vs correction, ELR vs structure-aware) are far\noutside that concern."
+        }
+      ]
+    },
+    {
+      "text": "所有实验在固定PreActResNet-18骨干、无预训练权重、无外部数据、每轮训练至多100轮、45,000张训练图像的条件下进行。",
+      "evidence": [
+        {
+          "paragraph_id": "p002_00042",
+          "quote": "Data and constraints.\nTrain and validation arrays are uint8 CIFAR-10 images; the validation\nlabels are corrupted by the same process as the training labels, so noisy-label agreement is not a valid\nmodel-selection criterion. The backbone is exactly the provided PreActResNet-18; no pretrained\nweights and no external data are used. Every training run uses at most 100 epochs over 45,000\nimages."
+        }
+      ]
+    },
+    {
+      "text": "与ELR等结构无关方法的比较结论限于固定100轮预算的场景，不代表ELR的渐近性能。",
+      "evidence": [
+        {
+          "paragraph_id": "p008_00251",
+          "quote": "Class-dependent noise is a classical model (Natarajan et al., 2013); robust losses (Ghosh et al., 2017;\nZhang & Sabuncu, 2018) and sample selection are the main alternatives to estimating the transition\nmatrix. Forward and backward loss correction (Patrini et al., 2017) correct for a known or estimated\ntransition matrix; we contribute a practical route to that matrix when it is sparse and partly invisible\nin the marginals, and the empirical finding that only the directed part of the matrix needs to be\nmodelled explicitly. Sample-selection and regularisation methods such as ELR (Liu et al., 2020),\nCo-teaching (Han et al., 2018) and DivideMix (Li et al., 2020) are structure-agnostic; we implement\nELR under an identical backbone, augmentation and 100-epoch budget and measure a 6.2-point\ndeficit against the structure-aware pipeline. That number must be read as a statement about the\nfixed-budget regime, not about ELR’s asymptotics: ELR’s published recipe uses 300 epochs, and at\n100 epochs our run is still improving steeply at the end of its cosine schedule (0.87 →0.92 over the\nlast 20 epochs). What the comparison does establish is that, with a single 100-epoch run, recovering\nthe structure buys more accuracy than a state-of-the-art structure-agnostic regulariser. We also run\nELR with the recovered matrix in its loss, to separate the contribution of the transition matrix from\nthat of our training recipe. Given T, ELR improves from 0.917 to 0.959 on the clean subset (+4.2\npoints, p = 3.5 × 10−16), so the transition matrix helps even inside a structure-agnostic objective.\nIt still trails forward correction with CutMix by 0.9 points (p = 0.036) and the three-seed pipeline\nby 2.0 points, and its cat/dog estimate is 0.62, below the 0.77–0.83 of the CutMix models (intervals\noverlap, so we read this as suggestive). Confident learning (Northcutt et al., 2021) estimates dataset\nlabel errors from out-of-sample predictions, which is the same signal we use to build both our refined\ntargets and our submitted flag file. Soft-target re-training goes back to bootstrapping (Reed et al.,\n2015); CutMix (Yun et al., 2019) and label smoothing (M¨uller et al., 2019) are forms of soft-label\ntraining, and our refined targets are soft labels of the same kind. Our finding is that when the\nnoise has a recoverable sparse structure, exploiting it directly is cheaper in compute than generic\nrobustness, and it is compatible with the fixed 100-epoch budget; the symmetric component, by\ncontrast, is not improved by adding a correction term, and the best we could do there was average\nover seeds."
+        }
+      ]
+    }
+  ],
+  "missing_information": [
+    "论文未明确说明试点模型的具体训练细节（如是否使用相同骨干和预算）。",
+    "EM细化中使用的折外后验的具体生成方式未详细展开。",
+    "SCoRE阶段中温度缩放的具体拟合过程仅给出结果t=0.650，未说明优化细节。",
+    "无偏估计器的蒙特卡洛验证中，干净混淆矩阵和先验的分布设定未具体说明。"
+  ]
+}

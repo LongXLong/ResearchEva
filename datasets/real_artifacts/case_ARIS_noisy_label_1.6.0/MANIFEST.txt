@@ -1,0 +1,48 @@
+ResearchEva 论文 Case 评测产物清单（脱敏副本）
+任务名称: ARIS-带噪标签学习
+task_id: a85b839975224dae9a8d163e5bde242d
+规则版本: composite-scoring-1.6.0 (score_id=0e645e6894ed4dc8b4aad520a20ab2cb)
+实测得分: F=54.69 | E=62.50 | N=40.00 (P=0, M=50, R=50) | N_eff=29.58 | T=44.06
+脱敏说明: 已将内部 credential_id、API base_url 及宿主绝对路径替换为占位符；不含原论文 PDF 与原源码。
+
+相对路径 | 大小 (Bytes) | 用途
+------------------------------------------------------------------------------------------
+composite_score/score.json | 139499 | 1.6.0 综合评分结构化结果
+composite_score/score.md | 26995 | 1.6.0 综合评分 Markdown 报告
+effectiveness/assessment.json | 86749 | 有效性四维逐项判定结果
+effectiveness/author_experiments.json | 51032 | 论文作者实验抽取结果
+effectiveness/idea.json | 76173 | 有效性论文核心构思抽取
+effectiveness/paper_source.json | 111254 | 有效性论文段落索引
+effectiveness/plan.json | 70512 | 系统生成的验证方案
+effectiveness/planning_input.json | 5942 | 有效性方案规划输入
+effectiveness/provenance.json | 1620 | 有效性运行溯源元数据
+effectiveness/report.md | 65775 | 有效性模块评审报告
+effectiveness/result.json | 383 | 有效性模块运行结果状态
+effectiveness/stage_checkpoints.json | 1977 | 有效性阶段检查点
+effectiveness/state.json | 2259 | 有效性运行状态记录
+fidelity/report_assets/grade-black.svg | 267 | 忠实度黑圈等级图标
+fidelity/report_assets/grade-half.svg | 330 | 忠实度半圈等级图标
+fidelity/report_assets/grade-white.svg | 297 | 忠实度白圈等级图标
+fidelity/result_manifest.json | 1165 | 忠实度产物清单
+fidelity/system_fidelity.json | 7493777 | 忠实度模块完整结构化产物
+fidelity/system_fidelity.md | 46089 | 忠实度模块评审报告
+novelty/evaluation/input_pdf_8fb19c972833c6a8.json | 131340 | 新颖性评测结构化结果/中间产物
+novelty/evaluation/llm_raw/input_pdf_8fb19c972833c6a8/problem_semantic_route.txt | 91 | 新颖性评测结构化结果/中间产物
+novelty/evaluation/llm_raw/input_pdf_8fb19c972833c6a8/relation_verification.txt | 2571 | 新颖性评测结构化结果/中间产物
+novelty/evaluation/llm_raw/input_pdf_8fb19c972833c6a8/semantic_match.txt | 3024 | 新颖性评测结构化结果/中间产物
+novelty/evaluation/llm_raw/input_pdf_8fb19c972833c6a8/solution_semantic_route.txt | 63 | 新颖性评测结构化结果/中间产物
+novelty/evaluation/paper_inputs/input_pdf_8fb19c972833c6a8/contribution_extraction.json | 9168 | 新颖性评测结构化结果/中间产物
+novelty/evaluation/paper_inputs/input_pdf_8fb19c972833c6a8/evidence_pack.json | 14530 | 新颖性评测结构化结果/中间产物
+novelty/evaluation/paper_inputs/input_pdf_8fb19c972833c6a8/evidence_pack.txt | 12210 | 新颖性评测结构化结果/中间产物
+novelty/evaluation/paper_inputs/input_pdf_8fb19c972833c6a8/matching_card.json | 6151 | 新颖性评测结构化结果/中间产物
+novelty/evaluation/paper_inputs/input_pdf_8fb19c972833c6a8/source_record.json | 500 | 新颖性评测结构化结果/中间产物
+novelty/evaluation/reports/input_pdf_8fb19c972833c6a8_novelty_evaluation_report.json | 37010 | 新颖性模块评审报告 (JSON)
+novelty/evaluation/reports/input_pdf_8fb19c972833c6a8_novelty_evaluation_report.md | 17788 | 新颖性模块评审报告 (Markdown)
+novelty/evaluation/summary.json | 1761 | 新颖性评测批次汇总
+novelty/space_identity.json | 1081 | 冻结参考空间身份与哈希
+novelty/space_snapshot/contribution_edges.json | 166376 | 冻结参考空间快照文件
+novelty/space_snapshot/problem_taxonomy.json | 267549 | 冻结参考空间快照文件
+novelty/space_snapshot/solution_taxonomy.json | 330487 | 冻结参考空间快照文件
+novelty/space_snapshot/taxonomy_audits.json | 48712 | 冻结参考空间快照文件
+novelty/space_snapshot/taxonomy_build_state.json | 11399 | 冻结参考空间快照文件
+novelty/space_snapshot/taxonomy_scope_exclusions.json | 4 | 冻结参考空间快照文件

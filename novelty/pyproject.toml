@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "novelty-eva"
+version = "0.1.0"
+description = "Idea Novelty assessment module"
+requires-python = ">=3.10"
+dependencies = [
+  "beautifulsoup4>=4.12",
+  "httpx>=0.27",
+  "openai>=1.0",
+  "pdfminer.six>=20231228",
+  "pydantic>=2.0",
+  "pymupdf>=1.23",
+  "pypdf>=5.0",
+  "python-dotenv>=1.0",
+  "requests>=2.31",
+]
+
+[project.scripts]
+novelty-eva = "novelty_eva.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

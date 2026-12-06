@@ -1,0 +1,78 @@
+{
+  "paper_id": "input_pdf_8fb19c972833c6a8",
+  "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+  "text": "Paper ID: input_pdf_8fb19c972833c6a8\nTitle: CORRECT THE DIRECTED, REGULARIZE THE SYM-\nYear: \nVenue: \nParse engine: pymupdf\nAbstract:\nTraining labels are often wrong in a structured, class-dependent way, and the dif-\nferent kinds of structure need different treatment. We study a 10-class image-\nclassification task in which one fifth of the labels are corrupted by five di-\nrected flips over four class pairs, each at rate 0.40, and we separate what must\nbe corrected from what must be regularized. From label marginals alone, un-\nder the sparse transition structure we state explicitly in Section 2, we recover\nthree directed flips (bird→airplane, truck→automobile, deer→horse); a pilot net-\nwork’s confusion matrix exposes a fourth, bidirectional pair (cat↔dog) that the\nmarginals cannot reveal. Forward loss correction with the directed flips raises ac-\ncuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy)\nto 0.956, and adding CutMix takes it to 0.968 — a +11.6 point paired gain\n(McNemar p < 10−53) and +5.1 points over a budget-matched ELR baseline\n(p = 3×10−19). CutMix alone, with no correction at all, reaches 0.923: augmen-\ntation and structure correction overlap substantially, yet the matrix is still worth\n+4.4 points on top of it (p < 10−15). Handing the same recovered matrix to\nELR improves it by 4.2 points (p < 10−15), locating the gain in the structure\nrather than in the training recipe. Correcting the symmetric pair explicitly adds\nnothing measurable, and the pair is dominated by seed variance rather than by any\nmodelling choice we tested. An out-of-fold refinement stage, which we built and\ntuned, produces no resolved improvement (p = 0.11 for a single seed, p = 0.13\nfor a matched ensemble comparison) and we report it as a null result. We give an\nunbiased clean-accuracy estimator for noisy validation, validated by 100 Monte-\nCarlo replicates (bias −0.001, standard deviation 0.015), and use it rather than\nnoisy-label agreement for model selection. All reported numbers state the data on\nwhich they were measured.\n\n\n[ABSTRACT]\nTraining labels are often wrong in a structured, class-dependent way, and the dif- ferent kinds of structure need different treatment. We study a 10-class image- classification task in which one fifth of the labels are corrupted by five di- rected flips over four class pairs, each at rate 0.40, and we separate what must be corrected from what must be regularized.\n\n\n[ABSTRACT]\nFrom label marginals alone, un- der the sparse transition structure we state explicitly in Section 2, we recover three directed flips (bird→airplane, truck→automobile, deer→horse); a pilot net- work’s confusion matrix exposes a fourth, bidirectional pair (cat↔dog) that the marginals cannot reveal. Forward loss correction with the directed flips raises ac- curacy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy) to 0.956, and adding CutMix takes it to 0.968 — a +11.6 point paired gain (McNemar p < 10−53) and +5.1 points over a budget-matched ELR baseline (p = 3×10−19).\n\n\n[ABSTRACT]\nCutMix alone, with no correction at all, reaches 0.923: augmen- tation and structure correction overlap substantially, yet the matrix is still worth +4.4 points on top of it (p < 10−15). Handing the same recovered matrix to ELR improves it by 4.2 points (p < 10−15), locating the gain in the structure rather than in the training recipe. Correcting the symmetric pair explicitly adds nothing measurable, and the pair is dominated by seed variance rather than by any modelling choice we tested.\n\n\n[ABSTRACT]\nAn out-of-fold refinement stage, which we built and tuned, produces no resolved improvement (p = 0.11 for a single seed, p = 0.13 for a matched ensemble comparison) and we report it as a null result. We give an unbiased clean-accuracy estimator for noisy validation, validated by 100 Monte- Carlo replicates (bias −0.001, standard deviation 0.015), and use it rather than noisy-label agreement for model selection.\n\n\n[ABSTRACT]\nAll reported numbers state the data on which they were measured.\n\n\n[1 INTRODUCTION]\nLabel noise is usually not unstructured. In practice, annotators confuse specific pairs of classes, and the confusion is asymmetric: a bird is occasionally recorded as an airplane, while an airplane is almost never recorded as a bird. When the corruption process is class-dependent, the noisy label distribution still contains a signature of the process, and a model that knows the process can undo most of the damage.\n\n\n[1 INTRODUCTION]\nThis paper studies such a setting. We are given 45,000 training and 5,000 validation images from CIFAR-10 with class-dependent label noise whose rate and structure are undisclosed, a fixed PreActResNet-18 backbone, and a budget of at most 100 epochs per training run. The primary met- ric is accuracy on a hidden clean test set; a secondary metric scores a provided per-sample error flag.\n\n\n[1 INTRODUCTION]\nOur contributions are: 1. Structure recovery without clean data. Combining label marginals with a pilot model’s confusion matrix and an EM refinement, we recover a sparse transition matrix with five 1\n\n\n[untitled_section]\nWe use it for model selection instead of noisy-label agreement. 4. A directed/symmetric decomposition with concrete advice. The directed flips must be modelled: forward correction plus CutMix gains +11.6 points over cross-entropy (p < 10−53) and +5.1 over a budget-matched ELR baseline (p = 3 × 10−19); giving the same matrix to ELR gains +4.2 inside a structure-agnostic objective (p < 10−15).\n\n\n[4 EXPERIMENTS]\nNoisy-label agreement is never used for selection. Main progression. Table 1 summarises the results. Plain cross-entropy reaches 0.852 on the clean subset and the budget-matched ELR baseline reaches 0.917. Strong augmentation alone — CutMix on top of plain cross-entropy — reaches 0.923, so most of the gap to the corrected models cannot be attributed to augmentation.\n\n\n[4 EXPERIMENTS]\nForward correction with only the three marginal-visible pairs improves the clean subset to 0.956; adding CutMix gives 0.968, and using the full matrix on all 45,000 im- ages gives 0.971. Out-of-fold refinement reaches 0.974 (one seed) and 0.979 (three seeds), but its increment over the forward-corrected model is not statistically resolved (Section 3.2).\n\n\n[4 EXPERIMENTS]\nWhat is significant. Because every model is evaluated on the same 1,868 images, we test paired differences with McNemar’s test. Against plain cross-entropy the gain is +11.6 points with only 12 images lost and 229 gained (p = 3.6 × 10−53). Against ELR — the strongest structure-agnostic baseline we could build under the same budget — the three-seed pipeline gains +6.2 points (120 lost, 4 gained, p = 9.1 × 10−31).\n\n\n[4 EXPERIMENTS]\nThe gain is not produced by the refinement stage: forward correction with CutMix alone, before any refinement, is already +5.1 points over ELR (p = 2.8 × 10−19), so the structure-recovery claim does not depend on SCoRE at all. Nor is it produced by augmentation: against the strongest uncorrected baseline we could build at this budget — cross-entropy with the identical RandAugment + CutMix recipe — the corrected model gains +4.4 points (p = 9×10−16), and the gap does not close with a second seed (+4.3 in the two-seed ensemble comparison, p = 6 × 10−18).\n\n\n[4 EXPERIMENTS]\nWe therefore present the structure-correction result as established and the refinement stage as a null result. Where the remaining error lives. Per-class inversion is too noisy to interpret directly — for one refined seed the single-class estimate for dog is 1.018, above 1, which is an artefact\n\n\n[4 EXPERIMENTS]\nAggregating over the two classes that share a corrupted pair removes most of that variance. The three directed pairs are recovered almost completely (0.91– 0.98 for the corrected models) and frog and ship sit at 0.97–0.99. The cat/dog estimate is the exception: across corrected models it ranges from 0.52 to 0.83, and the spread is driven by the seed rather than by the method.\n\n\n[4 EXPERIMENTS]\nTwo details are worth stating plainly. First, we must withdraw a claim we made after one seed. Seed 0 of the no-CutMix recipe scored 0.52 on cat/dog while the CutMix seed scored 0.83, which looked like evidence that CutMix — rather than the pair correction — is what recovers the symmetric pair. A second no-CutMix seed scores 0.82, and the independent agreement statistic says the same (implied 0.46 vs.\n\n\n[4 EXPERIMENTS]\n0.76 without CutMix, 0.75 and 0.71 with it). The CutMix effect on this pair is therefore not resolved at two seeds per condition, and we do not claim it. What the data do support is weaker and still useful: CutMix helps overall by +1.7 points in a seed-matched comparison (p = 3 × 10−5), adding the pair exchange to T changes nothing measurable (Section 4), and no corrected model comes close to the 0.97–0.99 of frog and ship.\n\n\n[untitled_section]\nSecond, should the symmetric pair be corrected with the matrix we recovered, or left alone? We therefore cross three matrix conditions (no correction, the three directed pairs, the full T including cat↔dog) with the presence of CutMix, at otherwise identical recipes (Tables 2 and 3). The matrix survives strong augmentation. On its own, CutMix lifts plain cross-entropy by +7.2 points (p = 4×10−20), from 0.852 to 0.923, which is a large effect — the same failure, memorising corrupted labels, is being suppressed two different ways.\n\n\n[5 RELATED WORK]\nClass-dependent noise is a classical model (Natarajan et al., 2013); robust losses (Ghosh et al., 2017; Zhang & Sabuncu, 2018) and sample selection are the main alternatives to estimating the transition matrix. Forward and backward loss correction (Patri\n\n\n[5 RELATED WORK]\nWhat the comparison does establish is that, with a single 100-epoch run, recovering the structure buys more accuracy than a state-of-the-art structure-agnostic regulariser. We also run ELR with the recovered matrix in its loss, to separate the contribution of the transition matrix from that of our training recipe. Given T, ELR improves from 0.917 to 0.959 on the clean subset (+4.2 points, p = 3.5 × 10−16), so the transition matrix helps even inside a structure-agnostic objective.\n\n\n[5 RELATED WORK]\nIt still trails forward correction with CutMix by 0.9 points (p = 0.036) and the three-seed pipeline by 2.0 points, and its cat/dog estimate is 0.62, below the 0.77–0.83 of the CutMix models (intervals overlap, so we read this as suggestive). Confident learning (Northcutt et al., 2021) estimates dataset label errors from out-of-sample predictions, which is the same signal we use to build both our refined targets and our submitted flag file.\n\n\n[5 RELATED WORK]\nSoft-target re-training goes back to bootstrapping (Reed et al., 2015); CutMix (Yun et al., 2019) and label smoothing (M¨uller et al., 2019) are forms of soft-label training, and our refined targets are soft labels of the same kind. Our finding is that when the noise has a recoverable sparse structure, exploiting it directly is cheaper in compute than generic robustness, and it is compatible with the fixed 100-epoch budget; the symmetric component, by contrast, is not improved by adding a correction term, and the best we could do there was average over seeds.\n\n\n[7 CONCLUSION]\nWhen label noise is class-dependent, the corruption process leaves a fingerprint in the label statis- tics. Recovering it turns an apparently hard robust-learning problem into a small correction with a large, statistically overwhelming gain; a second, out-of-fold refinement stage adds at most a modest increment that our clean probe is too small to confirm.\n\n\n[7 CONCLUSION]\nStrong augmentation fights the same failure by a different route: on its own it recovers much of the gap, and correction on top of it is still worth four points. We report a clean probe, an unbiased estimator for the remaining classes, and negative results for two natural extensions. 8",
+  "char_count": 11972,
+  "source_char_count": 35677,
+  "selected_sections": [
+    {
+      "title": "ABSTRACT",
+      "characters": 1934,
+      "score": 1.5258,
+      "reason": "section_priority=1.00; focus_overlap=0.25; extraction_signal=0.04"
+    },
+    {
+      "title": "1 INTRODUCTION",
+      "characters": 1006,
+      "score": 0.9447,
+      "reason": "section_priority=0.82; focus_overlap=0.09"
+    },
+    {
+      "title": "untitled_section",
+      "characters": 928,
+      "score": 0.4699,
+      "reason": "section_priority=0.18; focus_overlap=0.17; extraction_signal=0.08"
+    },
+    {
+      "title": "4 EXPERIMENTS",
+      "characters": 3200,
+      "score": 0.7568,
+      "reason": "section_priority=0.48; focus_overlap=0.13; extraction_signal=0.08"
+    },
+    {
+      "title": "5 RELATED WORK",
+      "characters": 1747,
+      "score": 0.5071,
+      "reason": "section_priority=0.25; focus_overlap=0.13"
+    },
+    {
+      "title": "7 CONCLUSION",
+      "characters": 644,
+      "score": 0.6278,
+      "reason": "section_priority=0.45; focus_overlap=0.09; extraction_signal=0.04"
+    }
+  ],
+  "discarded_sections": [
+    "preamble",
+    "000\n001",
+    "002\n003\n004\n005\n006\n007",
+    "008\n009\n010\n011\n012\n013",
+    "014\n015\n016\n017\n018",
+    "019\n020\n021\n022\n023\n024",
+    "025\n026\n027\n028\n029\n030",
+    "031\n032\n033\n034\n035\n036",
+    "037\n038\n039\n040\n041",
+    "042\n043\n044\n045\n046\n047",
+    "048\n049\n050\n051\n052\n053",
+    "1\nINTRODUCTION",
+    "054\n055",
+    "056\n057\n058\n059\n060\n061",
+    "062\n063\n064\n065\n066\n067",
+    "068\n069\n070\n071\n072",
+    "073\n074\n075\n076\n077\n078",
+    "079\n080\n081\n082\n083\n084",
+    "085\n086\n087\n088\n089\n090",
+    "091\n092\n093\n094\n095",
+    "096\n097\n098\n099\n100\n101",
+    "102\n103\n104\n105\n106\n107",
+    "2\nSETTING AND RECOVERED NOISE STRUCTURE",
+    "108\n109",
+    "110\n111\n112\n113\n114\n115",
+    "116\n117\n118\n119\n120\n121",
+    "122\n123\n124\n125\n126",
+    "127\n128\n129\n130\n131\n132",
+    "133\n134\n135\n136\n137\n138",
+    "139\n140\n141\n142\n143\n144"
+  ],
+  "max_chars": 12000
+}

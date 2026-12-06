@@ -1,0 +1,6 @@
+{
+  "source": "datasets/real_artifacts/case_ARIS_noisy_label_1.6.0/effectiveness/planning_input.json",
+  "source_sha256": "95e68163cb89a1820e6407f7497ded208d1b70a0d4daa8c563df9f3a56e4c51d",
+  "translation": "Codex translation for an English interface demonstration; research claims remain supplied claims, not newly verified findings.",
+  "translated_sha256": "ffa6b989ca4262897ab8a67ed3f513d49637f94b9af3a6830a8722b2e770ee96"
+}

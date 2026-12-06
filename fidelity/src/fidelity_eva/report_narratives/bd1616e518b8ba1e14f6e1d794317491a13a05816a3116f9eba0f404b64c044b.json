@@ -1,0 +1,98 @@
+{
+  "schema_version": "1",
+  "source_fingerprint": "bd1616e518b8ba1e14f6e1d794317491a13a05816a3116f9eba0f404b64c044b",
+  "template_sha256": "bce5493c5bc9aa8392c52ff1928883f1b2073d293df3a010b60a14f8283ec8fa",
+  "blocks": {
+    "BLK001": {
+      "name": "DeltaXY design configuration and workspace derivation",
+      "summary": "Derived-parameter calculations and interactive triggers were located; numerical correctness of boundary-performance metrics and the complete downstream use of results were not separately audited.",
+      "correspondence": [
+        "**Design configuration and workspace derivation**",
+        "Interactively configure DeltaXY mechanisms, support asymmetric configurations, and derive link dimensions from the workspace.",
+        "`global_state_recalculate_derived_parameters`; `js/GLOBAL_STATE.js:358–714`; `js/events/addMachineWidthDrag.js:6–37`"
+      ],
+      "overview": "The paper requires browser-based DeltaXY design and interactive configuration, support for asymmetric configurations, and derivation of link lengths and related parameters from the target workspace.\n\n| Core capability | Key implementation | Source location |\n|---|---|---|\n| Derived-parameter calculation | `global_state_recalculate_derived_parameters` | `js/GLOBAL_STATE.js:358–714` |\n| Machine-width interaction | `addMachineWidthDrag` updates settings and triggers recalculation | `js/events/addMachineWidthDrag.js:6–37` |\n| Workspace interaction | `addWorkAreaDrag` and `addBottomSecondaryWorkAreaDrag` trigger calculations | `js/events/addWorkAreaDrag.js:22–36`; `js/events/addBottomSecondaryWorkAreaDrag.js:7–38` |\n| Initialization | Page loading calculates derived parameters and registers handlers | `js/index.js:20–49` |",
+      "calls": "```text\nPage load / workspace or machine-width drag\n                 ↓\nglobal_state_recalculate_derived_parameters\n                 ↓\nCompute workspace boundaries, link lengths, and mechanism envelope\n                 ↓\nUpdate derived design and analysis parameters\n```\n\n`global_state_recalculate_derived_parameters` calculates `derived_top_arm_length_mm` and `derived_bottom_arm_length_mm` separately and updates derived workspace and mechanism states. Machine-width, workspace, and lower secondary-workspace interactions trigger recalculation. These calculations therefore connect to initialization or interaction paths, rather than existing only as function definitions.",
+      "uncertainties_heading": "Unresolved Items",
+      "uncertainties": "- Numerical correctness of boundary-performance metrics was not separately audited.\n- The final consumption paths of all derived results were not fully verified.",
+      "conclusion": "The available evidence links design configuration, derived-parameter calculation, and interactive triggers to the main responsibilities of this block. This does not establish numerical validation of every metric formula.",
+      "paths": [
+        "js/GLOBAL_STATE.js:358-714",
+        "js/events/addMachineWidthDrag.js:6-37",
+        "js/events/addWorkAreaDrag.js:22-36",
+        "js/events/addMachineWidthDrag.js:6-37 (addMachineWidthDrag)",
+        "js/index.js:20-49 (<lambda@20:32>)",
+        "js/events/addBottomSecondaryWorkAreaDrag.js:7-38 (addBottomSecondaryWorkAreaDrag)",
+        "js/index.js:20-49",
+        "js/events/addBottomSecondaryWorkAreaDrag.js:7-38"
+      ],
+      "gaps": ""
+    },
+    "BLK002": {
+      "name": "DeltaXY performance analysis and visualization",
+      "summary": "Calculation paths for positioning resolution, compliance, equivalent mass, and heatmaps were located; the forward-kinematics definition and some source-level call evidence remain incomplete.",
+      "correspondence": [
+        "**Performance analysis and visualization**",
+        "Analyze positioning resolution, compliance, and equivalent mass, and generate workspace heatmaps.",
+        "`js/mechanism.js:113–126`; `js/heatmap/pureAnalysis.js`; `js/heatmap/calculateMassData.js:4–101`"
+      ],
+      "overview": "The paper requires performance analysis from mechanism geometry and component parameters, including positioning resolution, compliance, and equivalent mass, with workspace heatmaps.\n\n| Analysis capability | Function/path | Located evidence |\n|---|---|---|\n| Positioning resolution | `solve_minimum_positioning_resolution` | Maps actuator microsteps through `get_jacobian`; called during state recalculation |\n| XY compliance | `calculateXYComplianceAt` | Calculates total lateral compliance and gains; indexed direct call |\n| Z compliance | `calculateZComplianceAt`, `calculateCompliancesPure` | Calculates and aggregates `system_compliance_z` |\n| Equivalent mass | `calculateMassAt`, `calculateEquivalentMassPure` | Calculates position-dependent toolhead equivalent mass and component contributions |\n| Mass heatmap | `calculateMassData` | Traverses valid workspace grid points and generates mass data |\n\n**Main source locations:**\n\n```text\njs/mechanism.js:113-126\njs/GLOBAL_STATE.js:358-714\njs/heatmap/pureAnalysis.js:8-26, 55-85, 91-111, 131-223, 506-589, 594-626\njs/heatmap/calculateMassData.js:4-101\njs/analysis.js:545-562\n```",
+      "calls": "**Positioning resolution**\n\n```text\nglobal_state_recalculate_derived_parameters\n                 ↓\nsolve_minimum_positioning_resolution\n                 ↓\nget_jacobian → map actuator displacement to toolhead displacement\n```\n\n**Compliance and mass analysis**\n\n```text\ncalculateXYData → calculateXYComplianceAt\ncalculateZComplianceAt → calculateCompliancesPure\n                       → calculateTotalZCompliancePure\ncalculateMassData → calculateMassAt\ncalculateMassAtOld → calculateEquivalentMassPure\n```\n\nThese relations come from supplied implementations or indexed call chains. Although `generateHeatmapData` is indexed as a caller of `calculateMassData`, its source snippet was absent from the candidate material, so this call was not verified at source level.",
+      "uncertainties_heading": "Unresolved Items",
+      "uncertainties": "1. **Forward-kinematics definition:** No corresponding definition from shoulder positions to toolhead position was located; `get_xy_from_trucks` appears only in call records.\n2. **Jacobian dependency:** `get_jacobian` uses `get_xy_from_trucks` for perturbed toolhead positions. Without its definition, the formula and coordinate system cannot be checked further.\n3. **Caller source:** The `generateHeatmapData` call to `calculateMassData` lacks a supporting candidate source snippet.\n4. **Formula accuracy:** The positioning-resolution formulas were not individually checked against the paper's X/Y decomposition, workspace scan, or worst-case gain formulas.\n5. **Equivalent-mass behavior:** `calculateMassAt` returns `m_eff_total * 1000`. The supplied material shows neither an explicit actuator-force input nor a separate resolution-gain division; these behavioral differences require review.\n6. **Final display paths:** XY/Z compliance, log-scaled displays, web-worker scheduling, and final use of real-time metrics were not fully traced.",
+      "conclusion": "Calculation paths for resolution, compliance, equivalent mass, and heatmaps were located, but forward-kinematics definitions, some caller evidence, and final consumption paths remain incomplete. Not all formulas underwent numerical reproduction. See Section 5 for detailed gaps.",
+      "paths": [
+        "js/mechanism.js:113-126",
+        "js/mechanism.js:3-20",
+        "js/analysis.js:545-562",
+        "js/heatmap/pureAnalysis.js:506-589",
+        "js/heatmap/pureAnalysis.js:55-85",
+        "js/heatmap/pureAnalysis.js:594-626",
+        "js/heatmap/pureAnalysis.js:131-223",
+        "js/heatmap/calculateMassData.js:4-101",
+        "js/GLOBAL_STATE.js:358-714 (global_state_recalculate_derived_parameters)",
+        "js/heatmap/calculateMassData.js:4-101 (calculateMassData)",
+        "js/heatmap/pureAnalysis.js:55-85 (calculateXYComplianceAt)",
+        "js/heatmap/pureAnalysis.js:8-26 (calculateZComplianceAt)",
+        "js/heatmap/pureAnalysis.js:91-111 (calculateMassAtOld)",
+        "js/GLOBAL_STATE.js:358-714",
+        "js/heatmap/pureAnalysis.js:8-26",
+        "js/heatmap/pureAnalysis.js:91-111"
+      ],
+      "gaps": "**Verified gap record:** Missing forward-kinematics function definition from shoulder positions to toolhead position.\n\nReview scope: supplied `js/mechanism.js`, `js/analysis.js`, `js/heatmap/pureAnalysis.js`, `js/GLOBAL_STATE.js`, and related candidate source snippets.\n\nImpact: the available evidence does not confirm the repository provides the DeltaXY forward-kinematics helper required by the paper.\n\nBasis: no corresponding forward-kinematics definition was found in the supplied candidates. Visible inverse-solving functions cannot substitute for a shoulder-to-toolhead function.\n\n**Missing step in the original review:**\n\nForward-kinematics function definition from shoulder positions to toolhead position.\n\n> **Impact recorded for BLK002_FUNC_PF011:**\n\nThe corresponding forward-kinematics definition is missing; visible `get_xy_from_trucks` records show calls but no candidate definition."
+    },
+    "BLK003": {
+      "name": "Offset-toolhead motion control and distortion correction",
+      "summary": "The toolhead inverse-position path supports asymmetric arm lengths; no offset-distortion simulation function was found, and Klipper-side integration was not confirmed.",
+      "correspondence": [
+        "**Offset-toolhead motion control and distortion correction**",
+        "Support asymmetric arm lengths and offset-toolhead kinematics, including distortion simulation, correction, and control.",
+        "`solve_mechanism_from_tool_position`; `js/mechanism.js:3–20`; `js/GLOBAL_STATE.js:358–714`; offset-distortion simulation and Klipper integration remain unconfirmed."
+      ],
+      "overview": "The paper requires Klipper support for asymmetric arm lengths and offset-toolhead kinematics, forming an end-to-end path through offset modeling, distortion simulation, correction, and control.\n\n| Check | Implementation/evidence | Result |\n|---|---|---|\n| Asymmetric-arm kinematics | `solve_mechanism_from_tool_position` uses `derived_top_arm_length_mm` and `derived_bottom_arm_length_mm` | Located |\n| Runtime trigger | `global_state_recalculate_derived_parameters` calls the inverse solver when `linkage_drive == \"toolhead\"` | Call path located |\n| Page and interaction entry | Page-load callback in `js/index.js` and drag callback in `addToolheadDrag` trigger recalculation | Call paths located |\n| Offset-distortion simulation | No reviewed function accepts X/Y offsets and outputs distortion | Not found |\n| Klipper integration | No supplied evidence of Klipper/Python wiring or toolhead-offset parameter integration | Unconfirmed |\n\n**Main source locations:**\n\n```text\njs/GLOBAL_STATE.js:358-714\njs/mechanism.js:1-181\njs/index.js:20-49\njs/events/addToolheadDrag.js:22-34\n```",
+      "calls": "```text\nPage load / toolhead drag\n             ↓\nglobal_state_recalculate_derived_parameters\n             ↓  linkage_drive == \"toolhead\"\nsolve_mechanism_from_tool_position\n             ↓\nSolve shoulder and truck X coordinates from upper/lower arm lengths\n```\n\nThe implementation supports browser-side inverse toolhead-position solving and machine-state updates. This supports the existence of an asymmetric-arm kinematics path, but does not alone establish the paper's offset-distortion simulation and correction workflow.",
+      "uncertainties_heading": "Unresolved Items and Main Gaps",
+      "uncertainties": "- **Offset-distortion simulation:** No reviewed function accepts toolhead X/Y offsets relative to the joint and outputs trajectory or shape distortion. This is recorded as a missing function, not merely a missing call.\n- **Klipper integration:** Evidence mainly covers browser-side JavaScript design and interaction; Klipper/Python wiring and offset-parameter integration remain unconfirmed.\n- **Correction details:** Visible code does not explicitly contain `Δ_Xoff`, `Δ_Yoff`, `θ_R`, `Δθ`, or angle-rotation correction expressions. How calibration offsets enter kinematic calls was not verified.\n- **Evidence scope:** `package.json` and `README.md` provide dependency/startup information, not evidence that kinematics or simulation functions exist.\n\n**Conflict in the original record:** `BLK003_FUNC_PF003` describes the `solve_mechanism_from_tool_position` definition at `js/mechanism.js:3-20`, while another detail says the definition was not expanded in this evidence. The record does not resolve this tension. The original judgment is retained without adding a new confirmation.",
+      "conclusion": "The inverse toolhead-position solver for asymmetric arms and its runtime calls were confirmed. However, no offset-distortion simulation function was found within the review scope, and Klipper integration remains unconfirmed. The evidence therefore does not support the complete offset-modeling, distortion-simulation, correction, and control workflow. See Section 5 for detailed gaps.",
+      "paths": [
+        "js/GLOBAL_STATE.js:358-714",
+        "js/mechanism.js:3-20",
+        "js/mechanism.js:22-52",
+        "js/index.js:20-49 (<lambda@20:32>)",
+        "js/events/addToolheadDrag.js:22-34 (addToolheadDrag.<lambda@22:28>)",
+        "js/mechanism.js:1-181",
+        "js/index.js:20-49",
+        "js/events/addToolheadDrag.js:22-34"
+      ],
+      "gaps": "**Verified gap record:** Toolhead-offset distortion simulation (toolhead XY offset relative to the joint).\n\nReview scope: `js/mechanism.js` (1-181), `js/GLOBAL_STATE.js` (358-714, 744-764, 833-844), `js/analysis.js` (8-48, 69-157), `js/events/addToolheadDrag.js:22-34`, `js/events/addBottomTruckDrag.js:21-32`, `js/events/addBottomSecondaryWorkAreaDrag.js:22-32`, `js/events/addMachineWidthDrag.js:21-31`, `js/index.js:20-49`, `js/arms.js:15-21`, `js/design_rules.js:1-13`, and `package.json` / `README.md`. No offset-distortion simulation function was found in this scope.\n\nImpact: the missing function would accept toolhead X/Y offsets relative to the joint and output resulting trajectory/shape distortion. Consequently, the paper's offset-simulation-based identification and correction framework is not executable in this repository under the recorded review.\n\nBasis: candidate kinematics functions solve the ideal mechanism using `derived_top_arm_length_mm`, `derived_bottom_arm_length_mm`, and `shoulder_truck_center_distance`, without offset inputs or distortion outputs. This is a missing corresponding function, not a missing call.\n\n**Missing step in the original review:**\n\nToolhead-offset distortion simulation (toolhead XY offset relative to the joint).\n\n> **Impact recorded for BLK003_FUNC_PF007:**\n\nNo reviewed function simulates toolhead-offset distortion. `js/mechanism.js`, `js/GLOBAL_STATE.js`, `js/analysis.js`, `js/events/*`, `js/arms.js`, and `js/design_rules.js` lack an implementation accepting toolhead X/Y offsets and outputting distortion."
+    }
+  },
+  "editorial_notes": [
+    {
+      "section": "3.3 Unresolved Items and Main Gaps",
+      "reason": "Retain the existing evidence-description conflict required by the template",
+      "text": "**Conflict in the original record:** `BLK003_FUNC_PF003` describes the `solve_mechanism_from_tool_position` definition at `js/mechanism.js:3-20`, while another detail says the definition was not expanded in this evidence. The record does not resolve this tension. The original judgment is retained without adding a new confirmation."
+    }
+  ],
+  "translation_note": "English editorial translation; source fingerprint and original template hash retained. This is not new verification evidence."
+}

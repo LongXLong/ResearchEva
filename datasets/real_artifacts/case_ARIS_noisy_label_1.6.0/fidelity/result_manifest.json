@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "run_id": "88ff124f9755478980c1644995deaff7",
+  "files": {
+    "system_fidelity.json": {
+      "path": ".results/707e16bae02b46bbbd046b7d118d028a/system_fidelity.json",
+      "sha256": "e51769a2ac1b21a752ae3b04ded2b8ed3dbec9161e11525307278fcb091c5ab2"
+    },
+    "system_fidelity.md": {
+      "path": ".results/707e16bae02b46bbbd046b7d118d028a/system_fidelity.md",
+      "sha256": "e43601e1eae5ced1417fe5e84a258c13e67b53c663b97ba98057f8f4cfc83a00"
+    },
+    "report_assets/grade-black.svg": {
+      "path": ".results/707e16bae02b46bbbd046b7d118d028a/report_assets/grade-black.svg",
+      "sha256": "46fab8d16d479adfce93e8712c25942a035e2255f277399d889114393b23d605"
+    },
+    "report_assets/grade-half.svg": {
+      "path": ".results/707e16bae02b46bbbd046b7d118d028a/report_assets/grade-half.svg",
+      "sha256": "1f7191978026ae0db42e89fe912c0d2801ef8c4aac8a4e49b1b4395e87c25f75"
+    },
+    "report_assets/grade-white.svg": {
+      "path": ".results/707e16bae02b46bbbd046b7d118d028a/report_assets/grade-white.svg",
+      "sha256": "1008eaf3c7ac9251d3c036980b53f805bd29f20b39aa3ba783fadeceeb14d202"
+    }
+  }
+}

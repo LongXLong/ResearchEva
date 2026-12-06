@@ -1,0 +1,1994 @@
+{
+  "idea_id": "input_pdf_8fb19c972833c6a8",
+  "input_identity_masked_for_matching": false,
+  "idea_card": {
+    "problem": {
+      "label": "Learning under recoverable class-dependent asymmetric label noise",
+      "definition": "Image classification with structured, class-dependent label corruption in which specific classes are confused asymmetrically, causing conventional training objectives and structure-agnostic robustness methods to learn from systematically incorrect labels. The research problem is to identify the underlying sparse label-transition structure without relying on clean training labels and determine how to exploit that structure to reduce classification errors.",
+      "summary": "Class-dependent label noise is not necessarily random or symmetric. Specific classes may be systematically mislabeled as particular other classes, producing directed transitions that distort the observed label distribution and encourage models to memorize corrupted annotations. Generic regularization and augmentation can suppress memorization but do not explicitly identify or reverse the underlying corruption process. The paper investigates how to recover the directed corruption structure from noisy-label statistics and use it to improve classification accuracy, while distinguishing directed corruption that benefits from correction from symmetric corruption that does not show measurable improvement.",
+      "evidence": [
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "1 INTRODUCTION",
+          "quote": "When the corruption process is class-dependent, the noisy label distribution still contains a signature of the process"
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment."
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover three directed flips"
+        }
+      ]
+    },
+    "solution": {
+      "label": "Sparse transition-matrix recovery with forward loss correction",
+      "definition": "A structure-aware noisy-label learning approach that estimates a sparse class-transition matrix from observed label marginals and a pilot model's confusion matrix, with an EM refinement stage, and incorporates the recovered directed transitions into training through forward loss correction. The approach explicitly distinguishes directed transitions, which are corrected using the estimated transition matrix, from a bidirectional symmetric transition that is not shown to benefit from explicit correction. CutMix is incorporated as complementary augmentation, while an unbiased clean-accuracy estimator supports model selection under noisy validation labels.",
+      "summary": "The method exploits the statistical fingerprint of structured label corruption. Label marginals identify three directed transitions (bird→airplane, truck→automobile, and deer→horse), while a pilot network's confusion matrix reveals the otherwise unidentifiable cat↔dog bidirectional pair. The recovered directed transition structure is incorporated into the training loss through forward correction. CutMix provides complementary regularization, yielding 0.968 clean-subset accuracy compared with 0.852 for plain cross-entropy. The same transition matrix also improves ELR by 4.2 percentage points, supporting the conclusion that the improvement comes from exploiting corruption structure rather than exclusively from the training recipe. Explicit correction of the symmetric pair produces no measurable improvement, and the proposed out-of-fold refinement does not establish a statistically resolved additional gain.",
+      "evidence": [
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "Combining label marginals with a pilot model's confusion matrix and an EM refinement, we recover a sparse transition matrix"
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy) to 0.956"
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "adding CutMix takes it to 0.968"
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "Handing the same recovered matrix to ELR improves it by 4.2 points"
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "Correcting the symmetric pair explicitly adds nothing measurable"
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "We give an unbiased clean-accuracy estimator for noisy validation"
+        }
+      ]
+    }
+  },
+  "problem_candidates": [
+    {
+      "leaf_id": "leaf_b9b5a6473183c792",
+      "paper_id": "w7152487943",
+      "contribution_id": "primary",
+      "label": "Robust learning under arbitrary label noise without privileged noise knowledge",
+      "definition": "The research task is to train predictive models from data with non-random, class-dependent label corruption while avoiding fitting corrupted annotations, when the learner has no privileged knowledge about the noise transition structure, no clean labeled subset, and no auxiliary supervision.",
+      "summary": "Existing noisy-label methods typically depend on privileged knowledge such as label-noise transition matrices, clean data subsets, or auxiliary supervision, which are unavailable in the settings where robustness is most needed; the unmet need is a flexible framework that can strengthen existing classification objectives under arbitrary label noise using only standard regularity conditions.",
+      "path": [
+        "problem_space",
+        "Robust predictive learning",
+        "Categorical-label supervision",
+        "Discriminative classification models",
+        "Centralized single-source supervision",
+        "Robust learning under arbitrary label noise without privileged noise knowledge"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w7152487943",
+          "title": "Conformal Margin Risk Minimization: An Envelope Framework for Robust Learning under Label Noise",
+          "year": 2026,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Abstract",
+          "quote": "Most methods for learning with noisy labels require privileged knowledge such as noise transition matrices, clean subsets or pretrained feature extractors, resources typically unavailable when robustness is most needed."
+        },
+        {
+          "paper_id": "w7152487943",
+          "title": "Conformal Margin Risk Minimization: An Envelope Framework for Robust Learning under Label Noise",
+          "year": 2026,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "1 Introduction",
+          "quote": "Can we design a flexible envelope framework that enhances the robustness of existing methods under arbitrary label noise, requiring only standard mathematical regularity conditions, instead of any knowledge of the noise process or access to auxiliary supervision?"
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_4b8d711695ef6bc3",
+      "paper_id": "w3167162100",
+      "contribution_id": "primary",
+      "label": "Class-dependent label-noise overfitting under pointwise noisy-label training",
+      "definition": "In multi-class classification with systematic, class-dependent label corruption, standard pointwise training fits corrupted annotations, so the learned classifier can fail to recover the clean class posterior; the unmet need is a way to reduce the effective noise rate and correct the noisy posterior without relying only on direct noisy-class-label optimization.",
+      "summary": "The paper targets learning robust classifiers from data whose class labels are corrupted in a class-dependent manner, where existing mainstream approaches operate pointwise and can memorize noisy labels; the proposed work addresses this by changing the learning paradigm to pairwise similarity learning so that the induced noise rate is lower and the noise-transition structure can be corrected.",
+      "path": [
+        "problem_space",
+        "Robust predictive learning",
+        "Categorical-label supervision",
+        "Discriminative classification models",
+        "Centralized single-source supervision",
+        "Class-dependent label-noise overfitting under pointwise noisy-label training"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w3167162100",
+          "title": "Class2Simi: A Noise Reduction Perspective on Learning with Noisy Labels",
+          "year": 2020,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "preamble",
+          "quote": "Learning with noisy labels has attracted a lot of attention in recent years, where the mainstream approaches are in pointwise manners. Meanwhile, pairwise manners have shown great potential... Thus, a natural question is raised: does learning in a pairwise manner mitigate label noise?"
+        },
+        {
+          "paper_id": "w3167162100",
+          "title": "Class2Simi: A Noise Reduction Perspective on Learning with Noisy Labels",
+          "year": 2020,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Section 2",
+          "quote": "Let (X, Y ) ∈X × {1, . . . , c} be the random variables for instances and clean labels, where X represents the instance space and c is the number of classes."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_2c6d821ab7888682",
+      "paper_id": "w4393160143",
+      "contribution_id": "primary",
+      "label": "Unreliable softmax prediction under label noise",
+      "definition": "Learning with noisy labels fails because existing loss-correction and example-selection methods rely on softmax predictions that are over-confident and unreliable due to the translation invariance of the softmax function, causing mislabeled examples to be treated as clean.",
+      "summary": "In noisy-label learning, class-dependent label corruption makes standard softmax-based predictions untrustworthy, so models can fit corrupted annotations and fail to generalize to the true class distribution.",
+      "path": [
+        "problem_space",
+        "Robust predictive learning",
+        "Categorical-label supervision",
+        "Discriminative classification models",
+        "Centralized single-source supervision",
+        "Unreliable softmax prediction under label noise"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4393160143",
+          "title": "Dirichlet-Based Prediction Calibration for Learning with Noisy Labels",
+          "year": 2024,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "Abstract",
+          "quote": "Existing approaches address this issue through loss correction or example selection methods. However, these methods often rely on the model’s predictions obtained from the softmax function, which can be over-confident and unreliable."
+        },
+        {
+          "paper_id": "w4393160143",
+          "title": "Dirichlet-Based Prediction Calibration for Learning with Noisy Labels",
+          "year": 2024,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "Introduction",
+          "quote": "In this paper, we first disclose that the occurrence of the over-confidence phenomenon is caused by the translation invariance of the softmax function, i.e., adding or subtracting a constant from all logits does not alter the softmax values, and this actually elevates the probability of misclassify- ing mislabeled examples as clean ones in noisy label learn- ing."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_08a5255a19f29c1e",
+      "paper_id": "w3131213215",
+      "contribution_id": "primary",
+      "label": "Noisy pixel-level segmentation labels",
+      "definition": "Binary image segmentation models trained on pixel-level masks that contain systematic boundary errors or label noise, causing DCNNs to overfit corrupted annotations and generalize poorly to clean test masks.",
+      "summary": "The research problem is learning binary segmentation DCNNs from unreliable pixel-level annotations whose incorrect boundaries and label noise lead to memorization of corrupted labels and reduced accuracy on clean test data, rather than clean-mask-only training.",
+      "path": [
+        "problem_space",
+        "Robust predictive learning",
+        "Structured-label supervision",
+        "Noisy pixel-level segmentation labels"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w3131213215",
+          "title": "Uncertainty-Based Method for Improving Poorly Labeled Segmentation Datasets",
+          "year": 2021,
+          "venue": "IEEE International Symposium on Biomedical Imaging (ISBI)",
+          "source_location": "ABSTRACT",
+          "quote": "Lack of time and expertise during data annotation leads to incorrect boundaries and label noise. It is known that deep convolutional neural networks (DCNNs) can memorize even completely random labels, resulting in poor accuracy."
+        },
+        {
+          "paper_id": "w3131213215",
+          "title": "Uncertainty-Based Method for Improving Poorly Labeled Segmentation Datasets",
+          "year": 2021,
+          "venue": "IEEE International Symposium on Biomedical Imaging (ISBI)",
+          "source_location": "1. INTRODUCTION",
+          "quote": "In case of noisy annotations, DCNNs easily overﬁts to them during training, resulting in mediocre performance on the test sets [1]."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_09d796d593cad4ee",
+      "paper_id": "w7131763960",
+      "contribution_id": "primary",
+      "label": "Class-dependent label-noise risk misalignment under instance-dependent corruption",
+      "definition": "In supervised binary classification with non-random label noise, training directly on noisy labels can overfit corrupted annotations, so empirical noisy-risk minimization is not aligned with clean-risk minimization and generalization degrades; the needed object is a correctable loss formulation plus a noise-structure model that can be estimated from noisy data alone.",
+      "summary": "The paper targets supervised binary classification where labels are corrupted in a class-dependent manner, requiring a loss that removes the bias induced by noisy annotations and a noise model that captures the corruption structure without requiring clean labels.",
+      "path": [
+        "problem_space",
+        "Robust predictive learning",
+        "Categorical-label supervision",
+        "Discriminative classification models",
+        "Centralized single-source supervision",
+        "Class-dependent label-noise risk misalignment under instance-dependent corruption"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w7131763960",
+          "title": "Resurfacing the Instance-only Dependent Label Noise Model through Loss Correction",
+          "year": 2026,
+          "venue": "International Conference on Learning Representations",
+          "source_location": "1 INTRODUCTION",
+          "quote": "The machines are prone to overfitting these mislabels which results in poor generalization (Arpit et al., 2017; Belkin et al., 2018)."
+        },
+        {
+          "paper_id": "w7131763960",
+          "title": "Resurfacing the Instance-only Dependent Label Noise Model through Loss Correction",
+          "year": 2026,
+          "venue": "International Conference on Learning Representations",
+          "source_location": "1 INTRODUCTION",
+          "quote": "In classification with label noise, one seeks a classifier trained on the noisy data that generalizes well with respect to the clean data."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_72c83cbe78ac4bc4",
+      "paper_id": "w4406033461",
+      "contribution_id": "primary",
+      "label": "Noise-robust classification under class-dependent label noise",
+      "definition": "Learning predictive models from data corrupted by class-conditional label noise, where either the true-to-noisy label transition structure is unavailable or imperfectly estimated, causing models to fit corrupted annotations and lose accuracy on clean labels.",
+      "summary": "The paper targets the unmet need of improving classifier performance on datasets with non-random, class-dependent label corruption when the noise transition matrix must be estimated from noisy data and then used to correct or reweight training.",
+      "path": [
+        "problem_space",
+        "Robust predictive learning",
+        "Categorical-label supervision",
+        "Discriminative classification models",
+        "Centralized single-source supervision",
+        "Noise-robust classification under class-dependent label noise"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4406033461",
+          "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+          "year": 2025,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "1 Introduction",
+          "quote": "The aim of this project is to explore noise-robust classifiers through two different strategies: (1) leveraging known transition matrices and (2) estimating unknown noise transitions."
+        },
+        {
+          "paper_id": "w4406033461",
+          "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+          "year": 2025,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "1 Introduction",
+          "quote": "Label noise often degrades the performance of machine learning models, particularly in terms of accuracy and generalization ability, increase the demand for training data and model complexity, and change the frequency distribution of categories as the mislabeled sample will mislead the learning process."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_10c3e42c8aaf450a",
+      "paper_id": "w4393159311",
+      "contribution_id": "primary",
+      "label": "Noisy label learning under unreliable annotations without clean-sample priors",
+      "definition": "For C-class image classification with observed noisy labels y_n that may differ from unobservable ground-truth labels y*_n, learn a model that avoids overfitting corrupted annotations without relying on strong prior assumptions such as a pre-defined drop rate or a small clean subset.",
+      "summary": "Existing noisy-label methods commonly depend on prior knowledge about clean samples amid different noise sources, which limits robust learning when such clean information is unavailable.",
+      "path": [
+        "problem_space",
+        "Robust predictive learning",
+        "Categorical-label supervision",
+        "Discriminative classification models",
+        "Centralized single-source supervision",
+        "Noisy label learning under unreliable annotations without clean-sample priors"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4393159311",
+          "title": "Adaptive Integration of Partial Label Learning and Negative Learning for Enhanced Noisy Label Learning",
+          "year": 2024,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "Abstract",
+          "quote": "However, most existing methods still depend on prior assumptions regarding clean samples amidst different sources of noise (e.g., a pre-defined drop rate or a small subset of clean samples)."
+        },
+        {
+          "paper_id": "w4393159311",
+          "title": "Adaptive Integration of Partial Label Learning and Negative Learning for Enhanced Noisy Label Learning",
+          "year": 2024,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "Problem Statement",
+          "quote": "The label yn may not be equivalent to the ground-truth label denoted by y∗ n, which is not observable during training."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_fe02d8ce3cd436bc",
+      "paper_id": "w4392538055",
+      "contribution_id": "primary",
+      "label": "Ineffective utilization of the label-noise transition matrix for noisy-label learning",
+      "definition": "For learning with systematic, class-dependent label corruption, the transition matrix relating noisy labels to latent clean labels is estimated, but existing utilization strategies (e.g., forward loss correction and importance reweighting) can fail in practice: reweighting depends on an imperfect classifier, causing a mismatch between the estimated empirical risk and the true risk and allowing models to fit corrupted annotations.",
+      "summary": "The unmet need is a better way to use an (even accurately estimated) noise transition matrix so that training on noisy data approximates the true risk/clean class distribution rather than being compromised by noisy-label memorization.",
+      "path": [
+        "problem_space",
+        "Robust predictive learning",
+        "Categorical-label supervision",
+        "Optimization and utilization of noisy supervision",
+        "Ineffective utilization of the label-noise transition matrix for noisy-label learning"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4392538055",
+          "title": "Dirichlet-based Per-Sample Weighting by Transition Matrix for Noisy Label Learning",
+          "year": 2024,
+          "venue": "International Conference on Learning Representations",
+          "source_location": "ABSTRACT",
+          "quote": "Previous researches have focused more on how to estimate this transition matrix well, rather than how to utilize it."
+        },
+        {
+          "paper_id": "w4392538055",
+          "title": "Dirichlet-based Per-Sample Weighting by Transition Matrix for Noisy Label Learning",
+          "year": 2024,
+          "venue": "International Conference on Learning Representations",
+          "source_location": "1 INTRODUCTION",
+          "quote": "in practice, the empirical risk of Reweighting can also deviate from the true risk because the estimation of per-sample weights relies on the imperfect classifier's output."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_f550cc06ca65dcfd",
+      "paper_id": "w4305028418",
+      "contribution_id": "primary",
+      "label": "Reliable clean/noisy sample discrimination for label-noise robust training",
+      "definition": "In training with class-dependent or instance-dependent label corruption, deep models can memorize noisy labels, so a reliable criterion is needed to identify which annotated samples are clean versus corrupted and prevent the model from learning the corrupted annotations.",
+      "summary": "Existing sample-sieving criteria such as the small-loss trick or earlier confidence criteria can fail under instance-dependent and higher noise levels; the unmet need is a robust metric that effectively differentiates clean and noisy samples with minimal extra computation so corrupted labels can be excluded during training.",
+      "path": [
+        "problem_space",
+        "Annotation assessment and correction",
+        "Instance-level class labels",
+        "Single-dataset annotation assessment",
+        "Annotation reliability evidence ambiguity",
+        "Reliable clean/noisy sample discrimination for label-noise robust training"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4305028418",
+          "title": "Label Noise-Robust Learning using a Confidence-Based Sieving Strategy",
+          "year": 2023,
+          "venue": "Transactions on machine learning research",
+          "source_location": "1 Introduction",
+          "quote": "A main challenge in this line of work, also known as sample sieving (or sample selection), is to find a reliable criterion (or metric) that can efficiently differentiate between clean and noisy samples."
+        },
+        {
+          "paper_id": "w4305028418",
+          "title": "Label Noise-Robust Learning using a Confidence-Based Sieving Strategy",
+          "year": 2023,
+          "venue": "Transactions on machine learning research",
+          "source_location": "1 Introduction",
+          "quote": "Moreover, their performance might not be satisfactory in the presence of certain types of noises such as instance-dependent or higher levels of noise. This motivates us to develop new metrics and learning algorithms that are more robust against various types and levels of label noise with minimal additional computational overhead."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_e15737b7a774952f",
+      "paper_id": "w7106795080",
+      "contribution_id": "primary",
+      "label": "Noisy label correction for robust supervised learning",
+      "definition": "The research object is predictive models trained on data with corrupted annotations; the task is to identify and correct erroneous labels so that the prediction model does not fit the corrupted annotations and instead generalizes to the true class distribution.",
+      "summary": "Existing noisy-label approaches are limited because they cannot actively explore correction choices or learn from long-term consequences, which weakens performance under complex or highly noisy, instance-dependent label corruption.",
+      "path": [
+        "problem_space",
+        "Annotation assessment and correction",
+        "Instance-level class labels",
+        "Single-dataset annotation assessment",
+        "Correction objective and optimization limitations",
+        "Noisy label correction for robust supervised learning"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w7106795080",
+          "title": "Learning to Clean: Reinforcement Learning for Noisy Label Correction",
+          "year": 2025,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "1 Introduction",
+          "quote": "However, these methods typically lack the ability to actively explore different possibilities or learn from long-term consequences, which can limit their effectiveness in more complex or highly noisy scenarios."
+        },
+        {
+          "paper_id": "w7106795080",
+          "title": "Learning to Clean: Reinforcement Learning for Noisy Label Correction",
+          "year": 2025,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Abstract",
+          "quote": "The challenge of learning with noisy labels is significant in machine learning, as it can severely degrade the performance of prediction models if not addressed properly."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_ea3c470266eeb1b2",
+      "paper_id": "w4393149358",
+      "contribution_id": "primary",
+      "label": "Collaborative noisy-label filtering in federated learning",
+      "definition": "In Federated Learning with Noisy Labels (F-LNL), how to identify and correct class-dependent label corruption across distributed clients without sacrificing data privacy, so that local models avoid memorizing noisy annotations and training remains stable.",
+      "summary": "Prior F-LNL methods filter label noise independently on each client and therefore do not exploit shared cross-client noise knowledge, yielding sub-optimal filtering, unstable training, and incorrect rejection of clean samples on clean clients.",
+      "path": [
+        "problem_space",
+        "Annotation assessment and correction",
+        "Instance-level class labels",
+        "Federated cross-client annotation assessment",
+        "Collaborative noisy-label filtering in federated learning"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4393149358",
+          "title": "FedDiv: Collaborative Noise Filtering for Federated Learning with Noisy Labels",
+          "year": 2024,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "preamble",
+          "quote": "recent advances primarily adopt label noise filtering to separate clean samples from noisy ones on each client ... these prior methods do not learn noise filters by exploiting knowledge across all clients, leading to sub-optimal and inferior noise filtering performance and thus damaging training stability."
+        },
+        {
+          "paper_id": "w4393149358",
+          "title": "FedDiv: Collaborative Noise Filtering for Federated Learning with Noisy Labels",
+          "year": 2024,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "PDF",
+          "quote": "Especially on clean clients, such filters would incorrectly identify a subset of clean samples to be noisy."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_85f9da46d9aec5d3",
+      "paper_id": "w4401024323",
+      "contribution_id": "primary",
+      "label": "Reliable multi-view learning under noisy labels",
+      "definition": "A research problem in which a multi-view predictive model must make reliable decisions while being trained only with noisy guidance, including detecting/refining corrupted labels and recognizing model uncertainty caused by low-quality features and easily-confused classes.",
+      "summary": "Existing trusted multi-view methods need high-quality ground-truth labels, but real labeling is costly and noisy; the paper formalizes the need to learn reliable multi-view models under noisy labels and to identify classes/instances that are more likely mislabeled.",
+      "path": [
+        "problem_space",
+        "Robust predictive learning",
+        "Categorical-label supervision",
+        "Discriminative classification models",
+        "Centralized single-source supervision",
+        "Reliable multi-view learning under noisy labels"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4401024323",
+          "title": "Trusted Multi-view Learning with Label Noise",
+          "year": 2024,
+          "venue": "International Joint Conference on Artificial Intelligence",
+          "source_location": "Abstract",
+          "quote": "These methods heavily rely on high-quality ground-truth labels. This motivates us to delve into a new generalized trusted multi-view learning problem: how to develop a reliable multi-view learning model under the guidance of noisy labels?"
+        },
+        {
+          "paper_id": "w4401024323",
+          "title": "Trusted Multi-view Learning with Label Noise",
+          "year": 2024,
+          "venue": "International Joint Conference on Artificial Intelligence",
+          "source_location": "1 Introduction",
+          "quote": "This problem encompasses two key objectives: 1) detecting and refining the noisy labels during the training stage; 2) recognizing the model’s uncertainty caused by noisy labels."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_e5be000d49427caf",
+      "paper_id": "w4405055696",
+      "contribution_id": "primary",
+      "label": "Noisy-label overfitting and unbalanced passive learning under class-dependent label noise",
+      "definition": "Deep supervised models overfit corrupted annotations, and the APL passive loss is constrained to MAE-like terms that treat samples equally, over-weight high-confidence predictions, and fail to handle label imbalance induced by non-symmetric label noise.",
+      "summary": "The research problem is to prevent DNNs from fitting mislabeled samples when training labels are corrupted in a class-dependent manner, while avoiding the fitting and imbalance weaknesses of existing robust passive losses such as MAE inside APL.",
+      "path": [
+        "problem_space",
+        "Robust predictive learning",
+        "Categorical-label supervision",
+        "Discriminative classification models",
+        "Centralized single-source supervision",
+        "Noisy-label overfitting and unbalanced passive learning under class-dependent label noise"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4405055696",
+          "title": "Active negative loss: A robust framework for learning with noisy labels",
+          "year": 2026,
+          "venue": "Neural Networks",
+          "source_location": "I. INTRODUCTION R",
+          "quote": "Deep supervised learning has achieved remarkable success across a wide range of tasks, yet it remains susceptible to overfitting when confronted with noisy labels."
+        },
+        {
+          "paper_id": "w4405055696",
+          "title": "Active negative loss: A robust framework for learning with noisy labels",
+          "year": 2026,
+          "venue": "Neural Networks",
+          "source_location": "I. INTRODUCTION R",
+          "quote": "However, MAE treats all samples equally, generating identical loss gradients with respect to the model’s output probabilities, and thus overly weighs a sample with a high-confidence prediction in training."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_539a5cc674eb4c19",
+      "paper_id": "w3134484516",
+      "contribution_id": "primary",
+      "label": "Learning from noisy labels without fitting corrupted annotations",
+      "definition": "In predictive model training over datasets with a large number of sample noisy labels, the unmet need is to accurately identify and use correctly labeled and correctly predicted samples while avoiding overfitting to corrupted annotations, particularly at high noise ratios, without relying solely on small-loss clean-sample selection or semi-supervised self-training.",
+      "summary": "The paper targets the noisy-label learning task where automatic annotation produces many noisy labels and can cause poor generalization; existing small-loss, loss-correction, and semi-supervised approaches still struggle to correctly separate usable clean/correctly predicted data from wrong samples, especially under high noise ratios.",
+      "path": [
+        "problem_space",
+        "Robust predictive learning",
+        "Categorical-label supervision",
+        "Discriminative classification models",
+        "Centralized single-source supervision",
+        "Learning from noisy labels without fitting corrupted annotations"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w3134484516",
+          "title": "DST: Data Selection and joint Training for Learning with Noisy Labels",
+          "year": 2021,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Abstract/preamble",
+          "quote": "However, a lager number of sample noisy labels are generated in the datasets, which is a challenging problem."
+        },
+        {
+          "paper_id": "w3134484516",
+          "title": "DST: Data Selection and joint Training for Learning with Noisy Labels",
+          "year": 2021,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "preamble",
+          "quote": "As this problem generally exists in the neural network training process and makes models get poor generalization, there are many algorithms developed for Learning with Noisy Labels(LNL)."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_492a3f03dad2f255",
+      "paper_id": "w3202345803",
+      "contribution_id": "primary",
+      "label": "Noisy-label detection and filtering under class-dependent label corruption",
+      "definition": "Given training data whose class labels are corrupted in a non-random, class-dependent manner, identify and remove instances carrying incorrect labels without relying on heuristic loss thresholds or a pre-trained robust classifier, so downstream training does not fit corrupted annotations.",
+      "summary": "Existing noise-cleansing detectors are largely heuristic and depend on a robust classifier's loss values, leaving noisy-label detection without a principled structural signal. The paper targets this gap by defining a detector that decides which instances are clean using representation dynamics rather than loss magnitudes.",
+      "path": [
+        "problem_space",
+        "Annotation assessment and correction",
+        "Instance-level class labels",
+        "Single-dataset annotation assessment",
+        "Annotation reliability evidence ambiguity",
+        "Noisy-label detection and filtering under class-dependent label corruption"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w3202345803",
+          "title": "FINE Samples for Learning with Noisy Labels",
+          "year": 2021,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Abstract",
+          "quote": "Despite their success, their noisy label detectors are often based on heuristics more than a theory, requiring a robust classifier to predict the noisy data with loss values."
+        },
+        {
+          "paper_id": "w3202345803",
+          "title": "FINE Samples for Learning with Noisy Labels",
+          "year": 2021,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Abstract",
+          "quote": "Modern deep neural networks (DNNs) become weak when the datasets contain noisy (incorrect) class labels."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_17ab89f74954694c",
+      "paper_id": "w2949123531",
+      "contribution_id": "primary",
+      "label": "Class-noise-robust ensemble learning under imperfect noise estimation",
+      "definition": "Learning a strong classifier from training data with non-random, class-dependent label corruption when existing class-noise-rate estimates are theoretically imperfect and prior knowledge of the noise distribution is unavailable, so that classifiers trained on noisy data can approximate the clean-distribution optimum.",
+      "summary": "Class noise degrades classification, and accurate noise estimation is necessary but cannot be made exact; the unmet need is to learn an optimal classifier under unknown, imperfectly estimated class-noise structure without assuming a priori knowledge of the noise.",
+      "path": [
+        "problem_space",
+        "Robust predictive learning",
+        "Categorical-label supervision",
+        "Discriminative classification models",
+        "Centralized single-source supervision",
+        "Class-noise-robust ensemble learning under imperfect noise estimation"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w2949123531",
+          "title": "Ensemble with estimation: seeking for optimization in class noisy data",
+          "year": 2019,
+          "venue": "International Journal of Machine Learning and Cybernetics",
+          "source_location": "Abstract",
+          "quote": "Class noise, as know as the mislabeled data in training set, can lead to poor accuracy in classification no matter what machine learning methods are used. A reasonable estimation of class noise has a significant impact on the performance of learning methods. However, the error in existing estimation is inevitable theoretically and infer the performance of optimal classifier trained on noisy data."
+        },
+        {
+          "paper_id": "w2949123531",
+          "title": "Ensemble with estimation: seeking for optimization in class noisy data",
+          "year": 2019,
+          "venue": "International Journal of Machine Learning and Cybernetics",
+          "source_location": "Abstract",
+          "quote": "Our proposed method does not require any a priori knowledge about class noises. We prove that the optimal ensemble classifier on the noisy distribution can approximate the optimal classifier on the clean distribution when the training set grows."
+        }
+      ]
+    }
+  ],
+  "solution_candidates": [
+    {
+      "leaf_id": "leaf_9d4e673c6889a98d",
+      "paper_id": "w7225301863",
+      "contribution_id": "primary",
+      "label": "Noise-transition-corrected loss learning for rating prediction",
+      "definition": "Cast rating prediction as a multiclass problem under class-conditional label noise, train with Forward Correction and Backward Correction objectives, and estimate the unknown noise transition matrix with an anchor-based heuristic so noise handling is incorporated directly into the training objective.",
+      "summary": "The method moves robustness into the learning objective by applying noise-corrected losses and a proposed anchor-based transition-matrix estimator to collaborative filtering, and validates it under controlled rating corruption.",
+      "path": [
+        "solution_space",
+        "Corruption-Model Estimation and Risk Compensation",
+        "Transition-Operator Representation",
+        "Class-State Transition Operators",
+        "Transition-Operator-Corrected Risk Optimization",
+        "Noise-transition-corrected loss learning for rating prediction"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w7225301863",
+          "title": "Robust learning under natural rating noise for collaborative filtering",
+          "year": 2026,
+          "venue": "International Journal of Data Science and Analytics",
+          "source_location": "1 Introduction",
+          "quote": "we adapt loss-correction methods from noisy-label learning to explicit-feedback collaborative filtering. Rating prediction is cast as a multiclass problem under label noise, so that Forward Correction and Backward Correction can serve as noise-aware training objectives, and we introduce an anchor-based heuristic for estimating the noise transition matrix when the corruption process is unknown."
+        },
+        {
+          "paper_id": "w7225301863",
+          "title": "Robust learning under natural rating noise for collaborative filtering",
+          "year": 2026,
+          "venue": "International Journal of Data Science and Analytics",
+          "source_location": "7 Conclusions",
+          "quote": "We adapt Forward Correction and Backward Correction to collaborative filtering under a class-conditional approximation and introduce an anchor-based heuristic for estimating the noise transition matrix when the corruption process is unknown."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_514e0b4ed9c38b3f",
+      "paper_id": "w4282938511",
+      "contribution_id": "primary",
+      "label": "Cluster-dependent extended transition matrix with unbiased noisy-data estimator",
+      "definition": "A proposed transition matrix that adds a meta class to represent true labels outside the noisy label set, estimated unbiasedly from noisy data via anchor points, and is made cluster-dependent to better approximate instance-dependent label noise; the resulting structure trains a robust classifier.",
+      "summary": "The paper extends the traditional transition matrix into a cluster-dependent extended transition matrix that models mixed closed-set and open-set noise and estimates it unbiasedly from noisy data alone, then uses it for robust classifier training.",
+      "path": [
+        "solution_space",
+        "Corruption-Model Estimation and Risk Compensation",
+        "Transition-Operator Representation",
+        "Class-State Transition Operators",
+        "Transition-Operator Estimation and Refinement",
+        "Cluster-dependent extended transition matrix with unbiased noisy-data estimator"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4282938511",
+          "title": "Extended : Learning with Mixed Closed-set and Open-set Noisy Labels",
+          "year": 2022,
+          "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+          "source_location": "Abstract",
+          "quote": "We address the aforementioned issues by extending the traditional transition matrix to be able to model mixed label noise, and further to the cluster-dependent transition matrix to better approximate the instance-dependent label noise... An unbiased estimator (i.e., extended T-estimator) has been designed to estimate the cluster-dependent extended transition matrix by only exploiting the noisy data."
+        },
+        {
+          "paper_id": "w4282938511",
+          "title": "Extended : Learning with Mixed Closed-set and Open-set Noisy Labels",
+          "year": 2022,
+          "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+          "source_location": "1 Introduction",
+          "quote": "The extended transition matrix involving the meta class can be unbiasedly estimated by exploiting anchor points. To further handle the instance-dependent label noise in reality, we exploit cluster-dependent transition matrices to better approximate the instance-dependent transition matrix."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_5aa245eb031601e8",
+      "paper_id": "w3006423727",
+      "contribution_id": "primary",
+      "label": "Noise transition matrix estimated from noisy similarity data",
+      "definition": "A graphical-model-based noise transition matrix T links clean class-posterior probabilities to noisy class labels; under an anchor-point assumption, T is estimated from only noisy-similarity-labeled data and a noise transition matrix layer is added to a deep neural network so the learned classifier assigns noise-free class labels.",
+      "summary": "The method introduces a noise transition matrix layer into the deep network, estimates the class-dependent transition structure from noisy data alone, and trains a classifier with the proposed MNS loss so that it becomes robust to similarity-label noise and outputs clean labels.",
+      "path": [
+        "solution_space",
+        "Corruption-Model Estimation and Risk Compensation",
+        "Transition-Operator Representation",
+        "Class-State Transition Operators",
+        "Transition-Operator Estimation and Refinement",
+        "Noise transition matrix estimated from noisy similarity data"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w3006423727",
+          "title": "Multi-Class Classification from Noisy-Similarity-Labeled Data",
+          "year": 2020,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Abstract",
+          "quote": "to model the noise, we employ a noise transition matrix to bridge the class-posterior probability between clean and noisy data. We further estimate the transition matrix from only noisy data and build a novel learning system to learn a classiﬁer which can assign noise- free class labels for instances"
+        },
+        {
+          "paper_id": "w3006423727",
+          "title": "Multi-Class Classification from Noisy-Similarity-Labeled Data",
+          "year": 2020,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "3.1 Modeling noise in the supervision",
+          "quote": "we utilize a noise transition matrix T ∈ [0, 1]C×C"
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_970402cc1c4e5d30",
+      "paper_id": "w4312440249",
+      "contribution_id": "primary",
+      "label": "Manifold-regularized transition matrix estimation via a transition neural network",
+      "definition": "Estimate T(x) with a transition neural network while regularizing it so that transition matrices of closer instances are more similar, using manifold embedding (within-class and between-class affinity terms) to reduce T(x) estimation error without substantially increasing approximation error.",
+      "summary": "The method extracts confident clean examples, trains a backbone network plus a transition neural network to model P(noisy label | estimated clean label, x), and applies a manifold-regularized objective (M(θ)=MI−MB) that aligns the transition-matrix manifold with the feature/label manifold, yielding a plug-and-play IDTM estimator for noise-robust learning.",
+      "path": [
+        "solution_space",
+        "Corruption-Model Estimation and Risk Compensation",
+        "Transition-Operator Representation",
+        "Class-State Transition Operators",
+        "Transition-Operator Estimation and Refinement",
+        "Manifold-regularized transition matrix estimation via a transition neural network"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4312440249",
+          "title": "Instance-Dependent Label-Noise Learning with Manifold-Regularized Transition Matrix Estimation",
+          "year": 2022,
+          "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+          "source_location": "preamble",
+          "quote": "Therefore, we pro- pose assumption on the geometry of T(x) that “the closer two instances are, the more similar their corresponding tran- sition matrices should be”. More speciﬁcally, we formulate above assumption into the manifold embedding, to effect"
+        },
+        {
+          "paper_id": "w4312440249",
+          "title": "Instance-Dependent Label-Noise Learning with Manifold-Regularized Transition Matrix Estimation",
+          "year": 2022,
+          "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+          "source_location": "N",
+          "quote": "By this way, the proposed manifold-regularized method can greatly reduce the estimation error without hurting much approximation error about the estimation problem of T(x)."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_a65b4d994895cd06",
+      "paper_id": "w4392538055",
+      "contribution_id": "primary",
+      "label": "RENT: noise-transition-matrix-driven per-sample resampling",
+      "definition": "A resampling-based training method that converts transition-matrix information into Dirichlet-distribution-based per-sample weight sampling (DWS) and then resamples the noisy dataset according to the transition matrix, instead of reweighting loss terms; this achieves statistical consistency of the risk to the true risk while retaining sampling probabilities for uncertain per-sample weights, making it robust to imperfect weight estimates.",
+      "summary": "The principal mechanism is DWS-based resampling using the transition matrix (RENT), which reinterprets reweighting and resampling in one framework and replaces per-sample reweighting with resampling to better align the training objective with the true risk under label noise.",
+      "path": [
+        "solution_space",
+        "Corruption-Model Estimation and Risk Compensation",
+        "Transition-Operator Representation",
+        "Class-State Transition Operators",
+        "Transition-Operator-Guided Training Resampling",
+        "RENT: noise-transition-matrix-driven per-sample resampling"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4392538055",
+          "title": "Dirichlet-based Per-Sample Weighting by Transition Matrix for Noisy Label Learning",
+          "year": 2024,
+          "venue": "International Conference on Learning Representations",
+          "source_location": "ABSTRACT",
+          "quote": "we propose RENT, a REsampling method with Noise Transition matrix. Empirically, RENT consistently outperforms existing transition matrix utilization methods, which includes reweighting, on various benchmark datasets."
+        },
+        {
+          "paper_id": "w4392538055",
+          "title": "Dirichlet-based Per-Sample Weighting by Transition Matrix for Noisy Label Learning",
+          "year": 2024,
+          "venue": "International Conference on Learning Representations",
+          "source_location": "(RENT)",
+          "quote": "It leads us to introduce RENT, the first REsampling method to utilize the Noise Transition matrix."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_fc725b53e2a9e2a8",
+      "paper_id": "w3034950264",
+      "contribution_id": "primary",
+      "label": "Meta transition adaptation with clean-meta-guided transition estimation",
+      "definition": "A meta-learning method that treats the noise-transition matrix as a trainable parameter and estimates it by minimizing a meta loss on a small clean-labeled meta data set representing the underlying clean label distribution, then uses the adapted transition matrix for robust classifier training.",
+      "summary": "The method uses a small clean meta set Dmeta (M ≪ N) to guide transition-matrix estimation in a meta-learning manner, avoids being trapped by noisy samples, and is proved to recover the ground-truth transition matrix under mild conditions with statistical consistency.",
+      "path": [
+        "solution_space",
+        "Corruption-Model Estimation and Risk Compensation",
+        "Transition-Operator Representation",
+        "Class-State Transition Operators",
+        "Transition-Operator Estimation and Refinement",
+        "Meta transition adaptation with clean-meta-guided transition estimation"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w3034950264",
+          "title": "Meta Transition Adaptation for Robust Deep Learning with Noisy Labels",
+          "year": 2020,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Section 3.3",
+          "quote": "we propose a new learning strategy, which utilizes a small set of meta data with clean labels to guide the estimation of the noise transition matrix."
+        },
+        {
+          "paper_id": "w3034950264",
+          "title": "Meta Transition Adaptation for Robust Deep Learning with Noisy Labels",
+          "year": 2020,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Section 3.3",
+          "quote": "Note that we treat T as training hyper-parameter, and the estimation of it should minimize the loss on meta data in a meta-learning manner."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_acf9a81261cd0cbb",
+      "paper_id": "w2947049994",
+      "contribution_id": "primary",
+      "label": "T-Revision transition-matrix learning with learnable slack variable",
+      "definition": "A two-stage transition-revision method that initializes the transition matrix from examples with high estimated noisy class posterior probabilities, then adds and jointly learns/validates a slack-variable correction with the classifier by minimizing a noisy-data risk-consistent weighted loss.",
+      "summary": "Initialize the transition matrix without exact anchor points, revise it with a learned slack variable, and jointly optimize the revised matrix and classifier using noisy training and validation data, producing a transition matrix closer to the true one and better classification.",
+      "path": [
+        "solution_space",
+        "Corruption-Model Estimation and Risk Compensation",
+        "Transition-Operator Representation",
+        "Class-State Transition Operators",
+        "Transition-Operator Estimation and Refinement",
+        "T-Revision transition-matrix learning with learnable slack variable"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w2947049994",
+          "title": "Are Anchor Points Really Indispensable in Label-Noise Learning?",
+          "year": 2019,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Abstract",
+          "quote": "we propose a transition- revision (T-Revision) method to effectively learn transition matrices, leading to better classiﬁers"
+        },
+        {
+          "paper_id": "w2947049994",
+          "title": "Are Anchor Points Really Indispensable in Label-Noise Learning?",
+          "year": 2019,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "1 Introduction",
+          "quote": "we ﬁrst initialize the transition matrix by exploiting examples that are similar to anchor points, namely, those having high estimated noisy class posterior probabilities. Then, we modify the initial matrix by adding a slack variable, which will be learned and validated together with the classiﬁer by using noisy data only."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_66ac17147a076260",
+      "paper_id": "w4221155392",
+      "contribution_id": "primary",
+      "label": "MC-LDCE multi-class loss decomposition and centroid estimation",
+      "definition": "A multi-class robust learning method that decomposes the classification loss into a label-independent part and a label-dependent part, defines a new data centroid, estimates the clean-data centroid from the observed noisy set, and builds an unbiased risk estimator for multi-class learning.",
+      "summary": "MC-LDCE decomposes the multi-class loss so label noise affects only the label-dependent part, transforms recovery of that part into centroid estimation, estimates the clean centroid via its noisy-set expectation and an elementary row transformation matrix, and yields an unbiased multi-class risk estimator compatible with linear and nonlinear models without auxiliary clean data.",
+      "path": [
+        "solution_space",
+        "Corruption-Model Estimation and Risk Compensation",
+        "Direct Corruption-Corrected Risk Representation",
+        "MC-LDCE multi-class loss decomposition and centroid estimation"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4221155392",
+          "title": "Multi-class Label Noise Learning via Loss Decomposition and Centroid Estimation",
+          "year": 2022,
+          "venue": "Society for Industrial and Applied Mathematics eBooks",
+          "source_location": "Abstract",
+          "quote": "we decompose the commonly adopted loss (e.g., mean squared loss) function into a label-dependent part and a label-independent part, in which only the former is inﬂuenced by label noise. Further, by deﬁning a new form of data centroid, we transform the recovery problem of a label-dependent part to a centroid estimation problem."
+        },
+        {
+          "paper_id": "w4221155392",
+          "title": "Multi-class Label Noise Learning via Loss Decomposition and Centroid Estimation",
+          "year": 2022,
+          "venue": "Society for Industrial and Applied Mathematics eBooks",
+          "source_location": "4.4 Summary of the Proposed Method",
+          "quote": "the proposed MC-LDCE approach decomposes the multi-class classiﬁcation loss (e.g., mean squared loss) into a label-independent part and a label-dependent part, and then directly estimates the label-dependent part via centroid estimation, which makes it can solve the multi-class LNL problem."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_ed7e50a110e11c62",
+      "paper_id": "w3110687497",
+      "contribution_id": "primary",
+      "label": "Meta-learning label correction with a label correction network (MLC)",
+      "definition": "A meta-learning framework in which a label correction network acts as a meta-model to output corrected labels for noisy examples, while the main model is trained on those corrected labels; the correction process and main model are co-optimized through bi-level optimization using meta-gradients and k-step SGD for the main model.",
+      "summary": "MLC poses noisy-label learning as a meta label correction problem: the LCN receives noisy labels and main-model features and produces a corrected categorical distribution, and the upper-level meta loss updates the LCN while the lower-level objective trains the main classifier on corrected labels.",
+      "path": [
+        "solution_space",
+        "Supervision Reconstruction and Label Correction",
+        "Learned Correction Operators",
+        "Meta-learning label correction with a label correction network (MLC)"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w3110687497",
+          "title": "Meta Label Correction for Noisy Label Learning",
+          "year": 2021,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "preamble",
+          "quote": "we extend this approach via posing the problem as a label correction problem within a meta-learning framework ... propose a new meta-learning based framework termed MLC (Meta Label Correction) for learning with noisy labels."
+        },
+        {
+          "paper_id": "w3110687497",
+          "title": "Meta Label Correction for Noisy Label Learning",
+          "year": 2021,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "1.0 MLC (True: plane)",
+          "quote": "a label correction network is adopted as a meta-model to produce corrected labels for noisy labels while the main model is trained to leverage the corrected labels."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_6d52a33518bd37b3",
+      "paper_id": "w4283819154",
+      "contribution_id": "primary",
+      "label": "Epistemic uncertainty-aware class-specific noise modeling with aleatoric logit corruption",
+      "definition": "A label-correction method that fits per-class two-component mixture models over loss values, incorporates model epistemic uncertainty into the clean/noisy probability estimate, discards corrupted labels as unlabeled, refines labels by the clean probability, and injects class-dependent aleatoric Gaussian logit corruption to prevent residual noisy labels from causing overfitting.",
+      "summary": "The EUCS/ULC framework estimates epistemic uncertainty and models noise per class; a threshold on the resulting probabilities separates clean and noisy samples, corrupted labels are unlabeled and refined, and aleatoric uncertainty is introduced as logit corruption so corrupted labels are attenuated during training.",
+      "path": [
+        "solution_space",
+        "Supervision Reconstruction and Label Correction",
+        "Explicit Corruption Modeling and Decomposition",
+        "Epistemic uncertainty-aware class-specific noise modeling with aleatoric logit corruption"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4283819154",
+          "title": "Uncertainty-Aware Learning against Label Noise on Imbalanced Datasets",
+          "year": 2022,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "preamble",
+          "quote": "we estimate the model’s epistemic uncertainty and incorporate the epistemic uncertainty in addition to the output probability, which establishes the proposed Epistemic Uncertainty-aware Class-Speciﬁc noise modeling method (EUCS)."
+        },
+        {
+          "paper_id": "w4283819154",
+          "title": "Uncertainty-Aware Learning against Label Noise on Imbalanced Datasets",
+          "year": 2022,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "Í𝑇",
+          "quote": "considering the inter-class loss distribution discrepancy (see Figure 1), we model the loss distribution separately for each class 𝑗."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_257df6c9da368933",
+      "paper_id": "w3134484516",
+      "contribution_id": "primary",
+      "label": "GMM-based dual-loss data selection and joint two-network training with relabeled MixUp",
+      "definition": "DST fits a three-component Gaussian mixture model by Expectation-Maximization to the raw-label and predicted-label per-sample losses, using the resulting probabilities to partition samples into correct, correct-predicted, and wrong sets; two networks jointly teach each other with these selected samples, and wrong-sample labels are relabeled by linearly combining the noisy label with the model prediction under a MixUp augmentation, with a batch-mean regularization term, to prevent fitting corrupted labels.",
+      "summary": "The method uses two kinds of per-sample loss, a GMM/EM division model, dual-network co-training, MixUp-based label refinement, and a regularization term to dynamically select more useful correct labels and train more robust networks under supervised learning.",
+      "path": [
+        "solution_space",
+        "Training-Data Screening and Reliability Selection",
+        "GMM-based dual-loss data selection and joint two-network training with relabeled MixUp"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w3134484516",
+          "title": "DST: Data Selection and joint Training for Learning with Noisy Labels",
+          "year": 2021,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "preamble/Abstract",
+          "quote": "DST fits a mixture model to the per-sample loss of the dataset label and the predicted label, and the mixture model is utilized to dynamically divide the training set into a correctly labeled set, a correctly predicted set and a wrong set."
+        },
+        {
+          "paper_id": "w3134484516",
+          "title": "DST: Data Selection and joint Training for Learning with Noisy Labels",
+          "year": 2021,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Method/C X",
+          "quote": "Therefore, we can fit a three components GMM to ℓprd i and ℓnis i by the Expectation-Maximization(EM) algorithm to distinguish correct and wrong samples."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_cc8f7b11fadebe34",
+      "paper_id": "w4393159311",
+      "contribution_id": "primary",
+      "label": "NPN: adaptive partial label learning plus negative learning with consistency regularization",
+      "definition": "NPN decomposes the label space into candidate labels for partial label learning and complementary labels for negative learning, updates these sets adaptively from model predictions during training, applies hard or soft disambiguation within candidate labels, and adds a consistency term between augmentations to learn directly and indirectly while suppressing noisy-label overfitting.",
+      "summary": "The method transforms noisy labels into partial-label candidate sets and reliable complementary-label sets, then optimizes a combined loss using direct PLL supervision, indirect NL supervision, and prediction consistency, without demanding strong prior assumptions.",
+      "path": [
+        "solution_space",
+        "Supervision Reconstruction and Label Correction",
+        "Prediction-Based Target Refinement",
+        "NPN: adaptive partial label learning plus negative learning with consistency regularization"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4393159311",
+          "title": "Adaptive Integration of Partial Label Learning and Negative Learning for Enhanced Noisy Label Learning",
+          "year": 2024,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "preamble",
+          "quote": "NPN synergistically incorporates two distinct learning paradigms: partial label learning and negative learning, to combat label noise effectively."
+        },
+        {
+          "paper_id": "w4393159311",
+          "title": "Adaptive Integration of Partial Label Learning and Negative Learning for Enhanced Noisy Label Learning",
+          "year": 2024,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "untitled_section",
+          "quote": "For PLL, we introduce two adaptive, data-driven paradigms of label disambiguation: hard disambiguation and soft disambiguation. To enable adaptive, data-driven disambiguation, we maintain a candidate label set S that stores the candidate labels for each sample during the training process. For NL, we incorporate reliable complementary labels, which encompass all non-candidate labels, to enhance the model’s robustness through indirect supervision."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_ef65958d65901bb9",
+      "paper_id": "w4409262537",
+      "contribution_id": "primary",
+      "label": "Self-relaxed joint training with soft labels",
+      "definition": "A joint-training framework that uses dual-network clean-sample selection driven by hard-label losses, then derives soft labels from the noisy hard labels and updates the networks with soft-label losses, and can be applied as a replacement inside existing joint-training methods.",
+      "summary": "The framework selects small-loss samples using hard-label losses (Lh), converts selected hard labels into soft labels (ls), and updates the dual networks with the soft-label loss (Ls) so that mislabeled ordinal samples exert less harmful influence; the same replacement is shown to work with Co-teaching, CoDis, and JoCor.",
+      "path": [
+        "solution_space",
+        "Supervision Reconstruction and Label Correction",
+        "Prediction-Based Target Refinement",
+        "Self-relaxed joint training with soft labels"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4409262537",
+          "title": "Self-Relaxed Joint Training: Sample Selection for Severity Estimation with Ordinal Noisy Labels",
+          "year": 2025,
+          "venue": "IEEE Winter Conference on Applications of Computer Vision",
+          "source_location": "Abstract",
+          "quote": "Our framework uses two techniques: clean sample selection and dual-network architecture. A technical highlight of our approach is the use of soft labels derived from noisy hard labels."
+        },
+        {
+          "paper_id": "w4409262537",
+          "title": "Self-Relaxed Joint Training: Sample Selection for Severity Estimation with Ordinal Noisy Labels",
+          "year": 2025,
+          "venue": "IEEE Winter Conference on Applications of Computer Vision",
+          "source_location": "Algorithm 1 Proposed framework with Co-teaching",
+          "quote": "Select clean samples from ˜B by Lh (with τ); B1 ←arg minB′:|B′|≥R(T )| ˜ B| Lh(f1, B′); B2 ←arg minB′:|B′|≥R(T )| ˜ B| Lh(f2, B′); 5: Derive soft labels ls from lh for B1, B2 by Eq.(3); 6: Update networks; θ1 ←θ1 −η∇Ls(f1, B2); θ2 ←θ2 −η∇Ls(f2, B1);"
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_3b35f4c8a0ff1b64",
+      "paper_id": "w4414198295",
+      "contribution_id": "primary",
+      "label": "PALS: iterative weighted-KNN pseudo-labelling with label smoothing",
+      "definition": "An iterative NPLL framework that (i) assigns pseudo-labels by exploiting noisy partial labels through a weighted nearest-neighbour posterior estimate, (ii) selects a reliable image-label set with a per-class threshold and optional partial-label augmentation, and (iii) trains the encoder/classifier with label-smoothing cross-entropy (with optional Mix-up/consistency regularization) to suppress fitting corrupted annotations.",
+      "summary": "PALS builds reliable pseudo-labels from the noisy candidate sets using a weighted KNN posterior and dynamically selects the most reliable samples per class; the classifier is then optimized with label smoothing, producing noise-robust learning without needing clean labels for warm-up scheduling.",
+      "path": [
+        "solution_space",
+        "Supervision Reconstruction and Label Correction",
+        "Prediction-Based Target Refinement",
+        "PALS: iterative weighted-KNN pseudo-labelling with label smoothing"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w4414198295",
+          "title": "Pseudo-Labelling Meets Label Smoothing for Noisy Partial Label Learning",
+          "year": 2025,
+          "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+          "source_location": "preamble",
+          "quote": "Our work centres on NPLL and presents a framework that initially as- signs pseudo-labels to images by exploiting the noisy par- tial labels through a weighted nearest neighbour algorithm."
+        },
+        {
+          "paper_id": "w4414198295",
+          "title": "Pseudo-Labelling Meets Label Smoothing for Noisy Partial Label Learning",
+          "year": 2025,
+          "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+          "source_location": "I",
+          "quote": "The selection procedure of m most reliable images per class is described below. For class c, the images for which the posterior probabil- ity approximated via KNN ˆqc(xi) is greater than the thresh- old γc are chosen as reliable images."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_f5b826aa24944e6f",
+      "paper_id": "w7131763960",
+      "contribution_id": "primary",
+      "label": "Instance-aware loss correction with per-instance transition-rate estimation",
+      "definition": "A corrected loss built from risk equivalence that, when the base loss is classification calibrated (e.g., cross-entropy), makes empirical noisy-risk minimization equivalent to true clean-risk minimization; label noise is modeled instance-only via ρx = P(Y ≠ Ỹ | X = x), so a single scalar is estimated per instance instead of a transition matrix, with computationally efficient estimation based on scorer/representation proxies such as |h(x)|.",
+      "summary": "The method corrects a classification-calibrated base loss using an instance-conditioned noise model, estimates one transition rate per instance in a flexible and efficient way (including online use of |h(x)| as a decision-boundary distance proxy), and thereby trains models that generalize to the clean distribution.",
+      "path": [
+        "solution_space",
+        "Corruption-Model Estimation and Risk Compensation",
+        "Noise-Rate and Corruption-Probability Representation",
+        "Instance-aware loss correction with per-instance transition-rate estimation"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w7131763960",
+          "title": "Resurfacing the Instance-only Dependent Label Noise Model through Loss Correction",
+          "year": 2026,
+          "venue": "International Conference on Learning Representations",
+          "source_location": "ABSTRACT",
+          "quote": "based on risk equivalence, the instance-aware loss correction scheme completes the bridge from empirical noisy risk minimization to true clean risk minimization provided the base loss is classification calibrated (e.g., cross-entropy)."
+        },
+        {
+          "paper_id": "w7131763960",
+          "title": "Resurfacing the Instance-only Dependent Label Noise Model through Loss Correction",
+          "year": 2026,
+          "venue": "International Conference on Learning Representations",
+          "source_location": "3.2.2 MODELING ρx",
+          "quote": "The transition rate ρx = IP(Y̸ = eY | X = x) is only conditioned on X and not on Y . Therefore, per instance, we do not estimate a transition matrix but instead a single value."
+        }
+      ]
+    },
+    {
+      "leaf_id": "leaf_e784ff230c33e138",
+      "paper_id": "w3127098609",
+      "contribution_id": "primary",
+      "label": "End-to-end Volume Minimization Network (VolMinNet)",
+      "definition": "A differentiable end-to-end training framework that jointly optimizes a trainable diagonally dominant column-stochastic transition matrix and a neural-network classifier by minimizing both the discrepancy between the estimated noisy posterior and the observed noisy class-posterior distribution and the volume of the simplex formed by the transition-matrix columns, yielding provable identification and classifier consistency without anchor points.",
+      "summary": "VolMinNet replaces two-stage anchor-based loss correction with simultaneous optimization of noisy-posterior fitting and transition-matrix simplex volume minimization, and theoretically proves convergence to the true transition matrix and clean class-posterior when clean class-posterior probabilities are sufficiently scattered.",
+      "path": [
+        "solution_space",
+        "Corruption-Model Estimation and Risk Compensation",
+        "Transition-Operator Representation",
+        "Class-State Transition Operators",
+        "Transition-Operator Estimation and Refinement",
+        "End-to-end Volume Minimization Network (VolMinNet)"
+      ],
+      "evidence": [
+        {
+          "paper_id": "w3127098609",
+          "title": "Provably End-to-end Label-Noise Learning without Anchor Points",
+          "year": 2021,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Abstract",
+          "quote": "we propose an end-to-end framework for solving label-noise learning without anchor points, in which we simultaneously optimize two objectives: the cross entropy loss between the noisy label and the predicted probability by the neural network, and the volume of the simplex formed by the columns of the transition matrix."
+        },
+        {
+          "paper_id": "w3127098609",
+          "title": "Provably End-to-end Label-Noise Learning without Anchor Points",
+          "year": 2021,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Section 3 (Volume Minimization Network)",
+          "quote": "we propose a novel framework for label-noise learning which we call the Volume Minimization Network (VolMinNet)."
+        }
+      ]
+    }
+  ],
+  "candidate_edges": [
+    {
+      "edge_id": "contribution_32235cf0f26c5eb9",
+      "paper_id": "w3167162100",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_4b8d711695ef6bc3",
+      "solution_leaf_id": "leaf_6594bd78974c5114",
+      "relation_type": "solves",
+      "validation_level": "experimental",
+      "evidence": [
+        {
+          "paper_id": "w3167162100",
+          "title": "Class2Simi: A Noise Reduction Perspective on Learning with Noisy Labels",
+          "year": 2020,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "preamble",
+          "quote": "Through this transformation, the reduction of the noise rate is theoreti- cally [justified]",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w3167162100",
+          "title": "Class2Simi: A Noise Reduction Perspective on Learning with Noisy Labels",
+          "year": 2020,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "X (generalization/justification)",
+          "quote": "If the transition matrix is well estimated, the clean similarity posterior as well as the classiﬁer for the clean class will also have a small risk according to Equation (1) and the Class2Simi relations. This theoretically justiﬁes why the proposed method works well.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w3167162100",
+          "title": "Class2Simi: A Noise Reduction Perspective on Learning with Noisy Labels",
+          "year": 2020,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "untitled_section (experiments)",
+          "quote": "The results in Table 1 and Figure 4 demonstrate that Class2Simi achieves distin- guished classiﬁcation accuracy and is robust against the estimation errors on the transition matrix.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w3167162100",
+          "title": "Class2Simi: A Noise Reduction Perspective on Learning with Noisy Labels",
+          "year": 2020,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "full_text_conclusion",
+          "quote": "The core idea is to transform pointwise information into pairwise information, which makes the noise rate lower. We also prove that not only the similarity labels but the similarity transition matrix is robust to noise.",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.901347Z",
+      "updated_at": "2026-11-21T14:35:00.901348Z"
+    },
+    {
+      "edge_id": "contribution_471c31bda50e3b6e",
+      "paper_id": "w7152487943",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_b9b5a6473183c792",
+      "solution_leaf_id": "leaf_7d277cc804fa2314",
+      "relation_type": "solves",
+      "validation_level": "experimental",
+      "evidence": [
+        {
+          "paper_id": "w7152487943",
+          "title": "Conformal Margin Risk Minimization: An Envelope Framework for Robust Learning under Label Noise",
+          "year": 2026,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "1 Introduction",
+          "quote": "This raises the main research question of this paper: Can we design a flexible envelope framework that enhances the robustness of existing methods under arbitrary label noise, requiring only standard mathematical regularity conditions, instead of any knowledge of the noise process or access to auxiliary supervision? To answer this question, we propose Conformal Margin Risk Minimization (CMRM), an envelope framework to improve the robustness and accuracy of prior methods.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w7152487943",
+          "title": "Conformal Margin Risk Minimization: An Envelope Framework for Robust Learning under Label Noise",
+          "year": 2026,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "6 Conclusion",
+          "quote": "Empirically, CMRM integrates smoothly into standard pipelines and consistently improves accuracy and robustness across binary and multi-class benchmarks.",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.901248Z",
+      "updated_at": "2026-11-21T14:35:00.901249Z"
+    },
+    {
+      "edge_id": "contribution_81dfaacf4d8523f1",
+      "paper_id": "w7131763960",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_09d796d593cad4ee",
+      "solution_leaf_id": "leaf_f5b826aa24944e6f",
+      "relation_type": "solves",
+      "validation_level": "benchmark",
+      "evidence": [
+        {
+          "paper_id": "w7131763960",
+          "title": "Resurfacing the Instance-only Dependent Label Noise Model through Loss Correction",
+          "year": 2026,
+          "venue": "International Conference on Learning Representations",
+          "source_location": "5 CONCLUSION",
+          "quote": "when the base loss ℓis classification calibrated, the bridge from empirical noisy risk minimization to true clean risk minimization is complete, i.e., training a ma- chine with the new loss eℓon the noisy labels promises a generalization accuracy as if it was trained on the clean labels.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w7131763960",
+          "title": "Resurfacing the Instance-only Dependent Label Noise Model through Loss Correction",
+          "year": 2026,
+          "venue": "International Conference on Learning Representations",
+          "source_location": "A.2 SANITY CHECK OF THE LOSS CORRECTION WITH MATCHED NOISE MODEL",
+          "quote": "the one with eℓR log is much more stable, better at each rate and manages to learn from the signal even when the flip rate is close to 50%, which underlines the claimed generalization ability when the noise process is well-modeled.",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.901080Z",
+      "updated_at": "2026-11-21T14:35:00.901080Z"
+    },
+    {
+      "edge_id": "contribution_b44d9034e338c9dd",
+      "paper_id": "w4392538055",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_fe02d8ce3cd436bc",
+      "solution_leaf_id": "leaf_a65b4d994895cd06",
+      "relation_type": "solves",
+      "validation_level": "benchmark",
+      "evidence": [
+        {
+          "paper_id": "w4392538055",
+          "title": "Dirichlet-based Per-Sample Weighting by Transition Matrix for Noisy Label Learning",
+          "year": 2024,
+          "venue": "International Conference on Learning Representations",
+          "source_location": "5 CONCLUSION",
+          "quote": "Our benchmark experiments with synthetic and real-world label noises show consistent improvements over the existing T utilization methods as well as the reweighting methods.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w4392538055",
+          "title": "Dirichlet-based Per-Sample Weighting by Transition Matrix for Noisy Label Learning",
+          "year": 2024,
+          "venue": "International Conference on Learning Representations",
+          "source_location": "ABSTRACT",
+          "quote": "We propose good utilization of the transition matrix is crucial and suggest a new utilization method based on resampling, coined RENT.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w4392538055",
+          "title": "Dirichlet-based Per-Sample Weighting by Transition Matrix for Noisy Label Learning",
+          "year": 2024,
+          "venue": "International Conference on Learning Representations",
+          "source_location": "1 INTRODUCTION",
+          "quote": "Motivated by the potential benefit of resampling over reweighting, we introduce ... RENT, the first REsampling method to utilize the Noise Transition matrix.",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.900709Z",
+      "updated_at": "2026-11-21T14:35:00.900710Z"
+    },
+    {
+      "edge_id": "contribution_78bce06691af5e03",
+      "paper_id": "w4393159311",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_10c3e42c8aaf450a",
+      "solution_leaf_id": "leaf_cc8f7b11fadebe34",
+      "relation_type": "mitigates",
+      "validation_level": "benchmark",
+      "evidence": [
+        {
+          "paper_id": "w4393159311",
+          "title": "Adaptive Integration of Partial Label Learning and Negative Learning for Enhanced Noisy Label Learning",
+          "year": 2024,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "full_text_conclusion",
+          "quote": "we merge partial label learning and negative learning to cope with noisy samples without demanding any strong prior assumptions.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w4393159311",
+          "title": "Adaptive Integration of Partial Label Learning and Negative Learning for Enhanced Noisy Label Learning",
+          "year": 2024,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "C X",
+          "quote": "This can prevent the model from overfitting noisy labels through the direct and indirect supervision information learned from PLL and NL, respectively.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w4393159311",
+          "title": "Adaptive Integration of Partial Label Learning and Negative Learning for Enhanced Noisy Label Learning",
+          "year": 2024,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "Conclusion",
+          "quote": "Extensive experiments and ablation analysis confirmed the effectiveness and superiority of our proposed method.",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.901474Z",
+      "updated_at": "2026-11-21T14:35:00.901474Z"
+    },
+    {
+      "edge_id": "contribution_f84df99e07bd8a70",
+      "paper_id": "w4406033461",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_72c83cbe78ac4bc4",
+      "solution_leaf_id": "leaf_55ff3ba6ee64c425",
+      "relation_type": "solves",
+      "validation_level": "experimental",
+      "evidence": [
+        {
+          "paper_id": "w4406033461",
+          "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+          "year": 2025,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "5 Experiment Results and Discussion",
+          "quote": "By calculating the error with respect to the provided true transition matrices, we identified the best transition matrix estimation method to estimate transition matrix of CIFAR-10.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w4406033461",
+          "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+          "year": 2025,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "5.2.2 T-Revision Alpha Method",
+          "quote": "Although this method ensures stable improvement of classifier performance during training, applying softmax to the T matrix disrupts the original probability distribution, resulting in a higher Relative Reconstruction Error (RRE) for the corrected T matrix compared to before correction.",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.900493Z",
+      "updated_at": "2026-11-21T14:35:00.900494Z"
+    },
+    {
+      "edge_id": "contribution_07e01dd70478e929",
+      "paper_id": "w3134484516",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_539a5cc674eb4c19",
+      "solution_leaf_id": "leaf_257df6c9da368933",
+      "relation_type": "solves",
+      "validation_level": "benchmark",
+      "evidence": [
+        {
+          "paper_id": "w3134484516",
+          "title": "DST: Data Selection and joint Training for Learning with Noisy Labels",
+          "year": 2021,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "preamble",
+          "quote": "In this work, we propose DST (Data Selection and joint Training), which can leverage correctly predicted samples and avoid overﬁtting new labels chosen by the model under a high level of the noise ratio.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w3134484516",
+          "title": "DST: Data Selection and joint Training for Learning with Noisy Labels",
+          "year": 2021,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "untitled_section",
+          "quote": "First, for DST, two networks are obviously superior to one network. In a high noise ratio, one network can not be trained because of the conﬁrmation bias problem, but two networks address this problem.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w3134484516",
+          "title": "DST: Data Selection and joint Training for Learning with Noisy Labels",
+          "year": 2021,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "full_text_conclusion",
+          "quote": "Through many experiments on different datasets, we show that DST can achieve the same or better performance compared with state-of-the-art methods.",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.901426Z",
+      "updated_at": "2026-11-21T14:35:00.901427Z"
+    },
+    {
+      "edge_id": "contribution_79389f9217c1cc87",
+      "paper_id": "w4312440249",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_aba418df1ecf4f28",
+      "solution_leaf_id": "leaf_970402cc1c4e5d30",
+      "relation_type": "solves",
+      "validation_level": "experimental",
+      "evidence": [
+        {
+          "paper_id": "w4312440249",
+          "title": "Instance-Dependent Label-Noise Learning with Manifold-Regularized Transition Matrix Estimation",
+          "year": 2022,
+          "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+          "source_location": "N",
+          "quote": "In contrast, our work proposes a manifold-regularized method to reduce the estimation error without hurting much approximation error of T(x), which achieves superior performances for label-noise learning.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w4312440249",
+          "title": "Instance-Dependent Label-Noise Learning with Manifold-Regularized Transition Matrix Estimation",
+          "year": 2022,
+          "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+          "source_location": "full_text_conclusion",
+          "quote": "In this paper, we focus on obtaining a consistent classiﬁer under the challenging IDN. To address this problem, we propose the assumption on the geometry of IDTM T(x) that “the closer two instances are, the more similar their corre- sponding transition matrices should be”.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w4312440249",
+          "title": "Instance-Dependent Label-Noise Learning with Manifold-Regularized Transition Matrix Estimation",
+          "year": 2022,
+          "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+          "source_location": "IDN-10% IDN-20% IDN-30% IDN-40% IDN-50%",
+          "quote": "The error is measured by the l1 norm between the ground-truth transition matrix and the estimated transition matrix. For each instance, we only analyze the estimation error of a spe- ciﬁc low since the noisy is generated by one row of T(x). We summary Figure 2 as follows: 1) IDTM estimation error gets smaller and smaller during model training under ﬁve noise rates, which illustrate the effectiveness of the proposed method for T(x) optimization",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.900406Z",
+      "updated_at": "2026-11-21T14:35:00.900409Z"
+    },
+    {
+      "edge_id": "contribution_c88b8a4327fb60e1",
+      "paper_id": "w4305028418",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_f550cc06ca65dcfd",
+      "solution_leaf_id": "leaf_32376de8c55922a7",
+      "relation_type": "solves",
+      "validation_level": "benchmark",
+      "evidence": [
+        {
+          "paper_id": "w4305028418",
+          "title": "Label Noise-Robust Learning using a Confidence-Based Sieving Strategy",
+          "year": 2023,
+          "venue": "Transactions on machine learning research",
+          "source_location": "3.4 CONFES algorithm",
+          "quote": "The CONFES algorithm takes this into consideration by sieving the training samples using the confidence error metric and completely excluding the identified noisy samples during training.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w4305028418",
+          "title": "Label Noise-Robust Learning using a Confidence-Based Sieving Strategy",
+          "year": 2023,
+          "venue": "Transactions on machine learning research",
+          "source_location": "5 Discussion and Conclusion",
+          "quote": "We integrate the confidence error metric into a learning algorithm called CONFES, which refines the training samples by keeping only the identified clean samples and filtering out the noisy ones.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w4305028418",
+          "title": "Label Noise-Robust Learning using a Confidence-Based Sieving Strategy",
+          "year": 2023,
+          "venue": "Transactions on machine learning research",
+          "source_location": "1 Introduction",
+          "quote": "We validate our findings experimentally showing that CONFES significantly outperforms the state- of-the-art learning algorithms in terms of accuracy on typical benchmark datasets for label noise learning including CIFAR-10/100 and Clothing1M.",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.900809Z",
+      "updated_at": "2026-11-21T14:35:00.900809Z"
+    },
+    {
+      "edge_id": "contribution_a9e733333a418f7d",
+      "paper_id": "w7106795080",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_e15737b7a774952f",
+      "solution_leaf_id": "leaf_f7ec006a96f71cd1",
+      "relation_type": "solves",
+      "validation_level": "benchmark",
+      "evidence": [
+        {
+          "paper_id": "w7106795080",
+          "title": "Learning to Clean: Reinforcement Learning for Noisy Label Correction",
+          "year": 2025,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "3.3 Label Cleaning for Prediction Model Training",
+          "quote": "The final prediction model hψ ◦fθ is obtained by further fine-tuning it on the “cleaned\" data in sT ′ with the standard cross-entropy loss.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w7106795080",
+          "title": "Learning to Clean: Reinforcement Learning for Noisy Label Correction",
+          "year": 2025,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "5 Conclusion",
+          "quote": "Its capability to make sequential, non-myopic decisions is well-suited for handling label noise in complex environments, thereby enhancing the robustness of label corrections. Experiments are conducted on multiple benchmark datasets, and the experimental results demonstrated that RLNLC consistently outperforms existing state-of-the-art methods.",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.901411Z",
+      "updated_at": "2026-11-21T14:35:00.901411Z"
+    },
+    {
+      "edge_id": "contribution_143b35648a05290b",
+      "paper_id": "w4414198295",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_5bf9dfe05ed770a1",
+      "solution_leaf_id": "leaf_3b35f4c8a0ff1b64",
+      "relation_type": "solves",
+      "validation_level": "experimental",
+      "evidence": [
+        {
+          "paper_id": "w4414198295",
+          "title": "Pseudo-Labelling Meets Label Smoothing for Noisy Partial Label Learning",
+          "year": 2025,
+          "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+          "source_location": "preamble",
+          "quote": "Our work centres on NPLL and presents a framework that initially as- signs pseudo-labels to images by exploiting the noisy par- tial labels through a weighted nearest neighbour algorithm.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w4414198295",
+          "title": "Pseudo-Labelling Meets Label Smoothing for Noisy Partial Label Learning",
+          "year": 2025,
+          "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+          "source_location": "X",
+          "quote": "PALS achieves SOTA results in this setup as well and in the high noise setting of CIFAR-100 (η = 0.5), outperforming the sec- ond best method (ALIM-Scale) by a significant margin of over 6pp.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w4414198295",
+          "title": "Pseudo-Labelling Meets Label Smoothing for Noisy Partial Label Learning",
+          "year": 2025,
+          "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+          "source_location": "untitled_section",
+          "quote": "In the first epoch, we observe that out of the 50000 samples, 7211 samples are selected for training (of which 4036 are correct). This highlights the effectiveness of the pseudo-labelling approach, given that the backbone is randomly initialized and there is a presence of significant noise in the partial labels.",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.901261Z",
+      "updated_at": "2026-11-21T14:35:00.901262Z"
+    },
+    {
+      "edge_id": "contribution_9327e905fb7542c9",
+      "paper_id": "w4393160143",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_2c6d821ab7888682",
+      "solution_leaf_id": "leaf_bbcebc7ed6485756",
+      "relation_type": "mitigates",
+      "validation_level": "experimental",
+      "evidence": [
+        {
+          "paper_id": "w4393160143",
+          "title": "Dirichlet-Based Prediction Calibration for Learning with Noisy Labels",
+          "year": 2024,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "Experiments",
+          "quote": "These experiments not only confirm that the over-confidence phenomenon of the model is detrimental to the task of learning with noisy labels, but also demonstrate the effectiveness of our proposed method.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w4393160143",
+          "title": "Dirichlet-Based Prediction Calibration for Learning with Noisy Labels",
+          "year": 2024,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "Table 1",
+          "quote": "DPC* 96.5 95.9 94.8 95.4 95.3 94.9 81.0 78.5 66.4 80.5 79.7 75.6 Table 1: Test accuracy (%) comparison with state-of-the-art methods on CIFAR-10 and CIFAR-100 with synthetic noise.",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.901173Z",
+      "updated_at": "2026-11-21T14:35:00.901174Z"
+    },
+    {
+      "edge_id": "contribution_d83f78ea023e60c2",
+      "paper_id": "w3110687497",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_77a3728dacdc70cb",
+      "solution_leaf_id": "leaf_ed7e50a110e11c62",
+      "relation_type": "solves",
+      "validation_level": "experimental",
+      "evidence": [
+        {
+          "paper_id": "w3110687497",
+          "title": "Meta Label Correction for Noisy Label Learning",
+          "year": 2021,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "preamble",
+          "quote": "the correction framing addresses some of the limitations of re-weighting.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w3110687497",
+          "title": "Meta Label Correction for Noisy Label Learning",
+          "year": 2021,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "1.0 MLC (True: plane)",
+          "quote": "We show that the proposed method outperform pre- vious best methods on label correction and re-weighting, demonstrating the power of the proposed method.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w3110687497",
+          "title": "Meta Label Correction for Noisy Label Learning",
+          "year": 2021,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "LCN",
+          "quote": "Test set accuracies on Clothing1M with real-world noisy labels (k = 5) ... MLC (Ours) Accuracy ... 75.78",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.900458Z",
+      "updated_at": "2026-11-21T14:35:00.900458Z"
+    },
+    {
+      "edge_id": "contribution_283d9a30895be333",
+      "paper_id": "w2949123531",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_17ab89f74954694c",
+      "solution_leaf_id": "leaf_1fc01718057ff645",
+      "relation_type": "solves",
+      "validation_level": "experimental",
+      "evidence": [
+        {
+          "paper_id": "w2949123531",
+          "title": "Ensemble with estimation: seeking for optimization in class noisy data",
+          "year": 2019,
+          "venue": "International Journal of Machine Learning and Cybernetics",
+          "source_location": "Abstract",
+          "quote": "By this strategy, the proposed ensemble with estimation method overcomes the gap between the estimation and true distribution of class noise.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w2949123531",
+          "title": "Ensemble with estimation: seeking for optimization in class noisy data",
+          "year": 2019,
+          "venue": "International Journal of Machine Learning and Cybernetics",
+          "source_location": "Abstract",
+          "quote": "We prove that the optimal ensemble classifier on the noisy distribution can approximate the optimal clas- sifier on the clean distribution when the training set grows.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w2949123531",
+          "title": "Ensemble with estimation: seeking for optimization in class noisy data",
+          "year": 2019,
+          "venue": "International Journal of Machine Learning and Cybernetics",
+          "source_location": "full_text_conclusion",
+          "quote": "Comparisons with existing algorithms show that our methods outperform state-of-the-art approaches on a large number of benchmark datasets in different domains.",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.901828Z",
+      "updated_at": "2026-11-21T14:35:00.901829Z"
+    },
+    {
+      "edge_id": "contribution_2a0f96624d666645",
+      "paper_id": "w3034950264",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_a4b44acdb89f7dc8",
+      "solution_leaf_id": "leaf_fc725b53e2a9e2a8",
+      "relation_type": "solves",
+      "validation_level": "benchmark",
+      "evidence": [
+        {
+          "paper_id": "w3034950264",
+          "title": "Meta Transition Adaptation for Robust Deep Learning with Noisy Labels",
+          "year": 2020,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Section 4.3 / Table 3 discussion",
+          "quote": "our method can avoid to fall into a wrong estimation and still perform well through being guided by meta data to avoid being trapped by noisy samples.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w3034950264",
+          "title": "Meta Transition Adaptation for Robust Deep Learning with Noisy Labels",
+          "year": 2020,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Section 4.3 / Table 3 discussion",
+          "quote": "our method can improve the inexact estimation of GLC towards the groud-truth solution guided by the meta data.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w3034950264",
+          "title": "Meta Transition Adaptation for Robust Deep Learning with Noisy Labels",
+          "year": 2020,
+          "venue": "arXiv (Cornell University)",
+          "source_location": "Conclusion",
+          "quote": "Compared with previous methods that require strong anchor point prior assumption or inaccurate estimation misguided by wrong annotation information, the new method is able to yield a more robust and efﬁcient one guided by a small set of meta data.",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.901211Z",
+      "updated_at": "2026-11-21T14:35:00.901211Z"
+    },
+    {
+      "edge_id": "contribution_e1564e66b89b9660",
+      "paper_id": "w4283819154",
+      "contribution_id": "primary",
+      "problem_leaf_id": "leaf_a37abfcfb33a0304",
+      "solution_leaf_id": "leaf_6d52a33518bd37b3",
+      "relation_type": "solves",
+      "validation_level": "experimental",
+      "evidence": [
+        {
+          "paper_id": "w4283819154",
+          "title": "Uncertainty-Aware Learning against Label Noise on Imbalanced Datasets",
+          "year": 2022,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "0.0 0.2 0.4 0.6 0.8 Normalized loss ℓ",
+          "quote": "While if we turn to the joint distribution of loss values and epistemic uncertainty, we can ﬁnd that label noise modeling considering epistemic uncertainty distinguishes clean samples from noisy ones much more accurately, as shown in Figure 2(b).",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w4283819154",
+          "title": "Uncertainty-Aware Learning against Label Noise on Imbalanced Datasets",
+          "year": 2022,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "Í𝑇",
+          "quote": "Figure 3 shows the effectiveness of the proposed epistemic uncertainty-aware class-speciﬁc label noise modeling (EUCS) method.",
+          "contribution_id": "primary"
+        },
+        {
+          "paper_id": "w4283819154",
+          "title": "Uncertainty-Aware Learning against Label Noise on Imbalanced Datasets",
+          "year": 2022,
+          "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "source_location": "Í𝑇",
+          "quote": "Moreover, label noise modeling with consideration of epistemic uncertainty can significantly facilitate the identiﬁcation of noise in minority classes.",
+          "contribution_id": "primary"
+        }
+      ],
+      "created_at": "2026-11-21T14:35:00.900982Z",
+      "updated_at": "2026-11-21T14:35:00.900983Z"
+    }
+  ],
+  "decision": {
+    "verdict": "related",
+    "novelty_assessment": {
+      "novelty_type": "analogous_historical_contribution",
+      "novelty_status": "limited_novelty",
+      "novelty_location": "relation_variation",
+      "evidence_completeness": "complete",
+      "legacy_verdict": "related"
+    },
+    "confidence": 0.94,
+    "problem_match": {
+      "verdict": "matched",
+      "leaf_id": "leaf_72c83cbe78ac4bc4",
+      "reason": "The central research object is identical: robust classification under class-dependent label corruption when the transition structure is unknown and must be estimated from noisy training data. The idea specifically studies sparse directed class transitions and their effect on clean-label classification accuracy, fitting the candidate's definition directly."
+    },
+    "solution_match": {
+      "verdict": "similar",
+      "leaf_id": "leaf_55ff3ba6ee64c425",
+      "reason": "Both approaches estimate an unknown class-transition matrix and incorporate it into training through forward loss correction. However, the proposed idea uses label marginals, a pilot classifier's confusion matrix, and EM refinement to recover sparse directed transitions, whereas the candidate uses high-confidence predictions, slack-variable revision, and weighted loss correction. The central technical mechanism overlaps, but the estimation and refinement procedures differ."
+    },
+    "relationship_match": {
+      "verdict": "analogous_relation",
+      "edge_id": "contribution_f84df99e07bd8a70",
+      "aligned_dimensions": [
+        "research_object",
+        "research_problem"
+      ],
+      "shared_core_aspects": [
+        "Both address noise-robust image classification under class-dependent label corruption.",
+        "Both investigate estimating an unavailable or imperfectly known class-transition matrix from noisy training data.",
+        "Both exploit estimated label-transition structure to improve classification under corrupted annotations.",
+        "Both incorporate transition-matrix-based loss correction into model training."
+      ],
+      "essential_differences": [
+        "Technical mechanism: The input contribution recovers sparse directed transitions using label marginals, a pilot model's confusion matrix, and EM refinement. The candidate uses T-revision, estimating an initial transition matrix from high-confidence predictions and refining it with a slack variable.",
+        "Correction mechanism: The input applies forward loss correction with the recovered sparse transition matrix and distinguishes directed transitions from symmetric bidirectional corruption. The candidate emphasizes importance-weighted loss correction and matrix-preserving softmax and alpha-plus-ReLU variants.",
+        "Contribution claim: The input claims recovery of specific directed corruption patterns, measurable clean-accuracy improvements from forward correction, complementary benefits from CutMix, and an unbiased clean-accuracy estimator for noisy validation.",
+        "Contribution claim: The candidate's stated experimental evidence concerns identifying the best transition-matrix estimation method against known true transition matrices, rather than establishing the input's specific sparse directed-transition recovery and correction results."
+      ],
+      "reason": "The candidate belongs to the same research family and addresses essentially the same research object and problem: classification under class-dependent label noise through transition-matrix estimation and loss correction. However, the central technical mechanism differs substantially: T-revision's high-confidence initialization and slack-variable refinement are not the input's marginal-based sparse transition recovery with pilot confusion analysis and EM refinement. Their contribution claims and demonstrated findings also differ. The shared research family and broad methodological connection establish analogy, but the evidence does not support treating these as the same historical contribution."
+    },
+    "relation_assessment": {
+      "verdict": "analogous_historical_contribution",
+      "edge_id": "contribution_f84df99e07bd8a70",
+      "aligned_dimensions": [
+        "research_object",
+        "research_problem"
+      ],
+      "shared_core_aspects": [
+        "Both address noise-robust image classification under class-dependent label corruption.",
+        "Both investigate estimating an unavailable or imperfectly known class-transition matrix from noisy training data.",
+        "Both exploit estimated label-transition structure to improve classification under corrupted annotations.",
+        "Both incorporate transition-matrix-based loss correction into model training."
+      ],
+      "essential_differences": [
+        "Technical mechanism: The input contribution recovers sparse directed transitions using label marginals, a pilot model's confusion matrix, and EM refinement. The candidate uses T-revision, estimating an initial transition matrix from high-confidence predictions and refining it with a slack variable.",
+        "Correction mechanism: The input applies forward loss correction with the recovered sparse transition matrix and distinguishes directed transitions from symmetric bidirectional corruption. The candidate emphasizes importance-weighted loss correction and matrix-preserving softmax and alpha-plus-ReLU variants.",
+        "Contribution claim: The input claims recovery of specific directed corruption patterns, measurable clean-accuracy improvements from forward correction, complementary benefits from CutMix, and an unbiased clean-accuracy estimator for noisy validation.",
+        "Contribution claim: The candidate's stated experimental evidence concerns identifying the best transition-matrix estimation method against known true transition matrices, rather than establishing the input's specific sparse directed-transition recovery and correction results."
+      ],
+      "reason": "The candidate belongs to the same research family and addresses essentially the same research object and problem: classification under class-dependent label noise through transition-matrix estimation and loss correction. However, the central technical mechanism differs substantially: T-revision's high-confidence initialization and slack-variable refinement are not the input's marginal-based sparse transition recovery with pilot confusion analysis and EM refinement. Their contribution claims and demonstrated findings also differ. The shared research family and broad methodological connection establish analogy, but the evidence does not support treating these as the same historical contribution."
+    },
+    "reason": "The problem is a direct match to established research on class-dependent label-noise robustness. The solution shares the transition-matrix estimation and forward-correction mechanism with the selected historical contribution, although its particular statistical recovery procedure is different. The edge is therefore a reasonable historical relationship hypothesis, not proof that both papers make the same contribution. Other candidates are less suitable because they focus on instance-dependent noise, similarity-label transformations, sample filtering, or alternative transition-matrix utilization mechanisms.",
+    "shared_aspects": [
+      "Multi-class image classification under class-dependent label corruption.",
+      "Unknown class-transition structure estimated from noisy training data.",
+      "Explicit modeling of transitions between clean and observed labels.",
+      "Forward loss correction using an estimated transition matrix.",
+      "Improving generalization to clean labels without requiring a clean training subset."
+    ],
+    "differentiating_aspects": [
+      "The proposed method exploits sparse directed transitions rather than relying on a generic transition-matrix estimation procedure.",
+      "Label marginals identify three directed transitions, while a pilot classifier's confusion matrix reveals the bidirectional symmetric pair.",
+      "EM refinement is used to improve the recovered transition structure.",
+      "The method distinguishes directed corruption, which benefits from explicit correction, from symmetric corruption, which does not demonstrate measurable improvement.",
+      "CutMix provides complementary augmentation rather than constituting the primary corruption-modeling mechanism.",
+      "The proposed unbiased clean-accuracy estimator addresses model selection under noisy validation labels."
+    ]
+  },
+  "input_source": {
+    "input_type": "paper_pdf",
+    "paper_id": "input_pdf_8fb19c972833c6a8",
+    "source_path": "<WORKSPACE>/integration\\data\\tasks\\a85b839975224dae9a8d163e5bde242d\\materials\\paper.pdf",
+    "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+    "year": null,
+    "venue": null,
+    "parse_engine": "pymupdf",
+    "parse_status": "success",
+    "source_char_count": 35677,
+    "sha256": "8fb19c972833c6a8180baff049241aa75be109add9bfc13abe351ab339b0b338",
+    "identity_masked_for_matching": false
+  },
+  "input_extraction": {
+    "paper_id": "input_pdf_8fb19c972833c6a8",
+    "extraction_contract_version": "3.2",
+    "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+    "year": null,
+    "venue": null,
+    "contributions": [
+      {
+        "contribution_id": "primary",
+        "contribution_scope": "primary",
+        "centrality_rationale": "The paper's principal research claim is that sparse, class-dependent asymmetric label corruption can be recovered from noisy-data statistics and explicitly corrected during training. The combination of label-marginal analysis, pilot-model confusion matrices, and forward loss correction constitutes the central technical contribution. Experiments demonstrate substantial improvements over cross-entropy, augmentation-only, and structure-agnostic robust-learning baselines. CutMix, the clean-accuracy estimator, and out-of-fold refinement support or evaluate this contribution rather than constituting independent contributions. The negative result for symmetric-pair correction establishes the boundary of the proposed approach.",
+        "problem": {
+          "label": "Learning under recoverable class-dependent asymmetric label noise",
+          "definition": "Image classification with structured, class-dependent label corruption in which specific classes are confused asymmetrically, causing conventional training objectives and structure-agnostic robustness methods to learn from systematically incorrect labels. The research problem is to identify the underlying sparse label-transition structure without relying on clean training labels and determine how to exploit that structure to reduce classification errors.",
+          "summary": "Class-dependent label noise is not necessarily random or symmetric. Specific classes may be systematically mislabeled as particular other classes, producing directed transitions that distort the observed label distribution and encourage models to memorize corrupted annotations. Generic regularization and augmentation can suppress memorization but do not explicitly identify or reverse the underlying corruption process. The paper investigates how to recover the directed corruption structure from noisy-label statistics and use it to improve classification accuracy, while distinguishing directed corruption that benefits from correction from symmetric corruption that does not show measurable improvement.",
+          "evidence": [
+            {
+              "paper_id": "input_pdf_8fb19c972833c6a8",
+              "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+              "year": null,
+              "venue": null,
+              "source_location": "1 INTRODUCTION",
+              "quote": "When the corruption process is class-dependent, the noisy label distribution still contains a signature of the process"
+            },
+            {
+              "paper_id": "input_pdf_8fb19c972833c6a8",
+              "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+              "year": null,
+              "venue": null,
+              "source_location": "ABSTRACT",
+              "quote": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment."
+            },
+            {
+              "paper_id": "input_pdf_8fb19c972833c6a8",
+              "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+              "year": null,
+              "venue": null,
+              "source_location": "ABSTRACT",
+              "quote": "From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover three directed flips"
+            }
+          ]
+        },
+        "solution": {
+          "label": "Sparse transition-matrix recovery with forward loss correction",
+          "definition": "A structure-aware noisy-label learning approach that estimates a sparse class-transition matrix from observed label marginals and a pilot model's confusion matrix, with an EM refinement stage, and incorporates the recovered directed transitions into training through forward loss correction. The approach explicitly distinguishes directed transitions, which are corrected using the estimated transition matrix, from a bidirectional symmetric transition that is not shown to benefit from explicit correction. CutMix is incorporated as complementary augmentation, while an unbiased clean-accuracy estimator supports model selection under noisy validation labels.",
+          "summary": "The method exploits the statistical fingerprint of structured label corruption. Label marginals identify three directed transitions (bird→airplane, truck→automobile, and deer→horse), while a pilot network's confusion matrix reveals the otherwise unidentifiable cat↔dog bidirectional pair. The recovered directed transition structure is incorporated into the training loss through forward correction. CutMix provides complementary regularization, yielding 0.968 clean-subset accuracy compared with 0.852 for plain cross-entropy. The same transition matrix also improves ELR by 4.2 percentage points, supporting the conclusion that the improvement comes from exploiting corruption structure rather than exclusively from the training recipe. Explicit correction of the symmetric pair produces no measurable improvement, and the proposed out-of-fold refinement does not establish a statistically resolved additional gain.",
+          "evidence": [
+            {
+              "paper_id": "input_pdf_8fb19c972833c6a8",
+              "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+              "year": null,
+              "venue": null,
+              "source_location": "ABSTRACT",
+              "quote": "Combining label marginals with a pilot model's confusion matrix and an EM refinement, we recover a sparse transition matrix"
+            },
+            {
+              "paper_id": "input_pdf_8fb19c972833c6a8",
+              "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+              "year": null,
+              "venue": null,
+              "source_location": "ABSTRACT",
+              "quote": "Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy) to 0.956"
+            },
+            {
+              "paper_id": "input_pdf_8fb19c972833c6a8",
+              "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+              "year": null,
+              "venue": null,
+              "source_location": "ABSTRACT",
+              "quote": "adding CutMix takes it to 0.968"
+            },
+            {
+              "paper_id": "input_pdf_8fb19c972833c6a8",
+              "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+              "year": null,
+              "venue": null,
+              "source_location": "ABSTRACT",
+              "quote": "Handing the same recovered matrix to ELR improves it by 4.2 points"
+            },
+            {
+              "paper_id": "input_pdf_8fb19c972833c6a8",
+              "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+              "year": null,
+              "venue": null,
+              "source_location": "ABSTRACT",
+              "quote": "Correcting the symmetric pair explicitly adds nothing measurable"
+            },
+            {
+              "paper_id": "input_pdf_8fb19c972833c6a8",
+              "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+              "year": null,
+              "venue": null,
+              "source_location": "ABSTRACT",
+              "quote": "We give an unbiased clean-accuracy estimator for noisy validation"
+            }
+          ]
+        },
+        "relation_type": "solves",
+        "validation_level": "experimental",
+        "relation_evidence": [
+          {
+            "paper_id": "input_pdf_8fb19c972833c6a8",
+            "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+            "year": null,
+            "venue": null,
+            "source_location": "ABSTRACT",
+            "quote": "Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy) to 0.956, and adding CutMix takes it to 0.968",
+            "contribution_id": "primary"
+          },
+          {
+            "paper_id": "input_pdf_8fb19c972833c6a8",
+            "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+            "year": null,
+            "venue": null,
+            "source_location": "4 EXPERIMENTS",
+            "quote": "against the strongest uncorrected baseline we could build at this budget — cross-entropy with the identical RandAugment + CutMix recipe — the corrected model gains +4.4 points",
+            "contribution_id": "primary"
+          },
+          {
+            "paper_id": "input_pdf_8fb19c972833c6a8",
+            "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+            "year": null,
+            "venue": null,
+            "source_location": "5 RELATED WORK",
+            "quote": "Given T, ELR improves from 0.917 to 0.959 on the clean subset (+4.2 points, p = 3.5 × 10−16), so the transition matrix helps even inside a structure-agnostic objective.",
+            "contribution_id": "primary"
+          }
+        ]
+      }
+    ],
+    "needs_more_evidence": false,
+    "evidence_request": ""
+  }
+}

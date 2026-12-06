@@ -1,0 +1,1568 @@
+{
+  "schema_version": "proposal-evaluation-plan-v1",
+  "domain_routing": {
+    "domain_id": "cs_ai_deep_learning_classification",
+    "domain_path": "Computer Science / Artificial Intelligence / Deep Learning / Classification Models",
+    "parent_id": "cs_ai_machine_learning",
+    "level": 4,
+    "confidence": 0.82,
+    "routing_mode": "taxonomy_llm_semantic",
+    "reason": "The paper's core contribution is a structure-aware label-noise correction method (transition-matrix recovery, forward loss correction, and clean-accuracy estimation) evaluated on image classification accuracy with a fixed PreActResNet-18 backbone, which squarely fits the deep learning classification domain's focus on classification networks, losses, training, and prediction confidence."
+  },
+  "long_term_memory": {
+    "taxonomy": {
+      "entry_count": 42,
+      "selected_domain": {
+        "domain_id": "cs_ai_deep_learning_classification",
+        "domain_path": "Computer Science / Artificial Intelligence / Deep Learning / Classification Models",
+        "parent_id": "cs_ai_machine_learning",
+        "level": 4,
+        "confidence": 0.82,
+        "routing_mode": "taxonomy_llm_semantic",
+        "reason": "The paper's core contribution is a structure-aware label-noise correction method (transition-matrix recovery, forward loss correction, and clean-accuracy estimation) evaluated on image classification accuracy with a fixed PreActResNet-18 backbone, which squarely fits the deep learning classification domain's focus on classification networks, losses, training, and prediction confidence."
+      }
+    },
+    "layer_1_claim_memory": {
+      "selected_claims": [
+        {
+          "claim_id": "CLM_V2_AI_DEEP_LEARNING_CLASSIFICATION_04",
+          "domain_id": "cs_ai_deep_learning_classification"
+        },
+        {
+          "claim_id": "CLM_V2_AI_DEEP_LEARNING_CLASSIFICATION_01",
+          "domain_id": "cs_ai_deep_learning_classification"
+        },
+        {
+          "claim_id": "CLM_V2_AI_DEEP_LEARNING_CLASSIFICATION_06",
+          "domain_id": "cs_ai_deep_learning_classification"
+        },
+        {
+          "claim_id": "CLM_ABS_000032",
+          "domain_id": "cs_general_evaluation"
+        },
+        {
+          "claim_id": "CLM_ABS_000020",
+          "domain_id": "cs_general_evaluation"
+        },
+        {
+          "claim_id": "CLM_ABS_000026",
+          "domain_id": "cs_general_evaluation"
+        }
+      ],
+      "used_in_design": true
+    },
+    "layer_2_evaluation_schema": {
+      "selected_schemas": [
+        {
+          "schema_id": "EVAL_V2_FUNCTIONAL_TASK_SUCCESS_SCOPED",
+          "dimension_type": "functional",
+          "dimension_subtype": "task_success"
+        },
+        {
+          "schema_id": "EVAL_FUNC_001",
+          "dimension_type": "functional",
+          "dimension_subtype": "task_success"
+        },
+        {
+          "schema_id": "EVAL_V2_FUNCTIONAL_CORRECTNESS_GENERAL",
+          "dimension_type": "functional",
+          "dimension_subtype": "correctness"
+        },
+        {
+          "schema_id": "EVAL_V2_FUNCTIONAL_CASE_STUDY_GENERAL",
+          "dimension_type": "functional",
+          "dimension_subtype": "case_study"
+        },
+        {
+          "schema_id": "EVAL_V2_FUNCTIONAL_CHARACTERIZATION_GENERAL",
+          "dimension_type": "functional",
+          "dimension_subtype": "characterization"
+        },
+        {
+          "schema_id": "EVAL_NONFUNC_ACC_001",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "accuracy"
+        },
+        {
+          "schema_id": "EVAL_NONFUNC_PERF_001",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "performance"
+        },
+        {
+          "schema_id": "EVAL_NONFUNC_COST_001",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "cost"
+        },
+        {
+          "schema_id": "EVAL_NONFUNC_ROB_001",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "robustness"
+        },
+        {
+          "schema_id": "EVAL_NONFUNC_GEN_001",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "generalization"
+        },
+        {
+          "schema_id": "EVAL_V2_NON_FUNCTIONAL_DATA_QUALITY_SCOPED",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "data_quality"
+        },
+        {
+          "schema_id": "EVAL_V2_NON_FUNCTIONAL_DATA_QUALITY_GENERAL",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "data_quality"
+        },
+        {
+          "schema_id": "EVAL_V2_ABLATION_MODULE_CONTRIBUTION_SCOPED",
+          "dimension_type": "ablation",
+          "dimension_subtype": "module_contribution"
+        },
+        {
+          "schema_id": "EVAL_ABLATION_001",
+          "dimension_type": "ablation",
+          "dimension_subtype": "module_contribution"
+        },
+        {
+          "schema_id": "EVAL_V2_ABLATION_PARAMETER_SENSITIVITY_GENERAL",
+          "dimension_type": "ablation",
+          "dimension_subtype": "parameter_sensitivity"
+        }
+      ],
+      "contribution_patterns": {
+        "contribution_types": [
+          "method",
+          "learning"
+        ],
+        "experiments": [
+          {
+            "experiment_id": "G001",
+            "evaluation_pattern": "PAT_d10103e75032"
+          },
+          {
+            "experiment_id": "G002",
+            "evaluation_pattern": "PAT_00d106ae134a"
+          },
+          {
+            "experiment_id": "G003",
+            "evaluation_pattern": "PAT_6b164b4379e5"
+          },
+          {
+            "experiment_id": "G004",
+            "evaluation_pattern": "PAT_c1c007153cd3"
+          },
+          {
+            "experiment_id": "G005",
+            "evaluation_pattern": "PAT_0458ccd60687"
+          },
+          {
+            "experiment_id": "G006",
+            "evaluation_pattern": "PAT_36052c7115cd"
+          },
+          {
+            "experiment_id": "G007",
+            "evaluation_pattern": "PAT_4fa6953d415b"
+          },
+          {
+            "experiment_id": "G008",
+            "evaluation_pattern": "PAT_d669c5fcd188"
+          },
+          {
+            "experiment_id": "G009",
+            "evaluation_pattern": "PAT_34c1ff57d0ea"
+          },
+          {
+            "experiment_id": "G010",
+            "evaluation_pattern": "PAT_c9777e21a774"
+          },
+          {
+            "experiment_id": "G011",
+            "evaluation_pattern": "PAT_b6cac47dfba8"
+          },
+          {
+            "experiment_id": "G012",
+            "evaluation_pattern": "PAT_2dba92b88680"
+          },
+          {
+            "experiment_id": "G013",
+            "evaluation_pattern": "PAT_1c01b395ed3e"
+          },
+          {
+            "experiment_id": "G014",
+            "evaluation_pattern": "PAT_4fa6953d415b"
+          },
+          {
+            "experiment_id": "G015",
+            "evaluation_pattern": "PAT_00d106ae134a"
+          },
+          {
+            "experiment_id": "G016",
+            "evaluation_pattern": "PAT_2dba92b88680"
+          },
+          {
+            "experiment_id": "G017",
+            "evaluation_pattern": "PAT_2dba92b88680"
+          },
+          {
+            "experiment_id": "G018",
+            "evaluation_pattern": "PAT_2dba92b88680"
+          }
+        ]
+      },
+      "domain_profile": "cs_ai_deep_learning_classification"
+    }
+  },
+  "structured_plan": {
+    "reference_catalog": {
+      "claims": {
+        "C001": "Under sparse transition assumptions, label marginals alone recover three directed flips (bird to airplane, truck to automobile, and deer to horse) and their rates.",
+        "C002": "The symmetric cat-dog flip pair is invisible in label marginals and requires a pilot model's confusion matrix for discovery.",
+        "C003": "Forward loss correction using the recovered transition matrix substantially improves accuracy on the clean validation subset over ordinary cross-entropy training.",
+        "C004": "Forward correction and CutMix partially overlap in counteracting label-noise memorization but are not interchangeable; combining them achieves the best performance.",
+        "C005": "Providing the recovered transition matrix to the structure-agnostic ELR method improves clean accuracy, indicating that gains mainly come from structural information rather than the training recipe.",
+        "C006": "Explicitly correcting the symmetric cat-dog flips yields no measurable performance improvement; estimates for this pair are dominated by seed variance.",
+        "C007": "The out-of-fold posterior refinement stage (SCoRE) yields no statistically distinguishable improvement on the clean subset and should be reported as a null result.",
+        "C008": "The proposed unbiased clean-accuracy estimator has bias -0.001 and standard deviation 0.015 in Monte Carlo simulations and can support model selection on noisy validation data.",
+        "C009": "Under a fixed 100-epoch budget, structure-aware forward correction outperforms the structure-agnostic ELR baseline.",
+        "C010": "Extensions including specialist cat/dog binary classifiers and balanced-prior correction at test time yield no improvement and constitute negative results."
+      },
+      "research_questions": {
+        "Q001": "Can a sparse class-dependent noise transition matrix be recovered from noisy data alone, without clean validation data or disclosed noise rates and structure?",
+        "Q002": "Can clean accuracy be reliably estimated on a noisy validation set via a clean-subset probe and an unbiased estimator?",
+        "Q003": "Do directed flips and symmetric flips affect model performance differently, and what targeted recommendations follow?",
+        "Q004": "Does structure-aware forward correction outperform structure-agnostic robust learning (ELR) under a fixed backbone and 100-epoch budget?"
+      }
+    },
+    "experiment_interface": [
+      {
+        "experiment_id": "G001",
+        "claim_ids": [
+          "C003",
+          "C009"
+        ],
+        "research_question_ids": [
+          "Q001",
+          "Q002",
+          "Q004"
+        ],
+        "expected_metrics": [
+          "clean_subset_accuracy",
+          "unbiased_clean_accuracy_estimate",
+          "noisy_validation_accuracy",
+          "seed_mean_and_standard_deviation"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G002",
+        "claim_ids": [
+          "C004",
+          "C007"
+        ],
+        "research_question_ids": [
+          "Q003",
+          "Q004"
+        ],
+        "expected_metrics": [
+          "clean_subset_accuracy",
+          "unbiased_clean_accuracy_estimate",
+          "seed_mean_and_standard_deviation"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G003",
+        "claim_ids": [
+          "C001",
+          "C002",
+          "C006"
+        ],
+        "research_question_ids": [
+          "Q001",
+          "Q003"
+        ],
+        "expected_metrics": [
+          "clean_subset_accuracy",
+          "cat_dog_flip_rate_and_seed_variance",
+          "unbiased_clean_accuracy_estimate"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G004",
+        "claim_ids": [
+          "C009"
+        ],
+        "research_question_ids": [
+          "Q004"
+        ],
+        "expected_metrics": [
+          "clean_subset_accuracy",
+          "unbiased_clean_accuracy_estimate",
+          "seed_mean_and_standard_deviation"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G005",
+        "claim_ids": [
+          "C001",
+          "C003"
+        ],
+        "research_question_ids": [
+          "Q001"
+        ],
+        "expected_metrics": [
+          "clean_subset_accuracy",
+          "transition_matrix_recovery_error",
+          "unbiased_clean_accuracy_estimate"
+        ],
+        "parameter_sweep": [
+          {
+            "parameter": "training_data_fraction",
+            "values": [
+              "100%",
+              "50%",
+              "10%"
+            ]
+          }
+        ]
+      },
+      {
+        "experiment_id": "G006",
+        "claim_ids": [
+          "C007",
+          "C009"
+        ],
+        "research_question_ids": [
+          "Q004"
+        ],
+        "expected_metrics": [
+          "wall_clock_training_time_per_epoch",
+          "peak_gpu_memory",
+          "number_of_training_rounds",
+          "inference_latency_per_image"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G007",
+        "claim_ids": [
+          "C001",
+          "C002"
+        ],
+        "research_question_ids": [
+          "Q001",
+          "Q003"
+        ],
+        "expected_metrics": [
+          "recovered_flip_directions_and_rates",
+          "per_class_clean_subset_accuracy",
+          "example_misclassified_images"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G008",
+        "claim_ids": [
+          "C001",
+          "C003"
+        ],
+        "research_question_ids": [
+          "Q003"
+        ],
+        "expected_metrics": [
+          "per_class_error_rate",
+          "error_rate_grouped_by_flip_role",
+          "class_pair_confusion"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G009",
+        "claim_ids": [
+          "C008"
+        ],
+        "research_question_ids": [
+          "Q002"
+        ],
+        "expected_metrics": [
+          "estimator_bias",
+          "estimator_standard_deviation",
+          "confidence_interval_coverage"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G010",
+        "claim_ids": [
+          "C008"
+        ],
+        "research_question_ids": [
+          "Q002"
+        ],
+        "expected_metrics": [
+          "probe_estimator_rank_correlation",
+          "absolute_estimated_accuracy_difference",
+          "paired_per_seed_differences"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G011",
+        "claim_ids": [
+          "C002"
+        ],
+        "research_question_ids": [
+          "Q001",
+          "Q003"
+        ],
+        "expected_metrics": [
+          "detected_symmetric_pair_and_rate",
+          "agreement_with_injected_ground_truth",
+          "sensitivity_to_pilot_training_budget"
+        ],
+        "parameter_sweep": [
+          {
+            "parameter": "pilot_training_epochs",
+            "values": [
+              "multiple epoch budgets (values not specified)"
+            ]
+          }
+        ]
+      },
+      {
+        "experiment_id": "G012",
+        "claim_ids": [
+          "C007"
+        ],
+        "research_question_ids": [
+          "Q001",
+          "Q002"
+        ],
+        "expected_metrics": [
+          "flip_rate_recovery_error",
+          "clean_subset_accuracy",
+          "unbiased_clean_accuracy_estimate"
+        ],
+        "parameter_sweep": [
+          {
+            "parameter": "temperature",
+            "values": [
+              "0.650",
+              "fixed temperature (value not specified)"
+            ]
+          }
+        ]
+      },
+      {
+        "experiment_id": "G013",
+        "claim_ids": [
+          "C001",
+          "C003",
+          "C004"
+        ],
+        "research_question_ids": [
+          "Q001",
+          "Q003"
+        ],
+        "expected_metrics": [
+          "recovery_error",
+          "clean_subset_accuracy",
+          "unbiased_clean_accuracy_estimate"
+        ],
+        "parameter_sweep": [
+          {
+            "parameter": "injected_noise_rate",
+            "values": [
+              "multiple rates (values not specified)"
+            ]
+          },
+          {
+            "parameter": "number_of_flip_directions",
+            "values": [
+              "multiple sparsity levels (values not specified)"
+            ]
+          },
+          {
+            "parameter": "cutmix_strength",
+            "values": [
+              "multiple strengths (values not specified)"
+            ]
+          },
+          {
+            "parameter": "randaugment_strength",
+            "values": [
+              "multiple strengths (values not specified)"
+            ]
+          }
+        ]
+      },
+      {
+        "experiment_id": "G014",
+        "claim_ids": [
+          "C010"
+        ],
+        "research_question_ids": [
+          "Q003"
+        ],
+        "expected_metrics": [
+          "clean_subset_accuracy",
+          "unbiased_clean_accuracy_estimate",
+          "cat_dog_per_class_accuracy"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G015",
+        "claim_ids": [
+          "C003"
+        ],
+        "research_question_ids": [
+          "Q004"
+        ],
+        "expected_metrics": [
+          "clean_subset_accuracy",
+          "unbiased_clean_accuracy_estimate"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G016",
+        "claim_ids": [
+          "C001",
+          "C003"
+        ],
+        "research_question_ids": [
+          "Q001"
+        ],
+        "expected_metrics": [
+          "clean_subset_accuracy",
+          "recovery_error_vs_ground_truth"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G017",
+        "claim_ids": [
+          "C007"
+        ],
+        "research_question_ids": [
+          "Q002",
+          "Q004"
+        ],
+        "expected_metrics": [
+          "clean_subset_accuracy",
+          "unbiased_clean_accuracy_estimate",
+          "seed_variance"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G018",
+        "claim_ids": [
+          "C004"
+        ],
+        "research_question_ids": [
+          "Q003",
+          "Q004"
+        ],
+        "expected_metrics": [
+          "clean_subset_accuracy",
+          "unbiased_clean_accuracy_estimate"
+        ],
+        "parameter_sweep": []
+      }
+    ],
+    "claims": [
+      "Under sparse transition assumptions, label marginals alone recover three directed flips (bird to airplane, truck to automobile, and deer to horse) and their rates.",
+      "The symmetric cat-dog flip pair is invisible in label marginals and requires a pilot model's confusion matrix for discovery.",
+      "Forward loss correction using the recovered transition matrix substantially improves accuracy on the clean validation subset over ordinary cross-entropy training.",
+      "Forward correction and CutMix partially overlap in counteracting label-noise memorization but are not interchangeable; combining them achieves the best performance.",
+      "Providing the recovered transition matrix to the structure-agnostic ELR method improves clean accuracy, indicating that gains mainly come from structural information rather than the training recipe.",
+      "Explicitly correcting the symmetric cat-dog flips yields no measurable performance improvement; estimates for this pair are dominated by seed variance.",
+      "The out-of-fold posterior refinement stage (SCoRE) yields no statistically distinguishable improvement on the clean subset and should be reported as a null result.",
+      "The proposed unbiased clean-accuracy estimator has bias -0.001 and standard deviation 0.015 in Monte Carlo simulations and can support model selection on noisy validation data.",
+      "Under a fixed 100-epoch budget, structure-aware forward correction outperforms the structure-agnostic ELR baseline.",
+      "Extensions including specialist cat/dog binary classifiers and balanced-prior correction at test time yield no improvement and constitute negative results."
+    ],
+    "research_questions": [
+      "Can a sparse class-dependent noise transition matrix be recovered from noisy data alone, without clean validation data or disclosed noise rates and structure?",
+      "Can clean accuracy be reliably estimated on a noisy validation set via a clean-subset probe and an unbiased estimator?",
+      "Do directed flips and symmetric flips affect model performance differently, and what targeted recommendations follow?",
+      "Does structure-aware forward correction outperform structure-agnostic robust learning (ELR) under a fixed backbone and 100-epoch budget?"
+    ],
+    "baselines": [
+      "Ordinary cross-entropy training",
+      "ELR (structure-agnostic robust learning baseline)",
+      "Naive noisy-validation accuracy (estimator baseline)",
+      "Label-marginal-only transition recovery",
+      "Forward correction with ground-truth transition matrix (upper bound)",
+      "Forward correction with identity transition matrix"
+    ],
+    "execution_requirements": [
+      "Fixed PreActResNet-18 backbone without pretrained weights or external data",
+      "45,000 CIFAR-10 training images with injected sparse class-dependent label noise",
+      "100-epoch training budget per round",
+      "SGD with Nesterov momentum and cosine schedule with 5 warm-up epochs",
+      "Weight decay 5e-4 and EMA weights for evaluation",
+      "Identical augmentation, optimizer, schedule, data splits, and random seeds across compared methods",
+      "At least 5 seeds with mean, standard deviation, and paired significance tests",
+      "Clean-subset probe using given labels {2,4,6,8,9}",
+      "Noisy validation set for unbiased clean-accuracy estimation",
+      "Same hardware and batch size for cost measurements",
+      "Monte Carlo simulation harness with known ground-truth transition matrices for estimator validation"
+    ],
+    "missing_information": [
+      "Exact injected noise rates and per-flip probabilities for the sparse class-dependent transition matrix are not specified.",
+      "The number of seeds is stated as at least 5 for some experiments but 3-5 for the backbone generalization experiment; the exact seed set is unspecified.",
+      "The second convolutional backbone and the vision transformer backbone are not fixed by name or version.",
+      "The pilot model training budget values and the minimum budget needed for symmetric-pair detection are unspecified.",
+      "The fixed temperature value used in the SCoRE temperature ablation is not specified beyond the fitted value 0.650.",
+      "The CutMix and RandAugment strength grids for the sensitivity scan are not specified.",
+      "The long-tailed class distribution parameters for the class-imbalance experiment are unspecified.",
+      "Hardware specifications (GPU model, count, memory) for cost measurements are not provided.",
+      "The exact data split sizes for the clean-subset probe and noisy validation set are not specified.",
+      "The EM refinement stopping criteria and initialization are not specified.",
+      "The Monte Carlo simulation distributions for clean confusion matrices and class priors are not specified.",
+      "The statistical test procedure and significance threshold for paired comparisons are not specified.",
+      "The specialist cat/dog classifier architecture and balanced-prior correction formula are not specified."
+    ],
+    "main_experiments": [
+      {
+        "experiment_id": "G001",
+        "name": "Structure-aware forward correction vs. structure-agnostic baselines under fixed budget",
+        "description": "Compare the proposed structure-aware forward loss correction (with recovered transition matrix T, RandAugment, CutMix) against ordinary cross-entropy training and the structure-agnostic ELR baseline on CIFAR-10 with injected sparse class-dependent label noise, using a fixed PreActResNet-18 backbone, 45,000 training images, and a 100-epoch budget. Clean accuracy is measured on the clean-subset probe (given labels in {2,4,6,8,9}) and via the unbiased estimator.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise (directed flips bird→airplane, truck→automobile, deer→horse; symmetric cat↔dog pair)"
+          ],
+          "task_setting": "10-way image classification; fixed PreActResNet-18 backbone, no pretrained weights or external data, 45,000 training images, 100 epochs per training round, SGD with Nesterov momentum, cosine schedule with 5 warm-up epochs, weight decay 5e-4, EMA weights for evaluation",
+          "metrics": [
+            "Clean-subset accuracy on given labels {2,4,6,8,9}",
+            "Unbiased clean-accuracy estimate",
+            "Overall noisy-validation accuracy",
+            "Mean and standard deviation across seeds"
+          ],
+          "subjects": [
+            "PreActResNet-18 trained with forward correction",
+            "PreActResNet-18 trained with ordinary cross-entropy",
+            "PreActResNet-18 trained with ELR (structure-agnostic baseline)"
+          ],
+          "controls": [
+            "Identical backbone, augmentation, optimizer, schedule, and 100-epoch budget across methods",
+            "Same noisy training set and same noisy validation set",
+            "Same random seeds across methods"
+          ],
+          "additional_conditions": [
+            "Report mean and standard deviation over at least 5 seeds",
+            "Paired aggregation per seed for the estimator comparison"
+          ]
+        },
+        "procedure": [
+          "Generate the noisy training and validation sets by applying the sparse class-dependent transition to CIFAR-10 labels with fixed seed.",
+          "Recover the transition matrix T from label marginals plus the pilot model confusion matrix, then refine with EM.",
+          "Train forward-corrected model, cross-entropy model, and ELR model under identical settings for 100 epochs each, over 5 seeds.",
+          "Evaluate each model on the clean-subset probe and compute the unbiased clean-accuracy estimate on the noisy validation set.",
+          "Report mean, standard deviation, and paired significance tests between methods."
+        ],
+        "expected_evidence": [
+          "Forward correction achieves higher clean-subset accuracy than cross-entropy and ELR, supporting the claim that structure-aware correction outperforms structure-agnostic learning under the fixed budget.",
+          "If ELR matches or exceeds forward correction, the claim of superiority under the fixed budget is challenged.",
+          "Estimator-based rankings agree with clean-subset rankings, supporting the estimator's use for model selection."
+        ]
+      },
+      {
+        "experiment_id": "G002",
+        "name": "Component ablation of forward correction, CutMix, and SCoRE",
+        "description": "Isolate the contributions of forward loss correction, CutMix augmentation, and the SCoRE out-of-fold posterior refinement stage by removing or replacing each component while holding the rest of the recipe fixed.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise"
+          ],
+          "task_setting": "Same fixed PreActResNet-18, 100-epoch budget, and training recipe as E1",
+          "metrics": [
+            "Clean-subset accuracy",
+            "Unbiased clean-accuracy estimate",
+            "Mean and standard deviation across seeds"
+          ],
+          "subjects": [
+            "Full method (forward correction + RandAugment + CutMix + SCoRE)",
+            "Forward correction without CutMix",
+            "CutMix without forward correction",
+            "Forward correction + CutMix without SCoRE",
+            "Cross-entropy with CutMix"
+          ],
+          "controls": [
+            "All other settings identical across variants",
+            "Same seeds and data splits"
+          ],
+          "additional_conditions": [
+            "Report paired differences per seed",
+            "Report SCoRE as a null result if no statistically distinguishable improvement"
+          ]
+        },
+        "procedure": [
+          "Define the five variants and train each for 100 epochs over 5 seeds.",
+          "Evaluate clean-subset accuracy and the unbiased estimator for each variant.",
+          "Compute paired differences and confidence intervals between the full method and each ablated variant.",
+          "Analyze the interaction between forward correction and CutMix to test partial overlap versus interchangeability."
+        ],
+        "expected_evidence": [
+          "Removing forward correction or CutMix reduces clean accuracy, supporting their individual contributions.",
+          "The combination of forward correction and CutMix yields the best accuracy, supporting partial overlap but non-interchangeability.",
+          "SCoRE shows no statistically distinguishable improvement, supporting the null-result claim."
+        ]
+      },
+      {
+        "experiment_id": "G003",
+        "name": "Directed versus symmetric flip effects and correction necessity",
+        "description": "Test whether explicitly correcting the symmetric cat-dog flip pair changes performance and whether directed flips require explicit correction, by comparing transition matrices that include or exclude the symmetric pair and by measuring seed variance of the pair's estimated rate.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise"
+          ],
+          "task_setting": "Fixed PreActResNet-18, 100-epoch budget, forward correction with different transition matrices",
+          "metrics": [
+            "Clean-subset accuracy",
+            "Estimated cat-dog flip rate and its seed variance",
+            "Unbiased clean-accuracy estimate"
+          ],
+          "subjects": [
+            "Forward correction with full recovered T (directed + symmetric)",
+            "Forward correction with directed flips only",
+            "Forward correction with symmetric pair only",
+            "Cross-entropy baseline"
+          ],
+          "controls": [
+            "Same backbone, budget, and augmentation",
+            "Same seeds across variants"
+          ],
+          "additional_conditions": [
+            "Report per-seed estimates of the cat-dog flip rate",
+            "Report whether the symmetric pair is detectable from label marginals alone"
+          ]
+        },
+        "procedure": [
+          "Recover T from label marginals only and check whether the cat-dog pair appears.",
+          "Recover T using the pilot model confusion matrix and compare the detected symmetric pair.",
+          "Train the four variants over 5 seeds and evaluate clean-subset accuracy.",
+          "Compute the variance of the estimated cat-dog flip rate across seeds and compare the accuracy of variants with and without explicit symmetric correction."
+        ],
+        "expected_evidence": [
+          "Label marginals alone fail to reveal the cat-dog pair while the pilot confusion matrix reveals it, supporting the invisibility claim.",
+          "Explicit symmetric correction yields no measurable improvement and the estimated rate is dominated by seed variance, supporting the claim that symmetric flips need regularization rather than explicit correction.",
+          "Directed-flip correction improves accuracy, supporting the distinction between directed and symmetric flips."
+        ]
+      },
+      {
+        "experiment_id": "G004",
+        "name": "Backbone generalization of structure-aware correction",
+        "description": "Check whether the gains of structure-aware forward correction over cross-entropy and ELR hold when the backbone is changed, using the same noisy data and 100-epoch budget.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise"
+          ],
+          "task_setting": "Same training recipe and 100-epoch budget with alternative backbones",
+          "metrics": [
+            "Clean-subset accuracy",
+            "Unbiased clean-accuracy estimate",
+            "Mean and standard deviation across seeds"
+          ],
+          "subjects": [
+            "PreActResNet-18 (reference)",
+            "A second convolutional backbone of comparable scale (e.g., ResNet-18 or WideResNet-16-4)",
+            "A small vision transformer backbone if feasible within the budget"
+          ],
+          "controls": [
+            "Identical data, noise, augmentation, and schedule",
+            "Same seeds across backbones"
+          ],
+          "additional_conditions": [
+            "Report whether the ranking of methods is preserved across backbones"
+          ]
+        },
+        "procedure": [
+          "Train forward correction, cross-entropy, and ELR on each backbone for 100 epochs over 3-5 seeds.",
+          "Evaluate clean-subset accuracy and the unbiased estimator.",
+          "Compare method rankings across backbones and report any rank reversals."
+        ],
+        "expected_evidence": [
+          "Forward correction improves over cross-entropy and ELR on multiple backbones, supporting generality of the structural claim.",
+          "Rank reversals on some backbones would challenge the generality and delimit the claim."
+        ]
+      },
+      {
+        "experiment_id": "G005",
+        "name": "Data-efficiency and class-imbalance sensitivity of structure recovery",
+        "description": "Test whether structure recovery and forward correction remain effective when training data are reduced or class priors are made non-uniform, probing the uniform-prior assumption of the recovery procedure.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise, subsampled at 100%, 50%, and 10% of training data",
+            "CIFAR-10 with a long-tailed class distribution"
+          ],
+          "task_setting": "Fixed PreActResNet-18, 100-epoch budget, forward correction versus cross-entropy and ELR",
+          "metrics": [
+            "Clean-subset accuracy",
+            "Recovery error of the estimated transition matrix versus the injected ground truth",
+            "Unbiased clean-accuracy estimate"
+          ],
+          "subjects": [
+            "Forward correction",
+            "Cross-entropy",
+            "ELR"
+          ],
+          "controls": [
+            "Same noise injection and seeds",
+            "Same evaluation protocol"
+          ],
+          "additional_conditions": [
+            "Report recovery error as a function of data fraction and prior skew"
+          ]
+        },
+        "procedure": [
+          "Subsample training data at each fraction and construct the long-tailed variant.",
+          "Recover T under each setting and compare with the injected ground-truth transition.",
+          "Train the three methods and evaluate clean-subset accuracy.",
+          "Analyze degradation of recovery and accuracy as data shrink or priors skew."
+        ],
+        "expected_evidence": [
+          "Recovery error grows and accuracy gains shrink as data decrease or priors become non-uniform, delimiting the uniform-prior assumption.",
+          "Stable recovery and gains across settings would strengthen the claim of practical robustness."
+        ]
+      },
+      {
+        "experiment_id": "G006",
+        "name": "Training and inference cost of structure-aware correction",
+        "description": "Quantify the computational overhead of structure recovery, forward correction, and SCoRE relative to cross-entropy and ELR under the fixed 100-epoch budget.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise"
+          ],
+          "task_setting": "Same hardware and 100-epoch budget",
+          "metrics": [
+            "Wall-clock training time per epoch",
+            "Peak GPU memory",
+            "Number of training rounds (SCoRE adds a second round)",
+            "Inference latency per image"
+          ],
+          "subjects": [
+            "Forward correction",
+            "Forward correction + SCoRE",
+            "Cross-entropy",
+            "ELR"
+          ],
+          "controls": [
+            "Same hardware and batch size",
+            "Same number of epochs per round"
+          ],
+          "additional_conditions": [
+            "Report the cost of the pilot model and EM refinement separately"
+          ]
+        },
+        "procedure": [
+          "Instrument training to record per-epoch time and peak memory for each method.",
+          "Record the additional cost of the pilot model, EM refinement, and the SCoRE second round.",
+          "Measure inference latency on the same hardware.",
+          "Report accuracy-versus-cost trade-offs."
+        ],
+        "expected_evidence": [
+          "Forward correction adds negligible overhead over cross-entropy, while SCoRE roughly doubles training cost, informing the cost-benefit recommendation.",
+          "If overhead is large relative to gains, the practical recommendation is weakened."
+        ]
+      },
+      {
+        "experiment_id": "G007",
+        "name": "Qualitative inspection of recovered structure and failure cases",
+        "description": "Present the recovered transition matrix, the clean-subset selection, and representative success and failure cases to explain how structure recovery and correction behave.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise"
+          ],
+          "task_setting": "Same fixed recipe",
+          "metrics": [
+            "Recovered flip directions and rates versus injected ground truth",
+            "Per-class clean-subset accuracy",
+            "Example misclassified images"
+          ],
+          "subjects": [
+            "Forward-corrected model",
+            "Cross-entropy model",
+            "ELR model"
+          ],
+          "controls": [
+            "Same seeds and evaluation set"
+          ],
+          "additional_conditions": [
+            "Include failure cases where correction hurts accuracy"
+          ]
+        },
+        "procedure": [
+          "Visualize the recovered versus injected transition matrix.",
+          "Show per-class accuracy on the clean subset and identify classes with the largest gains and losses.",
+          "Select representative correctly and incorrectly classified images for each method and explain the differences."
+        ],
+        "expected_evidence": [
+          "Recovered directed flips match the injected bird→airplane, truck→automobile, and deer→horse flips, supporting recovery validity.",
+          "Failure cases reveal conditions where correction is harmful, delimiting applicability."
+        ]
+      },
+      {
+        "experiment_id": "G008",
+        "name": "Error decomposition by flip type and class",
+        "description": "Decompose classification errors by whether the true class is a source of a directed flip, a target of a directed flip, or part of the symmetric pair, to explain where gains originate.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise"
+          ],
+          "task_setting": "Same fixed recipe",
+          "metrics": [
+            "Per-class error rate",
+            "Error rate grouped by flip role (source, target, symmetric, unaffected)",
+            "Confusion between specific class pairs"
+          ],
+          "subjects": [
+            "Forward-corrected model",
+            "Cross-entropy model",
+            "ELR model"
+          ],
+          "controls": [
+            "Same seeds and evaluation set"
+          ],
+          "additional_conditions": [
+            "Report grouped error rates with confidence intervals"
+          ]
+        },
+        "procedure": [
+          "Assign each class a flip role based on the injected transition.",
+          "Compute per-class and grouped error rates for each method.",
+          "Compare reductions in error across roles and identify which flip types drive the gains."
+        ],
+        "expected_evidence": [
+          "Gains concentrate on classes involved in directed flips, supporting the structural explanation.",
+          "Gains spread uniformly across all classes would suggest the improvement is not structure-specific."
+        ]
+      }
+    ],
+    "auxiliary_experiments": [
+      {
+        "experiment_id": "G009",
+        "name": "Monte Carlo validation of the unbiased clean-accuracy estimator",
+        "description": "Validate the unbiased clean-accuracy estimator in simulation by drawing clean confusion matrices and class priors, applying known transition matrices, and comparing estimated versus true clean accuracy.",
+        "factors": {
+          "datasets": [
+            "Synthetic Monte Carlo draws of clean confusion matrices and class priors"
+          ],
+          "task_setting": "Simulation with known ground-truth transition matrices, including the recovered sparse structure",
+          "metrics": [
+            "Bias of the estimated clean accuracy",
+            "Standard deviation of the estimate",
+            "Coverage of confidence intervals"
+          ],
+          "subjects": [
+            "Unbiased estimator based on matrix inversion",
+            "Naive noisy-validation accuracy"
+          ],
+          "controls": [
+            "Same simulated draws across estimators",
+            "Known ground-truth clean accuracy as reference"
+          ],
+          "additional_conditions": [
+            "Report results for multiple prior distributions and confusion-matrix families",
+            "Report sensitivity to errors in the recovered T"
+          ]
+        },
+        "procedure": [
+          "Specify distributions for clean confusion matrices and class priors and draw many samples.",
+          "Apply known transition matrices to obtain noisy prediction-label joints.",
+          "Compute the estimator and compare with ground-truth clean accuracy.",
+          "Report bias, standard deviation, and interval coverage, and repeat with perturbed T."
+        ],
+        "expected_evidence": [
+          "Bias near -0.001 and standard deviation near 0.015 support the estimator's accuracy claim.",
+          "Large bias or variance under perturbed T delimits the estimator's dependence on recovery quality."
+        ]
+      },
+      {
+        "experiment_id": "G010",
+        "name": "Agreement between clean-subset probe and unbiased estimator",
+        "description": "Check whether the model-independent clean-subset probe and the unbiased estimator rank models consistently on the noisy validation set, since the estimator relies on assumptions the probe does not.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise"
+          ],
+          "task_setting": "Same fixed recipe and noisy validation set",
+          "metrics": [
+            "Spearman rank correlation between probe and estimator across models",
+            "Absolute difference in estimated clean accuracy",
+            "Paired per-seed differences"
+          ],
+          "subjects": [
+            "All trained models from E1, E2, and E4"
+          ],
+          "controls": [
+            "Same validation set and seeds"
+          ],
+          "additional_conditions": [
+            "Report agreement separately for models with different recovered T"
+          ]
+        },
+        "procedure": [
+          "Collect clean-subset accuracy and estimator values for all trained models.",
+          "Compute rank correlation and paired differences.",
+          "Identify settings where the two measures disagree and analyze the cause."
+        ],
+        "expected_evidence": [
+          "High rank correlation supports using the estimator for model selection.",
+          "Systematic disagreement indicates the estimator's assumptions are violated in some settings."
+        ]
+      },
+      {
+        "experiment_id": "G011",
+        "name": "Pilot model confusion matrix as a discovery tool for symmetric flips",
+        "description": "Demonstrate through concrete cases that the pilot model's confusion matrix reveals the symmetric cat-dog pair that label marginals cannot, and characterize the pilot model's requirements.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise"
+          ],
+          "task_setting": "Pilot model trained under the same backbone and budget",
+          "metrics": [
+            "Detected symmetric pair and estimated rate",
+            "Agreement with injected ground truth",
+            "Sensitivity to pilot training budget"
+          ],
+          "subjects": [
+            "Pilot model confusion matrix",
+            "Label-marginal-only recovery"
+          ],
+          "controls": [
+            "Same noise injection",
+            "Varying pilot training epochs"
+          ],
+          "additional_conditions": [
+            "Report whether the pilot model needs the full 100-epoch budget"
+          ]
+        },
+        "procedure": [
+          "Train pilot models at several epoch budgets.",
+          "Extract confusion matrices and check whether the cat-dog pair is detected.",
+          "Compare detected rates with the injected ground truth and with label-marginal recovery."
+        ],
+        "expected_evidence": [
+          "The pilot confusion matrix consistently detects the cat-dog pair while marginals do not, supporting the discovery claim.",
+          "Failure at short budgets delimits the pilot model's requirements."
+        ]
+      },
+      {
+        "experiment_id": "G012",
+        "name": "EM refinement and temperature fitting ablations",
+        "description": "Test whether EM refinement of flip rates and the SCoRE temperature fit (t=0.650) contribute to recovery quality or accuracy, isolating their effects.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise"
+          ],
+          "task_setting": "Same fixed recipe",
+          "metrics": [
+            "Recovery error of flip rates",
+            "Clean-subset accuracy",
+            "Unbiased clean-accuracy estimate"
+          ],
+          "subjects": [
+            "Recovery with EM refinement",
+            "Recovery without EM refinement",
+            "SCoRE with fitted temperature",
+            "SCoRE with fixed temperature"
+          ],
+          "controls": [
+            "Same seeds and data"
+          ],
+          "additional_conditions": [
+            "Report sensitivity of results to the temperature value"
+          ]
+        },
+        "procedure": [
+          "Run recovery with and without EM refinement and compare flip-rate error.",
+          "Train forward-corrected models with each recovery variant.",
+          "Run SCoRE with fitted versus fixed temperature and compare clean-subset accuracy."
+        ],
+        "expected_evidence": [
+          "EM refinement reduces flip-rate error or leaves accuracy unchanged, clarifying its role as a consistency check.",
+          "Temperature fitting shows no distinguishable effect, consistent with the SCoRE null result."
+        ]
+      },
+      {
+        "experiment_id": "G013",
+        "name": "Sensitivity to noise rate, sparsity, and augmentation strength",
+        "description": "Scan the injected noise rate, the number of flip directions, and CutMix/RandAugment strength to identify the operating range of structure recovery and correction.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise at varying rates and sparsity"
+          ],
+          "task_setting": "Fixed PreActResNet-18 and 100-epoch budget",
+          "metrics": [
+            "Recovery error",
+            "Clean-subset accuracy",
+            "Unbiased clean-accuracy estimate"
+          ],
+          "subjects": [
+            "Forward correction",
+            "Cross-entropy",
+            "ELR"
+          ],
+          "controls": [
+            "Same seeds and evaluation protocol"
+          ],
+          "additional_conditions": [
+            "Report the noise rate at which recovery degrades"
+          ]
+        },
+        "procedure": [
+          "Vary the injected noise rate and the number of flip directions.",
+          "Vary CutMix and RandAugment strength.",
+          "Train and evaluate each setting and plot accuracy and recovery error versus the parameter."
+        ],
+        "expected_evidence": [
+          "Recovery and gains persist across a range of noise rates and sparsity levels, defining the recommended operating range.",
+          "Degradation beyond a threshold delimits the sparse-transition assumption."
+        ]
+      },
+      {
+        "experiment_id": "G014",
+        "name": "Negative results for specialist classifiers and balanced-prior correction",
+        "description": "Document that specialist cat/dog binary classifiers and balanced-prior correction at test time yield no improvement, reporting them as negative results with failure analysis.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise"
+          ],
+          "task_setting": "Same fixed recipe with added specialist classifier or balanced-prior correction",
+          "metrics": [
+            "Clean-subset accuracy",
+            "Unbiased clean-accuracy estimate",
+            "Per-class accuracy for cat and dog"
+          ],
+          "subjects": [
+            "Forward correction plus specialist cat/dog classifier",
+            "Forward correction plus balanced-prior correction",
+            "Forward correction alone"
+          ],
+          "controls": [
+            "Same seeds and budget"
+          ],
+          "additional_conditions": [
+            "Report the additional cost of each extension"
+          ]
+        },
+        "procedure": [
+          "Implement each extension on top of forward correction.",
+          "Train and evaluate over 5 seeds.",
+          "Compare with forward correction alone and analyze why the extensions fail."
+        ],
+        "expected_evidence": [
+          "No statistically distinguishable improvement supports reporting these as negative results.",
+          "Any improvement would challenge the negative-result claim and require re-examination."
+        ]
+      }
+    ],
+    "ablation_experiments": [
+      {
+        "experiment_id": "G015",
+        "name": "Ablation of forward correction loss versus standard cross-entropy",
+        "description": "Remove the forward correction from the loss while keeping all other components (RandAugment, CutMix, EMA, schedule) fixed, to isolate the contribution of the recovered transition matrix.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise"
+          ],
+          "task_setting": "Fixed PreActResNet-18, 100-epoch budget",
+          "metrics": [
+            "Clean-subset accuracy",
+            "Unbiased clean-accuracy estimate"
+          ],
+          "subjects": [
+            "Forward-corrected loss",
+            "Standard cross-entropy loss with identical augmentation and schedule"
+          ],
+          "controls": [
+            "Same seeds, augmentation, optimizer, and schedule"
+          ],
+          "additional_conditions": [
+            "Report paired per-seed differences"
+          ]
+        },
+        "procedure": [
+          "Train both variants over 5 seeds.",
+          "Evaluate clean-subset accuracy and the estimator.",
+          "Compute paired differences and confidence intervals."
+        ],
+        "expected_evidence": [
+          "Forward correction improves clean-subset accuracy over cross-entropy, supporting the core correction claim.",
+          "No improvement would challenge the value of the recovered transition matrix."
+        ]
+      },
+      {
+        "experiment_id": "G016",
+        "name": "Ablation of the recovered transition matrix source",
+        "description": "Replace the recovered transition matrix with the ground-truth injected matrix, with an identity matrix, and with a matrix recovered from marginals only, to test how recovery quality affects correction.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise"
+          ],
+          "task_setting": "Fixed PreActResNet-18, 100-epoch budget",
+          "metrics": [
+            "Clean-subset accuracy",
+            "Recovery error versus ground truth"
+          ],
+          "subjects": [
+            "Forward correction with recovered T",
+            "Forward correction with ground-truth T",
+            "Forward correction with identity T",
+            "Forward correction with marginal-only T"
+          ],
+          "controls": [
+            "Same seeds and recipe"
+          ],
+          "additional_conditions": [
+            "Report the gap between recovered and ground-truth T"
+          ]
+        },
+        "procedure": [
+          "Train each variant over 5 seeds.",
+          "Evaluate clean-subset accuracy.",
+          "Compare the recovered-T gap with the ground-truth-T upper bound."
+        ],
+        "expected_evidence": [
+          "Recovered T approaches the ground-truth-T accuracy, supporting recovery quality.",
+          "A large gap indicates recovery error limits correction."
+        ]
+      },
+      {
+        "experiment_id": "G017",
+        "name": "Ablation of SCoRE and its training rounds",
+        "description": "Remove the SCoRE second training round and its out-of-fold posterior soft targets while keeping forward correction fixed, to test whether SCoRE contributes beyond the first round.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise"
+          ],
+          "task_setting": "Fixed PreActResNet-18, 100-epoch budget per round",
+          "metrics": [
+            "Clean-subset accuracy",
+            "Unbiased clean-accuracy estimate",
+            "Seed variance"
+          ],
+          "subjects": [
+            "Forward correction with SCoRE",
+            "Forward correction without SCoRE",
+            "SCoRE with averaged multiple runs and horizontal flips",
+            "SCoRE without averaging"
+          ],
+          "controls": [
+            "Same seeds and first-round training"
+          ],
+          "additional_conditions": [
+            "Report SCoRE as a null result if no statistically distinguishable improvement"
+          ]
+        },
+        "procedure": [
+          "Train the variants over 5 seeds.",
+          "Evaluate clean-subset accuracy and the estimator.",
+          "Compute paired differences and confidence intervals and report the null result if applicable."
+        ],
+        "expected_evidence": [
+          "No statistically distinguishable improvement supports the SCoRE null-result claim.",
+          "A significant improvement would contradict the null-result claim."
+        ]
+      },
+      {
+        "experiment_id": "G018",
+        "name": "Ablation of augmentation components (RandAugment and CutMix)",
+        "description": "Remove RandAugment and CutMix individually and jointly from the forward-corrected recipe to quantify their contributions and interaction with correction.",
+        "factors": {
+          "datasets": [
+            "CIFAR-10 with injected sparse class-dependent label noise"
+          ],
+          "task_setting": "Fixed PreActResNet-18, 100-epoch budget",
+          "metrics": [
+            "Clean-subset accuracy",
+            "Unbiased clean-accuracy estimate"
+          ],
+          "subjects": [
+            "Forward correction with RandAugment and CutMix",
+            "Forward correction with RandAugment only",
+            "Forward correction with CutMix only",
+            "Forward correction with neither"
+          ],
+          "controls": [
+            "Same seeds and optimizer"
+          ],
+          "additional_conditions": [
+            "Report the interaction between correction and CutMix"
+          ]
+        },
+        "procedure": [
+          "Train the four variants over 5 seeds.",
+          "Evaluate clean-subset accuracy.",
+          "Analyze the interaction to test partial overlap versus interchangeability."
+        ],
+        "expected_evidence": [
+          "CutMix and forward correction each contribute, and their combination is best, supporting partial overlap.",
+          "Full substitutability would challenge the non-interchangeability claim."
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Clean-subset accuracy on given labels {2,4,6,8,9}",
+        "canonical_key": "clean_subset_accuracy",
+        "category": "accuracy",
+        "reason": "Evaluate Clean-subset accuracy on given labels {2,4,6,8,9}."
+      },
+      {
+        "name": "Unbiased clean-accuracy estimate",
+        "canonical_key": "unbiased_clean_accuracy_estimate",
+        "category": "accuracy",
+        "reason": "Evaluate Unbiased clean-accuracy estimate."
+      },
+      {
+        "name": "Overall noisy-validation accuracy",
+        "canonical_key": "noisy_validation_accuracy",
+        "category": "accuracy",
+        "reason": "Evaluate Overall noisy-validation accuracy."
+      },
+      {
+        "name": "Mean and standard deviation across seeds",
+        "canonical_key": "seed_mean_and_standard_deviation",
+        "category": "other",
+        "reason": "Evaluate Mean and standard deviation across seeds."
+      },
+      {
+        "name": "Estimated cat-dog flip rate and its seed variance",
+        "canonical_key": "cat_dog_flip_rate_and_seed_variance",
+        "category": "accuracy",
+        "reason": "Evaluate Estimated cat-dog flip rate and its seed variance."
+      },
+      {
+        "name": "Recovery error of the estimated transition matrix versus the injected ground truth",
+        "canonical_key": "transition_matrix_recovery_error",
+        "category": "accuracy",
+        "reason": "Evaluate Recovery error of the estimated transition matrix versus the injected ground truth."
+      },
+      {
+        "name": "Wall-clock training time per epoch",
+        "canonical_key": "wall_clock_training_time_per_epoch",
+        "category": "performance",
+        "reason": "Evaluate Wall-clock training time per epoch."
+      },
+      {
+        "name": "Peak GPU memory",
+        "canonical_key": "peak_gpu_memory",
+        "category": "performance",
+        "reason": "Evaluate Peak GPU memory."
+      },
+      {
+        "name": "Number of training rounds (SCoRE adds a second round)",
+        "canonical_key": "number_of_training_rounds",
+        "category": "other",
+        "reason": "Evaluate Number of training rounds (SCoRE adds a second round)."
+      },
+      {
+        "name": "Inference latency per image",
+        "canonical_key": "inference_latency_per_image",
+        "category": "performance",
+        "reason": "Evaluate Inference latency per image."
+      },
+      {
+        "name": "Recovered flip directions and rates versus injected ground truth",
+        "canonical_key": "recovered_flip_directions_and_rates",
+        "category": "accuracy",
+        "reason": "Evaluate Recovered flip directions and rates versus injected ground truth."
+      },
+      {
+        "name": "Per-class clean-subset accuracy",
+        "canonical_key": "per_class_clean_subset_accuracy",
+        "category": "accuracy",
+        "reason": "Evaluate Per-class clean-subset accuracy."
+      },
+      {
+        "name": "Example misclassified images",
+        "canonical_key": "example_misclassified_images",
+        "category": "other",
+        "reason": "Evaluate Example misclassified images."
+      },
+      {
+        "name": "Per-class error rate",
+        "canonical_key": "per_class_error_rate",
+        "category": "accuracy",
+        "reason": "Evaluate Per-class error rate."
+      },
+      {
+        "name": "Error rate grouped by flip role (source, target, symmetric, unaffected)",
+        "canonical_key": "error_rate_grouped_by_flip_role",
+        "category": "accuracy",
+        "reason": "Evaluate Error rate grouped by flip role (source, target, symmetric, unaffected)."
+      },
+      {
+        "name": "Confusion between specific class pairs",
+        "canonical_key": "class_pair_confusion",
+        "category": "other",
+        "reason": "Evaluate Confusion between specific class pairs."
+      },
+      {
+        "name": "Bias of the estimated clean accuracy",
+        "canonical_key": "estimator_bias",
+        "category": "other",
+        "reason": "Evaluate Bias of the estimated clean accuracy."
+      },
+      {
+        "name": "Standard deviation of the estimate",
+        "canonical_key": "estimator_standard_deviation",
+        "category": "other",
+        "reason": "Evaluate Standard deviation of the estimate."
+      },
+      {
+        "name": "Coverage of confidence intervals",
+        "canonical_key": "confidence_interval_coverage",
+        "category": "other",
+        "reason": "Evaluate Coverage of confidence intervals."
+      },
+      {
+        "name": "Spearman rank correlation between probe and estimator across models",
+        "canonical_key": "probe_estimator_rank_correlation",
+        "category": "other",
+        "reason": "Evaluate Spearman rank correlation between probe and estimator across models."
+      },
+      {
+        "name": "Absolute difference in estimated clean accuracy",
+        "canonical_key": "absolute_estimated_accuracy_difference",
+        "category": "accuracy",
+        "reason": "Evaluate Absolute difference in estimated clean accuracy."
+      },
+      {
+        "name": "Paired per-seed differences",
+        "canonical_key": "paired_per_seed_differences",
+        "category": "other",
+        "reason": "Evaluate Paired per-seed differences."
+      },
+      {
+        "name": "Detected symmetric pair and estimated rate",
+        "canonical_key": "detected_symmetric_pair_and_rate",
+        "category": "accuracy",
+        "reason": "Evaluate Detected symmetric pair and estimated rate."
+      },
+      {
+        "name": "Agreement with injected ground truth",
+        "canonical_key": "agreement_with_injected_ground_truth",
+        "category": "other",
+        "reason": "Evaluate Agreement with injected ground truth."
+      },
+      {
+        "name": "Sensitivity to pilot training budget",
+        "canonical_key": "sensitivity_to_pilot_training_budget",
+        "category": "other",
+        "reason": "Evaluate Sensitivity to pilot training budget."
+      },
+      {
+        "name": "Recovery error of flip rates",
+        "canonical_key": "flip_rate_recovery_error",
+        "category": "accuracy",
+        "reason": "Evaluate Recovery error of flip rates."
+      },
+      {
+        "name": "Recovery error",
+        "canonical_key": "recovery_error",
+        "category": "accuracy",
+        "reason": "Evaluate Recovery error."
+      },
+      {
+        "name": "Per-class accuracy for cat and dog",
+        "canonical_key": "cat_dog_per_class_accuracy",
+        "category": "accuracy",
+        "reason": "Evaluate Per-class accuracy for cat and dog."
+      },
+      {
+        "name": "Recovery error versus ground truth",
+        "canonical_key": "recovery_error_vs_ground_truth",
+        "category": "accuracy",
+        "reason": "Evaluate Recovery error versus ground truth."
+      },
+      {
+        "name": "Seed variance",
+        "canonical_key": "seed_variance",
+        "category": "other",
+        "reason": "Evaluate Seed variance."
+      }
+    ],
+    "selected_dimensions": [
+      {
+        "dimension_type": "functional",
+        "dimension_subtype": "task_success",
+        "priority": "required",
+        "reason": "The plan must show that structure-aware forward correction improves clean accuracy on the noisy classification task."
+      },
+      {
+        "dimension_type": "functional",
+        "dimension_subtype": "correctness",
+        "priority": "required",
+        "reason": "Recovered transition matrices and the unbiased estimator must be validated against injected ground truth and simulation."
+      },
+      {
+        "dimension_type": "functional",
+        "dimension_subtype": "case_study",
+        "priority": "recommended",
+        "reason": "Qualitative inspection of recovered structure and failure cases explains how recovery and correction behave."
+      },
+      {
+        "dimension_type": "functional",
+        "dimension_subtype": "characterization",
+        "priority": "recommended",
+        "reason": "Error decomposition by flip type and class characterizes where gains originate."
+      },
+      {
+        "dimension_type": "non_functional",
+        "dimension_subtype": "accuracy",
+        "priority": "required",
+        "reason": "Clean-subset accuracy and unbiased clean-accuracy estimates are the primary outcome measures."
+      },
+      {
+        "dimension_type": "non_functional",
+        "dimension_subtype": "performance",
+        "priority": "optional",
+        "reason": "Training time, memory, and inference latency quantify the overhead of the proposed method."
+      },
+      {
+        "dimension_type": "non_functional",
+        "dimension_subtype": "cost",
+        "priority": "recommended",
+        "reason": "Cost-benefit trade-offs of forward correction and SCoRE inform practical recommendations."
+      },
+      {
+        "dimension_type": "non_functional",
+        "dimension_subtype": "robustness",
+        "priority": "recommended",
+        "reason": "Sensitivity to noise rate, data fraction, class imbalance, and recovery error delimits the operating range."
+      },
+      {
+        "dimension_type": "non_functional",
+        "dimension_subtype": "generalization",
+        "priority": "recommended",
+        "reason": "Backbone generalization tests whether gains hold beyond PreActResNet-18."
+      },
+      {
+        "dimension_type": "non_functional",
+        "dimension_subtype": "data_quality",
+        "priority": "recommended",
+        "reason": "Recovery error versus injected ground truth measures the quality of the estimated transition structure."
+      },
+      {
+        "dimension_type": "ablation",
+        "dimension_subtype": "module_contribution",
+        "priority": "required",
+        "reason": "Component ablations isolate the contributions of forward correction, CutMix, SCoRE, EM refinement, and augmentation."
+      },
+      {
+        "dimension_type": "ablation",
+        "dimension_subtype": "parameter_sensitivity",
+        "priority": "recommended",
+        "reason": "Scans over noise rate, sparsity, augmentation strength, temperature, and pilot budget identify sensitive parameters."
+      }
+    ]
+  }
+}

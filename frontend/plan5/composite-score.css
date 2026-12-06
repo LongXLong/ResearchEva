@@ -1,0 +1,20 @@
+.composite-score .score-hero{border-left:4px solid #2d7654}
+.composite-score .score-hero.is-candidate{border-left-color:#b58a2a;background:#fdfaf0}
+.composite-score .score-number{margin:10px 0;color:#20503b;font:500 34px/1.2 Newsreader,"Noto Serif SC",serif}
+.composite-score .score-number.candidate{color:#8a6510;font-size:28px}
+.composite-score .score-number small{font-size:13px;color:#67776c}
+.composite-score .score-status{display:inline-block;padding:3px 9px;border-radius:999px;background:#eef5ea;color:#20503b;font-size:var(--fs-xs)}
+.composite-score .score-status.provisional,.composite-score .score-status.unscorable{background:#fbf3dd;color:#7a5a11}
+.composite-score .score-status.failed{background:#fbe9e6;color:#8a2b1d}
+.composite-score .score-status.scored{background:#e3f1e8;color:#1d5c3d}
+.composite-score .score-source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.composite-score .score-module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.composite-score .score-module.is-candidate{background:#fffdf6;border:1px dashed #c9a24a}
+.composite-score .score-module.is-formal{background:#f7fbf8}
+.composite-score .score-warning{color:#7a5a11;background:#fbf3dd;padding:8px 10px;border-radius:6px}
+.composite-score .score-note{color:#67776c;font-size:var(--fs-sm)}
+.composite-score .score-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:var(--fs-sm)}
+.composite-score .score-table th,.composite-score .score-table td{padding:7px 9px;border-bottom:1px solid #e3ebe4;text-align:left;vertical-align:top}
+.composite-score .score-table th{color:#537060;font-weight:500;background:#f7faf6}
+.composite-score .score-requirement{margin:10px 0;padding:10px;border:1px solid #e3ebe4;border-radius:8px}
+.composite-score .score-applicability-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}

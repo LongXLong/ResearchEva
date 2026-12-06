@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+data/
+verification/lifecycle-data/
+
+verification_v2/browser-data/
+verification_v2/recovery-data/
+
+verification_v3/
+verification_v4/browser-data/
+
+verification_v5/browser-data/

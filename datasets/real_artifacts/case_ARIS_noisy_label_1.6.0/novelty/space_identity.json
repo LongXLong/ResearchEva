@@ -1,0 +1,20 @@
+{
+  "source": "<WORKSPACE>/integration\\data\\tasks\\a85b839975224dae9a8d163e5bde242d\\runs\\ea47d1d9aec24f1f85662ce6eadbb49c\\output\\construction\\corpus_collection_20261121_133147\\space",
+  "sha256": "98c96bc5fe3254e10f9d6834937b41f2c0c82ed214b5860e04331ff76310ff19",
+  "files": {
+    "contribution_edges.json": "b92514c45404734f4498aa70011647f2f96031063b0ae9f066d42a1f088d63a9",
+    "problem_taxonomy.json": "e54c795bfc84ebacf25f10b0c20b620d301e8816151fa6612ecb5642d705b82a",
+    "solution_taxonomy.json": "dae443e1d850158da9199314c5e717c1196246d65fc8ee6839b4ee929e2a03d8",
+    "taxonomy_audits.json": "5c5bb136c7545a29e7598af3ab1c03be27be9382cdd4167c44beecf9d9d0e692",
+    "taxonomy_build_state.json": "5c0c87150ef5bc47bd9a42a189bb98d4416c93707e8875e6b470ec1d1a72354f",
+    "taxonomy_scope_exclusions.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+  },
+  "integrity": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "problem_leaf_count": 86,
+    "solution_leaf_count": 86,
+    "contribution_edge_count": 86
+  }
+}

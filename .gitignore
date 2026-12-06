@@ -1,0 +1,45 @@
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Frontend dependencies and test outputs
+node_modules/
+playwright-report/
+test-results/
+frontend/verification/zip-check.json
+frontend/verification/fixtures/built.zip
+
+# Local settings, credentials, and runtime records
+.env
+local.env
+*.env.local
+integration/data/
+*.sqlite
+*.sqlite3
+*.log
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Private translation work files
+translation.local.json
+translation.local.env
+*.private.json
+
+# Private knowledge and encryption keys must stay outside the public repository.
+validity/long_term_memory/**
+!validity/long_term_memory/README.md
+*.key
+*.dpapi
+private_runtime/
+knowledge.sqlite*

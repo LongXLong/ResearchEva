@@ -1,0 +1,33 @@
+{
+  "evaluated_at": "2026-11-21T23:09:41.795417",
+  "space_dir": "<WORKSPACE>/integration\\data\\tasks\\a85b839975224dae9a8d163e5bde242d\\runs\\ea47d1d9aec24f1f85662ce6eadbb49c\\output\\space_snapshot",
+  "integrity": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "problem_leaf_count": 86,
+    "solution_leaf_count": 86,
+    "contribution_edge_count": 86
+  },
+  "matching_model": "gpt-6.1-sol-wm",
+  "relation_verification_model": "gpt-6.1-sol-wm",
+  "interrupted": false,
+  "cases": [
+    {
+      "idea_id": "input_pdf_8fb19c972833c6a8",
+      "input_file": "<WORKSPACE>/integration\\data\\tasks\\a85b839975224dae9a8d163e5bde242d\\runs\\ea47d1d9aec24f1f85662ce6eadbb49c\\output\\seed_input",
+      "input_type": "paper",
+      "identity_masked_for_matching": false,
+      "result_file": "<WORKSPACE>/integration\\data\\tasks\\a85b839975224dae9a8d163e5bde242d\\runs\\ea47d1d9aec24f1f85662ce6eadbb49c\\output\\evaluation\\input_pdf_8fb19c972833c6a8.json",
+      "report_json": "<WORKSPACE>/integration\\data\\tasks\\a85b839975224dae9a8d163e5bde242d\\runs\\ea47d1d9aec24f1f85662ce6eadbb49c\\output\\evaluation\\reports\\input_pdf_8fb19c972833c6a8_novelty_evaluation_report.json",
+      "report_markdown": "<WORKSPACE>/integration\\data\\tasks\\a85b839975224dae9a8d163e5bde242d\\runs\\ea47d1d9aec24f1f85662ce6eadbb49c\\output\\evaluation\\reports\\input_pdf_8fb19c972833c6a8_novelty_evaluation_report.md",
+      "verdict": "related",
+      "novelty_type": "analogous_historical_contribution",
+      "novelty_status": "limited_novelty",
+      "novelty_location": "relation_variation",
+      "evidence_completeness": "complete",
+      "confidence": 0.94,
+      "edge_id": "contribution_f84df99e07bd8a70"
+    }
+  ]
+}

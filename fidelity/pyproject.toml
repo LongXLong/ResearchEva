@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fidelity-eva"
+version = "0.1.0"
+description = "Paper-code fidelity assessment module"
+requires-python = ">=3.10"
+dependencies = [
+  "pymupdf4llm",
+  "tree-sitter==0.25.2",
+  "tree-sitter-language-pack==0.10.0",
+  "tree-sitter-c-sharp==0.23.5",
+  "tree-sitter-embedded-template==0.25.0",
+  "tree-sitter-yaml==0.7.2",
+]
+
+[project.scripts]
+fidelity-eva = "fidelity_eva.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fidelity_eva = ["report_narratives/*.json"]

@@ -1,0 +1,22 @@
+.space-graph{height:530px}
+.research-space-svg{position:absolute;z-index:1;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none;user-select:none}
+.research-space-svg:active{cursor:grabbing}
+.space-svg-background{pointer-events:none}
+.space-svg-divider{stroke:#dbe6dc;stroke-width:2}
+.space-svg-lane-space{fill:#6e8074;font:9px/1 "DM Mono",monospace;letter-spacing:.08em}
+.space-svg-lane-label{fill:#315b47;font:600 12px/1 "Noto Sans SC",sans-serif}
+.space-svg-edges path{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .18s}
+.space-hierarchy-edge{stroke:#a8c6b0;stroke-width:2}
+.space-cross-edge{stroke:#5f9278;stroke-width:2.4;opacity:.9}
+.space-svg-node{cursor:pointer;transition:opacity .18s}
+.space-svg-node rect{fill:#fff;stroke:#adbfaf;stroke-width:2;filter:drop-shadow(0 2px 2px #2d523013)}
+.space-svg-node text{fill:#2d5945;font:600 12px/1 "DM Mono",monospace;pointer-events:none}
+.space-svg-node.family rect{fill:#eef4dc;stroke:#a8bf4c;stroke-width:3}
+.space-svg-node.family.solution rect{fill:#e6f1e9;stroke:#75a789}
+.space-svg-node.family text{font-size:15px;font-weight:700}
+.space-svg-node.muted,.space-svg-edges path.muted{opacity:.13}
+.space-svg-node.selected rect{stroke:#cd9131;stroke-width:4}
+.graph-tools{align-items:center}.graph-tools button{width:27px;height:27px}.graph-tools output{min-width:48px;padding:0 7px;border-right:1px solid #d9dfd7;color:#567062;background:#f4f8f2;font:var(--fs-2xs)/27px "DM Mono";text-align:center}
+.space-svg-node.comparison-anchor rect{stroke:#c97d20;stroke-width:4;filter:drop-shadow(0 0 4px #d7984670)}
+.space-svg-node.comparison-anchor.family rect{fill:#fff2d9}
+.space-comparison-badge{fill:#a66013!important;font:700 9px/1 "DM Mono",monospace!important;pointer-events:none}

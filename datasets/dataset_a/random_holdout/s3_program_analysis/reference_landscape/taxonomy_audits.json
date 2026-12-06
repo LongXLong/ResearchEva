@@ -1,0 +1,1957 @@
+{
+  "schema_version": "1.0",
+  "records": [
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:doi_10_1109_tse_2004_1265732:primary",
+        "problem:doi_10_1109_tse_2004_1274043:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:doi_10_1109_tse_2004_1265732:primary",
+          "category_id": "c4",
+          "rationale": "The record’s task is program transformation/analysis for making code easier to test and analyze, not automatic code repair; this fits program_analysis_and_verification better than code_repair_and_editing."
+        },
+        {
+          "item_id": "problem:doi_10_1109_tse_2004_1274043:primary",
+          "category_id": "c4",
+          "rationale": "The contribution-side problem is restructuring and analyzing unstructured control flow for compiler/structuring purposes, with no central behavior-changing edit; this is a program analysis/transformation task rather than repair."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 344,
+      "reason": "Two c2 samples are misclassified: both center on program restructuring/analysis of code forms and control flow, not on automatically modifying code to fix bugs or satisfy issues. The rest of the partition is consistent with the required primary research task dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 344,
+      "reason": "All populated categories align with the required primary research task dimension, follow the parent problem-space path, and their sampled items match the category definitions with clear boundaries."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories align with the required primary research task dimension, follow the parent problem-space path, and their sampled items match the category definitions with clear boundaries."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_0800c6bfb5f76bd6",
+      "approved": false,
+      "action": "stop_split",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 79,
+      "reason": "The parent fault-localization taxonomy is valid, but the supplied children do not support a single narrower split on the required dimension 'target artifact localized by the fault-localization output' with a clean positive boundary. The set mixes fine-grained line/statement cases, method/function/file-region cases, non-source artifacts (inputs, DNNs, circuits), and generated-code vulnerabilities, so no further common subdivision is justified across all populated categories."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_0800c6bfb5f76bd6",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "terminal parent placement requires review: These records do not directly evidence the parent’s core task of locating the fault/bug location in code or related program artifacts: several are diagnosis, prediction, refactoring, vulnerability detection, or repair-oriented rather than direct localization, and some focus on non-fault artifacts or broader maintenance tasks instead of pinpointing a fault location."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_fe58bc36afe532e9",
+      "approved": false,
+      "action": "stop_split",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 91,
+      "reason": "All populated leaves follow the same problem-space path but the supplied split is still the broad repair/editing axis rather than the required narrower operating-setting dimension; the records support a valid parent repair/editing family, but not a defensible local-vs-repository/non-source partition with a clean positive boundary across all samples."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_fe58bc36afe532e9",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "terminal parent placement requires review: Most records directly describe automatic code repair/editing or behavior-preserving refactoring, but problem:2008_02164v1:primary is about migrating robotic software across hardware platforms rather than modifying code to fix bugs, satisfy issues, preserve behavior, or perform structured editing/refactoring."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_b2502c9dc47dab0f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 95,
+      "reason": "All populated categories follow the required operating-setting dimension and their samples match the definitions: source/IR-level analysis, binary/low-level analysis, concurrency/distributed/weak-memory analysis, specialized domain/runtime analysis, and assurance of analysis tools. No sample crosses a category boundary."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_b2502c9dc47dab0f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories follow the required operating-setting dimension and their samples match the definitions: source/IR-level analysis, binary/low-level analysis, concurrency/distributed/weak-memory analysis, specialized domain/runtime analysis, and assurance of analysis tools. No sample crosses a category boundary."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_ec592709ad1cdb6e",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:doi_10_1109_tse_2004_1265732:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:doi_10_1109_tse_2004_1265732:primary",
+          "category_id": "c2",
+          "rationale": "The contribution centers on transforming and reasoning about code revision/rewriting forms ('level 4 to 0' transformation of define code) rather than analyzing ordinary program code alone, so it fits code evolution artifacts better than c1."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 56,
+      "reason": "One assigned sample is misaligned with the requested operating-setting split: it is about transforming code forms in a change/rewrite context, not ordinary-program-code analysis."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_ec592709ad1cdb6e",
+      "approved": false,
+      "action": "stop_split",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 56,
+      "reason": "The parent path is valid, but the supplied categories do not support the required narrower operating-setting split. c1 and c2 are both source-code/change-artifact problems, and only c3 is configuration/state-space; there is no evidence-backed partition into ordinary code vs code evolution artifacts vs configuration/state-space artifacts that cleanly and consistently covers the assigned samples."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_ec592709ad1cdb6e",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "terminal parent placement requires review: Most items are direct source/IR/language-level analysis, but these records center on refactoring/history, hyperparameter spaces, resource attribution, or other non-program-semantic settings rather than ordinary source-code or language-level verification under the current parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_24e013bfafde8986",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2411_10213v2:primary",
+        "problem:2501_12093v3:primary",
+        "problem:2412_14841v2:primary",
+        "problem:2402_05980v3:primary",
+        "problem:2609_04909v1:primary",
+        "problem:2412_12340v2:primary",
+        "problem:doi_10_1007_s10664_023_10307_w:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2411_10213v2:primary",
+          "category_id": "c3",
+          "rationale": "The contribution-side problem is about systematic analysis/evaluation of agent-system repair performance and supporting capabilities, i.e., validity of the evaluation/debugging workflow, not output correctness alone."
+        },
+        {
+          "item_id": "problem:2501_12093v3:primary",
+          "category_id": "c2",
+          "rationale": "The task is to test the static analyzer itself and catch implementation/domain bugs; the evidence explicitly says the analysis can be tested, which fits tool implementation and internal artifacts."
+        },
+        {
+          "item_id": "problem:2412_14841v2:primary",
+          "category_id": "c1",
+          "rationale": "The stated need centers on assessing whether LLM-generated code is correct and safe, i.e., correctness/reliability of the produced output."
+        },
+        {
+          "item_id": "problem:2402_05980v3:primary",
+          "category_id": "c1",
+          "rationale": "The contribution asks whether model completions reflect understanding of programming concepts, which is a question about correctness/faithfulness of the model’s output under black-box evaluation."
+        },
+        {
+          "item_id": "problem:2609_04909v1:primary",
+          "category_id": "c2",
+          "rationale": "The issue is hallucination in APR artifacts that guide patch generation, so the target is the repair tool’s intermediate artifacts and internal reasoning rather than final patch correctness alone."
+        },
+        {
+          "item_id": "problem:2412_12340v2:primary",
+          "category_id": "c1",
+          "rationale": "The problem is classifying flaky tests by root cause to determine why the test outcome is unreliable; this is about correctness/reliability of the observed test result, not the debugging workflow itself."
+        },
+        {
+          "item_id": "problem:doi_10_1007_s10664_023_10307_w:primary",
+          "category_id": "c1",
+          "rationale": "The contribution addresses whether tests are flaky and how to detect that correctness/reliability issue efficiently; the core target is the flaky test outcome itself, not the evaluation process."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "Several samples are misaligned with the supplied partition: c3 is being used for evaluation/debugging workflow validity, while multiple items in c1/c2 hinge on output correctness versus tool internals. The clearest evidence supports reassigning those items rather than revising the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_24e013bfafde8986",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2411_10213v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2411_10213v2:primary",
+          "category_id": "c1",
+          "rationale": "The contribution side is about assessing whether LLM-based bug-fixing outputs/successes are correct and reliable on real repository bugs; this is evaluation of produced repair results, not workflow validity or tool internals."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "One assigned sample in c3 is actually centered on correctness/reliability of repair outcomes (fault localization, repair success, reproduction reliability), which fits c1 rather than evaluation/debugging workflow validity."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_24e013bfafde8986",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2107_07300v1:primary",
+        "problem:2605_20310v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2107_07300v1:primary",
+          "category_id": "c3",
+          "rationale": "The contribution-side problem is about making the evaluation/debugging workflow of combining SAST and RASP reliable and efficient by avoiding duplicated policy implementation, which fits workflow validity rather than tool implementation correctness."
+        },
+        {
+          "item_id": "problem:2605_20310v1:primary",
+          "category_id": "c2",
+          "rationale": "The item concerns the limits of individual analyses as technical mechanisms and their combination for dependability; this is about analysis tooling/implementation-level capability rather than the evaluation/debugging workflow itself."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "Two samples are misassigned. The SAST/RASP item is centered on workflow validity for combining evaluation and enforcement, not tool internals, while the standalone-analyses item is about analysis mechanisms and their limitations, fitting tool/analysis correctness concerns better than workflow validity."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_24e013bfafde8986",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2107_07300v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2107_07300v1:primary",
+          "category_id": "c2",
+          "rationale": "The contribution-side problem is about validating/improving the correctness of a security analysis tool and its enforcement logic across static and dynamic forms, i.e., confidence in the tool implementation/semantics rather than the evaluation workflow."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "Most samples fit their categories, but problem:2107_07300v1:primary is not centered on workflow validity; it concerns correctness and reuse of the security analysis/enforcement mechanism itself, which matches c2."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_24e013bfafde8986",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2411_10213v2:primary",
+        "problem:2412_14841v2:primary",
+        "problem:2412_12340v2:primary",
+        "problem:2402_05980v3:primary",
+        "problem:2501_12093v3:primary",
+        "problem:1304_3596v1:primary",
+        "problem:1801_04894v1:primary",
+        "problem:2107_07300v1:primary",
+        "problem:2505_08638v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2411_10213v2:primary",
+          "category_id": "c3",
+          "rationale": "The contribution is about evaluating agent-system performance and fault-localization/reproduction across workflow-like repair runs, which fits evaluation/debugging workflow validity more than output correctness or tool implementation."
+        },
+        {
+          "item_id": "problem:2412_14841v2:primary",
+          "category_id": "c1",
+          "rationale": "The stated problem is whether LLM-generated code is correct and safe, i.e., the produced output itself, matching output correctness and reliability."
+        },
+        {
+          "item_id": "problem:2412_12340v2:primary",
+          "category_id": "c2",
+          "rationale": "The target is classifying flaky-test root causes in the test code to improve debugging, centering on intermediate failure causes and test implementation behavior rather than final output correctness."
+        },
+        {
+          "item_id": "problem:2402_05980v3:primary",
+          "category_id": "c1",
+          "rationale": "The task is to determine whether model completions reflect understanding of programming concepts; this is a correctness/faithfulness question about the model output under black-box evaluation."
+        },
+        {
+          "item_id": "problem:2501_12093v3:primary",
+          "category_id": "c2",
+          "rationale": "The contribution validates static analysis results against concrete execution, specifically testing the analyzer's inferred properties and catching internal analysis-domain errors."
+        },
+        {
+          "item_id": "problem:1304_3596v1:primary",
+          "category_id": "c2",
+          "rationale": "The problem is the error-prone implementation of abstract-interpretation-based analyzers and increasing confidence in their results, squarely about tool implementation trustworthiness."
+        },
+        {
+          "item_id": "problem:1801_04894v1:primary",
+          "category_id": "c2",
+          "rationale": "The contribution is about debugging static analysis code and tracking internal analysis state, which fits tool implementation and intermediate artifacts."
+        },
+        {
+          "item_id": "problem:2107_07300v1:primary",
+          "category_id": "c2",
+          "rationale": "The central issue is duplicating and deriving enforcement semantics across SAST and RASP implementations, a tool-internals/implementation problem rather than output correctness alone."
+        },
+        {
+          "item_id": "problem:2505_08638v3:primary",
+          "category_id": "c3",
+          "rationale": "The contribution targets scalable diagnosis and evaluation of long agentic workflow traces, directly matching evaluation and debugging workflow validity."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "The populated partition mixes output-correctness, tool-implementation, and workflow-validity problems; several items were assigned to the wrong dimension-relative category. In particular, c3 samples concern trace/evaluation workflow validity, c2 concerns analyzer/debugger internals and intermediate artifacts, and c1 concerns whether produced outputs are actually correct or faithful."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_24e013bfafde8986",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2411_10213v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2411_10213v2:primary",
+          "category_id": "c1",
+          "rationale": "The contribution-side record is about evaluating LLM-based bug-fixing outcomes on real repositories, including repair success, localization accuracy, and reproduction reliability; the primary validation target is the tool/output correctness, not the evaluation workflow itself."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "Most samples fit the tool/output-vs-implementation-vs-workflow split, but problem:2411_10213v2:primary is misassigned to workflow validity; its evidence centers on assessing the correctness/effectiveness of repair system outputs and supporting results, which matches c1."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_24e013bfafde8986",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "terminal parent placement requires review: These items do not have direct positive evidence that the paper is centered on validating or assuring analysis tools themselves: several are about evaluating generated code, code models, flaky tests, agent traces, or general program-analysis combinations, and others focus on APR/debugging theory rather than tool-assurance of the analysis pipeline."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_916a2b3072a1ef28",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 27,
+      "reason": "All populated categories use the required execution-context dimension and the assigned samples match their category boundaries: program-level, model/FSM, distributed multi-port, oracle-limited/data-dependent, and non-traditional artifact testing."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_916a2b3072a1ef28",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required execution-context dimension and the assigned samples match their category boundaries: program-level, model/FSM, distributed multi-port, oracle-limited/data-dependent, and non-traditional artifact testing."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_fe770c6f90a882b7",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2601_22772v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2601_22772v2:primary",
+          "category_id": "c6",
+          "rationale": "The contribution-side problem is about directed fuzzing as a testing process for verifying reports, patches, and crashes under target-oriented evaluation; the record emphasizes a testing workflow/analysis mechanism rather than the produced artifact being a concrete test suite or input set."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All other samples match the supplied artifact-target dimension. This one is better aligned with analysis/evaluation of test generation workflows than with coverage-oriented generated test suites, so it should be reassigned to c6."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_fe770c6f90a882b7",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "The populated categories split mostly by artifact type, but the tree’s path context is about primary research task / execution context and the supplied required dimension is target artifact. Since the partition is not consistently aligned to one evidence-supported dimension across all populated categories, revise the dimension before evaluating category boundaries."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_fe770c6f90a882b7",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories match the required problem-side subtype of test-generation objective: c1 bug/vulnerability reproduction, c2 mutation generation, c3 flaky-test prediction, c4 stateful input synthesis, and c5 exploratory fuzz/test generation. Assigned samples and evidence support each boundary, with no cross-category leakage."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_fe770c6f90a882b7",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories match the required problem-side subtype of test-generation objective: c1 bug/vulnerability reproduction, c2 mutation generation, c3 flaky-test prediction, c4 stateful input synthesis, and c5 exploratory fuzz/test generation. Assigned samples and evidence support each boundary, with no cross-category leakage."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_428c2c1b55f28cec",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 49,
+      "reason": "The populated partition mixes artifact/resource problems (datasets, representations, retrieval resources, workflow tooling, predictive models) under a parent labeled by research contribution scope, but the required splitting dimension is explicitly primary unmet need at the artifact/evaluation-resource level. That dimension is not used consistently across the categories, so the full layer should be re-dimensioned before auditing item assignments."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_428c2c1b55f28cec",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 49,
+      "reason": "The populated categories are not consistently partitioning by the requested resource-type gap. c2 is about reusable representations/pretraining, c3 about retrieval/recommendation, c4 about workflow infrastructure, and c5 about predictive models, while the required dimension is 'primary missing or inadequate code-intelligence resource type.' This dimension does not cleanly support a single coherent split across all populated categories, so the taxonomy should be revised at the dimension level."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_428c2c1b55f28cec",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 48,
+      "reason": "All populated categories consistently use the required problem-side dimension of missing or inadequate code-intelligence resource type, and each assigned sample matches its category boundary: datasets/benchmarks (c1), representations/pretraining substrates (c2), retrieval/recommendation (c3), workflow infrastructure (c4), and source-code outcome prediction (c5)."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_428c2c1b55f28cec",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently use the required problem-side dimension of missing or inadequate code-intelligence resource type, and each assigned sample matches its category boundary: datasets/benchmarks (c1), representations/pretraining substrates (c2), retrieval/recommendation (c3), workflow infrastructure (c4), and source-code outcome prediction (c5)."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_f4688c0ada944631",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 17,
+      "reason": "The populated partition is organized by operating setting, but the assigned samples mostly split by resource/task type (general, domain-, language-, repository-, contamination-aware) rather than a single evaluation/data-artifact operating setting dimension. The current dimension does not cleanly support a mutually exclusive split across all categories."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_f4688c0ada944631",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All populated categories consistently use the required dimension of specific unmet resource environment for benchmark/dataset gaps, and each assigned sample matches its category: general-purpose, domain-constrained, language-specific, repository-evolution, or contamination-sensitive evaluation environments."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_f4688c0ada944631",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently use the required dimension of specific unmet resource environment for benchmark/dataset gaps, and each assigned sample matches its category: general-purpose, domain-constrained, language-specific, repository-evolution, or contamination-sensitive evaluation environments."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_57b3f81f638515ab",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "The populated partition mixes different semantic dimensions: c1/c3 are artifact type (structure-preserving vs shared IR), c2 is contextual augmentation, c4 is data-selection quality, and c5 is broad model/pretraining alignment. Because the required split is stated as 'type of reusable code artifact or contextual signal being added to representation learning,' the current set is not a single coherent dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_57b3f81f638515ab",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 19,
+      "reason": "All populated categories use the requested source-of-signal dimension and their assigned problem statements match the intended boundaries: intrinsic code structure, external development context, shared IR, commit artifacts, and pretraining-data quality."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_57b3f81f638515ab",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the requested source-of-signal dimension and their assigned problem statements match the intended boundaries: intrinsic code structure, external development context, shared IR, commit artifacts, and pretraining-data quality."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c9c3e43d003061e0",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2204_09654v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2204_09654v1:primary",
+          "category_id": "c3",
+          "rationale": "The stated gap is about code-comment generation, a code-to-NL paired task requiring richer NL-PL representation, not just artifact-specific code structure; evidence says the task is generating a natural-language comment and compares code representations for that cross-modal setting."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "All other samples fit their assigned resource-gap dimension; this item’s problem side is primarily multimodal code-to-language generation, so it should move from artifact-specific structure to NL-PL representations."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c9c3e43d003061e0",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "All populated categories stay within the requested code-resource-gap dimension: c1 structural artifact encoding, c2 semantics/behavior-preserving embeddings, c3 NL-PL joint representations, c4 pretraining model/objective design, and c5 evaluation benchmark. The assigned samples’ definitions and evidence align with each category boundary."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_c9c3e43d003061e0",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories stay within the requested code-resource-gap dimension: c1 structural artifact encoding, c2 semantics/behavior-preserving embeddings, c3 NL-PL joint representations, c4 pretraining model/objective design, and c5 evaluation benchmark. The assigned samples’ definitions and evidence align with each category boundary."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2511_12069v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2511_12069v3:primary",
+          "category_id": "c4",
+          "rationale": "The contribution’s primary operating mode is analysis/classification of code smells and refactoring opportunities using GNNs; it does not primarily transform code, but inspects graph representations to detect and rank refactoring issues."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 344,
+      "reason": "One assigned sample under c5 is a detector/classifier over graph representations, which fits analyze rather than transform; the rest of the populated categories are consistent with their operating modes."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2111_07739v1:primary",
+        "solution:1509_02490v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2111_07739v1:primary",
+          "category_id": "c3",
+          "rationale": "Evidence says the method predicts the buggy code element and the change action that must be applied to repair a program, so its primary operating mode is repair rather than localization."
+        },
+        {
+          "item_id": "solution:1509_02490v1:primary",
+          "category_id": "c5",
+          "rationale": "The contribution’s core mechanism is transforming a multi-threaded C program into a sequential program before analysis; the operational mode is program transformation, even though it is used for fault localization."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 344,
+      "reason": "Two samples are misassigned by operating mode: Beep is repair-oriented because it predicts the buggy element plus change action, and the BMC-based multi-threaded-to-sequential conversion is a transformation contribution rather than localization."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 344,
+      "reason": "All populated solution categories use the required operating-mode dimension, remain within the parent solution_space path, have distinct boundaries, and the sampled items match their category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated solution categories use the required operating-mode dimension, remain within the parent solution_space path, have distinct boundaries, and the sampled items match their category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_e9ab6d167fea37e5",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 51,
+      "reason": "All populated categories align with the required solution-dimension split: c1 direct single-pass generation, c2 retrieval-augmented generation, c3 iterative feedback-guided generation, and c4 search/optimization-driven generation. Assigned samples support each boundary with no cross-category drift."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_e9ab6d167fea37e5",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories align with the required solution-dimension split: c1 direct single-pass generation, c2 retrieval-augmented generation, c3 iterative feedback-guided generation, and c4 search/optimization-driven generation. Assigned samples support each boundary with no cross-category drift."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_c9c7e28e1bd02a2e",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2501_18005v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2501_18005v3:primary",
+          "category_id": "c2",
+          "rationale": "The contribution directly maps stack traces to the crashing function and uses synthetic crashes only as input/test artifacts; the primary produced artifact is a crash-localizing test/diagnostic target, which fits test and assertion generation better than training-pair generation."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "All other samples fit their categories, but this item’s main output is crash-localization from stack traces rather than supervisory-pair generation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_c9c7e28e1bd02a2e",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "The populated leaf set mixes code patch generation, test/assertion generation, natural-language review/comment generation, and supervisory-pair/pretraining data generation, so the required splitting dimension 'code-oriented generation target' is not a single valid partition for all children under the supplied parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_c9c7e28e1bd02a2e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "All populated categories use the same generation-organization dimension: c1 directly synthesizes end artifacts, c2 transforms an existing artifact into another artifact, and c3 constructs intermediate supervision/signals for downstream use. The assigned samples match those boundaries, including direct test/code generation, code-to-code repair/translation, and training-data or pretraining signal construction."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_c9c7e28e1bd02a2e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the same generation-organization dimension: c1 directly synthesizes end artifacts, c2 transforms an existing artifact into another artifact, and c3 constructs intermediate supervision/signals for downstream use. The assigned samples match those boundaries, including direct test/code generation, code-to-code repair/translation, and training-data or pretraining signal construction."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_83b71dbdf7ddad7c",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "All populated categories follow the required generation/search-organization split: c1 captures direct search/optimization in the target space without an explicit intermediate plan, and c2 captures staged generation with a discrete latent code/plan before final synthesis. The assigned samples align with those definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_83b71dbdf7ddad7c",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories follow the required generation/search-organization split: c1 captures direct search/optimization in the target space without an explicit intermediate plan, and c2 captures staged generation with a discrete latent code/plan before final synthesis. The assigned samples align with those definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_6eca4d3268694cd3",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "Both populated categories use the requested generation/search organization dimension. c1 contains direct one-loop RL/local-search or critic-guided optimization over the target artifact without an explicit intermediate plan or structure. c2 contains methods that mediate generation through an explicit intermediate control structure such as smart seed sets, graph-transformation state exploration, Q-graph/RL models, or compiler-stateful input frameworks. The assigned samples fit these boundaries."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_6eca4d3268694cd3",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "Both populated categories use the requested generation/search organization dimension. c1 contains direct one-loop RL/local-search or critic-guided optimization over the target artifact without an explicit intermediate plan or structure. c2 contains methods that mediate generation through an explicit intermediate control structure such as smart seed sets, graph-transformation state exploration, Q-graph/RL models, or compiler-stateful input frameworks. The assigned samples fit these boundaries."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1c68c06196d51488",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 62,
+      "reason": "The populated partition mixes multiple evidence substrates (spectra/execution, dependency analysis, text retrieval, learned representations, probabilistic inference, and LLM reasoning), but the required splitting dimension is specifically fault-localization signal family. Several categories are valid by this dimension, yet the overall tree is not a coherent subdivision of the parent localize path under one exact signal-family axis, so the dimension should be revised."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1c68c06196d51488",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:1911_07906v1:primary",
+        "solution:2203_11343v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:1911_07906v1:primary",
+          "category_id": "c2",
+          "rationale": "Direct evidence centers on feature interactions, define/use relations, and suspicious statements derived from program structure/dependencies, not textual retrieval or learned representations."
+        },
+        {
+          "item_id": "solution:2203_11343v1:primary",
+          "category_id": "c2",
+          "rationale": "The method infers test-code relationships from co-evolution/change timing in project history; this is structural/evolutionary dependency analysis rather than LLM, text retrieval, or statistical execution evidence."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 62,
+      "reason": "Two assigned samples are better classified under structural-dependency-analysis: COFL explicitly uses feature interactions and define/use relations, and CEMENT uses co-evolution of tests and methods from change history to infer links. The rest of the populated categories match the required localization substrates."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1c68c06196d51488",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 62,
+      "reason": "The populated solution categories mix multiple inferential substrates that are not cleanly separable under the requested dimension: c1 and c2 mostly align, but c4 blends learned representation with execution/statistical and feature-fusion signals, c5 mixes symbolic rules with probabilistic/Bayesian and even schema-identification theory, and c6 includes both LLM semantic reasoning and retrieval/analysis hybrids. The supplied partition is therefore not supported as a single exact dimension split."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1c68c06196d51488",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 62,
+      "reason": "The populated partition mixes localization substrates that are not the required primary localization mechanism: several items are execution-statistics-based or structural/call-graph-based, while others are retrieval, learned-representation, symbolic/probabilistic, or LLM-semantic. This indicates the full split is on a broader/other dimension than the required one, so the category set should be re-dimensioned rather than locally reassigned."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1c68c06196d51488",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2506_19045v6:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2506_19045v6:primary",
+          "category_id": "c3",
+          "rationale": "The contribution is primarily a natural-language/log-driven retrieval workflow for test-code localization: it estimates execution traces from failure logs and then prompts the LLM on pruned statements, so the dominant localization substrate is text-and-retrieval matching rather than LLM semantic reasoning as the core driver."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 62,
+      "reason": "One sample is misassigned: the fully static TCFL method is driven by failure-log mapping and trace-estimation to reduce a candidate set, which fits text/retrieval-based localization better than pure LLM semantic reasoning."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1c68c06196d51488",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 62,
+      "reason": "All populated categories follow the required localization-evidence dimension and their samples match the definitions: runtime statistics, structural dependencies, text retrieval, learned representations, symbolic/probabilistic inference, and LLM semantic reasoning are each distinctly supported by the quoted contribution-side evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_1c68c06196d51488",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories follow the required localization-evidence dimension and their samples match the definitions: runtime statistics, structural dependencies, text retrieval, learned representations, symbolic/probabilistic inference, and LLM semantic reasoning are each distinctly supported by the quoted contribution-side evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_dfcec4504c8ae416",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "All populated categories follow the required splitting dimension for fault-localization target artifact: c1 localizes conventional code elements and c2 localizes DNN components. The assigned samples and evidence quotes match those boundaries, and no misassigned items or invalid category boundaries are evident."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_dfcec4504c8ae416",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories follow the required splitting dimension for fault-localization target artifact: c1 localizes conventional code elements and c2 localizes DNN components. The assigned samples and evidence quotes match those boundaries, and no misassigned items or invalid category boundaries are evident."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_70dbaf876621151f",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "The populated split is not on the requested dimension. The categories mix secondary localization evidence transformations (statistical scoring, pattern mining, test filtering, mutation feedback, priors) but the supplied parent path is under execution-evidence substrate; the partition is therefore dimensionally inconsistent."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_70dbaf876621151f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories use the requested auxiliary-evidence transformation dimension for runtime-based fault localization, and every assigned sample matches its category: direct statistical scoring (c1), execution-pattern mining (c2), test-evidence filtering/reduction (c3), mutation or patch feedback (c4), and external-prior weighting (c5)."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_70dbaf876621151f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the requested auxiliary-evidence transformation dimension for runtime-based fault localization, and every assigned sample matches its category: direct statistical scoring (c1), execution-pattern mining (c2), test-evidence filtering/reduction (c3), mutation or patch feedback (c4), and external-prior weighting (c5)."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_534e57734011b83f",
+      "error": "PermissionDeniedError: Error code: 403 - {'error': {'message': 'need pre-deduct ＄0.028, balance ＄0.024 is insufficient (request id: 2026092223432099877987392761669)', 'type': 'v_api_error', 'param': '', 'code': 'insufficient_user_quota'}}"
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_29f1bd5316c1b340",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 72,
+      "reason": "All populated categories partition the repair contributions by primary repair mechanism. Assigned samples match their category boundaries: learned generation, explicit search, formal constraint solving, direct transformation, active evidence-driven interaction, or repair-space preparation and decision support."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_29f1bd5316c1b340",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the repair contributions by primary repair mechanism. Assigned samples match their category boundaries: learned generation, explicit search, formal constraint solving, direct transformation, active evidence-driven interaction, or repair-space preparation and decision support."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_3b6d76e641ffd2c7",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2412_03905v4:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2412_03905v4:primary",
+          "category_id": "c2",
+          "rationale": "The framework centrally organizes execution traces, debug information, issue content, and method signatures as external repair-relevant context that guides localization and generation, matching context- or knowledge-conditioned repair."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 24,
+      "reason": "DEVLoRe is misassigned to direct learned repair because its primary repair control depends on multi-artifact runtime and debugging context; the category definitions and remaining samples support the required primary repair-control dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_3b6d76e641ffd2c7",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2404_08877v5:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2404_08877v5:primary",
+          "category_id": "c1",
+          "rationale": "D4C directly generates a completed function from the supplied program and failure context; its failed tests, error messages, and comments are ordinary repair input rather than a separate retrieval, analysis, or iterative repair controller."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 24,
+      "reason": "D4C matches direct learned repair prediction (c1), not context- or knowledge-conditioned repair (c2)."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_3b6d76e641ffd2c7",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:w4366327299:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:w4366327299:primary",
+          "category_id": "c1",
+          "rationale": "The contribution describes prompt templates and ordinary dialogue/failing-test information for direct ChatGPT generation, with no separate retrieval system, formal analysis, or iterative candidate-search controller. The supplied definition therefore fits direct learned repair prediction, while c2 explicitly excludes incidental prompt context."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 24,
+      "reason": "The partition uses the required primary repair-control mechanism, but the prompt-designed ChatGPT workflow is directly generated from supplied prompts rather than being primarily controlled by externally retrieved or structured contextual evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_3b6d76e641ffd2c7",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 24,
+      "reason": "All populated categories use the required primary repair-control mechanism dimension, have distinct boundaries, follow the repair and learned generative repair parent paths, and their assigned samples provide direct evidence for direct generation, contextual conditioning, analysis or constraint guidance, or iterative feedback-driven repair."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_3b6d76e641ffd2c7",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary repair-control mechanism dimension, have distinct boundaries, follow the repair and learned generative repair parent paths, and their assigned samples provide direct evidence for direct generation, contextual conditioning, analysis or constraint guidance, or iterative feedback-driven repair."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_5cb5f26bc9e73580",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories use the required primary search-control mechanism dimension, have distinct positive boundaries, follow the repair/search-optimized path, and their assigned samples provide direct evidence for the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_5cb5f26bc9e73580",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary search-control mechanism dimension, have distinct positive boundaries, follow the repair/search-optimized path, and their assigned samples provide direct evidence for the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_0af4e64201b3822e",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2509_01947v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2509_01947v1:primary",
+          "category_id": "c3",
+          "rationale": "The repair loop explicitly uses test-case results, runtime feedback, patch outcomes, and re-evaluation to select and refine patches, which directly matches behavioral-oracle feedback more strongly than static structural reasoning."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 18,
+      "reason": "The categories use the required evidence dimension and the other assignments are supported, but this item is assigned to static structural reasoning despite its iterative repair decisions being driven by behavioral and execution feedback."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_0af4e64201b3822e",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c4"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 18,
+      "reason": "c4 does not define a sufficiently distinct evidence representation for the required dimension. It combines multimodal artifacts, repository history, static repository context, safety-property analysis, and generic adaptive tool use; the UniDebugger sample provides only generic adaptive tool coordination without positive evidence that contextual or tool-grounded evidence controls repair. Revise the category boundary and definition before approval."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_0af4e64201b3822e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 18,
+      "reason": "All populated categories use the required dimension of primary evidence representation controlling iterative repair. Runtime-state inspection, static structural reasoning, behavioral-oracle feedback, and structured semantic context/workflow state have distinct positive boundaries, follow the parent path, and their assigned contribution-side samples directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_0af4e64201b3822e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of primary evidence representation controlling iterative repair. Runtime-state inspection, static structural reasoning, behavioral-oracle feedback, and structured semantic context/workflow state have distinct positive boundaries, follow the parent path, and their assigned contribution-side samples directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_0039c35cc3434308",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 98,
+      "reason": "All populated categories partition the analyze solutions by primary inferential substrate: deterministic reasoning, learned representation reasoning, evidence synthesis and measurement, composite orchestration, and analysis-mediated interaction. Each category has a distinct positive boundary, follows the parent path, and all supplied samples directly match its definition."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_0039c35cc3434308",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the analyze solutions by primary inferential substrate: deterministic reasoning, learned representation reasoning, evidence synthesis and measurement, composite orchestration, and analysis-mediated interaction. Each category has a distinct positive boundary, follows the parent path, and all supplied samples directly match its definition."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_442249c83ac02005",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 42,
+      "reason": "All populated categories use the required primary inferential substrate dimension, have distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_442249c83ac02005",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary inferential substrate dimension, have distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_874fa501ad5e0a5d",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories use the required core analytical engine dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution mechanisms match the definitions. The samples provide direct support for abstract-domain fixpoint, symbolic constraint/resource, explicit transition/automaton, and parametric analyzer composition mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_874fa501ad5e0a5d",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required core analytical engine dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution mechanisms match the definitions. The samples provide direct support for abstract-domain fixpoint, symbolic constraint/resource, explicit transition/automaton, and parametric analyzer composition mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_8cef5b5a28eea1aa",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2605_29620v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2605_29620v1:primary",
+          "category_id": "c3",
+          "rationale": "The contribution is built around symbolic execution and recovering control-flow edges through execution, including dynamic loading and indirect control-flow exploration. Its primary mechanism is execution-space exploration rather than passive trace observation or abstraction."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "The partition uses the required execution-reasoning dimension and the categories have distinct boundaries, but the symbolic library-resolution contribution is misassigned to trace observation; its defining symbolic-execution mechanism fits execution-space exploration."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_8cef5b5a28eea1aa",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories use the required primary execution reasoning strategy dimension, follow the parent path, have distinct boundaries, and their assigned contribution mechanisms match the definitions. The samples provide positive support for observation, relational comparison, exploration, probabilistic estimation, and feedback-driven refinement."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_8cef5b5a28eea1aa",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary execution reasoning strategy dimension, follow the parent path, have distinct boundaries, and their assigned contribution mechanisms match the definitions. The samples provide positive support for observation, relational comparison, exploration, probabilistic estimation, and feedback-driven refinement."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_141a51761ec0da8e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 34,
+      "reason": "All populated categories use the required primary learned representation substrate or inferential-state dimension, follow the analyze parent path, have distinct positive boundaries, and their assigned samples directly match the stated static, dynamic, structured, heterogeneous, or model-internal mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_141a51761ec0da8e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary learned representation substrate or inferential-state dimension, follow the analyze parent path, have distinct positive boundaries, and their assigned samples directly match the stated static, dynamic, structured, heterogeneous, or model-internal mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_06267265190ddbbb",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2305_07922v2:primary",
+        "solution:2207_11280v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2305_07922v2:primary",
+          "category_id": "c5",
+          "rationale": "The supplied contribution evidence describes flexible encoder-decoder architecture and training objectives over code corpora, but does not establish that ordered token sequences are the primary static representation structure."
+        },
+        {
+          "item_id": "solution:2207_11280v1:primary",
+          "category_id": "c5",
+          "rationale": "The supplied contribution evidence establishes language-model pretraining over programming data and code, but does not positively identify token-sequence structure as the primary static representation."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "The partition uses static representation structure, but these two samples lack positive evidence for token-sequence representations and fit the supplied underspecified-static-representation category."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_06267265190ddbbb",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c1"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "c1 requires a primary ordered token, line, or text-sequence representation, but its assigned evidence only establishes source-code or pseudo-code prompting and LLM analysis; it does not positively support sequence structure for every sample, especially the AST-filtered Flakify and CodeT5-DLR descriptions. The category boundary or definitions need revision before approval."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_06267265190ddbbb",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories use the required dimension of primary static program representation structure, follow the parent path, and have distinct boundaries. The assigned samples provide direct support for textual, syntax-tree, graph-structured, and underspecified static representations."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_06267265190ddbbb",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of primary static program representation structure, follow the parent path, and have distinct boundaries. The assigned samples provide direct support for textual, syntax-tree, graph-structured, and underspecified static representations."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_76240c9981538955",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories use the required primary inferential substrate or operating mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_76240c9981538955",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary inferential substrate or operating mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_c1df220df0c40595",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 32,
+      "reason": "All populated categories use the required dimension of the primary object transformed. Executable artifacts, program representations, analysis/formal artifacts, and external contextual artifacts have distinct boundaries, and the assigned contribution-side mechanisms provide direct support for their respective categories."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_c1df220df0c40595",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of the primary object transformed. Executable artifacts, program representations, analysis/formal artifacts, and external contextual artifacts have distinct boundaries, and the assigned contribution-side mechanisms provide direct support for their respective categories."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_23fdaad898967e5b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "All populated categories use the required dimension of primary organization of transformed program information, have distinct positive boundaries under the parent path, and their assigned contribution-side mechanisms match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_23fdaad898967e5b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of primary organization of transformed program information, have distinct positive boundaries under the parent path, and their assigned contribution-side mechanisms match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_fee7c294acdcd8cd",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2409_02326v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2409_02326v1:primary",
+          "category_id": "c5",
+          "rationale": "The contribution delivers a trained code model as the primary reusable solution and uses synthetic augmentation within model pretraining; this matches joint resource-and-model development more directly than automated synthetic construction of a reusable resource."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 29,
+      "reason": "Most categories match the required resource-construction dimension, but Arctic-SnowCoder is primarily a delivered trained model rather than a reusable synthetic resource. Its assigned c2 placement conflicts with c2's exclusion of jointly delivered trained model contributions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_fee7c294acdcd8cd",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2409_02326v1:primary",
+        "solution:2506_03524v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2409_02326v1:primary",
+          "category_id": "c2",
+          "rationale": "The contribution primarily uses model-based quality selection and synthetic code generation to construct training data; the supplied evidence does not support delivery of a reusable benchmark or dataset jointly packaged with the model."
+        },
+        {
+          "item_id": "solution:2506_03524v2:primary",
+          "category_id": "c2",
+          "rationale": "The contribution's defining construction mechanism is LLM-based scoring and filtering of code data, which directly matches automated model-mediated resource construction; the evidence does not establish a separately delivered benchmark or dataset-model package."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 29,
+      "reason": "Most assignments match the required resource-construction dimension. The two model-pretraining contributions in c5 are supported as automated data-construction pipelines, not as jointly delivered reusable resource-and-model packages."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_fee7c294acdcd8cd",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 29,
+      "reason": "All populated categories use the required resource-construction-mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples provide direct evidence of the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_fee7c294acdcd8cd",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required resource-construction-mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples provide direct evidence of the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_eff1b04180821150",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories use the required primary-control-signal dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_eff1b04180821150",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary-control-signal dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_fc9cf39bb8582d0b",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c5"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "c5's samples fit differential perturbation and comparison, but that mechanism does not follow the parent category's required symbolic, logical, causal, or probabilistic inference scope; the category should be moved or redefined under an appropriate localization parent."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_fc9cf39bb8582d0b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories use the required core operating-mechanism dimension, have distinct positive boundaries under symbolic/probabilistic/constraint/relational/contrastive inference, and their assigned contribution-side evidence matches the respective definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_fc9cf39bb8582d0b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required core operating-mechanism dimension, have distinct positive boundaries under symbolic/probabilistic/constraint/relational/contrastive inference, and their assigned contribution-side evidence matches the respective definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_534e57734011b83f",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2201_00736v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2201_00736v1:primary",
+          "category_id": "c4",
+          "rationale": "The supplied definition states that EXCEPT uses bounded data-flow-derived relevant expressions and statements to infer suspicious locations, which directly fits dependency-oriented tracing better than c2's required reconstruction of execution, proof, or failure evidence paths."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "EXCEPT is primarily exception-semantics-based localization and does not reconstruct traces, proofs, logs, or evidence lifecycles as required by c2; its data-flow-derived relevant expressions provide direct support for c4."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_534e57734011b83f",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c2"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "c2's boundary is centered on reconstructing logs, counterexamples, and proof or failure traces, which is execution-evidence recovery rather than a primary program-structure or dependency analysis strategy required by the parent path. Its samples fit the local definition, but the child category does not follow the parent boundary."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_534e57734011b83f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories use the required primary structural-analysis strategy dimension, have distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms provide direct supporting evidence for the assigned categories."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_534e57734011b83f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary structural-analysis strategy dimension, have distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms provide direct supporting evidence for the assigned categories."
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 4,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 3,
+      "approved_item_count": 2
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 3,
+      "approved_item_count": 2
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "solution",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 2,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 2,
+      "proposed_item_count": 3,
+      "approved_item_count": 2
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "solution",
+      "round": 2,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 3,
+      "proposed_item_count": 3,
+      "approved_item_count": 1
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 3,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "solution",
+      "round": 3,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "local_child_partition",
+      "tree": "problem",
+      "parent_id": "category_0800c6bfb5f76bd6",
+      "approved": true,
+      "action": "approve",
+      "reason": "The children consistently split fault localization by the primary fault or defect class being localized: code smells, performance inefficiencies, security vulnerabilities, concurrency defects, and general functional faults. Each category has a distinct positive boundary, and all assigned records directly fit their categories and the fault_localization parent path. The general category appropriately covers functional fault-localization methods whose contribution addresses data scope, test noise, or crash diagnosis rather than a narrower fault class."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "local_child_partition",
+      "tree": "problem",
+      "parent_id": "category_ec592709ad1cdb6e",
+      "approved": false,
+      "action": "revise_dimension",
+      "reason": "The child categories do not share one coherent splitting dimension. They mix analysis targets or properties (program behavior, resource use, fairness, and static-analysis results) with developer support tasks (code review/testability) and a specific activity over time (refactoring evolution). Their records generally fit their assigned labels, but the partition mixes research task, target, and temporal setting rather than consistently splitting by the required primary analysis target or property."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "local_child_partition",
+      "tree": "problem",
+      "parent_id": "category_ec592709ad1cdb6e",
+      "approved": false,
+      "action": "revise_dimension",
+      "reason": "The child categories mix different splitting dimensions: program behavior and change, resource cost, fairness outcome, testability or review task, and evaluation of static-analysis properties. These are not one coherent partition by primary analysis target or outcome; revise the dimension before evaluating category boundaries or assignments."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "local_child_partition",
+      "tree": "problem",
+      "parent_id": "category_ec592709ad1cdb6e",
+      "approved": false,
+      "action": "revise_dimension",
+      "reason": "The children mix different splitting dimensions rather than consistently representing the primary source-level task: behavior and evolution, resource-use analysis, fairness outcomes, testability or review support, and static-analysis evaluation. The partition combines research tasks with an outcome property (fairness) and an evaluation property, so the dimension must be revised before category or item assignments can be assessed."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "local_child_partition",
+      "tree": "problem",
+      "parent_id": "category_ec592709ad1cdb6e",
+      "approved": false,
+      "action": "revise_dimension",
+      "reason": "The child categories mix distinct splitting dimensions: program behavior and change, resource use, fairness properties, testability and review quality, and properties of static-analysis results. These are analysis targets, workflow needs, and evaluation qualities rather than one coherent primary analysis or verification target, so the local partition dimension must be revised."
+    },
+    {
+      "stage": "taxonomy_terminal_placement_audit",
+      "tree": "problem",
+      "parent_id": "category_ec592709ad1cdb6e",
+      "approved": false,
+      "review_item_count": 4,
+      "reason": "The EFSM item analyzes a model rather than ordinary source/IR code; energy consumption is a resource property, and the fairness item targets ML hyperparameter configurations. The testability item lacks direct evidence that its target is source-level program analysis or verification. The remaining items directly concern source-code semantic changes, code review, static-analysis invariants, or value-flow analysis."
+    },
+    {
+      "stage": "taxonomy_terminal_placement_audit",
+      "tree": "problem",
+      "parent_id": "category_ec592709ad1cdb6e",
+      "approved": true,
+      "review_item_count": 0,
+      "reason": "Both records have direct positive evidence for source-level program analysis: one concerns analyzing refactoring histories across commits, and the other concerns statically attributing resource usage to program parts. Neither indicates binaries, hardware descriptions, or runtime traces."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "local_child_partition",
+      "tree": "problem",
+      "parent_id": "category_24e013bfafde8986",
+      "approved": false,
+      "action": "revise_dimension",
+      "reason": "The categories mix the proposed primary-object dimension with different kinds of targets: repair systems, analysis techniques, generated outputs, agent execution traces, and model capabilities. In particular, generated outputs and execution traces are artifacts, while the other categories are systems or techniques. Revise the split to use one coherent kind of evaluation target before judging category boundaries or assignments."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "local_child_partition",
+      "tree": "problem",
+      "parent_id": "category_24e013bfafde8986",
+      "approved": true,
+      "action": "approve",
+      "reason": "The categories consistently split by primary evaluation target: analysis methods, repair systems, generated code outputs, agent workflow traces, and code-model capabilities. Each has a distinct positive boundary, and each assigned record directly fits its category and the parent focus on assurance of analysis or evaluation tools."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "local_child_partition",
+      "tree": "problem",
+      "parent_id": "category_57b3f81f638515ab",
+      "approved": false,
+      "action": "revise_dimension",
+      "reason": "The proposed children mix different splitting dimensions: model availability, joint understanding-and-generation capability, label-free transfer conditions, and architectural or pretraining flexibility. These are not one coherent primary representation or pretraining capability gap dimension, so the local partition needs a revised dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "local_child_partition",
+      "tree": "problem",
+      "parent_id": "category_57b3f81f638515ab",
+      "approved": false,
+      "action": "revise_dimension",
+      "reason": "The child categories mix distinct kinds of constraints: model availability (c1), downstream task coverage (c2), target-label dependence (c3), and architecture or pretraining design (c4). These do not form one coherent splitting dimension, even though the assigned records fit their individual labels and the parent path. Revise the dimension before evaluating the local partition."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "local_child_partition",
+      "tree": "problem",
+      "parent_id": "category_57b3f81f638515ab",
+      "approved": false,
+      "action": "revise_dimension",
+      "reason": "The children mix distinct splitting dimensions: c1 is about model availability, c2 about task coverage, c3 about transfer conditions, and c4 about architecture and pretraining design. Those are not one coherent primary research objective dimension, so the local partition needs a revised dimension."
+    },
+    {
+      "stage": "taxonomy_terminal_placement_audit",
+      "tree": "problem",
+      "parent_id": "category_57b3f81f638515ab",
+      "approved": false,
+      "review_item_count": 1,
+      "reason": "This item is about the availability and performance gap of open-source models versus closed-source systems, not direct evidence of a missing reusable representation, embedding, structural encoding, or pretraining substrate. The other items explicitly concern pretrained code representations or their architecture and task coverage."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "problem",
+      "parent_id": "category_b2502c9dc47dab0f",
+      "approved": false,
+      "action": "revise_categories",
+      "reason": "The proposed categories do not form a distinct split by the required dimension, operating setting of the analysis target. c1 identifies a target representation (state-machine models), c2 identifies a property being analyzed (energy consumption), and c3 identifies a fairness concern in ML configuration. Their scopes therefore overlap the existing source/language-level, concurrent/model-specific, and domain-specific environment siblings rather than defining mutually distinct operating settings. Each assigned sample fits its proposed category and the ancestor, so reassignment is not warranted; revise the category boundaries to consistently partition by operating setting while leaving existing siblings unchanged."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "problem",
+      "parent_id": "category_b2502c9dc47dab0f",
+      "approved": false,
+      "action": "revise_categories",
+      "reason": "The new categories do not form distinct siblings along the required dimension, operating setting of the analysis target. c1 distinguishes an explicit model representation, while c2 distinguishes an energy property and c3 a testing purpose; these are different classification axes. Their boundaries also overlap existing siblings: c1's model analysis may be source/language-level or domain-specific, c2's software analysis may be source/language-level or concurrent/domain-specific depending on its setting, and c3's program transformation analysis is source/language-level. The assigned records fit their stated categories and the ancestor, so no reassignment is warranted. Existing sibling categories are outside revision scope."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "problem",
+      "parent_id": "category_b2502c9dc47dab0f",
+      "approved": false,
+      "action": "revise_dimension",
+      "reason": "The proposed category targets explicit behavioral models, which is a representation or artifact type, not an operating setting of the analysis target. It therefore does not use the required sibling splitting dimension. The assigned EFSM-slicing paper fits the ancestor path, but that does not resolve the dimension mismatch."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": true,
+      "action": "approve",
+      "reason": "Both proposed categories split by primary research task and have distinct boundaries from existing and proposed siblings. Robotic software migration directly fits software migration and porting under the problem-space ancestor; identifying AI-generated code provenance directly fits code provenance detection under the same ancestor."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "solution",
+      "parent_id": "category_1c68c06196d51488",
+      "approved": false,
+      "action": "revise_categories",
+      "reason": "The assigned Symbiosis item fits c1: its localization evidence is a failing-versus-nonfailing schedule projection, while profiling and symbolic constraints help generate the schedule. However, c1 does not have a distinct boundary from the existing runtime-statistics sibling, which explicitly includes execution-derived traces and other runtime observations; the proposed category also relies on execution contrasts and transformed schedules. Its exclusion criteria do not establish a clear primary-evidence boundary against that sibling. Revise c1 to distinguish differential projections from ordinary aggregation of runtime evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "solution",
+      "parent_id": "category_1c68c06196d51488",
+      "approved": true,
+      "action": "approve",
+      "reason": "The new category uses the required dimension: it is defined by its primary localization evidence, namely a projected contrast between failing and selectively transformed nonfailing executions. Its boundary is distinct from the existing siblings because runtime statistics, structural relations, text retrieval, learned representations, formal inference, and LLM reasoning are not the primary localization evidence; profiling and constraint solving are only used to construct executions. The assigned Symbiosis record directly fits this category and the localize ancestor: its differential schedule projection highlights root-cause events and dataflows. No existing sibling requires revision."
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 2,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 2,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 3,
+      "proposed_item_count": 2,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 3,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "pending_branches": [],
+  "reconciliation": {
+    "schema_version": "1.0",
+    "phase": "complete",
+    "initial_review_leaf_count": 14,
+    "initial_rerouted_leaf_count": 7,
+    "locally_expanded_leaf_count": 11,
+    "terminally_placed_leaf_count": 0,
+    "sibling_extended_leaf_count": 0,
+    "post_extension_rerouted_leaf_count": 1,
+    "completed_queue_ids": [
+      "category_3a68a9f1f73199f7"
+    ],
+    "completed_ancestor_ids": [
+      "category_2baee378d65d9ead"
+    ],
+    "scope_exclusions": [],
+    "scope_decisions": [],
+    "diagnostics": [
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 4,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 4,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 4,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 2,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 2,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 2,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 3,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed_item_count": 4,
+        "approved_item_count": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed": 4,
+        "approved": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 3,
+        "proposed": 3
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed_item_count": 3,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed": 3,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "category_02aa88be70e69d55",
+        "approved": true,
+        "action": "approve",
+        "reason": "The expansion uses one coherent splitting dimension: the primary source of difficulty in learning from corrupted categorical supervision. The three categories distinguish noise-process characterization and identifiability (c1), optimization and utilization of noisy supervision (c2), and noise-induced training-dynamics failures (c3). Each populated category has a distinct positive boundary. All four c1 contributions directly concern identifying, characterizing, or modeling corruption mechanisms; all four c2 contributions concern improving the utilization or optimization of noisy supervision; and all three c3 contributions directly concern memorization, overfitting, or confirmation bias during training. Although some contributions mention secondary effects belonging to neighboring categories, their primary research difficulties match their assigned categories. All assignments are consistent with the categorical-label supervision parent path. No category revision, item reassignment, or splitting-dimension revision is necessary."
+      },
+      {
+        "stage": "taxonomy_ancestor_extension",
+        "tree": "problem",
+        "ancestor_id": "category_2baee378d65d9ead",
+        "item_count": 1,
+        "outcome": "extension_not_approved"
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 1,
+        "approved": 1
+      }
+    ],
+    "expansion_decisions": [
+      {
+        "tree": "problem",
+        "parent_id": "category_02aa88be70e69d55",
+        "review_queue_id": "category_3a68a9f1f73199f7",
+        "item_count": 12,
+        "assigned_item_count": 11,
+        "outcome": "committed",
+        "splitting_dimension": "Primary source of difficulty in learning from corrupted categorical supervision, distinguishing challenges in characterizing the noise process, optimizing the use of noisy supervision, and controlling noise-induced training dynamics.",
+        "revision_count": 0,
+        "reason": "The records share a common problem of learning predictive models from corrupted categorical labels, but identify three distinct and durable sources of difficulty. Some concern understanding or identifying the corruption process, including unknown noise types, instance-dependent corruption, open-set noise, and unreliable anchor points. Others concern effectively optimizing with noisy supervision, including limitations of transition-matrix utilization, sample weighting, loss selection, and hyperparameter adaptation. The remaining records focus on failures emerging during training, particularly memorization of corrupted labels, overfitting, and confirmation bias. These categories classify the primary source of the learning difficulty rather than the noise type, model architecture, or proposed methodological solution."
+      }
+    ],
+    "reroute_decisions": [
+      {
+        "tree": "problem",
+        "item_id": "leaf_afe73eb1616db1a1",
+        "target_category_id": "category_b4b2544e28e6b6ab",
+        "round": 1,
+        "audit_reason": "The contribution explicitly concerns optimizing a learned classifier under corrupted categorical labels. Instance-independent robust-loss hyperparameters limit the classifier's ability to approach clean-label optimal performance, directly matching the target definition."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_84b7780d6ef30684",
+        "target_category_id": "category_b4b2544e28e6b6ab",
+        "round": 1,
+        "audit_reason": "The contribution explicitly concerns learning QNN classifiers for categorical medical-image predictions under class-dependent label noise. Classification is the primary learning task, not merely an application or evaluation context."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_262296b89576c1bb",
+        "target_category_id": "category_b4b2544e28e6b6ab",
+        "round": 1,
+        "audit_reason": "The contribution directly concerns learning a classifier that generalizes to the clean categorical-label distribution despite class-dependent and asymmetric label corruption. Its stated objective and failure modes fit discriminative classification under noisy categorical supervision."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_89c483b571ce910b",
+        "target_category_id": "category_bb68b6c3d824cb54",
+        "round": 3,
+        "audit_reason": "Directly addresses instance-level discrimination of noisy versus clean or difficult training samples, matching annotation reliability assessment and noisy-label identification."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_6bb588d85f333d60",
+        "target_category_id": "category_bb68b6c3d824cb54",
+        "round": 3,
+        "audit_reason": "Explicitly concerns small-loss sample selection and the failure to distinguish corrupted from clean annotations, directly matching noisy-label detection and sample selection."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_b283a01c3f18d672",
+        "target_category_id": "category_bb68b6c3d824cb54",
+        "round": 3,
+        "audit_reason": "Directly addresses identifying and eliminating unreliable labels and correcting noisy annotations through pseudo-labeling, fitting annotation assessment and correction."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_4253774889fd142e",
+        "target_category_id": "category_d03768043a8ff77b",
+        "round": 3,
+        "audit_reason": "The contribution explicitly targets joint estimation of instance-dependent in-distribution and out-of-distribution noise rates. Recovering the statistical characteristics of simultaneous corruption processes directly matches the target category definition and inclusion criteria."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_77a3728dacdc70cb",
+        "target_category_id": "category_1434451264674173",
+        "round": 1,
+        "audit_reason": "The contribution directly addresses optimization with weak and corrupted categorical labels, specifically identifying limitations in meta-learned sample re-weighting. This fits the target's focus on effectively utilizing noisy supervision through weighting and adaptive optimization."
+      }
+    ]
+  }
+}

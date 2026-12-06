@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "pending_branches": [],
+  "reconciliation": {
+    "schema_version": "1.0",
+    "phase": "complete",
+    "initial_review_leaf_count": 5,
+    "initial_rerouted_leaf_count": 2,
+    "locally_expanded_leaf_count": 0,
+    "terminally_placed_leaf_count": 0,
+    "sibling_extended_leaf_count": 2,
+    "post_extension_rerouted_leaf_count": 0,
+    "completed_queue_ids": [
+      "category_031aef35d87b1fcf"
+    ],
+    "completed_ancestor_ids": [
+      "problem_root"
+    ],
+    "scope_exclusions": [],
+    "scope_decisions": [],
+    "diagnostics": [
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 1,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed_item_count": 1,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed": 1,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "problem",
+        "parent_id": "problem_root",
+        "approved": true,
+        "action": "approve",
+        "reason": "Inference computation paths uses the required primary research-object family dimension and has a distinct positive boundary around internal forward-pass computation, separate from training workflows, request-level serving control, runtime state and memory, cross-model resource pools, and deployment substrates. Both assigned items directly concern reducing redundant or costly inference computation and fit the ancestor path."
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 1,
+        "proposed": 0
+      }
+    ],
+    "expansion_decisions": [
+      {
+        "tree": "problem",
+        "parent_id": "category_fbad68d1feb89fec",
+        "review_queue_id": "category_031aef35d87b1fcf",
+        "item_count": 3,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "problem",
+        "ancestor_id": "problem_root",
+        "item_count": 3,
+        "assigned_item_count": 2,
+        "outcome": "ancestor_sibling_extension_committed",
+        "splitting_dimension": "primary research-object family",
+        "revision_count": 0,
+        "reason": "Inference computation paths uses the required primary research-object family dimension and has a distinct positive boundary around internal forward-pass computation, separate from training workflows, request-level serving control, runtime state and memory, cross-model resource pools, and deployment substrates. Both assigned items directly concern reducing redundant or costly inference computation and fit the ancestor path."
+      }
+    ],
+    "reroute_decisions": [
+      {
+        "tree": "solution",
+        "item_id": "leaf_b25f1f33e73da581",
+        "target_category_id": "category_83007f01847c2422",
+        "round": 1,
+        "audit_reason": "The contribution directly computes joint model selection, GPU provisioning, parallelism configuration, and workload routing via MILP and constraint-aware heuristics, fitting Configuration Synthesis."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_a616e6722c595586",
+        "target_category_id": "category_3b6fe13faff3667c",
+        "round": 2,
+        "audit_reason": "Directly fits substrate recovery: it targets restoring distributed LLM serving capacity after engine-process failure while GPU hardware and resident model state remain available."
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "workflow": "paper_assessment",
+  "status": "completed",
+  "active_stage": null,
+  "stages": {
+    "idea_extraction": {
+      "fingerprint": "5b768bc45dee7d60acf14c54f0e0076b2d79c731d472af8867192679b55e612a",
+      "artifact_sha256": "f199639b8d3822cff2ed83c2931fce19e89db38b9f38e71487aa14f4af676aba",
+      "provenance": {
+        "client": {
+          "model": "deepseek-v4.1-flash-1017",
+          "base_url": "<REDACTED_BASE_URL>",
+          "reasoning_gate": null
+        },
+        "max_tokens": 4000,
+        "request_timeout_seconds": 600
+      },
+      "status": "completed",
+      "reused": true
+    },
+    "plan_generation": {
+      "fingerprint": "4c7f9b6e473d440cec911a293c9730766b35b4c1f5c3860111c4ccbdade191e3",
+      "artifact_sha256": "7458f3ce14d60851cce875ea56413bc107b60862c9540fbd4d860944c462a691",
+      "provenance": {
+        "client": {
+          "model": "deepseek-v4.1-flash-1017",
+          "base_url": "<REDACTED_BASE_URL>",
+          "reasoning_gate": null
+        },
+        "max_tokens": 24000,
+        "request_timeout_seconds": 600
+      },
+      "status": "completed",
+      "reused": true
+    },
+    "reference_annotation": {
+      "fingerprint": "722b83ce949c0f044781694ceab438db864910e20a51a069fdeb277c6a952ebd",
+      "artifact_sha256": "50e2a72ac33b538a94940e1920116be4cce4957bea79be7f091b8e260010d900",
+      "provenance": {
+        "client": {
+          "model": "deepseek-v4.1-flash-1017",
+          "base_url": "<REDACTED_BASE_URL>",
+          "reasoning_gate": null
+        },
+        "max_tokens": 16000,
+        "request_timeout_seconds": 600
+      },
+      "status": "completed",
+      "reused": true
+    },
+    "author_plan_assessment": {
+      "status": "completed",
+      "reused": false,
+      "fingerprint": "c3e950a87c8e1951873fd6c200c9cca99c21b31685cef1f2846dc6908ad47ad9",
+      "artifact_sha256": "d06042eedef6b831011efd637fd353ae11553029fec85ebd4be7accc6a9a3d8c",
+      "provenance": {
+        "client": {
+          "model": "deepseek-v4.1-flash-1017",
+          "base_url": "<REDACTED_BASE_URL>",
+          "reasoning_gate": null
+        },
+        "max_tokens": 16000,
+        "request_timeout_seconds": 600
+      }
+    }
+  }
+}

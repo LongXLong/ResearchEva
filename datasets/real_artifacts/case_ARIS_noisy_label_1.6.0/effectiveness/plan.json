@@ -1,0 +1,1139 @@
+{
+  "schema_version": "proposal-evaluation-plan-v1",
+  "domain_routing": {
+    "domain_id": "cs_ai_deep_learning_classification",
+    "domain_path": "计算机科学 / 人工智能 / 深度学习 / 分类模型",
+    "parent_id": "cs_ai_machine_learning",
+    "level": 4,
+    "confidence": 0.9,
+    "routing_mode": "taxonomy_llm_semantic",
+    "reason": "该研究聚焦图像分类模型在标签噪声下的训练损失校正、噪声转移结构恢复与干净准确率评估，核心贡献属于深度学习分类模型的损失与训练方法。"
+  },
+  "long_term_memory": {
+    "taxonomy": {
+      "entry_count": 42,
+      "selected_domain": {
+        "domain_id": "cs_ai_deep_learning_classification",
+        "domain_path": "计算机科学 / 人工智能 / 深度学习 / 分类模型",
+        "parent_id": "cs_ai_machine_learning",
+        "level": 4,
+        "confidence": 0.9,
+        "routing_mode": "taxonomy_llm_semantic",
+        "reason": "该研究聚焦图像分类模型在标签噪声下的训练损失校正、噪声转移结构恢复与干净准确率评估，核心贡献属于深度学习分类模型的损失与训练方法。"
+      }
+    },
+    "layer_1_claim_memory": {
+      "selected_claims": [
+        {
+          "claim_id": "CLM_V2_AI_DEEP_LEARNING_CLASSIFICATION_04",
+          "domain_id": "cs_ai_deep_learning_classification"
+        },
+        {
+          "claim_id": "CLM_ABS_000032",
+          "domain_id": "cs_general_evaluation"
+        },
+        {
+          "claim_id": "CLM_V2_AI_DEEP_LEARNING_CLASSIFICATION_01",
+          "domain_id": "cs_ai_deep_learning_classification"
+        },
+        {
+          "claim_id": "CLM_ABS_000020",
+          "domain_id": "cs_general_evaluation"
+        },
+        {
+          "claim_id": "CLM_ABS_000081",
+          "domain_id": "cs_general_evaluation"
+        },
+        {
+          "claim_id": "CLM_ABS_000026",
+          "domain_id": "cs_general_evaluation"
+        }
+      ],
+      "used_in_design": true
+    },
+    "layer_2_evaluation_schema": {
+      "selected_schemas": [
+        {
+          "schema_id": "EVAL_V2_FUNCTIONAL_TASK_SUCCESS_SCOPED",
+          "dimension_type": "functional",
+          "dimension_subtype": "task_success"
+        },
+        {
+          "schema_id": "EVAL_FUNC_001",
+          "dimension_type": "functional",
+          "dimension_subtype": "task_success"
+        },
+        {
+          "schema_id": "EVAL_V2_FUNCTIONAL_CORRECTNESS_GENERAL",
+          "dimension_type": "functional",
+          "dimension_subtype": "correctness"
+        },
+        {
+          "schema_id": "EVAL_V2_FUNCTIONAL_CASE_STUDY_GENERAL",
+          "dimension_type": "functional",
+          "dimension_subtype": "case_study"
+        },
+        {
+          "schema_id": "EVAL_V2_FUNCTIONAL_CHARACTERIZATION_GENERAL",
+          "dimension_type": "functional",
+          "dimension_subtype": "characterization"
+        },
+        {
+          "schema_id": "EVAL_NONFUNC_ACC_001",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "accuracy"
+        },
+        {
+          "schema_id": "EVAL_NONFUNC_PERF_001",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "performance"
+        },
+        {
+          "schema_id": "EVAL_NONFUNC_COST_001",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "cost"
+        },
+        {
+          "schema_id": "EVAL_NONFUNC_ROB_001",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "robustness"
+        },
+        {
+          "schema_id": "EVAL_NONFUNC_GEN_001",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "generalization"
+        },
+        {
+          "schema_id": "EVAL_NONFUNC_SCALE_001",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "scalability"
+        },
+        {
+          "schema_id": "EVAL_V2_NON_FUNCTIONAL_USABILITY_GENERAL",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "usability"
+        },
+        {
+          "schema_id": "EVAL_V2_NON_FUNCTIONAL_SECURITY_PRIVACY_GENERAL",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "security_privacy"
+        },
+        {
+          "schema_id": "EVAL_V2_NON_FUNCTIONAL_DATA_QUALITY_SCOPED",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "data_quality"
+        },
+        {
+          "schema_id": "EVAL_V2_NON_FUNCTIONAL_DATA_QUALITY_GENERAL",
+          "dimension_type": "non_functional",
+          "dimension_subtype": "data_quality"
+        },
+        {
+          "schema_id": "EVAL_V2_ABLATION_MODULE_CONTRIBUTION_SCOPED",
+          "dimension_type": "ablation",
+          "dimension_subtype": "module_contribution"
+        },
+        {
+          "schema_id": "EVAL_ABLATION_001",
+          "dimension_type": "ablation",
+          "dimension_subtype": "module_contribution"
+        },
+        {
+          "schema_id": "EVAL_V2_ABLATION_PARAMETER_SENSITIVITY_GENERAL",
+          "dimension_type": "ablation",
+          "dimension_subtype": "parameter_sensitivity"
+        }
+      ],
+      "contribution_patterns": {
+        "contribution_types": [
+          "method",
+          "learning"
+        ],
+        "experiments": [
+          {
+            "experiment_id": "G001",
+            "evaluation_pattern": "多基准主对比"
+          },
+          {
+            "experiment_id": "G002",
+            "evaluation_pattern": "目标函数与组件消融"
+          },
+          {
+            "experiment_id": "G003",
+            "evaluation_pattern": "不同骨干网络"
+          },
+          {
+            "experiment_id": "G004",
+            "evaluation_pattern": "低数据与长尾设置"
+          },
+          {
+            "experiment_id": "G005",
+            "evaluation_pattern": "结构恢复实验"
+          },
+          {
+            "experiment_id": "G006",
+            "evaluation_pattern": "参数识别精度实验"
+          },
+          {
+            "experiment_id": "G007",
+            "evaluation_pattern": "鲁棒性与边界条件"
+          },
+          {
+            "experiment_id": "G008",
+            "evaluation_pattern": "案例与定性分析"
+          },
+          {
+            "experiment_id": "G009",
+            "evaluation_pattern": "效率与推理成本"
+          },
+          {
+            "experiment_id": "G010",
+            "evaluation_pattern": "目标函数与组件消融"
+          },
+          {
+            "experiment_id": "G011",
+            "evaluation_pattern": "目标函数与组件消融"
+          },
+          {
+            "experiment_id": "G012",
+            "evaluation_pattern": "目标函数与组件消融"
+          }
+        ]
+      },
+      "domain_profile": "cs_ai_deep_learning_classification"
+    }
+  },
+  "structured_plan": {
+    "reference_catalog": {
+      "claims": {
+        "C001": "仅利用标签边缘分布，在稀疏转移结构假设下，可以恢复出三个有向翻转（鸟→飞机、卡车→汽车、鹿→马）及其翻转率。",
+        "C002": "对称的猫↔狗翻转对在标签边缘分布中不可见，需要借助试点模型的混淆矩阵才能发现。",
+        "C003": "使用恢复的转移矩阵进行前向损失校正，相比普通交叉熵训练，能显著提升干净验证子集上的准确率。",
+        "C004": "前向校正与CutMix增强在对抗标签噪声记忆上部分重叠但不可互相替代，两者结合能获得最佳性能。",
+        "C005": "将恢复的转移矩阵提供给结构无关的ELR方法，能提升其干净准确率，表明增益主要来自结构信息而非训练配方。",
+        "C006": "显式校正对称的猫↔狗翻转对不能带来可测量的性能提升，该对的估计主要受种子方差支配。",
+        "C007": "基于折外后验的细化阶段（SCoRE）在干净子集上未产生统计上可分辨的改进，应作为零结果报告。",
+        "C008": "所提出的无偏干净准确率估计器在蒙特卡洛模拟中偏差为-0.001、标准差为0.015，可用于含噪验证集上的模型选择。",
+        "C009": "在固定100轮预算下，结构感知的前向校正方法优于结构无关的ELR基线。",
+        "C010": "专门的猫/狗二分类专家模型、测试时平衡先验校正等扩展尝试均未带来改进，构成负结果。"
+      },
+      "research_questions": {
+        "Q001": "在无干净验证数据且噪声率和结构未公开的条件下，如何仅利用标签边缘分布和试点模型恢复稀疏的类别相关噪声转移矩阵？",
+        "Q002": "如何为含噪验证集提供可靠的干净准确率测量手段，包括干净子集探针和无偏估计器？",
+        "Q003": "有向翻转与对称翻转对模型性能的影响有何不同，应分别采用显式校正还是正则化处理？",
+        "Q004": "在固定骨干网络和100轮训练预算下，结构感知校正与结构无关的鲁棒学习方法相比表现如何？"
+      }
+    },
+    "experiment_interface": [
+      {
+        "experiment_id": "G001",
+        "claim_ids": [
+          "C003",
+          "C009"
+        ],
+        "research_question_ids": [
+          "Q004"
+        ],
+        "expected_metrics": [
+          "clean_validation_subset_accuracy",
+          "overall_test_accuracy",
+          "unbiased_clean_accuracy_estimate"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G002",
+        "claim_ids": [
+          "C004"
+        ],
+        "research_question_ids": [
+          "Q003"
+        ],
+        "expected_metrics": [
+          "clean_validation_subset_accuracy",
+          "overall_test_accuracy"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G003",
+        "claim_ids": [
+          "C003"
+        ],
+        "research_question_ids": [
+          "Q004"
+        ],
+        "expected_metrics": [
+          "clean_validation_subset_accuracy",
+          "overall_test_accuracy"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G004",
+        "claim_ids": [
+          "C003"
+        ],
+        "research_question_ids": [
+          "Q004"
+        ],
+        "expected_metrics": [
+          "clean_validation_subset_accuracy",
+          "overall_test_accuracy",
+          "tail_class_accuracy"
+        ],
+        "parameter_sweep": [
+          {
+            "parameter": "训练数据比例",
+            "values": [
+              "10%",
+              "25%",
+              "50%"
+            ]
+          },
+          {
+            "parameter": "不平衡因子",
+            "values": [
+              "10"
+            ]
+          }
+        ]
+      },
+      {
+        "experiment_id": "G005",
+        "claim_ids": [
+          "C001",
+          "C002"
+        ],
+        "research_question_ids": [
+          "Q001"
+        ],
+        "expected_metrics": [
+          "flip_direction_recovery_accuracy",
+          "flip_rate_estimation_absolute_error",
+          "symmetric_flip_pair_detection_recall"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G006",
+        "claim_ids": [
+          "C008"
+        ],
+        "research_question_ids": [
+          "Q002"
+        ],
+        "expected_metrics": [
+          "estimation_bias",
+          "estimation_standard_deviation",
+          "correlation_with_true_clean_accuracy"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G007",
+        "claim_ids": [
+          "C003"
+        ],
+        "research_question_ids": [
+          "Q001"
+        ],
+        "expected_metrics": [
+          "clean_validation_subset_accuracy"
+        ],
+        "parameter_sweep": [
+          {
+            "parameter": "翻转率误差",
+            "values": [
+              "±0.01",
+              "±0.05",
+              "±0.1"
+            ]
+          },
+          {
+            "parameter": "翻转方向",
+            "values": [
+              "正确",
+              "错误"
+            ]
+          }
+        ]
+      },
+      {
+        "experiment_id": "G008",
+        "claim_ids": [
+          "C006",
+          "C007",
+          "C010"
+        ],
+        "research_question_ids": [
+          "Q003"
+        ],
+        "expected_metrics": [
+          "clean_subset_accuracy",
+          "cat_dog_class_accuracy",
+          "score_prediction_change"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G009",
+        "claim_ids": [
+          "C003"
+        ],
+        "research_question_ids": [
+          "Q004"
+        ],
+        "expected_metrics": [
+          "training_time_per_epoch_seconds",
+          "peak_gpu_memory_mb",
+          "inference_latency_ms_per_sample"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G010",
+        "claim_ids": [
+          "C003",
+          "C005",
+          "C006"
+        ],
+        "research_question_ids": [
+          "Q003"
+        ],
+        "expected_metrics": [
+          "clean_validation_subset_accuracy",
+          "overall_test_accuracy"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G011",
+        "claim_ids": [
+          "C007"
+        ],
+        "research_question_ids": [
+          "Q003"
+        ],
+        "expected_metrics": [
+          "clean_validation_subset_accuracy",
+          "overall_test_accuracy"
+        ],
+        "parameter_sweep": []
+      },
+      {
+        "experiment_id": "G012",
+        "claim_ids": [
+          "C005"
+        ],
+        "research_question_ids": [
+          "Q004"
+        ],
+        "expected_metrics": [
+          "clean_validation_subset_accuracy"
+        ],
+        "parameter_sweep": []
+      }
+    ],
+    "claims": [
+      "仅利用标签边缘分布，在稀疏转移结构假设下，可以恢复出三个有向翻转（鸟→飞机、卡车→汽车、鹿→马）及其翻转率。",
+      "对称的猫↔狗翻转对在标签边缘分布中不可见，需要借助试点模型的混淆矩阵才能发现。",
+      "使用恢复的转移矩阵进行前向损失校正，相比普通交叉熵训练，能显著提升干净验证子集上的准确率。",
+      "前向校正与CutMix增强在对抗标签噪声记忆上部分重叠但不可互相替代，两者结合能获得最佳性能。",
+      "将恢复的转移矩阵提供给结构无关的ELR方法，能提升其干净准确率，表明增益主要来自结构信息而非训练配方。",
+      "显式校正对称的猫↔狗翻转对不能带来可测量的性能提升，该对的估计主要受种子方差支配。",
+      "基于折外后验的细化阶段（SCoRE）在干净子集上未产生统计上可分辨的改进，应作为零结果报告。",
+      "所提出的无偏干净准确率估计器在蒙特卡洛模拟中偏差为-0.001、标准差为0.015，可用于含噪验证集上的模型选择。",
+      "在固定100轮预算下，结构感知的前向校正方法优于结构无关的ELR基线。",
+      "专门的猫/狗二分类专家模型、测试时平衡先验校正等扩展尝试均未带来改进，构成负结果。"
+    ],
+    "research_questions": [
+      "在无干净验证数据且噪声率和结构未公开的条件下，如何仅利用标签边缘分布和试点模型恢复稀疏的类别相关噪声转移矩阵？",
+      "如何为含噪验证集提供可靠的干净准确率测量手段，包括干净子集探针和无偏估计器？",
+      "有向翻转与对称翻转对模型性能的影响有何不同，应分别采用显式校正还是正则化处理？",
+      "在固定骨干网络和100轮训练预算下，结构感知校正与结构无关的鲁棒学习方法相比表现如何？"
+    ],
+    "baselines": [
+      "标准交叉熵训练",
+      "ELR（结构无关鲁棒方法）",
+      "前向校正+ELR",
+      "仅交叉熵（无CutMix）",
+      "仅交叉熵+CutMix",
+      "仅前向校正（无CutMix）",
+      "前向校正+CutMix（完整方法）",
+      "真实转移矩阵（作为参照）",
+      "仅使用边缘分布的恢复（不借助混淆矩阵）",
+      "干净子集探针准确率（作为参照）",
+      "真实干净准确率（作为金标准）",
+      "使用真实转移矩阵的前向校正",
+      "无SCoRE的前向校正",
+      "无专家模型的基线",
+      "无先验校正的基线",
+      "标准交叉熵（无校正）",
+      "完整前向校正",
+      "完整训练配方的前向校正",
+      "标准交叉熵（相同配方）"
+    ],
+    "execution_requirements": [
+      "CIFAR-10数据集",
+      "PreActResNet-18骨干网络",
+      "ResNet-18骨干网络",
+      "WideResNet-28-10骨干网络",
+      "VGG-16骨干网络",
+      "NVIDIA V100 GPU",
+      "PyTorch深度学习框架",
+      "SGD with Nesterov momentum优化器",
+      "余弦学习率调度（5轮热身）",
+      "RandAugment数据增强",
+      "CutMix数据增强",
+      "权重衰减5e-4",
+      "指数移动平均（EMA）",
+      "训练100轮",
+      "batch size 128",
+      "5个随机种子（部分实验3个）",
+      "配对t检验",
+      "双因素方差分析",
+      "蒙特卡洛模拟（1000次重复）"
+    ],
+    "missing_information": [
+      "未明确版本信息（如代码库版本、依赖库版本）",
+      "未明确数据集划分细节（如验证集是否含噪、干净子集的具体划分方式）",
+      "未明确硬件配置（除V100外，CPU、内存等）",
+      "未明确部分超参数（如学习率初始值、ELR的超参数、SCoRE的温度参数t=0.650已给出但其他参数未明确）",
+      "未明确统计检验的具体细节（如效应量的类型）"
+    ],
+    "main_experiments": [
+      {
+        "experiment_id": "G001",
+        "name": "结构感知前向校正与基线方法的干净准确率对比",
+        "description": "在CIFAR-10合成类别相关噪声下，比较所提出的前向校正方法（结合恢复的转移矩阵）与标准交叉熵训练、结构无关的ELR方法在干净验证子集上的准确率，验证核心主张3和9。",
+        "factors": {
+          "datasets": [
+            "CIFAR-10（合成类别相关噪声，包含三个有向翻转和对称猫狗翻转）"
+          ],
+          "task_setting": "图像分类，45,000张训练图像，固定PreActResNet-18骨干，无预训练，训练100轮，使用SGD with Nesterov momentum、余弦学习率调度（5轮热身）、RandAugment、CutMix、权重衰减5e-4，评估时使用权重的指数移动平均。",
+          "metrics": [
+            "干净验证子集准确率（类别{2,4,6,8,9}）",
+            "整体测试准确率",
+            "无偏估计器估计的干净准确率"
+          ],
+          "subjects": [
+            "PreActResNet-18分类模型"
+          ],
+          "controls": [
+            "标准交叉熵训练（相同训练配方）",
+            "ELR（结构无关鲁棒方法，相同骨干和预算）",
+            "前向校正+ELR（将恢复的转移矩阵提供给ELR）"
+          ],
+          "additional_conditions": [
+            "每个方法使用5个随机种子，报告均值和标准差",
+            "噪声结构固定为恢复的转移矩阵（三个有向翻转+对称猫狗翻转）"
+          ]
+        },
+        "procedure": [
+          "在CIFAR-10上按恢复的转移矩阵生成类别相关噪声标签，训练集45,000张，验证集5,000张（含噪）。",
+          "分别训练标准交叉熵、ELR、前向校正、前向校正+ELR四种模型，每种5个种子，固定100轮预算。",
+          "在干净验证子集（给定标签属于{2,4,6,8,9}的样本）上评估准确率，同时计算无偏估计器估计的干净准确率。",
+          "对前向校正与标准交叉熵、ELR进行配对t检验（5个种子），报告p值和效应量。"
+        ],
+        "expected_evidence": [
+          "前向校正的干净子集准确率显著高于标准交叉熵（p<0.05），且高于ELR。",
+          "前向校正+ELR的准确率高于单独ELR，表明结构信息带来增益。",
+          "无偏估计器估计的干净准确率与干净子集准确率趋势一致。"
+        ]
+      },
+      {
+        "experiment_id": "G002",
+        "name": "前向校正与CutMix的组件消融及交互分析",
+        "description": "通过消融实验验证前向校正和CutMix增强各自的贡献以及两者结合的效果，检验主张4。",
+        "factors": {
+          "datasets": [
+            "CIFAR-10（合成类别相关噪声）"
+          ],
+          "task_setting": "同主实验1的训练设置，仅改变是否使用前向校正和是否使用CutMix。",
+          "metrics": [
+            "干净验证子集准确率",
+            "整体测试准确率"
+          ],
+          "subjects": [
+            "PreActResNet-18分类模型"
+          ],
+          "controls": [
+            "仅交叉熵（无CutMix）",
+            "仅交叉熵+CutMix",
+            "仅前向校正（无CutMix）",
+            "前向校正+CutMix（完整方法）"
+          ],
+          "additional_conditions": [
+            "每个配置5个随机种子",
+            "固定其他增强（RandAugment）和训练配方"
+          ]
+        },
+        "procedure": [
+          "在相同噪声数据上训练四个变体：CE、CE+CutMix、前向校正、前向校正+CutMix。",
+          "每个变体5个种子，评估干净子集准确率。",
+          "计算前向校正和CutMix的主效应及交互效应（双因素方差分析）。"
+        ],
+        "expected_evidence": [
+          "前向校正和CutMix均能单独提升准确率，但结合后提升最大。",
+          "交互效应显著但非完全重叠，表明两者部分互补。"
+        ]
+      },
+      {
+        "experiment_id": "G003",
+        "name": "不同骨干网络下的方法有效性验证",
+        "description": "检验前向校正方法在多种骨干网络（如ResNet-18、WideResNet-28-10、VGG-16）上是否均能带来干净准确率提升，验证方法的泛化性。",
+        "factors": {
+          "datasets": [
+            "CIFAR-10（合成类别相关噪声）"
+          ],
+          "task_setting": "相同噪声结构和训练预算（100轮），替换骨干网络。",
+          "metrics": [
+            "干净验证子集准确率",
+            "整体测试准确率"
+          ],
+          "subjects": [
+            "ResNet-18",
+            "WideResNet-28-10",
+            "VGG-16"
+          ],
+          "controls": [
+            "标准交叉熵训练（相同骨干和配方）",
+            "ELR（相同骨干）"
+          ],
+          "additional_conditions": [
+            "每个骨干3个种子",
+            "保持其他训练配方一致"
+          ]
+        },
+        "procedure": [
+          "对每个骨干网络，分别训练标准交叉熵、ELR和前向校正模型。",
+          "在干净子集上评估准确率，比较前向校正相对于基线的提升。",
+          "分析提升是否在不同骨干上一致。"
+        ],
+        "expected_evidence": [
+          "前向校正在所有骨干上均优于标准交叉熵，且提升幅度与骨干无关或呈正相关。",
+          "ELR在部分骨干上可能接近前向校正，但前向校正仍保持优势。"
+        ]
+      },
+      {
+        "experiment_id": "G004",
+        "name": "低数据与长尾分布下的鲁棒性评估",
+        "description": "检验方法在训练数据减少或类别不均衡时的表现，验证其数据效率和长尾鲁棒性。",
+        "factors": {
+          "datasets": [
+            "CIFAR-10（合成类别相关噪声，分别使用10%、25%、50%训练数据；以及构造长尾分布，不平衡因子10）"
+          ],
+          "task_setting": "相同噪声结构和训练预算，改变训练数据量或类别分布。",
+          "metrics": [
+            "干净验证子集准确率",
+            "整体测试准确率",
+            "长尾类别准确率"
+          ],
+          "subjects": [
+            "PreActResNet-18分类模型"
+          ],
+          "controls": [
+            "标准交叉熵训练",
+            "ELR"
+          ],
+          "additional_conditions": [
+            "每个设置3个种子",
+            "长尾设置下报告每类准确率"
+          ]
+        },
+        "procedure": [
+          "在10%、25%、50%训练数据上分别训练前向校正、交叉熵和ELR，评估干净子集准确率。",
+          "构造长尾分布（不平衡因子10），重复训练和评估。",
+          "比较方法在不同数据量和分布下的相对提升。"
+        ],
+        "expected_evidence": [
+          "前向校正在低数据下仍优于基线，且提升幅度可能更大。",
+          "在长尾设置下，前向校正能改善尾部类别的准确率。"
+        ]
+      }
+    ],
+    "auxiliary_experiments": [
+      {
+        "experiment_id": "G005",
+        "name": "噪声转移矩阵的结构恢复准确性验证",
+        "description": "验证仅利用标签边缘分布和试点模型混淆矩阵恢复三个有向翻转及其翻转率的能力，以及发现对称猫狗翻转对的能力，对应主张1和2。",
+        "factors": {
+          "datasets": [
+            "CIFAR-10（合成类别相关噪声，已知真实转移矩阵）"
+          ],
+          "task_setting": "使用标签边缘分布和试点模型（标准交叉熵训练100轮）的混淆矩阵进行结构恢复，假设每类至多一个出向翻转且翻转率相等，真实类别先验均匀。",
+          "metrics": [
+            "恢复的翻转方向准确率",
+            "翻转率估计的绝对误差",
+            "对称翻转对检测的召回率"
+          ],
+          "subjects": [
+            "结构恢复算法（基于边缘分布和混淆矩阵）"
+          ],
+          "controls": [
+            "真实转移矩阵（作为参照）",
+            "仅使用边缘分布的恢复（不借助混淆矩阵）"
+          ],
+          "additional_conditions": [
+            "重复10次不同随机种子生成噪声标签",
+            "报告恢复结果的均值和标准差"
+          ]
+        },
+        "procedure": [
+          "生成10组独立的噪声标签（相同真实转移矩阵，不同随机种子）。",
+          "对每组，仅利用标签边缘分布恢复有向翻转方向和翻转率。",
+          "训练试点模型（标准交叉熵），利用其混淆矩阵检测对称翻转对。",
+          "将恢复的转移矩阵与真实矩阵比较，计算方向准确率和翻转率误差。"
+        ],
+        "expected_evidence": [
+          "有向翻转方向恢复准确率100%，翻转率估计误差小于0.01。",
+          "对称猫狗翻转对在边缘分布中不可见，但通过混淆矩阵能以高召回率检测。"
+        ]
+      },
+      {
+        "experiment_id": "G006",
+        "name": "无偏干净准确率估计器的蒙特卡洛验证",
+        "description": "通过蒙特卡洛模拟验证无偏估计器的偏差和标准差，并检验其用于模型选择的有效性，对应主张8。",
+        "factors": {
+          "datasets": [
+            "模拟数据：设定干净混淆矩阵C和先验，生成预测-标签联合分布Q=CΠ，其中Π由真实转移矩阵和先验决定"
+          ],
+          "task_setting": "在已知真实转移矩阵和干净混淆矩阵的条件下，模拟大量样本，计算估计器的偏差和标准差。",
+          "metrics": [
+            "估计偏差",
+            "估计标准差",
+            "与真实干净准确率的相关系数"
+          ],
+          "subjects": [
+            "无偏估计器（基于矩阵求逆）"
+          ],
+          "controls": [
+            "干净子集探针准确率（作为参照）",
+            "真实干净准确率（作为金标准）"
+          ],
+          "additional_conditions": [
+            "蒙特卡洛重复1000次",
+            "样本量设置为5000（与验证集规模一致）"
+          ]
+        },
+        "procedure": [
+          "设定真实转移矩阵T和干净混淆矩阵C（例如从训练好的模型获得），生成预测-标签联合分布。",
+          "从联合分布中采样1000次，每次计算估计器的输出。",
+          "计算估计值的偏差、标准差，并与真实干净准确率比较。",
+          "在多个模型（不同训练轮数）上比较估计器排序与真实准确率排序的一致性。"
+        ],
+        "expected_evidence": [
+          "估计器偏差接近0（如-0.001），标准差约0.015。",
+          "估计器能正确排序不同模型的干净准确率（斯皮尔曼相关系数>0.9）。"
+        ]
+      },
+      {
+        "experiment_id": "G007",
+        "name": "转移矩阵估计误差对前向校正性能的敏感性分析",
+        "description": "检验当恢复的转移矩阵存在误差时，前向校正方法的鲁棒性，界定方法的适用边界。",
+        "factors": {
+          "datasets": [
+            "CIFAR-10（合成类别相关噪声）"
+          ],
+          "task_setting": "在真实转移矩阵上添加不同水平的扰动（翻转率误差±0.01, ±0.05, ±0.1；翻转方向错误），训练前向校正模型。",
+          "metrics": [
+            "干净验证子集准确率"
+          ],
+          "subjects": [
+            "PreActResNet-18分类模型"
+          ],
+          "controls": [
+            "使用真实转移矩阵的前向校正",
+            "标准交叉熵"
+          ],
+          "additional_conditions": [
+            "每个扰动水平3个种子",
+            "固定其他训练设置"
+          ]
+        },
+        "procedure": [
+          "生成真实转移矩阵的多个扰动版本。",
+          "使用每个扰动矩阵训练前向校正模型，评估干净子集准确率。",
+          "绘制准确率随扰动大小的变化曲线。"
+        ],
+        "expected_evidence": [
+          "翻转率误差在±0.05内时，准确率下降不超过1%。",
+          "翻转方向错误会导致显著性能下降，表明方向恢复的准确性至关重要。"
+        ]
+      },
+      {
+        "experiment_id": "G008",
+        "name": "SCoRE细化阶段与负结果的定性分析",
+        "description": "通过具体案例展示SCoRE阶段的行为，并分析猫/狗专家模型、测试时平衡先验校正等扩展尝试未带来改进的原因，对应主张6、7、10。",
+        "factors": {
+          "datasets": [
+            "CIFAR-10（合成类别相关噪声）"
+          ],
+          "task_setting": "训练包含SCoRE的完整模型，并实现猫/狗二分类专家模型和测试时平衡先验校正。",
+          "metrics": [
+            "干净子集准确率",
+            "猫/狗类别准确率",
+            "SCoRE前后预测变化"
+          ],
+          "subjects": [
+            "PreActResNet-18分类模型",
+            "猫/狗二分类专家模型"
+          ],
+          "controls": [
+            "无SCoRE的前向校正",
+            "无专家模型的基线",
+            "无先验校正的基线"
+          ],
+          "additional_conditions": [
+            "每个设置3个种子",
+            "分析SCoRE温度参数t=0.650的影响"
+          ]
+        },
+        "procedure": [
+          "训练带SCoRE和不带SCoRE的模型，比较干净子集准确率，并进行配对t检验。",
+          "训练猫/狗专家模型，在猫/狗样本上评估，并与主模型比较。",
+          "应用测试时平衡先验校正，比较校正前后的准确率。",
+          "选取典型样本，展示SCoRE软目标与硬标签的差异，分析未改进的原因。"
+        ],
+        "expected_evidence": [
+          "SCoRE与无SCoRE的准确率差异不显著（p>0.05），种子方差主导。",
+          "猫/狗专家模型在猫/狗类别上未超过主模型，测试时先验校正无显著提升。",
+          "定性案例显示SCoRE软目标与硬标签高度相似，导致改进有限。"
+        ]
+      },
+      {
+        "experiment_id": "G009",
+        "name": "训练与推理开销对比",
+        "description": "量化前向校正方法相对于标准交叉熵和ELR的训练时间、内存和推理成本，验证其效率。",
+        "factors": {
+          "datasets": [
+            "CIFAR-10（合成类别相关噪声）"
+          ],
+          "task_setting": "相同硬件（如NVIDIA V100），测量每轮训练时间和峰值内存，以及推理延迟。",
+          "metrics": [
+            "每轮训练时间（秒）",
+            "峰值GPU内存（MB）",
+            "推理延迟（毫秒/样本）"
+          ],
+          "subjects": [
+            "PreActResNet-18分类模型"
+          ],
+          "controls": [
+            "标准交叉熵训练",
+            "ELR"
+          ],
+          "additional_conditions": [
+            "重复测量3次取平均",
+            "固定batch size为128"
+          ]
+        },
+        "procedure": [
+          "在相同硬件上分别运行标准交叉熵、ELR和前向校正训练，记录每轮时间和内存。",
+          "在测试集上测量推理延迟。",
+          "比较各方法的开销。"
+        ],
+        "expected_evidence": [
+          "前向校正的训练时间与标准交叉熵相当（额外开销<5%），内存增加可忽略。",
+          "推理延迟与基线相同，因为模型结构未变。"
+        ]
+      }
+    ],
+    "ablation_experiments": [
+      {
+        "experiment_id": "G010",
+        "name": "前向校正中转移矩阵组件的消融",
+        "description": "通过移除或替换转移矩阵中的特定翻转（如有向翻转、对称猫狗翻转）来验证各结构组件对最终性能的贡献，对应主张3、5、6。",
+        "factors": {
+          "datasets": [
+            "CIFAR-10（合成类别相关噪声）"
+          ],
+          "task_setting": "相同训练设置，改变前向校正使用的转移矩阵：完整矩阵、仅三个有向翻转、仅对称猫狗翻转、无翻转（单位矩阵）。",
+          "metrics": [
+            "干净验证子集准确率",
+            "整体测试准确率"
+          ],
+          "subjects": [
+            "PreActResNet-18分类模型"
+          ],
+          "controls": [
+            "标准交叉熵（无校正）",
+            "完整前向校正"
+          ],
+          "additional_conditions": [
+            "每个变体5个种子",
+            "固定其他训练配方"
+          ]
+        },
+        "procedure": [
+          "构造四个转移矩阵变体：完整、仅有向、仅对称、单位。",
+          "分别用每个矩阵进行前向校正训练，评估干净子集准确率。",
+          "比较各变体与完整方法的差异，并进行统计检验。"
+        ],
+        "expected_evidence": [
+          "完整矩阵的准确率最高，仅有向翻转的准确率接近完整矩阵，仅对称翻转的准确率与单位矩阵无显著差异。",
+          "显式校正对称猫狗翻转不带来可测量提升（p>0.05）。"
+        ]
+      },
+      {
+        "experiment_id": "G011",
+        "name": "SCoRE细化阶段的消融",
+        "description": "验证SCoRE阶段是否带来统计上可分辨的改进，对应主张7。",
+        "factors": {
+          "datasets": [
+            "CIFAR-10（合成类别相关噪声）"
+          ],
+          "task_setting": "相同训练设置，比较有无SCoRE的前向校正模型。",
+          "metrics": [
+            "干净验证子集准确率",
+            "整体测试准确率"
+          ],
+          "subjects": [
+            "PreActResNet-18分类模型"
+          ],
+          "controls": [
+            "无SCoRE的前向校正",
+            "标准交叉熵"
+          ],
+          "additional_conditions": [
+            "每个设置5个种子",
+            "SCoRE使用5折交叉和温度t=0.650"
+          ]
+        },
+        "procedure": [
+          "训练无SCoRE的前向校正模型（5种子）。",
+          "训练带SCoRE的前向校正模型（5种子）。",
+          "比较干净子集准确率，进行配对t检验，并计算效应量。"
+        ],
+        "expected_evidence": [
+          "SCoRE与无SCoRE的准确率差异不显著（p>0.05），效应量小。",
+          "SCoRE的种子方差较大，表明其效果不稳定。"
+        ]
+      },
+      {
+        "experiment_id": "G012",
+        "name": "训练配方组件的消融",
+        "description": "验证RandAugment、CutMix、权重衰减等训练配方组件对前向校正方法性能的贡献，确保增益来自结构信息而非训练配方。",
+        "factors": {
+          "datasets": [
+            "CIFAR-10（合成类别相关噪声）"
+          ],
+          "task_setting": "相同训练设置，逐个移除RandAugment、CutMix、权重衰减（设为0）或指数移动平均。",
+          "metrics": [
+            "干净验证子集准确率"
+          ],
+          "subjects": [
+            "PreActResNet-18分类模型"
+          ],
+          "controls": [
+            "完整训练配方的前向校正",
+            "标准交叉熵（相同配方）"
+          ],
+          "additional_conditions": [
+            "每个变体3个种子",
+            "固定其他组件"
+          ]
+        },
+        "procedure": [
+          "在完整配方基础上，分别移除RandAugment、CutMix、权重衰减和EMA。",
+          "训练每个变体，评估干净子集准确率。",
+          "比较各组件移除后的性能下降。"
+        ],
+        "expected_evidence": [
+          "移除CutMix导致最大性能下降，移除RandAugment次之，权重衰减和EMA影响较小。",
+          "前向校正的增益在控制配方后仍然存在。"
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "name": "干净验证子集准确率（类别{2,4,6,8,9}）",
+        "canonical_key": "clean_validation_subset_accuracy",
+        "category": "accuracy",
+        "reason": "评价干净验证子集准确率（类别{2,4,6,8,9}）。"
+      },
+      {
+        "name": "整体测试准确率",
+        "canonical_key": "overall_test_accuracy",
+        "category": "accuracy",
+        "reason": "评价整体测试准确率。"
+      },
+      {
+        "name": "无偏估计器估计的干净准确率",
+        "canonical_key": "unbiased_clean_accuracy_estimate",
+        "category": "accuracy",
+        "reason": "评价无偏估计器估计的干净准确率。"
+      },
+      {
+        "name": "长尾类别准确率",
+        "canonical_key": "tail_class_accuracy",
+        "category": "accuracy",
+        "reason": "评价长尾类别准确率。"
+      },
+      {
+        "name": "恢复的翻转方向准确率",
+        "canonical_key": "flip_direction_recovery_accuracy",
+        "category": "accuracy",
+        "reason": "评价恢复的翻转方向准确率。"
+      },
+      {
+        "name": "翻转率估计的绝对误差",
+        "canonical_key": "flip_rate_estimation_absolute_error",
+        "category": "accuracy",
+        "reason": "评价翻转率估计的绝对误差。"
+      },
+      {
+        "name": "对称翻转对检测的召回率",
+        "canonical_key": "symmetric_flip_pair_detection_recall",
+        "category": "accuracy",
+        "reason": "评价对称翻转对检测的召回率。"
+      },
+      {
+        "name": "估计偏差",
+        "canonical_key": "estimation_bias",
+        "category": "other",
+        "reason": "评价估计偏差。"
+      },
+      {
+        "name": "估计标准差",
+        "canonical_key": "estimation_standard_deviation",
+        "category": "other",
+        "reason": "评价估计标准差。"
+      },
+      {
+        "name": "与真实干净准确率的相关系数",
+        "canonical_key": "correlation_with_true_clean_accuracy",
+        "category": "accuracy",
+        "reason": "评价与真实干净准确率的相关系数。"
+      },
+      {
+        "name": "干净子集准确率",
+        "canonical_key": "clean_subset_accuracy",
+        "category": "accuracy",
+        "reason": "评价干净子集准确率。"
+      },
+      {
+        "name": "猫/狗类别准确率",
+        "canonical_key": "cat_dog_class_accuracy",
+        "category": "accuracy",
+        "reason": "评价猫/狗类别准确率。"
+      },
+      {
+        "name": "SCoRE前后预测变化",
+        "canonical_key": "score_prediction_change",
+        "category": "accuracy",
+        "reason": "评价SCoRE前后预测变化。"
+      },
+      {
+        "name": "每轮训练时间（秒）",
+        "canonical_key": "training_time_per_epoch_seconds",
+        "category": "performance",
+        "reason": "评价每轮训练时间（秒）。"
+      },
+      {
+        "name": "峰值GPU内存（MB）",
+        "canonical_key": "peak_gpu_memory_mb",
+        "category": "performance",
+        "reason": "评价峰值GPU内存（MB）。"
+      },
+      {
+        "name": "推理延迟（毫秒/样本）",
+        "canonical_key": "inference_latency_ms_per_sample",
+        "category": "performance",
+        "reason": "评价推理延迟（毫秒/样本）。"
+      }
+    ],
+    "selected_dimensions": [
+      {
+        "dimension_type": "functional",
+        "dimension_subtype": "task_success",
+        "priority": "required",
+        "reason": "核心主张涉及分类任务成功率的提升，需验证干净准确率等任务成功指标。"
+      },
+      {
+        "dimension_type": "functional",
+        "dimension_subtype": "correctness",
+        "priority": "required",
+        "reason": "转移矩阵恢复的准确性（方向、翻转率）是方法正确性的关键。"
+      },
+      {
+        "dimension_type": "functional",
+        "dimension_subtype": "case_study",
+        "priority": "recommended",
+        "reason": "通过定性案例分析SCoRE和负结果，提供深入理解。"
+      },
+      {
+        "dimension_type": "functional",
+        "dimension_subtype": "characterization",
+        "priority": "recommended",
+        "reason": "刻画方法在不同数据量、长尾分布和骨干网络下的行为特性。"
+      },
+      {
+        "dimension_type": "non_functional",
+        "dimension_subtype": "accuracy",
+        "priority": "required",
+        "reason": "准确率是核心性能指标，需严格评估。"
+      },
+      {
+        "dimension_type": "non_functional",
+        "dimension_subtype": "performance",
+        "priority": "recommended",
+        "reason": "训练和推理开销影响方法实用性，需量化。"
+      },
+      {
+        "dimension_type": "non_functional",
+        "dimension_subtype": "cost",
+        "priority": "recommended",
+        "reason": "计算成本是方法部署的重要考量。"
+      },
+      {
+        "dimension_type": "non_functional",
+        "dimension_subtype": "robustness",
+        "priority": "required",
+        "reason": "方法需在转移矩阵估计误差、低数据和长尾分布下保持鲁棒。"
+      },
+      {
+        "dimension_type": "non_functional",
+        "dimension_subtype": "generalization",
+        "priority": "required",
+        "reason": "验证方法在不同骨干网络上的泛化能力。"
+      },
+      {
+        "dimension_type": "non_functional",
+        "dimension_subtype": "scalability",
+        "priority": "optional",
+        "reason": "当前实验未涉及大规模数据，但可考虑扩展性。"
+      },
+      {
+        "dimension_type": "non_functional",
+        "dimension_subtype": "usability",
+        "priority": "optional",
+        "reason": "方法易用性未直接评估，但可作为补充。"
+      },
+      {
+        "dimension_type": "non_functional",
+        "dimension_subtype": "security_privacy",
+        "priority": "optional",
+        "reason": "标签噪声校正与隐私无直接关联，暂不考虑。"
+      },
+      {
+        "dimension_type": "non_functional",
+        "dimension_subtype": "data_quality",
+        "priority": "recommended",
+        "reason": "噪声标签质量影响方法效果，需评估数据质量相关指标。"
+      },
+      {
+        "dimension_type": "ablation",
+        "dimension_subtype": "module_contribution",
+        "priority": "required",
+        "reason": "通过消融实验验证各组件（前向校正、CutMix、SCoRE等）的贡献。"
+      },
+      {
+        "dimension_type": "ablation",
+        "dimension_subtype": "parameter_sensitivity",
+        "priority": "required",
+        "reason": "分析转移矩阵误差等参数的敏感性，界定方法边界。"
+      }
+    ]
+  }
+}

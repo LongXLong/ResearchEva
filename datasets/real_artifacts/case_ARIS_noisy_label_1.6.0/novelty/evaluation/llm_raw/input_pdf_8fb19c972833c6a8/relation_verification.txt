@@ -1,0 +1,21 @@
+<escape>{
+  "verdict": "analogous_historical_contribution",
+  "edge_id": "contribution_f84df99e07bd8a70",
+  "aligned_dimensions": [
+    "research_object",
+    "research_problem"
+  ],
+  "shared_core_aspects": [
+    "Both address noise-robust image classification under class-dependent label corruption.",
+    "Both investigate estimating an unavailable or imperfectly known class-transition matrix from noisy training data.",
+    "Both exploit estimated label-transition structure to improve classification under corrupted annotations.",
+    "Both incorporate transition-matrix-based loss correction into model training."
+  ],
+  "essential_differences": [
+    "Technical mechanism: The input contribution recovers sparse directed transitions using label marginals, a pilot model's confusion matrix, and EM refinement. The candidate uses T-revision, estimating an initial transition matrix from high-confidence predictions and refining it with a slack variable.",
+    "Correction mechanism: The input applies forward loss correction with the recovered sparse transition matrix and distinguishes directed transitions from symmetric bidirectional corruption. The candidate emphasizes importance-weighted loss correction and matrix-preserving softmax and alpha-plus-ReLU variants.",
+    "Contribution claim: The input claims recovery of specific directed corruption patterns, measurable clean-accuracy improvements from forward correction, complementary benefits from CutMix, and an unbiased clean-accuracy estimator for noisy validation.",
+    "Contribution claim: The candidate's stated experimental evidence concerns identifying the best transition-matrix estimation method against known true transition matrices, rather than establishing the input's specific sparse directed-transition recovery and correction results."
+  ],
+  "reason": "The candidate belongs to the same research family and addresses essentially the same research object and problem: classification under class-dependent label noise through transition-matrix estimation and loss correction. However, the central technical mechanism differs substantially: T-revision's high-confidence initialization and slack-variable refinement are not the input's marginal-based sparse transition recovery with pilot confusion analysis and EM refinement. Their contribution claims and demonstrated findings also differ. The shared research family and broad methodological connection establish analogy, but the evidence does not support treating these as the same historical contribution."
+}</escape>

@@ -1,0 +1,4 @@
+# Preserve the byte-for-byte baseline of the three evaluation modules.
+fidelity/** -text
+validity/** -text
+novelty/** -text

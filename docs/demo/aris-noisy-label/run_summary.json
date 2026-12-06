@@ -1,0 +1,39 @@
+{
+  "task_id": "f5a0c6425208423dbd939cb8d450294d",
+  "run_id": "93f1630af4fd4f27939e66191e67598e",
+  "date": "2026-12-06",
+  "model": "deepseek-flash",
+  "provider": "https://api.deepseek.com",
+  "status": "planned",
+  "mode": "plan",
+  "language": "English",
+  "source_input": "docs/demo/aris-noisy-label/planning_input.en.json",
+  "candidate_pruning": false,
+  "routed_claim_candidates": 96,
+  "selected_claim_memories": 6,
+  "counts": {
+    "claims": 10,
+    "main_experiments": 8,
+    "ablation_experiments": 4,
+    "auxiliary_experiments": 6,
+    "planned_experiments": 18,
+    "executed_experiments": 0,
+    "valid_empirical_results": 0
+  },
+  "annotation_attempts": 3,
+  "warnings": [
+    "Two annotation responses failed JSON/schema validation before a valid response was received.",
+    "Claim C005 has no experiment assigned in the final plan."
+  ],
+  "scores": {
+    "novelty": null,
+    "fidelity": null,
+    "effectiveness": null
+  },
+  "scope": "Real model-assisted planning only. No training, benchmark execution, novelty/fidelity rerun, or coverage scoring.",
+  "artifacts_sha256": {
+    "evaluation_plan.json": "81cfbdef62dbea1eab72c9541fecb972fa25c0b5b222766b14221e0e0a8e50b6",
+    "evaluation_plan.md": "2c5925c0daeb126a33469cbee5965ef88ae667816b43e96966b28f399cf31bba",
+    "health_report.json": "9d98b060c0bfa04270e4bf4387795de35d1dede7f0cda9b6a6eaa2980ab60d82"
+  }
+}

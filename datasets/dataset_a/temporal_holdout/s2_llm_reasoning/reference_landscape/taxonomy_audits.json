@@ -1,0 +1,3000 @@
+{
+  "schema_version": "1.0",
+  "records": [
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 507,
+      "reason": "All populated categories use the required primary research task dimension, follow the parent path, have distinct positive boundaries, and their supplied contribution-side problem samples directly match the assigned task definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary research task dimension, follow the parent path, have distinct positive boundaries, and their supplied contribution-side problem samples directly match the assigned task definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_3d0078939ddad11f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 190,
+      "reason": "All populated categories partition the supplied problem contributions by the required primary information substrate or operating environment. The assigned samples provide direct evidence for language-only/internal reasoning, external unstructured text, structured knowledge representations, multimodal or physical evidence, specialized operational constraints, and user-item preference signals, with distinct positive boundaries and valid parent paths."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_3d0078939ddad11f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the supplied problem contributions by the required primary information substrate or operating environment. The assigned samples provide direct evidence for language-only/internal reasoning, external unstructured text, structured knowledge representations, multimodal or physical evidence, specialized operational constraints, and user-item preference signals, with distinct positive boundaries and valid parent paths."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_f6ebd39f182a450a",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:w4389518764:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:w4389518764:primary",
+          "category_id": "c3",
+          "rationale": "The contribution definition identifies error accumulation from incorrect intermediate steps as the primary failure, directly matching logical-validity and error-control constraints; the sequential CoT structure is the mechanism exposing that failure."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 79,
+      "reason": "The partition is generally dimension-consistent, but this item is assigned to reasoning-structure constraints despite defining error propagation as its central problem, which directly fits c3."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_f6ebd39f182a450a",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2510_13935v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2510_13935v2:primary",
+          "category_id": "c4",
+          "rationale": "The contribution identifies small-model capacity deficits, including insufficient internalized knowledge and reasoning capability, as the limiting constraint; this directly fits inference-capacity constraints."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 79,
+      "reason": "The sample is assigned to information-state constraints but its dominant stated limitation is the capacity of small language models, including insufficient model-internalized knowledge and reasoning capability."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_f6ebd39f182a450a",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2311_05922v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2311_05922v3:primary",
+          "category_id": "c5",
+          "rationale": "The contribution explicitly concerns few-shot relation extraction and sensitivity to relation-label semantics under in-context learning; its stated limitation is tied to task and demonstration conditions rather than loss or reconciliation of general inference information."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 79,
+      "reason": "The categories use the required dominant-constraint dimension and are otherwise supported by their samples. The few-shot relation-extraction item is misassigned to information-state constraints because its evidence centers on task-specific in-context learning, semantic label ambiguity, and omitted evidence modeling; it directly fits task-and-input adaptation constraints."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_f6ebd39f182a450a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 79,
+      "reason": "All populated categories partition the parent by dominant problem constraint. Their boundaries are distinct and positively supported: reasoning organization, information state, logical validity and error control, inference capacity, task/input adaptation, and relational representation. Assigned samples consistently match these dimensions and parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_f6ebd39f182a450a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the parent by dominant problem constraint. Their boundaries are distinct and positively supported: reasoning organization, information state, logical validity and error control, inference capacity, task/input adaptation, and relational representation. Assigned samples consistently match these dimensions and parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_1f46cf87349983e1",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 26,
+      "reason": "All populated categories use the required dominant reasoning-operation dimension, follow the parent path, have distinct positive boundaries, and their assigned samples provide direct evidence for dependency composition, path control, reasoning topology, iterative reuse, or directional/conditional traversal respectively."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_1f46cf87349983e1",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dominant reasoning-operation dimension, follow the parent path, have distinct positive boundaries, and their assigned samples provide direct evidence for dependency composition, path control, reasoning topology, iterative reuse, or directional/conditional traversal respectively."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_9831a2990619622a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 21,
+      "reason": "All populated categories use the required dominant-failure-mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned samples provide direct evidence for the respective mechanisms: sequential propagation, logical or semantic invalidity, unsupported factual content, uncertainty mismanagement, and systematic bias or confounding."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_9831a2990619622a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dominant-failure-mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned samples provide direct evidence for the respective mechanisms: sequential propagation, logical or semantic invalidity, unsupported factual content, uncertainty mismanagement, and systematic bias or confounding."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_55bb3be38b1cf1c8",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "All populated categories consistently partition the parent by the locus of the adaptation constraint: input/context interpretation, prompt evidence or demonstrations, task/domain transfer, and reasoning procedure control. Each assigned sample directly supports its category boundary and follows the parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_55bb3be38b1cf1c8",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently partition the parent by the locus of the adaptation constraint: input/context interpretation, prompt evidence or demonstrations, task/domain transfer, and reasoning procedure control. Each assigned sample directly supports its category boundary and follows the parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c3668d74b92bc7fc",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2406_17519v2:primary",
+        "problem:w4389518895:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2406_17519v2:primary",
+          "category_id": "c2",
+          "rationale": "The stated central failure is distractibility from noisy retrieved context and parametric knowledge during generation, which is an attention and evidence-selection constraint within available context."
+        },
+        {
+          "item_id": "problem:w4389518895:primary",
+          "category_id": "c1",
+          "rationale": "The problem centers on indiscriminate or unnecessary retrieval and the lack of a mechanism to decide whether retrieval is needed, matching evidence-acquisition and retrieval-timing constraints."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 67,
+      "reason": "Most categories use the required evidence-constraint dimension and have distinct boundaries, but these two samples are assigned inconsistently: distractibility is evidence concentration, while deciding whether to retrieve is evidence acquisition."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c3668d74b92bc7fc",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:w4389518895:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:w4389518895:primary",
+          "category_id": "c4",
+          "rationale": "The contribution-side problem is failure to assess and appropriately apply retrieved knowledge, including harmful use of irrelevant or misleading context and inability to decide whether retrieval should influence the answer; this matches evidence trust and application constraints rather than evidence acquisition."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 67,
+      "reason": "The c1 sample problem:w4389518895:primary centers on trusting and applying available retrieved evidence, not obtaining missing or poorly identified evidence. The remaining category definitions and supplied samples support the required evidence-constraint dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c3668d74b92bc7fc",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 67,
+      "reason": "The populated categories use the required evidence-constraint dimension, but their boundaries are not distinct. c1 overlaps c4 on retrieval reliability and relevance assessment; c2 overlaps c3 on locating, extracting, and integrating scattered evidence; and c3 overlaps c4 on applying retrieved knowledge and handling irrelevant or conflicting context. These overlaps remain in the category definitions independently of individual sample assignments."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c3668d74b92bc7fc",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2406_17519v2:primary",
+        "problem:2509_03540v3:primary",
+        "problem:w4389518895:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2406_17519v2:primary",
+          "category_id": "c4",
+          "rationale": "The contribution identifies conflict from parametric knowledge overriding retrieved evidence, which is evidence adjudication/application rather than selection within available text."
+        },
+        {
+          "item_id": "problem:2509_03540v3:primary",
+          "category_id": "c4",
+          "rationale": "The stated obstacle is factual inconsistency caused by insufficient internal knowledge, irrelevant context, and failure to use evidence reliably; it does not establish cross-document evidence synthesis as the primary bottleneck."
+        },
+        {
+          "item_id": "problem:w4389518895:primary",
+          "category_id": "c1",
+          "rationale": "The direct problem statement centers on lacking a mechanism to decide whether retrieval is needed and suffering when retrieval is applied indiscriminately, matching evidence acquisition bottlenecks."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 66,
+      "reason": "Most assignments follow the required evidence-processing dimension, but these three samples are assigned to categories whose definitions exclude their primary failure mode."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c3668d74b92bc7fc",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 66,
+      "reason": "All populated categories use the required primary evidence-processing bottleneck dimension, form distinct boundaries under the parent path, and have assigned samples supported by their definitions and evidence. Retrieval decision/query and source-availability failures fit c1; within-context prioritization fits c2; iterative or cross-document integration fits c3; conflict resolution, faithful evidence use, and unsupported generation fit c4."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_c3668d74b92bc7fc",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary evidence-processing bottleneck dimension, form distinct boundaries under the parent path, and have assigned samples supported by their definitions and evidence. Retrieval decision/query and source-availability failures fit c1; within-context prioritization fits c2; iterative or cross-document integration fits c3; conflict resolution, faithful evidence use, and unsupported generation fit c4."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_9db8d5d3c7a3a669",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 18,
+      "reason": "All populated categories use the required primary evidence-acquisition bottleneck dimension, follow the parent path, and have distinct positive boundaries. Assigned samples provide direct support for retrieval timing or necessity, information-need expression, evidence relevance or trustworthiness, and evidence availability or coverage, respectively."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_9db8d5d3c7a3a669",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary evidence-acquisition bottleneck dimension, follow the parent path, and have distinct positive boundaries. Assigned samples provide direct support for retrieval timing or necessity, information-need expression, evidence relevance or trustworthiness, and evidence availability or coverage, respectively."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_690d10df2d839d93",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All populated categories use the required dimension of the primary evidence-processing stage that fails. Evidence acquisition, consolidation, and inference path control have distinct positive boundaries, follow the parent path, and their assigned samples directly match the respective definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_690d10df2d839d93",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of the primary evidence-processing stage that fails. Evidence acquisition, consolidation, and inference path control have distinct positive boundaries, follow the parent path, and their assigned samples directly match the respective definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c8fb077b7f683137",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2402_17497v2:primary",
+        "problem:2511_01059v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2402_17497v2:primary",
+          "category_id": "c2",
+          "rationale": "The stated failure is inaccurate assessment and selection of retrieved document relevance, which directly fits evidence source selection rather than evidence trust or conflict resolution."
+        },
+        {
+          "item_id": "problem:2511_01059v1:primary",
+          "category_id": "c2",
+          "rationale": "The contribution identifies unstructured retrieval and introduction of irrelevant documents as a primary source-selection failure, fitting evidence source selection and elicitation."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "Two c1 samples primarily concern selecting and filtering evidence sources, as shown by inaccurate relevance assessment and irrelevant-document retrieval, while the remaining category boundaries and samples support their stated dimensions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c8fb077b7f683137",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2509_10467v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2509_10467v1:primary",
+          "category_id": "c3",
+          "rationale": "The contribution-side problem centers on factual hallucinations and logical inconsistencies caused by insufficient domain knowledge and unreliable integration during generation, which is failure to ground outputs in usable evidence rather than an evidence representation mismatch."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "Most assignments match the required evidence-processing dimension. The domain-specific QA sample in c5 is primarily an evidence grounding and uptake failure; its evidence does not positively support a representation or compatibility mismatch."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c8fb077b7f683137",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:w4400287472:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:w4400287472:primary",
+          "category_id": "c2",
+          "rationale": "The stated obstacle is lack of access to up-to-date or domain-specific external knowledge, making evidence-source availability and selection the primary failure rather than failure to incorporate already available evidence."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "The c3 assignment requires usable or accepted evidence that the system fails to ground into its output. This item instead describes missing external knowledge access and should be classified under evidence source selection and elicitation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c8fb077b7f683137",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2402_17497v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2402_17497v2:primary",
+          "category_id": "c1",
+          "rationale": "The contribution defines the obstacle as judging whether retrieved documents are relevant and avoiding misleading or irrelevant evidence. This is an evidence-trust and quality-assessment failure, not primarily a failure to choose or elicit evidence sources."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "The assigned item directly concerns assessing the relevance and reliability of available evidence, which matches c1's positive boundary and conflicts with c2's source-selection boundary."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c8fb077b7f683137",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:w4400287472:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:w4400287472:primary",
+          "category_id": "c3",
+          "rationale": "The contribution describes factual inaccuracies and hallucinated content caused by unreliable knowledge integration during generation, which directly fits evidence grounding and uptake rather than evidence-source selection."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "The c2 sample problem:w4400287472:primary is a grounding and faithful evidence-use failure, not a failure to choose, coordinate, or elicit evidence sources."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c8fb077b7f683137",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c2",
+        "c3",
+        "c5"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "The category definitions are not sufficiently distinct and several assigned samples do not support their stated boundaries. c2 includes a sample whose evidence concerns computational overhead and implementation cost rather than source selection or elicitation; c3 includes generic hallucination and evidence-availability problems without positive support for failed uptake of accepted evidence; c5 includes broad factual-consistency, retrieval-accuracy, and irrelevant-context failures that its representation-mismatch boundary explicitly excludes."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c8fb077b7f683137",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2210_03629v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2210_03629v3:primary",
+          "category_id": "c3",
+          "rationale": "The contribution centers on hallucinated or ungrounded reasoning traces caused by reliance on internal knowledge without external validation. This is a failure to ground generation in available evidence, while the record does not provide positive evidence that the distinctive bottleneck is applying accepted evidence through a task-specific reasoning procedure."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 21,
+      "reason": "The c4 assignment is not supported by its required task-application dimension; the item's direct evidence describes generic grounding failure and fits c3."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c8fb077b7f683137",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2406_17519v2:primary",
+        "problem:2210_03629v3:primary",
+        "problem:2410_16843v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2406_17519v2:primary",
+          "category_id": "c1",
+          "rationale": "The stated obstacle is interference from irrelevant or noisy evidence, which requires evidence relevance and trust assessment before use."
+        },
+        {
+          "item_id": "problem:2210_03629v3:primary",
+          "category_id": "c4",
+          "rationale": "The contribution targets reliable multi-step reasoning and error propagation in applying evidence to complex tasks, matching task-specific evidence application."
+        },
+        {
+          "item_id": "problem:2410_16843v1:primary",
+          "category_id": "c1",
+          "rationale": "The stated obstacle is conflict between contextual and parametric knowledge causing untrustworthy outputs, matching evidence conflict assessment."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 21,
+      "reason": "Three samples in c3 describe evidence adjudication or task-specific reasoning rather than faithful uptake of already accepted evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c8fb077b7f683137",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2501_13567v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2501_13567v3:primary",
+          "category_id": "c1",
+          "rationale": "The contribution centers on inaccurate retrieved information and the reader model's inability to trust or assess the reliability of medical passages, which directly matches evidence trust and conflict assessment. Length and jargon are secondary factors."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 21,
+      "reason": "The partition uses the required evidence-processing-bottleneck dimension and the other assignments fit their category boundaries, but this item is assigned to representation compatibility despite direct evidence that its primary obstacle is assessing unreliable or inaccurate evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c8fb077b7f683137",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 21,
+      "reason": "All populated categories use the required evidence-processing bottleneck dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problems match those boundaries. The samples provide direct support for trust/conflict assessment, source acquisition, faithful grounding, task-specific application, and representation/model compatibility respectively."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_c8fb077b7f683137",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required evidence-processing bottleneck dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problems match those boundaries. The samples provide direct support for trust/conflict assessment, source acquisition, faithful grounding, task-specific application, and representation/model compatibility respectively."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_688c3d18d3794f5a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 21,
+      "reason": "All populated categories use the required specific structured evidence substrate dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem records match the category definitions. No supplied item has direct evidence requiring reassignment."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_688c3d18d3794f5a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required specific structured evidence substrate dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem records match the category definitions. No supplied item has direct evidence requiring reassignment."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_49e440907e8622ee",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories partition the static knowledge-graph problem space by dominant problem constraint. The samples consistently match their assigned boundaries: evidence coverage and reliability, relational reasoning and verification, representation and integration, or computational scalability. The category boundaries are distinct and supported by the contribution-side definitions and evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_49e440907e8622ee",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the static knowledge-graph problem space by dominant problem constraint. The samples consistently match their assigned boundaries: evidence coverage and reliability, relational reasoning and verification, representation and integration, or computational scalability. The category boundaries are distinct and supported by the contribution-side definitions and evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_4058f094fffb9c36",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2210_05359v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2210_05359v1:primary",
+          "category_id": "c2",
+          "rationale": "The contribution identifies missing embodied and physical-world knowledge, including facts absent or biased in written text, as the primary obstacle. This is knowledge coverage and access rather than evidence grounding or cross-modal alignment."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All other assigned samples match their category boundaries, but this item is assigned to evidence grounding despite directly describing insufficient physical-world knowledge and incomplete textual coverage."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_4058f094fffb9c36",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2601_01513v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2601_01513v2:primary",
+          "category_id": "c4",
+          "rationale": "The contribution explicitly identifies high inference latency and computational cost from long retrieved contexts as a primary problem, which directly matches computational feasibility constraints; its current c1 assignment conflicts with c1's exclusion of primarily computational limitations."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "The c1 sample problem:2601_01513v2:primary combines multimodal misalignment with explicitly primary high-latency and computational-cost constraints, so it is better supported by the supplied computational and supervision constraints category c4."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_4058f094fffb9c36",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All populated categories use the required dimension of the dominant problem constraint, follow the parent path, have distinct boundaries, and their assigned samples provide direct evidence for the stated category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_4058f094fffb9c36",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of the dominant problem constraint, follow the parent path, have distinct boundaries, and their assigned samples provide direct evidence for the stated category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_6cda17a48e473500",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2503_16024v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2503_16024v2:primary",
+          "category_id": "c2",
+          "rationale": "The contribution identifies inadequate strategic feedback for refining decisions and exploring alternative strategies, which directly concerns evaluating and revising multi-step action sequences rather than missing or unreliable state information."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 51,
+      "reason": "The category partition uses the required limiting-constraint dimension, but the limited-feedback sample is primarily a deliberation and search deficiency, not an incomplete-state-information problem."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_6cda17a48e473500",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 51,
+      "reason": "All populated categories use the required primary limiting-constraint dimension, maintain valid parent paths, have distinct positive boundaries, and their assigned contribution-side problem records directly match the category definitions. Mixed concerns such as computational expense are secondary where the primary obstacle is state grounding, deliberation, constraint enforcement, adaptation, or transfer."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_6cda17a48e473500",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary limiting-constraint dimension, maintain valid parent paths, have distinct positive boundaries, and their assigned contribution-side problem records directly match the category definitions. Mixed concerns such as computational expense are secondary where the primary obstacle is state grounding, deliberation, constraint enforcement, adaptation, or transfer."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_6cef7e95ab349aae",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:w4383175539:primary",
+        "problem:2602_05048v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:w4383175539:primary",
+          "category_id": "c3",
+          "rationale": "The supplied evidence centers on hallucinated block conditions and locations that were never described, which is a world-state semantic knowledge gap rather than state evolution or outcome uncertainty."
+        },
+        {
+          "item_id": "problem:2602_05048v2:primary",
+          "category_id": "c4",
+          "rationale": "The contribution explicitly identifies unknown human intentions and strategic elicitation of human input, matching latent human and social state more directly than generic world-state semantic knowledge."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "The splitting dimension is suitable and the category boundaries are distinct, but two samples are assigned to categories that do not match their primary evidence-supported source of incomplete information."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_6cef7e95ab349aae",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:w4383175539:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:w4383175539:primary",
+          "category_id": "c2",
+          "rationale": "The contribution explicitly centers on maintaining and updating world-state continuity across multiple actions and tracking evolving conditions, which directly fits state evolution and outcome uncertainty rather than missing semantic world knowledge."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "The partition largely matches the required source and temporal mode dimension, but this item is assigned to semantic knowledge while its stated obstacle is loss of state continuity across execution."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_6cef7e95ab349aae",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories partition incomplete or unreliable state information by the required source and temporal mode: perceptual access, evolving physical or execution state, missing world semantics, latent human or social state, and dynamically changing human-provided language. Each category has a distinct positive boundary, follows the parent path, and its assigned contribution-side samples directly support the definition."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_6cef7e95ab349aae",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition incomplete or unreliable state information by the required source and temporal mode: perceptual access, evolving physical or execution state, missing world semantics, latent human or social state, and dynamically changing human-provided language. Each category has a distinct positive boundary, follows the parent path, and its assigned contribution-side samples directly support the definition."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_903873afe1d9ff52",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "All populated categories partition the samples by the required target artifact or operating environment. Abstract reasoning, embodied/spatial environments, software artifacts, structured knowledge graphs, and interactive dialogue or multi-agent environments have distinct positive boundaries, and each assigned contribution-side problem directly matches its category."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_903873afe1d9ff52",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the samples by the required target artifact or operating environment. Abstract reasoning, embodied/spatial environments, software artifacts, structured knowledge graphs, and interactive dialogue or multi-agent environments have distinct positive boundaries, and each assigned contribution-side problem directly matches its category."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_6586dae6626f23df",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c4"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 50,
+      "reason": "c4 is defined for visual or geometric artifacts, but item problem:2404_05600v1:primary concerns codec tokens and speech generation, an audio artifact. No supplied category matches the required primary target artifact modality, so the category partition requires revision."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_6586dae6626f23df",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 50,
+      "reason": "All supplied contribution-side problems align with the required primary target artifact modality dimension. Natural-language generation, executable or formal computational artifacts, structured or symbolic data, perceptual or geometric artifacts, and artifact-agnostic refinement are positively supported by their definitions and evidence, with no direct sample-category conflicts."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_6586dae6626f23df",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All supplied contribution-side problems align with the required primary target artifact modality dimension. Natural-language generation, executable or formal computational artifacts, structured or symbolic data, perceptual or geometric artifacts, and artifact-agnostic refinement are positively supported by their definitions and evidence, with no direct sample-category conflicts."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c000ceee6cf1dbc1",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2403_06063v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2403_06063v1:primary",
+          "category_id": "c3",
+          "rationale": "The contribution explicitly targets reaching a predetermined dialogue topic or action, making goal compliance the dominant unmet output requirement; its definition also directly includes target-oriented dialogue goals."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 22,
+      "reason": "The target-oriented proactive dialogue item is assigned to structural coherence, but its primary requirement is satisfying an explicit conversational target, which fits explicit constraint and goal compliance."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c000ceee6cf1dbc1",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 22,
+      "reason": "All populated categories partition the natural-language artifact problems by dominant unmet output requirement. Each category has a distinct boundary, follows the parent path, and its assigned samples provide direct evidence for semantic faithfulness, structural reasoning organization, explicit constraint or goal compliance, or coverage/diversity/resource robustness."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_c000ceee6cf1dbc1",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the natural-language artifact problems by dominant unmet output requirement. Each category has a distinct boundary, follows the parent path, and its assigned samples provide direct evidence for semantic faithfulness, structural reasoning organization, explicit constraint or goal compliance, or coverage/diversity/resource robustness."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_0ed19fc6de91feec",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "All populated categories use the required primary target artifact type dimension, follow the perceptual/geometric artifact parent path, have distinct positive boundaries, and their assigned problem-side samples directly match audio/speech, static 2D visual, 3D/geometric, or temporally evolving visual artifacts."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_0ed19fc6de91feec",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary target artifact type dimension, follow the perceptual/geometric artifact parent path, have distinct positive boundaries, and their assigned problem-side samples directly match audio/speech, static 2D visual, 3D/geometric, or temporally evolving visual artifacts."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_d468d46066c2a346",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2305_11499v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2305_11499v2:primary",
+          "category_id": "c1",
+          "rationale": "The contribution-side problem is factual inconsistency in an LLM's own chain-of-thought reasoning. Its mention of detection and rectification describes the response method, not a primary evaluation or oversight artifact."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 206,
+      "reason": "The item assigned to c2 concerns a language model's reasoning failure rather than a system whose primary artifact assesses or monitors another model. It fits c1's text-based language-model reasoning scope."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_d468d46066c2a346",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 206,
+      "reason": "All populated categories partition the required dimension of target AI artifact or operating environment. The assigned problem records match their category definitions: language-model reasoning and generation, evaluation and oversight artifacts, retrieval/context systems, multimodal or perceptual systems, and agentic, federated, or deployed environments. Each category has a distinct positive boundary and follows the parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_d468d46066c2a346",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the required dimension of target AI artifact or operating environment. The assigned problem records match their category definitions: language-model reasoning and generation, evaluation and oversight artifacts, retrieval/context systems, multimodal or perceptual systems, and agentic, federated, or deployed environments. Each category has a distinct positive boundary and follows the parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_df57c2634d3114a9",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2402_14874v2:primary",
+        "problem:w4390647700:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2402_14874v2:primary",
+          "category_id": "c2",
+          "rationale": "The stated obstacle is the computational, memory, and deployment burden of requiring a separate amateur model, plus limited scalability across architectures; it is not primarily failure to adapt reasoning behavior."
+        },
+        {
+          "item_id": "problem:w4390647700:primary",
+          "category_id": "c5",
+          "rationale": "The stated bottleneck is unreliable self-generated feedback and the absence of dependable external feedback during refinement, which directly matches supervision and feedback constraints."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 123,
+      "reason": "Most categories and samples match the required primary problem-constraint dimension, but these two samples are assigned to categories that do not match their stated obstacles."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_df57c2634d3114a9",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2302_04813v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2302_04813v3:primary",
+          "category_id": "c5",
+          "rationale": "The stated bottleneck is the absence of labeled supervision needed to optimize task-specific explanations; the sample explicitly identifies non-optimized exemplars and the lack of a method operating without labeled data, fitting supervision and feedback constraints."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 123,
+      "reason": "The partition uses the required primary problem-constraint dimension overall, but this item is assigned to Adaptivity and Generalization while its central constraint is unavailable labeled supervision for explanation optimization."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_df57c2634d3114a9",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 123,
+      "reason": "All populated categories use the required primary problem-constraint dimension, follow the parent path, and have distinct boundaries. Assigned samples directly support their categories: correctness and fidelity, inference efficiency, adaptivity/generalization, deployment assurance, or supervision/feedback constraints."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_df57c2634d3114a9",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary problem-constraint dimension, follow the parent path, and have distinct boundaries. Assigned samples directly support their categories: correctness and fidelity, inference efficiency, adaptivity/generalization, deployment assurance, or supervision/feedback constraints."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_fa73f379ef1e49a2",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2410_11900v5:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2410_11900v5:primary",
+          "category_id": "c3",
+          "rationale": "The contribution explicitly centers on final answers being inconsistent with intermediate reasoning steps, which is a cross-stage coherence failure matching Reasoning Inconsistency."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 28,
+      "reason": "One item assigned to Reasoning-Process Unfaithfulness is primarily about inconsistency between intermediate reasoning and final answers, not mismatch between an explanation and the computation that produced the answer."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_fa73f379ef1e49a2",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 28,
+      "reason": "The partition dimension is suitable, but several assigned problem records are multi-failure or mechanism-level statements that do not match a single supplied boundary. c1 mixes unfaithfulness with unclear mechanistic understanding and joint factuality/fidelity/reliability optimization; c2 includes broad zero-shot performance and mixed hallucination/unfaithfulness; c3 includes unfaithfulness and inference-time expert-combination limitations alongside inconsistency. Revise category boundaries or add a category for these distinct problem loci before assigning them."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_fa73f379ef1e49a2",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2501_13117v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2501_13117v1:primary",
+          "category_id": "c5",
+          "rationale": "The supplied evidence centers on the lack of self-reflection and error-correction mechanisms, rather than a defined contradiction among reasoning states; this directly fits Reasoning Control and Revision Gaps."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 28,
+      "reason": "The item assigned to c3 does not provide positive evidence of a cross-state or cross-representation incoherence. Its stated obstacle is the absence of mechanisms for critical reflection and error correction, which fits c5."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_fa73f379ef1e49a2",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2410_11900v5:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2410_11900v5:primary",
+          "category_id": "c3",
+          "rationale": "The contribution centers on inconsistency between intermediate reasoning steps and final answers, which is a cross-state coherence failure rather than a general mismatch between an explanation and the computation."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 28,
+      "reason": "The item is directly supported by Reasoning-State Incoherence because its stated failure is inconsistency between intermediate CoT reasoning and the final answer."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_fa73f379ef1e49a2",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 28,
+      "reason": "All populated categories use the required primary reliability-property or operational-capability dimension, follow the parent path, have distinct positive boundaries, and their assigned samples provide direct evidence for the corresponding reasoning failure or missing governance capability."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_fa73f379ef1e49a2",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary reliability-property or operational-capability dimension, follow the parent path, have distinct positive boundaries, and their assigned samples provide direct evidence for the corresponding reasoning failure or missing governance capability."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c71a99d929be0178",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2602_13738v1:primary",
+        "problem:2506_10716v1:primary",
+        "problem:2406_05588v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2602_13738v1:primary",
+          "category_id": "c3",
+          "rationale": "The evidence centers on broad inference cost and computational overhead from verbose reasoning, without a token, context, latency, or missing-prerequisite boundary."
+        },
+        {
+          "item_id": "problem:2506_10716v1:primary",
+          "category_id": "c1",
+          "rationale": "The stated deployment limitation is latency in API-constrained and latency-sensitive settings; no explicit capacity exhaustion or missing prerequisite is the primary constraint."
+        },
+        {
+          "item_id": "problem:2406_05588v2:primary",
+          "category_id": "c4",
+          "rationale": "The evidence explicitly identifies unavailable domain-specific training data and expensive human annotations as prerequisites limiting deployment."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 29,
+      "reason": "The category boundaries are usable, but three samples are assigned to the wrong primary operating constraint: general inference cost belongs to resource-constrained scale, latency-sensitive deployment belongs to latency, and unavailable data or human supervision belongs to auxiliary-resource availability."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c71a99d929be0178",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2509_14004v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2509_14004v2:primary",
+          "category_id": "c3",
+          "rationale": "The contribution side describes general high inference cost from lengthy reasoning in terms of tokens, latency, and memory, but provides no token, context, output, or KV-cache capacity boundary. Its primary constraint therefore fits resource-constrained deployment scale."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 29,
+      "reason": "The partition is generally valid, but this item is assigned to bounded token or context capacity without evidence of a capacity limit; its stated obstacle is broad inference resource cost."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c71a99d929be0178",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2508_02511v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2508_02511v2:primary",
+          "category_id": "c3",
+          "rationale": "The supplied evidence supports excessive token consumption and inference cost, but does not identify a token, context-window, output, or KV-cache capacity boundary required by c2; it fits resource-constrained deployment scale."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 29,
+      "reason": "The partition uses the required operating-constraint dimension overall, but this item lacks evidence of a bounded capacity constraint and is better supported by the resource-scale category."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c71a99d929be0178",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c3",
+        "c4"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 29,
+      "reason": "The partition does not consistently use the required primary operating constraint on inference deployment. c3 includes training data and annotation burdens, while c4 separately defines unavailable domain data and human annotations as auxiliary prerequisites, creating an overlapping boundary. The c4 sample on self-reflection also primarily states high computational cost and poor scalability, which fits c3's resource-scale definition rather than establishing an auxiliary-resource availability problem."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c71a99d929be0178",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 29,
+      "reason": "All populated categories use the required primary operating constraint dimension, follow the parent path, and have distinct boundaries covering latency, per-request token/context capacity, aggregate resource scalability, and compatible auxiliary-model availability. The assigned contribution-side records directly support their categories; mixed mentions of cost, latency, or memory do not override the stated primary constraint."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_c71a99d929be0178",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary operating constraint dimension, follow the parent path, and have distinct boundaries covering latency, per-request token/context capacity, aggregate resource scalability, and compatible auxiliary-model availability. The assigned contribution-side records directly support their categories; mixed mentions of cost, latency, or memory do not override the stated primary constraint."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c8ee5d739c04a951",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 46,
+      "reason": "All populated categories partition the contributions by the operating setting in which adaptation is required. The assigned samples match their category boundaries: isolated inference, repeated same-instance refinement, task-level prompt optimization, interactive adaptation, or cross-distribution/model-state adaptation."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_c8ee5d739c04a951",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the contributions by the operating setting in which adaptation is required. The assigned samples match their category boundaries: isolated inference, repeated same-instance refinement, task-level prompt optimization, interactive adaptation, or cross-distribution/model-state adaptation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_183068683f314915",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2310_18679v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2310_18679v2:primary",
+          "category_id": "c1",
+          "rationale": "The contribution-side problem explicitly centers on factual hallucination and factual inaccuracies, which match epistemic reliability; the safety/toxicity aspect does not establish a single primary safety assurance property."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All categories use the required assurance-property dimension and their samples generally fit, but this sample combines factual unreliability with toxicity and is not cleanly aligned with the safety category's primary norm-violation boundary. Its explicit factual-hallucination focus supports reassignment to c1."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_183068683f314915",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2310_18679v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2310_18679v2:primary",
+          "category_id": "c2",
+          "rationale": "The contribution explicitly frames toxicity and harmful language as a central output-quality problem; these are norm-violating behaviors covered by safety and norm-aligned behavior, whereas c1 excludes harmfulness-focused failures."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "The partition uses the required primary assurance-property dimension and the categories have valid distinct boundaries. One c1 sample combines factual hallucination with toxicity and directly supports the supplied safety category; reassigning it resolves the mismatch."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_183068683f314915",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c5"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "c5 combines two distinct assurance properties, interpretability/accountability and demographic fairness/equity, despite the required splitting dimension being the primary assurance property at risk. Its samples support separate accountability and fairness boundaries rather than one positive category boundary."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_183068683f314915",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2310_18679v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2310_18679v2:primary",
+          "category_id": "c2",
+          "rationale": "The contribution explicitly identifies toxic or harmful generation as a central assurance problem, which directly fits behavioral safety and integrity; toxicity is excluded from c1 when it is a primary concern."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "The category partition uses the required assurance-property dimension and the other assignments fit their definitions. This item is assigned to epistemic reliability despite explicitly framing harmful or toxic generation as a central problem, so it should be reassigned to behavioral safety and integrity."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_183068683f314915",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:w4391211959:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:w4391211959:primary",
+          "category_id": "c2",
+          "rationale": "The contribution-side problem centers on inference-time backdoors that trigger malicious output changes. It does not provide positive evidence that the reasoning trajectory itself deviates, is manipulated, or becomes inefficient; chain-of-thought is the attack setting and vector rather than the primary assurance-failure locus."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "The categories use the required operational-locus dimension overall, but this item is assigned to reasoning-process integrity without evidence that the reasoning process is the failed object. Its stated failure is malicious alteration of generated outputs, which fits generated behavior and artifacts."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_183068683f314915",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "terminal parent placement approved: Every supplied item directly concerns a language-model assurance failure within the parent scope, including harmful or toxic outputs, security vulnerabilities and backdoors, privacy leakage, fairness, calibration and uncertainty reliability, interpretability, sycophancy, or behavioral alignment."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_94740c1b88468552",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 24,
+      "reason": "All populated categories consistently split model oversight problems by the primary evaluated artifact or operating environment. The assigned samples directly match their categories: text-only language models, visual or multimodal systems, interactive or tool-using agents, executable artifacts, and structured graph-based models. Each category has a distinct positive boundary and follows the parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_94740c1b88468552",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split model oversight problems by the primary evaluated artifact or operating environment. The assigned samples directly match their categories: text-only language models, visual or multimodal systems, interactive or tool-using agents, executable artifacts, and structured graph-based models. Each category has a distinct positive boundary and follows the parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_850733c48401f1b9",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "All populated categories use the required primary-object-of-oversight dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem records directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_850733c48401f1b9",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary-object-of-oversight dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem records directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c3808415d26851a0",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2406_05317v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2406_05317v2:primary",
+          "category_id": "c3",
+          "rationale": "The contribution identifies prohibitive KV-cache memory growth as the central deployment constraint, which directly fits inference resource efficiency; it does not primarily concern preserving or retaining context information."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 35,
+      "reason": "The partition uses the required primary problem constraint dimension, but the long-context memory bottleneck item is misassigned to context capacity and directly fits inference resource efficiency."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c3808415d26851a0",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 35,
+      "reason": "All populated categories partition the parent by primary problem constraint: knowledge-control reliability, context capacity and retention, inference resource efficiency, and security/privacy integrity. Each category has a distinct positive boundary, follows the parent path, and all assigned contribution-side samples directly match its definition."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_c3808415d26851a0",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the parent by primary problem constraint: knowledge-control reliability, context capacity and retention, inference resource efficiency, and security/privacy integrity. Each category has a distinct positive boundary, follows the parent path, and all assigned contribution-side samples directly match its definition."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_b73519e3b17cb96e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories use the required knowledge-control failure condition dimension, follow the parent path, and have distinct boundaries. Assigned samples provide direct evidence for knowledge sufficiency and abstention, internal-external conflict, evidence fidelity or contamination, and reasoning over retrieved context."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_b73519e3b17cb96e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required knowledge-control failure condition dimension, follow the parent path, and have distinct boundaries. Assigned samples provide direct evidence for knowledge sufficiency and abstention, internal-external conflict, evidence fidelity or contamination, and reasoning over retrieved context."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_d86502feebb53f99",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All populated categories consistently split inference-resource inefficiency by primary source: extended-context computation, persistent-context memory, iterative generation, external-context pipeline overhead, and inflexible resource allocation. Each category has a distinct positive boundary, follows the parent path, and its assigned samples directly support the stated definition."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_d86502feebb53f99",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split inference-resource inefficiency by primary source: extended-context computation, persistent-context memory, iterative generation, external-context pipeline overhead, and inflexible resource allocation. Each category has a distinct positive boundary, follows the parent path, and its assigned samples directly support the stated definition."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_ab405aa15e9dc13c",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "All populated categories use the dominant problem constraint dimension, follow the parent path, have distinct boundaries, and their assigned samples directly support the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_ab405aa15e9dc13c",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the dominant problem constraint dimension, follow the parent path, have distinct boundaries, and their assigned samples directly support the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 505,
+      "reason": "All populated categories use the required primary solution operating mode dimension, follow the parent path, have distinct positive boundaries, and their supplied samples directly support the assigned mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary solution operating mode dimension, follow the parent path, have distinct positive boundaries, and their supplied samples directly support the assigned mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_ab755affc149f3ae",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2309_10687v3:primary",
+        "solution:2411_06805v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2309_10687v3:primary",
+          "category_id": "c5",
+          "rationale": "The method primarily uses instruction-based prompting to rephrase the query before answering; it does not construct a substantive structured representation."
+        },
+        {
+          "item_id": "solution:2411_06805v1:primary",
+          "category_id": "c3",
+          "rationale": "The contribution describes an assistant that performs tool usage, action execution, memory building, and plan specification alongside the main model, which is procedural orchestration rather than source retrieval alone."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 169,
+      "reason": "Most categories match the required primary-mechanism dimension, but query rephrasing is instructional steering and ASSISTRAG's described mechanism is a controlled assistant procedure with planning and tool actions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_ab755affc149f3ae",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 169,
+      "reason": "All populated categories use the required primary mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned samples match the stated mechanisms. The child categories have direct evidence supporting their respective retrieval, representation, orchestration, verification, and instructional-steering dimensions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_ab755affc149f3ae",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned samples match the stated mechanisms. The child categories have direct evidence supporting their respective retrieval, representation, orchestration, verification, and instructional-steering dimensions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_5332f0462794140a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 50,
+      "reason": "All populated categories partition retrieval-context solutions by their primary operating mechanism. The assigned samples support the stated boundaries: structural selection, adaptive retrieval or routing, evidence transformation, procedural guidance retrieval, and inference-time integration are distinct and consistently evidenced."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_5332f0462794140a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition retrieval-context solutions by their primary operating mechanism. The assigned samples support the stated boundaries: structural selection, adaptive retrieval or routing, evidence transformation, procedural guidance retrieval, and inference-time integration are distinct and consistently evidenced."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_98f55b1f1cad5ec5",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All populated categories use the required dominant selection or control mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms match those boundaries. The causal, constraint/objective-guided, and composite mechanisms have direct supporting evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_98f55b1f1cad5ec5",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dominant selection or control mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms match those boundaries. The causal, constraint/objective-guided, and composite mechanisms have direct supporting evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_aa7fb1bb89df537a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories use the required dimension of core decision and control mechanisms for adapting retrieval during inference. Each category has a distinct positive boundary, follows the parent path, and all assigned samples directly match their category definitions and evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_aa7fb1bb89df537a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of core decision and control mechanisms for adapting retrieval during inference. Each category has a distinct positive boundary, follows the parent path, and all assigned samples directly match their category definitions and evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_f763576ee3b94c85",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:doi_10_18653_v1_2024_emnlp_main_1193:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:doi_10_18653_v1_2024_emnlp_main_1193:primary",
+          "category_id": "c4",
+          "rationale": "The supplied evidence supports constructing textual question-answer pairs and rationales from observations, but does not positively establish an explicitly maintained or updated state persisting across reasoning or interaction iterations as required by c3; its supported intermediate context is therefore verbal semantic material."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 44,
+      "reason": "The partition uses the required representation dimension overall, but the QuBE contribution lacks direct evidence of persistent or evolving memory/state required for c3. Its supplied definition and evidence instead directly support text-centered question-answer and rationale representations."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_f763576ee3b94c85",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 44,
+      "reason": "All populated categories use the required dimension of dominant explicit representation used to mediate inference, follow the parent path, have distinct positive boundaries, and their assigned samples are supported by direct evidence. Formal graphs and constraints fit c1; executable procedures and reasoning sequences fit c2; evolving state or memory fits c3; text-centered semantic context fits c4; and quantitative or perceptual representations fit c5."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_f763576ee3b94c85",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of dominant explicit representation used to mediate inference, follow the parent path, have distinct positive boundaries, and their assigned samples are supported by direct evidence. Formal graphs and constraints fit c1; executable procedures and reasoning sequences fit c2; evolving state or memory fits c3; text-centered semantic context fits c4; and quantitative or perceptual representations fit c5."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_0e9f4b22d38d6bc9",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All populated categories use the required dimension of core operating mechanism. The assigned samples provide direct evidence for graph construction and aggregation (c1), declarative solver-based constraint mediation (c2), sequential automaton or prefix-path mediation (c3), factorized latent or attribute composition (c4), and schema-contract interfaces between processing components (c5). Each category has a distinct positive boundary and follows the parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_0e9f4b22d38d6bc9",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of core operating mechanism. The assigned samples provide direct evidence for graph construction and aggregation (c1), declarative solver-based constraint mediation (c2), sequential automaton or prefix-path mediation (c3), factorized latent or attribute composition (c4), and schema-contract interfaces between processing components (c5). Each category has a distinct positive boundary and follows the parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_9b12ad2e88cb4a0a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories use the required operational-role dimension, follow the parent path, and have distinct positive boundaries. Each assigned sample directly matches its category: declarative context encoding, procedural reasoning traces, question-answer belief construction, exemplar-based induction, or rationale-conditioned decoding."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_9b12ad2e88cb4a0a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required operational-role dimension, follow the parent path, and have distinct positive boundaries. Each assigned sample directly matches its category: declarative context encoding, procedural reasoning traces, question-answer belief construction, exemplar-based induction, or rationale-conditioned decoding."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_d8c58850cacfa488",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2409_18073v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2409_18073v2:primary",
+          "category_id": "c1",
+          "rationale": "FISER uses a predetermined two-phase sequence: social reasoning first, followed by embodied action reasoning, with no explicit interaction among multiple agents or models."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 53,
+      "reason": "The FISER contribution is a fixed-stage reasoning mechanism, not coordinated agent or model interaction."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_d8c58850cacfa488",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:w4416354085:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:w4416354085:primary",
+          "category_id": "c1",
+          "rationale": "The contribution-side mechanism is predetermined question decomposition through in-context CoT prompting; retrieval is the downstream use enabled by the decomposition, not the primary operating mechanism."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 53,
+      "reason": "The item assigned to c4 is defined primarily by structured question decomposition, which matches fixed-stage procedural reasoning in c1. The remaining categories use the required mechanism dimension and have distinct supported boundaries."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_d8c58850cacfa488",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 53,
+      "reason": "All populated categories use the required core inference-orchestration mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms are supported by the supplied definitions and evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_d8c58850cacfa488",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required core inference-orchestration mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms are supported by the supplied definitions and evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_ead7d3e39a374b04",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:w4391170193:primary",
+        "solution:2503_09241v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:w4391170193:primary",
+          "category_id": "c1",
+          "rationale": "The contribution structures clinical diagnosis through ordered reasoning subtasks such as differential diagnosis, symptom analysis, and diagnostic prioritization; it does not primarily steer model behavior or attention."
+        },
+        {
+          "item_id": "solution:2503_09241v1:primary",
+          "category_id": "c5",
+          "rationale": "The contribution is explicitly an in-context defense mechanism whose defensive exemplars shape safety reasoning before action planning, matching behavioral and safety trajectory steering rather than context selection."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 26,
+      "reason": "Most categories use the required primary control-mechanism dimension and their samples fit. Two samples are misassigned: diagnostic workflow belongs with ordered subtask execution, while defensive prompting belongs with behavioral and safety steering."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_ead7d3e39a374b04",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 26,
+      "reason": "All populated categories use the required primary control-mechanism dimension, follow the fixed-stage reasoning path, have distinct positive boundaries, and their assigned contribution mechanisms match the category definitions. The samples provide direct evidence for decomposition, explicit rule/state guidance, hypothesis or intervention evaluation, context conditioning, and behavioral or attention steering."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_ead7d3e39a374b04",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary control-mechanism dimension, follow the fixed-stage reasoning path, have distinct positive boundaries, and their assigned contribution mechanisms match the category definitions. The samples provide direct evidence for decomposition, explicit rule/state guidance, hypothesis or intervention evaluation, context conditioning, and behavioral or attention steering."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_b81cf35a4cb6c37c",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories use the required dimension of external interaction protocol. Iterative retrieval, tool-mediated action and observation, executable structured operations, and external knowledge transformation have distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms provide direct supporting evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_b81cf35a4cb6c37c",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of external interaction protocol. Iterative retrieval, tool-mediated action and observation, executable structured operations, and external knowledge transformation have distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms provide direct supporting evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_fcdb0809fe2b123e",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2402_17497v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2402_17497v2:primary",
+          "category_id": "c3",
+          "rationale": "The defining verification signal comes from relevance and reliability assessment of retrieved documents and knowledge consistency, which directly fits external evidence validation rather than internal assessment."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 19,
+      "reason": "The categories use the required verification-signal provenance dimension and the other assignments fit their boundaries. The relevance-aware RAG item is externally grounded because its assessment module evaluates retrieved documents and cross-checks knowledge consistency."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_fcdb0809fe2b123e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 19,
+      "reason": "All populated categories partition verification-signal provenance with distinct positive boundaries, follow the parent path, and have assigned mechanisms supported by their definitions and evidence. Formal derivation, internal assessment, external evidence, alternative-path comparison, and error-history signals are consistently represented."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_fcdb0809fe2b123e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition verification-signal provenance with distinct positive boundaries, follow the parent path, and have assigned mechanisms supported by their definitions and evidence. Formal derivation, internal assessment, external evidence, alternative-path comparison, and error-history signals are consistently represented."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_edfef9d47dbcf0f2",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2510_04618v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2510_04618v3:primary",
+          "category_id": "c5",
+          "rationale": "ACE explicitly preserves evolving playbooks and agent memory across iterations, making persistent knowledge accumulation its primary feedback-processing topology rather than immediate interaction-driven control."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 141,
+      "reason": "The ACE sample is assigned to interaction-driven control but its defining mechanism stores and incrementally updates reusable context and memory for subsequent use, which directly matches persistent knowledge accumulation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_edfef9d47dbcf0f2",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2410_10020v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2410_10020v1:primary",
+          "category_id": "c5",
+          "rationale": "The corrective reflection exemplar is added to the doctor agent's system prompt and guides subsequent interactions, making feedback-derived knowledge reusable beyond the immediate correction episode; this matches persistent knowledge accumulation rather than transient trajectory control."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 141,
+      "reason": "The feedback-processing topology is generally coherent, but the automatic correction framework stores a reflection exemplar for subsequent interactions, which directly fits persistent knowledge accumulation (c5) and conflicts with c4's exclusion of reusable knowledge."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_edfef9d47dbcf0f2",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2504_05312v4:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2504_05312v4:primary",
+          "category_id": "c5",
+          "rationale": "Amber's defining mechanism is an Agent-based Memory Updater that integrates and refines accumulated knowledge across retrieval steps, matching persistent knowledge accumulation rather than transient trajectory control."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 141,
+      "reason": "The c1-c5 partition uses feedback processing topology with distinct internal, verifier-mediated, optimization, interaction, and persistent-state boundaries. Amber is directly supported as persistent feedback-derived memory and conflicts with c4's exclusion of reusable knowledge retention."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_edfef9d47dbcf0f2",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2503_23029v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2503_23029v1:primary",
+          "category_id": "c4",
+          "rationale": "The method uses retrieved evidence, iterative relevance filtering, and progressive retrieval/generation to steer the ongoing reasoning trajectory, which fits interaction-driven control rather than purely internal self-evaluation."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 141,
+      "reason": "Most categories use the required feedback-processing topology and their samples fit, but IP-RAR depends on iterative external retrieval and evidence filtering, conflicting with c1's exclusion of external evidence sources."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_edfef9d47dbcf0f2",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 141,
+      "reason": "All populated categories partition the feedback-processing topology dimension with distinct positive boundaries, follow the parent path, and have assigned samples directly supported by their definitions and evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_edfef9d47dbcf0f2",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the feedback-processing topology dimension with distinct positive boundaries, follow the parent path, and have assigned samples directly supported by their definitions and evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_edfdc1439620d028",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:w4366565380:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:w4366565380:primary",
+          "category_id": "c1",
+          "rationale": "The supplied evidence describes using a prior answer to guide iterative refinement of the answer, but does not support explicit comparison, selection, branching, or exploration among distinct candidate trajectories required by c4."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 30,
+      "reason": "PHP is incumbent-answer refinement rather than candidate-space exploration; the remaining categories use the required primary locus of self-evaluative adaptation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_edfdc1439620d028",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 30,
+      "reason": "All populated categories use the required primary locus of self-evaluative adaptation, follow the parent path, and have distinct positive boundaries. The assigned samples match artifact revision, reasoning-state restructuring, reflection-process control, candidate exploration, and cross-instance experience accumulation respectively."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_edfdc1439620d028",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary locus of self-evaluative adaptation, follow the parent path, and have distinct positive boundaries. The assigned samples match artifact revision, reasoning-state restructuring, reflection-process control, candidate exploration, and cross-instance experience accumulation respectively."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_fff70db89cc691a7",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c5"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "c5 does not follow its parent path: prior-output hinting explicitly reuses an earlier artifact without self-evaluation, critique, diagnosis, comparison, or reward, so it is outside the parent category of self-evaluative artifact revision."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_fff70db89cc691a7",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 10,
+      "reason": "All populated categories partition the required dimension of self-evaluation signal operationalization, follow the parent path, have distinct positive boundaries, and their assigned mechanisms provide matching evidence: natural-language critique, discrete diagnostics, reconstruction or consistency relations, and scalar reward evaluation."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_fff70db89cc691a7",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the required dimension of self-evaluation signal operationalization, follow the parent path, have distinct positive boundaries, and their assigned mechanisms provide matching evidence: natural-language critique, discrete diagnostics, reconstruction or consistency relations, and scalar reward evaluation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_9dddbeb77af018d2",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2601_15808v2:primary",
+        "solution:doi_10_18653_v1_2025_findings_emnlp_975:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2601_15808v2:primary",
+          "category_id": "c3",
+          "rationale": "The immediate correction signal is rubric-based verifier judgment and detailed qualitative feedback; retrieval supplies evidence for the verifier but is not the adjudication mechanism directing revision."
+        },
+        {
+          "item_id": "solution:doi_10_18653_v1_2025_findings_emnlp_975:primary",
+          "category_id": "c3",
+          "rationale": "The supplied evidence describes a multi-faceted evaluation of correctness, clarity, and informativeness, which is qualitative semantic assessment rather than an explicitly numerical score, reward, probability, or candidate comparison."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 47,
+      "reason": "Most assignments match the primary feedback adjudication mechanism, but these two samples are assigned to scalar or evidence-grounded categories without direct support for numerical scoring or evidence-led correction. Their supplied definitions instead support semantic evaluation and critique."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_9dddbeb77af018d2",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 47,
+      "reason": "The populated categories primarily partition by feedback adjudication mechanism (formal validation, evidence, semantic critique, scalar scoring, or tool mediation), but the parent path declares the splitting dimension as feedback processing topology. The supplied required dimension is primary feedback adjudication mechanism, so the current path dimension is semantically inconsistent with the category boundaries."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_9dddbeb77af018d2",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 47,
+      "reason": "All populated categories consistently split verifier-mediated correction by feedback-processing topology. The assigned samples support self-contained refinement, direct generator-verifier exchange, coordinated multi-agent assessment, or controller-mediated intervention along their stated evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_9dddbeb77af018d2",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split verifier-mediated correction by feedback-processing topology. The assigned samples support self-contained refinement, direct generator-verifier exchange, coordinated multi-agent assessment, or controller-mediated intervention along their stated evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_870255fbe48e2aba",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories use the required primary correction-signal mechanism dimension. Execution, retrieval, formal-consistency, and evaluative-scoring signals have distinct positive boundaries, follow the feedback-driven refinement path, and their assigned contribution mechanisms match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_870255fbe48e2aba",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary correction-signal mechanism dimension. Execution, retrieval, formal-consistency, and evaluative-scoring signals have distinct positive boundaries, follow the feedback-driven refinement path, and their assigned contribution mechanisms match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_78109c23ba6ed75e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 18,
+      "reason": "All populated categories use the required primary feedback evidence source dimension, have distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms match the definitions. Mixed mechanisms are classified by the stated primary correction signal."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_78109c23ba6ed75e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary feedback evidence source dimension, have distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms match the definitions. Mixed mechanisms are classified by the stated primary correction signal."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_678206e7d7a2de69",
+      "error": "APIStatusError: Error code: 402 - {'error': {'message': '当前通道不可用，请稍后重试或切换线路', 'type': 'bad_response_status_code', 'param': '', 'code': 'bad_response_status_code'}}"
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_f4b2335d62803d8a",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c4"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 105,
+      "reason": "c4 is not consistently bounded by representation-constrained composition: RCE uses inference-time latent concept-subspace spawning, selection, merging, and consolidation, but the supplied evidence does not show that this representation defines, composes, or validates a feasible reasoning or action space. Revise c4's boundary or split representation adaptation from constraint-based composition."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_f4b2335d62803d8a",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:w4393160302:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:w4393160302:primary",
+          "category_id": "c4",
+          "rationale": "The contribution defines a graph-based reasoning representation whose primary mechanism is arbitrary thought transformation, aggregation, pruning, and feedback organization; it does not provide direct evidence that explicit state-space traversal is the central operating mechanism."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 105,
+      "reason": "GoT is supported by the representation-structured reasoning category, while its supplied definition and evidence do not establish explicit state-space navigation as the primary mechanism required by c1."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_f4b2335d62803d8a",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2404_12253v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2404_12253v2:primary",
+          "category_id": "c1",
+          "rationale": "The contribution-side mechanism is centered on option-level Monte Carlo Tree Search that navigates and merges states in an explicit search structure. Adaptive branching is part of that traversal rather than the primary independent computation-allocation mechanism required by c5."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 105,
+      "reason": "The partition uses the required operating-mechanism dimension and categories have distinct boundaries, but ALPHALLM is misassigned: its supplied definition and evidence identify explicit MCTS trajectory search as the central mechanism, which fits c1 more directly than adaptive computation control in c5."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_f4b2335d62803d8a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 105,
+      "reason": "All populated categories use the required core operating mechanism dimension, follow the parent scope, have distinct positive boundaries, and their assigned contribution-side mechanisms are supported by the supplied definitions, summaries, and evidence quotes."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_f4b2335d62803d8a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required core operating mechanism dimension, follow the parent scope, have distinct positive boundaries, and their assigned contribution-side mechanisms are supported by the supplied definitions, summaries, and evidence quotes."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_a836a757daadd8fa",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2502_01142v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2502_01142v2:primary",
+          "category_id": "c2",
+          "rationale": "The contribution explicitly models retrieval as an MDP with atomic retrieve-versus-rely decisions and searches reasoning paths formed by those decisions, which fits a procedural action-decision structure more directly than primarily evolving natural-language sequence states."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 46,
+      "reason": "The representation-based dimension is suitable and the category boundaries are distinct, but DeepRAG's supplied evidence centers on navigating retrieval decisions and strategies in an MDP rather than traversing primarily textual states."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_a836a757daadd8fa",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 46,
+      "reason": "All populated categories use the required dimension of traversed state-space representation, follow the parent path, have distinct positive boundaries, and their supplied contribution-side samples match those boundaries."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_a836a757daadd8fa",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of traversed state-space representation, follow the parent path, have distinct positive boundaries, and their supplied contribution-side samples match those boundaries."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_0c75fcf982247673",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c2",
+        "c4"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 25,
+      "reason": "The c2 and c4 boundaries are not supported consistently by their assigned samples. c2 requires thought- or span-level transitions, but several samples provide evidence only of tree/node/path traversal without identifying coherent natural-language segments as the transition unit. c4 requires explicit action, retrieval, tool, or other operational transitions, but PlanU is evidenced primarily by node return distributions, uncertainty, and state novelty, without a demonstrated action-level transition. The token-level, template-slot, and whole-path categories have direct supporting evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_0c75fcf982247673",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2404_12253v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2404_12253v2:primary",
+          "category_id": "c2",
+          "rationale": "The supplied definition and evidence describe option-level MCTS with adaptive branching and state merging, where explicit search states are navigated; they do not establish that entire partial trajectories are the basic transition unit required by c5."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 25,
+      "reason": "ALPHALLM is supported as explicit state-level search, not whole-path or directional transition."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_0c75fcf982247673",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2501_19278v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2501_19278v1:primary",
+          "category_id": "c2",
+          "rationale": "The mechanism advances ants through an explicit tree of thought by selecting and traversing intermediate nodes. Its pheromone-guided movement organizes node-level state transitions; reinforcing complete paths is an evaluation and update operation, not the primary transition unit required by c5."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 25,
+      "reason": "The partition uses the required transition-structure dimension, and the other assignments fit their stated boundaries. ACO-ToT is misassigned because its primary mechanism traverses explicit intermediate tree states rather than constructing or revising entire partial paths as the transition unit."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_0c75fcf982247673",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2412_12881v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2412_12881v1:primary",
+          "category_id": "c2",
+          "rationale": "The evidence describes retrieval as evaluating and guiding MCTS nodes without directly defining the state transition; the primary mechanism is explicit natural-language node refinement rather than action- or tool-level traversal."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 25,
+      "reason": "RAG-Star's retrieval step supplies verification and reward guidance for internal reasoning but does not define the candidate transition, so it fits explicit state-level transitions rather than action- or tool-level transitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_0c75fcf982247673",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2404_05449v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2404_05449v3:primary",
+          "category_id": "c2",
+          "rationale": "The mechanism operates on explicit search-tree states, available actions, and successor states, then uses the derived guidelines to generate or evaluate subsequent states; it does not define an external action or tool call as the transition unit."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 25,
+      "reason": "The partition uses the required transition-structure dimension and the other samples fit their assigned categories. RoT is misassigned to action- or tool-level transitions because its evidence describes explicit state traversal and state/action evaluation within a search tree, which directly fits explicit state-level transitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_0c75fcf982247673",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 25,
+      "reason": "All populated categories use the required primary transition-structure dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution mechanisms directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_0c75fcf982247673",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary transition-structure dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution mechanisms directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1b36c07167a67c56",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2502_18729v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2502_18729v1:primary",
+          "category_id": "c5",
+          "rationale": "The contribution constructs and organizes diverse thought-chain candidates through iterative generation and bootstrap sampling, then forms an ensemble; the supplied evidence does not support consensus, agreement, frequency, or likelihood-based aggregation required by c1."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 32,
+      "reason": "RFoT is misassigned to consensus aggregation because its defining operations are candidate-space construction and randomized ensemble formation, without direct evidence of consensus-based coordination. The remaining categories use the required candidate-path coordination mechanism and have matching assigned samples."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1b36c07167a67c56",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 32,
+      "reason": "All populated categories consistently partition candidate-path coordination mechanisms: consensus aggregation, interactive competition, independent verification, adaptive weighted fusion, and structured candidate-space construction. Each category has a distinct positive boundary, follows the parent path, and its assigned samples provide direct evidence for that mechanism."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_1b36c07167a67c56",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently partition candidate-path coordination mechanisms: consensus aggregation, interactive competition, independent verification, adaptive weighted fusion, and structured candidate-space construction. Each category has a distinct positive boundary, follows the parent path, and its assigned samples provide direct evidence for that mechanism."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1fdcb53af021112f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories use the required primary adjudication-signal dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms provide direct supporting evidence for the assigned categories."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_1fdcb53af021112f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary adjudication-signal dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms provide direct supporting evidence for the assigned categories."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_bfcf345a4e9073a8",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 43,
+      "reason": "All populated categories use the required core inference resource-control mechanism dimension, have distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms directly match their definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_bfcf345a4e9073a8",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required core inference resource-control mechanism dimension, have distinct positive boundaries, follow the parent path, and their assigned contribution-side mechanisms directly match their definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_b6b1ac3609a0009d",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c6"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "c6 describes callable compaction of historical interaction context, not an intervention that shortens, skips, terminates, or compresses the model's generated reasoning or output trajectory as required by the parent path and splitting dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_b6b1ac3609a0009d",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories consistently partition trajectory-reduction intervention form. The assigned samples directly support their categories: runtime stopping, explicit unit skipping, textual reconstruction, latent substitution, generation-policy control, and accumulated trajectory compaction. Boundaries are distinct and follow the parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_b6b1ac3609a0009d",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently partition trajectory-reduction intervention form. The assigned samples directly support their categories: runtime stopping, explicit unit skipping, textual reconstruction, latent substitution, generation-policy control, and accumulated trajectory compaction. Boundaries are distinct and follow the parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_2f56d94112d78bab",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "All populated categories use the required primary state-compression operating mechanism dimension, have distinct positive boundaries, and their assigned samples provide direct evidence of the corresponding mechanism. The hierarchical aggregation in DHSA is ancillary to its primary sparse-attention routing, while the dual-memory design in EgoLCD supports explicit history replacement."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_2f56d94112d78bab",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary state-compression operating mechanism dimension, have distinct positive boundaries, and their assigned samples provide direct evidence of the corresponding mechanism. The hierarchical aggregation in DHSA is ancillary to its primary sparse-attention routing, while the dual-memory design in EgoLCD supports explicit history replacement."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_70fe650af69ba271",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 45,
+      "reason": "The populated partition primarily distinguishes solution operating mode and intervention type (assessment, latent intervention, attention transformation, token control, workflow orchestration), not a single primary computational object. c1 and c2 both operate on hidden or latent signals, while c1 and c4 both include output-distribution signals; the evidence supports the existing operating-mode dimension but not the required object-only dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_70fe650af69ba271",
+      "error": "APIStatusError: Error code: 408 - {'error': {'message': '当前通道不可用，请稍后重试或切换线路', 'type': 'bad_response_status_code', 'param': '', 'code': 'bad_response_status_code'}}"
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_70fe650af69ba271",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 45,
+      "reason": "The populated partition is organized primarily by operating mode—assessment, intervention, transformation, decoding control, and workflow orchestration—rather than one consistent computational object. Several categories mix distinct objects, especially c1 and c5, so the required object-based dimension is not applied consistently."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_70fe650af69ba271",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c5"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 43,
+      "reason": "c5 combines two distinct insertion points—runtime execution-loop control and trainable-parameter adaptation—and its fine-tuning inclusion conflicts with the parent focus on inference-time monitoring and internal intervention. The remaining categories generally align with the required pipeline-insertion dimension and their assigned mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_70fe650af69ba271",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 39,
+      "reason": "All populated categories use the required primary insertion-point dimension, follow the parent path, have distinct boundaries, and their supplied contribution-side mechanisms fit the assigned categories."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_70fe650af69ba271",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary insertion-point dimension, follow the parent path, have distinct boundaries, and their supplied contribution-side mechanisms fit the assigned categories."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_ab1b5b2b23b05a56",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "The populated categories consistently split by primary internal-state operation—diagnosis, recombination, runtime steering, and parameterized editing—but the parent path declares the splitting dimension as primary insertion point in the model execution pipeline. Revise the dimension to match the supported operation-based partition."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_ab1b5b2b23b05a56",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories consistently split by the primary operation performed on internal states. Measurement, synthesis, runtime intervention, and persistent parameterized editing have distinct positive boundaries, follow the parent path, and their assigned samples directly match the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_ab1b5b2b23b05a56",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split by the primary operation performed on internal states. Measurement, synthesis, runtime intervention, and persistent parameterized editing have distinct positive boundaries, follow the parent path, and their assigned samples directly match the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_8353147dd9acd1b1",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "All populated categories use the required feedback update locus dimension, follow the parent path, have distinct positive boundaries, and their assigned solution mechanisms match the category definitions with direct evidence support."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_8353147dd9acd1b1",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required feedback update locus dimension, follow the parent path, have distinct positive boundaries, and their assigned solution mechanisms match the category definitions with direct evidence support."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_678206e7d7a2de69",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c4"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 36,
+      "reason": "c4 defines inference-time candidate refinement without parameter or policy updating, which conflicts with the parent category's objective-based optimization path and the required feedback-to-update coupling dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_678206e7d7a2de69",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 36,
+      "reason": "All populated categories partition solutions by feedback-to-update coupling, with distinct boundaries covering trajectory-policy optimization, feedback-derived supervision fitting, restricted-parameter adaptation, and inference-control-state optimization. Assigned samples match their category definitions and provide positive evidence for the relevant update mechanism."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_678206e7d7a2de69",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition solutions by feedback-to-update coupling, with distinct boundaries covering trajectory-policy optimization, feedback-derived supervision fitting, restricted-parameter adaptation, and inference-control-state optimization. Assigned samples match their category definitions and provide positive evidence for the relevant update mechanism."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_b1796e76ff89cf1b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All populated categories partition the supplied solution mechanisms by the primary locus of policy optimization. Generative outputs, externally executed actions, internal reasoning transitions, curriculum-task generation, and abstract strategy selection each have distinct positive boundaries, and every assigned sample is directly supported by its definition and evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_b1796e76ff89cf1b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the supplied solution mechanisms by the primary locus of policy optimization. Generative outputs, externally executed actions, internal reasoning transitions, curriculum-task generation, and abstract strategy selection each have distinct positive boundaries, and every assigned sample is directly supported by its definition and evidence."
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 2,
+      "approved_item_count": 1
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "solution",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 1
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 2,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 2,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "solution",
+      "round": 2,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "solution",
+      "round": 3,
+      "proposed_item_count": 2,
+      "approved_item_count": 2
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 4,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "local_child_partition",
+      "tree": "solution",
+      "parent_id": "category_70fe650af69ba271",
+      "approved": true,
+      "action": "approve",
+      "reason": "The child categories consistently split by the primary runtime target being monitored or intervened upon: uncertainty signals, reasoning artifacts, or concrete execution failures. Each category has a distinct positive boundary, and all assigned records directly fit both their category and the parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "problem",
+      "parent_id": "category_3d0078939ddad11f",
+      "approved": false,
+      "action": "revise_categories",
+      "reason": "c1 uses the required substrate-based dimension and its sample fits the proposed ancestor path, but its boundary is not distinct from the existing Structured symbolic or tabular knowledge sibling because c1 includes evolving graphs, while that sibling explicitly includes graph-based reasoning. Revise c1 to narrowly require spatially and temporally evolving signals or sensor fields under disruptive-event shifts, excluding graph-based symbolic or relational knowledge unless the core problem is dynamic spatiotemporal forecasting."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "problem",
+      "parent_id": "category_3d0078939ddad11f",
+      "approved": true,
+      "action": "approve",
+      "reason": "The new category uses the required sibling dimension by defining a distinct primary substrate: evolving spatial-temporal sensor and physical signals under disruptive distribution shifts. Its boundary is positive and non-overlapping with language-only reasoning, external text, structured knowledge, generic multimodal grounding, operational deployment constraints, and user-item interaction evidence. The assigned item directly describes spatiotemporal forecasting failures caused by sparse, heterogeneous, non-recurring disruptive events and fits the ancestor path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "problem",
+      "parent_id": "category_c3668d74b92bc7fc",
+      "approved": false,
+      "action": "revise_categories",
+      "reason": "The proposed category does not have a distinct positive boundary from the existing siblings. Its evidence-coverage and missing-grounding cases overlap with Evidence acquisition bottlenecks, while unverifiability, hallucinations, factual inaccuracies, and unsupported generation overlap with Evidence adjudication and application bottlenecks. The assigned item is broadly within the ancestor path, but its current description does not establish a primary bottleneck distinct from those existing categories."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "problem",
+      "parent_id": "category_c3668d74b92bc7fc",
+      "approved": false,
+      "action": "revise_categories",
+      "reason": "The proposed category does not have a distinct positive boundary from the existing Evidence adjudication and application bottlenecks sibling, which already explicitly includes unsupported generation despite available evidence and failure to apply accepted evidence faithfully. The assigned sample is also too broad and emphasizes factual inaccuracies, unverifiable outputs, and missing domain knowledge rather than a clearly grounded-text-specific realization bottleneck. Revise c1 to separate it from existing evidence adjudication/application failures and to require an explicit post-grounding generation bottleneck."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": true,
+      "action": "approve",
+      "reason": "Both new categories use the required primary solution operating mode dimension, have distinct positive boundaries from each other and all existing siblings, and their assigned records directly fit their categories and the solution_space ancestor path. c1 covers direct generation of deployable parameters from input evidence, while c2 covers inference-time optimization of restricted parameters."
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 1
+    }
+  ]
+}

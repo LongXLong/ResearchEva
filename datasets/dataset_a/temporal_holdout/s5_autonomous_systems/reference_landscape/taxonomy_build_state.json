@@ -1,0 +1,2214 @@
+{
+  "schema_version": "1.0",
+  "pending_branches": [],
+  "reconciliation": {
+    "schema_version": "1.0",
+    "phase": "complete",
+    "initial_review_leaf_count": 179,
+    "initial_rerouted_leaf_count": 113,
+    "locally_expanded_leaf_count": 156,
+    "terminally_placed_leaf_count": 0,
+    "sibling_extended_leaf_count": 2,
+    "post_extension_rerouted_leaf_count": 2,
+    "completed_queue_ids": [
+      "category_bf83ba5fbfcac7e6",
+      "category_9d086a0fa9cb91a7",
+      "category_387d845dc8bc2e6d",
+      "category_6cefb0dfa1b3a9e2",
+      "category_7bd69a2f41f88a55",
+      "category_c324579988b6090f"
+    ],
+    "completed_ancestor_ids": [
+      "category_263a8236ebe50e62",
+      "category_20145d3dc8fcc1e6",
+      "solution_root"
+    ],
+    "scope_exclusions": [],
+    "scope_decisions": [],
+    "diagnostics": [
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 3
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 3,
+        "approved_item_count": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 3,
+        "approved": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 4,
+        "approved": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 3
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 3,
+        "approved_item_count": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 3,
+        "approved": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 4,
+        "approved": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 3,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 2,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 2,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 2,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 2,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 2,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 1,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 3,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 2,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 2,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 2,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 1,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 2,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 2,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 3
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 3,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 3,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 3
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 3,
+        "approved_item_count": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 3,
+        "approved": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 3
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 2,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 2,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 3,
+        "proposed": 3
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 3,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 3,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 1,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 2,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 2,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 2,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 4,
+        "approved": 4
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 2,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 2,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 2,
+        "items": 4,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 2,
+        "proposed_item_count": 1,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 2,
+        "proposed": 1,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 2,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 2,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 2,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 3,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 3,
+        "proposed_item_count": 1,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 3,
+        "proposed": 1,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "problem_root",
+        "approved": false,
+        "action": "revise_dimension",
+        "reason": "The proposed children do not use one coherent splitting dimension. c1–c3 primarily divide autonomy capabilities by technical task, c4 divides architectural organization, and c5 divides data or evaluation-resource limitations. The expansion therefore mixes research task, system organization, and resource/evaluation properties rather than consistently partitioning contributions by primary technical function."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "problem_root",
+        "approved": true,
+        "action": "approve",
+        "reason": "The populated categories consistently split the parent by the locus of the primary unmet need: information production or interpretation, physical motion execution, action selection, autonomy-stack organization, and data or evaluation resources. Each category has a distinct positive boundary, and every supplied contribution record directly fits its assigned category and parent path."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "solution",
+        "parent_id": "category_128dc9970b50d590",
+        "approved": true,
+        "action": "approve",
+        "reason": "All four populated categories partition the parent by a coherent primary learning mechanism: training-sample optimization, interactive incremental adaptation, teacher-student transfer, and cross-modal fusion. Each category has a distinct positive boundary, and its assigned contribution directly fits both the category and the Offline Data-Driven Methods parent."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "solution",
+        "parent_id": "category_0c042ba9dcd58c7f",
+        "approved": true,
+        "action": "approve",
+        "reason": "The categories use one coherent splitting dimension: the primary online search mechanism. They distinctly separate sampled graph/tree expansion, stochastic trajectory-perturbation optimization, and explicit Monte Carlo action-tree rollout search. Each populated category has a positive boundary, and every assigned record directly matches its category and the Sampling and Rollout Search parent path."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "solution",
+        "parent_id": "category_719bd8b639c1700c",
+        "approved": false,
+        "action": "revise_dimension",
+        "reason": "The proposed partition does not consistently use primary technical function: c1–c4 classify operational mechanisms, while c5 combines analysis, evaluation, and reusable infrastructure, which are different contribution types rather than one technical function. Additionally, the RVO item in c2 is primarily a planning/control contribution and conflicts with c2's exclusion criteria. Revise the splitting dimension before approving the partition."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "solution",
+        "parent_id": "category_719bd8b639c1700c",
+        "approved": false,
+        "action": "reassign_items",
+        "reason": "The categories use a coherent primary-role dimension, and the other assignments fit their category boundaries. This item is misassigned because its principal contribution is comparative characterization and recommendations, which fit Formal Coordination Characterization rather than Coordination Information Handling."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "solution",
+        "parent_id": "category_719bd8b639c1700c",
+        "approved": true,
+        "action": "approve",
+        "reason": "The categories consistently split contributions by their primary role in the coordination pipeline: information handling, learned decision synthesis, executable coordination synthesis, formal characterization, and reusable infrastructure. Each populated category has a distinct boundary, and the assigned records directly match both their category definitions and the parent path."
+      },
+      {
+        "stage": "taxonomy_ancestor_extension",
+        "tree": "problem",
+        "ancestor_id": "category_263a8236ebe50e62",
+        "item_count": 2,
+        "outcome": "extension_not_approved"
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "solution",
+        "parent_id": "category_20145d3dc8fcc1e6",
+        "approved": true,
+        "action": "approve",
+        "reason": "Diffusion-Based Generative Planning uses a distinct primary online generation mechanism: iterative denoising or score-based transformation of learned trajectory distributions. Its boundary is positive and distinct from continuous constrained optimization, rollout or graph search, population evolution, symbolic synthesis, and direct representation-driven construction. The assigned MRMP item directly fits because diffusion denoising is the primary generator, while Lagrangian updates and projection incorporate constraints within that process."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "solution",
+        "parent_id": "solution_root",
+        "approved": false,
+        "action": "revise_categories",
+        "reason": "Hierarchical Policy Execution does not have a distinct positive boundary from the existing Offline Data-Driven Methods category, whose inclusion criteria explicitly cover reinforcement learning, including hierarchical reinforcement learning. It also overlaps Distributed Coordination and Communication for multi-agent hierarchical policies such as HAVEN. Revise c1 to establish a non-overlapping operating-mode boundary while preserving its substantive within-agent hierarchy criterion."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "solution",
+        "parent_id": "solution_root",
+        "approved": true,
+        "action": "approve",
+        "reason": "Hierarchical Policy Execution uses the required solution operating mode dimension and has a distinct positive boundary: runtime within-agent hierarchical selection of goals, options, or macro-actions over lower-level actions. This boundary is separable from offline learning, inter-agent coordination, online optimization, recursive inference, reactive processing, and explicit modeling through the stated exclusions. The HAVEN sample directly fits because it uses a two-level policy with high-level macro-actions and low-level primitive actions as the central runtime mechanism."
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 2,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 2,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 2,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 2,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 2,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 2,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed_item_count": 2,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed": 2,
+        "approved": 2
+      }
+    ],
+    "expansion_decisions": [
+      {
+        "tree": "problem",
+        "parent_id": "problem_root",
+        "review_queue_id": "category_bf83ba5fbfcac7e6",
+        "item_count": 17,
+        "assigned_item_count": 17,
+        "outcome": "committed",
+        "splitting_dimension": "locus of the primary unmet need in the autonomy lifecycle",
+        "revision_count": 1,
+        "reason": "The records address distinct stages or layers of autonomous-system capability: acquiring and interpreting information, executing physically feasible motion, selecting tasks or actions, coordinating the autonomy stack, or supplying the data and evaluation foundation. This replaces the prior mixed dimension by applying the same lifecycle-locus criterion to every category."
+      },
+      {
+        "tree": "problem",
+        "parent_id": "category_b3fb058dd77393af",
+        "review_queue_id": "category_9d086a0fa9cb91a7",
+        "item_count": 2,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "solution",
+        "parent_id": "category_128dc9970b50d590",
+        "review_queue_id": "category_387d845dc8bc2e6d",
+        "item_count": 4,
+        "assigned_item_count": 4,
+        "outcome": "committed",
+        "splitting_dimension": "Primary learning mechanism used to derive or improve capability from data",
+        "revision_count": 0,
+        "reason": "The records share an offline data-driven solution role but differ in the mechanism by which data produces capability: training-sample optimization, human-guided incremental adaptation, teacher-to-student feature transfer, or cross-modal representation fusion. These mechanisms form durable and mutually exclusive categories based on the contribution's primary learning operation."
+      },
+      {
+        "tree": "solution",
+        "parent_id": "category_b886b6f3c1a63f97",
+        "review_queue_id": "category_6cefb0dfa1b3a9e2",
+        "item_count": 2,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "solution",
+        "parent_id": "category_0c042ba9dcd58c7f",
+        "review_queue_id": "category_7bd69a2f41f88a55",
+        "item_count": 11,
+        "assigned_item_count": 11,
+        "outcome": "committed",
+        "splitting_dimension": "Primary online search mechanism used to generate and evaluate candidate solutions",
+        "revision_count": 0,
+        "reason": "The records share sampling- or rollout-based online planning but use distinct, durable search mechanisms: graph/tree expansion, stochastic trajectory-perturbation optimization, or explicit action-tree rollout search. This dimension separates the methods by how candidate solutions are generated, rather than by application domain or constraint type."
+      },
+      {
+        "tree": "solution",
+        "parent_id": "category_719bd8b639c1700c",
+        "review_queue_id": "category_c324579988b6090f",
+        "item_count": 125,
+        "assigned_item_count": 124,
+        "outcome": "committed",
+        "splitting_dimension": "primary role of the contribution in the coordination pipeline",
+        "revision_count": 1,
+        "reason": "Replace the inconsistent primary-technical-function partition with a pipeline-role dimension. This separates information construction and exchange, learned decision synthesis, executable coordination, formal characterization, and reusable research infrastructure. It also places learning-based controllers such as the RVO method under executable coordination when their principal output is a trajectory or action, rather than under learning merely because learning is used internally."
+      },
+      {
+        "tree": "solution",
+        "ancestor_id": "category_20145d3dc8fcc1e6",
+        "item_count": 2,
+        "assigned_item_count": 1,
+        "outcome": "ancestor_sibling_extension_committed",
+        "splitting_dimension": "primary online solution-generation mechanism",
+        "revision_count": 0,
+        "reason": "Diffusion-Based Generative Planning uses a distinct primary online generation mechanism: iterative denoising or score-based transformation of learned trajectory distributions. Its boundary is positive and distinct from continuous constrained optimization, rollout or graph search, population evolution, symbolic synthesis, and direct representation-driven construction. The assigned MRMP item directly fits because diffusion denoising is the primary generator, while Lagrangian updates and projection incorporate constraints within that process."
+      },
+      {
+        "tree": "solution",
+        "ancestor_id": "solution_root",
+        "item_count": 1,
+        "assigned_item_count": 1,
+        "outcome": "ancestor_sibling_extension_committed",
+        "splitting_dimension": "solution operating mode",
+        "revision_count": 1,
+        "reason": "Hierarchical Policy Execution uses the required solution operating mode dimension and has a distinct positive boundary: runtime within-agent hierarchical selection of goals, options, or macro-actions over lower-level actions. This boundary is separable from offline learning, inter-agent coordination, online optimization, recursive inference, reactive processing, and explicit modeling through the stated exclusions. The HAVEN sample directly fits because it uses a two-level policy with high-level macro-actions and low-level primitive actions as the central runtime mechanism."
+      }
+    ],
+    "reroute_decisions": [
+      {
+        "tree": "problem",
+        "item_id": "leaf_87a50c4f77e9d8db",
+        "target_category_id": "category_263a8236ebe50e62",
+        "round": 1,
+        "audit_reason": "The contribution directly concerns visual-inertial odometry, estimating camera motion and scene geometry, and observability of scale and gravity, fitting state estimation and sensor fusion."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_cc6d64ffd9c5df2d",
+        "target_category_id": "category_1be77355902e8f75",
+        "round": 1,
+        "audit_reason": "The contribution directly studies coordinated trajectories for multiple agents subject to collision-avoidance and formation constraints, fitting multi-agent coordination."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_d98612158b8d3b30",
+        "target_category_id": "category_b4e54135d5a689c2",
+        "round": 1,
+        "audit_reason": "The contribution directly generates collision-free trajectories amid spatially and temporally uncertain moving obstacles, fitting motion planning and navigation."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_76fd3be634428275",
+        "target_category_id": "category_b4e54135d5a689c2",
+        "round": 1,
+        "audit_reason": "The contribution directly targets robot trajectory generation under collision-avoidance, kinematic/dynamic, and task constraints, matching motion planning and navigation."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_76a552e18338f746",
+        "target_category_id": "category_ff5ad4cf5870dae7",
+        "round": 1,
+        "audit_reason": "The contribution proposes whole-body MPC coordinating torso and foot motions for legged locomotion while responding to environmental constraints, directly fitting robot control and locomotion."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_2b7ec21faf64b3c5",
+        "target_category_id": "category_263a8236ebe50e62",
+        "round": 1,
+        "audit_reason": "The contribution directly performs 3D object detection and dense depth reconstruction by fusing LiDAR and RGB imagery, fitting perception and geometric scene representation."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_a93a902d63673073",
+        "target_category_id": "category_b4e54135d5a689c2",
+        "round": 1,
+        "audit_reason": "The contribution explicitly generates collision-free, goal-directed, time-efficient motion for articulated robots, directly matching motion planning and navigation."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_c3576a83b0b383f9",
+        "target_category_id": "category_21306f321ce520ac",
+        "round": 1,
+        "audit_reason": "The contribution directly addresses sequencing and executing multi-step physical manipulation while coordinating the aerial base, arm, and object, matching manipulation and task planning."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_d80719fdf45da959",
+        "target_category_id": "category_6e21542c379c8fcb",
+        "round": 1,
+        "audit_reason": "The contribution identifies missing urban robot datasets and annotations as a general perception-resource limitation, directly matching benchmark and dataset gaps."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_46a4a635bac5478a",
+        "target_category_id": "category_263a8236ebe50e62",
+        "round": 1,
+        "audit_reason": "The contribution distinguishes terrain-related perception outputs—ground segmentation and traversability estimation—which directly concerns extracting and interpreting environmental geometric state."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_b8150670b2a3a4b6",
+        "target_category_id": "category_1be77355902e8f75",
+        "round": 1,
+        "audit_reason": "The record directly addresses pursuer-evader coordination, information-sharing communication, and joint adversarial behavior across multiple agents."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_6dcfad62e1b9f6ee",
+        "target_category_id": "category_21306f321ce520ac",
+        "round": 1,
+        "audit_reason": "The record explicitly concerns generating executable manipulation actions and planning for novel tasks across robot embodiments."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_fcd7c0e11c7c5429",
+        "target_category_id": "category_263a8236ebe50e62",
+        "round": 1,
+        "audit_reason": "The record directly concerns LiDAR semantic segmentation, rare-class perception, and synthetic-to-real transfer of point-cloud representations."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_320d2243b685f046",
+        "target_category_id": "category_1be77355902e8f75",
+        "round": 1,
+        "audit_reason": "The contribution directly concerns coordinating heterogeneous robot agents under communication, observability, motion, and collision-safety constraints, matching the full multi-agent coordination category."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_bc60d12fadf4f314",
+        "target_category_id": "category_6e21542c379c8fcb",
+        "round": 1,
+        "audit_reason": "The contribution directly targets systematic quantification of simulation-to-real transfer and evaluation of autonomous-driving controller behavior, matching learning, adaptation, and evaluation resources."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_aad8628766f2dded",
+        "target_category_id": "category_1c074a8a1a56fc73",
+        "round": 1,
+        "audit_reason": "Directly fits sample-selection training control: PASS selects anchor samples using box- and point-level IoU for anchor-based detector training."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_a6aa6a0a03f1ce81",
+        "target_category_id": "category_1c074a8a1a56fc73",
+        "round": 1,
+        "audit_reason": "Directly fits a training strategy: it simulates point-cloud detector feature-learning behavior at multiple levels with auxiliary supervision during monocular detector training."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_91d46b16c0351197",
+        "target_category_id": "category_f6a491f4c1e62f36",
+        "round": 1,
+        "audit_reason": "Directly fits representation and inference construction by fusing LiDAR BEV features with text features to perform open-vocabulary 3D detection and property prediction."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_6ba166080fa7770f",
+        "target_category_id": "category_f6a491f4c1e62f36",
+        "round": 1,
+        "audit_reason": "The contribution uses a CNN to construct spatial representations from lidar scans and infer point-level weather classes for segmentation and de-noising, directly matching the target category's representation and inference definition."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_127ae76d93331933",
+        "target_category_id": "category_eee089d2d31521ad",
+        "round": 1,
+        "audit_reason": "The evidence directly identifies receding-horizon Monte Carlo Tree Search over sampled robot actions, an explicit tree-based combinatorial search representation."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_b06c51f695d3ae0f",
+        "target_category_id": "category_eee089d2d31521ad",
+        "round": 1,
+        "audit_reason": "The method explicitly grows an RRT with vertices, filters nodes, evaluates node gain, and selects a destination from the highest-gain vertex, fitting discrete roadmap/tree search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_074915ca436d49f8",
+        "target_category_id": "category_b886b6f3c1a63f97",
+        "round": 1,
+        "audit_reason": "The planner performs stochastic trajectory optimization over continuous robot motion using MPPI, collision-distance objectives, and time-optimal retiming."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_377f5daf4aa5f930",
+        "target_category_id": "category_b886b6f3c1a63f97",
+        "round": 1,
+        "audit_reason": "The method rolls out continuous vehicle trajectories with a learned dynamics model and selects them by minimizing a cost penalizing rollover, immobilization, and goal deviation."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_b337856a1d4952e8",
+        "target_category_id": "category_b886b6f3c1a63f97",
+        "round": 1,
+        "audit_reason": "The MPPI policy directly optimizes continuous parameterized trajectories online using goal and risk objectives, matching continuous constrained trajectory optimization."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_b3ab47441656622d",
+        "target_category_id": "category_b886b6f3c1a63f97",
+        "round": 1,
+        "audit_reason": "The method performs augmented-Lagrangian projection optimization over generated trajectories to enforce collision, kinematic, and start-goal constraints during online sampling."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_01bcb3c157dcf6bf",
+        "target_category_id": "category_b886b6f3c1a63f97",
+        "round": 1,
+        "audit_reason": "MPPI directly samples and optimizes continuous control trajectories online under vessel dynamics, docking objectives, and safety-clearance constraints."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_74a81c9a9d0813a9",
+        "target_category_id": "category_b886b6f3c1a63f97",
+        "round": 1,
+        "audit_reason": "The MPPI planner directly generates continuous controls online, uses configuration-space obstacle and goal costs, and projects actions onto joint-limit constraints."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_9b1c59ea588c91b9",
+        "target_category_id": "category_78a27d048bb19516",
+        "round": 1,
+        "audit_reason": "The contribution explicitly uses a PRM-generated UAV path, an explicit roadmap, to determine the executable waypoint sequence; this directly matches graph-based path search, despite also including a separate ray-casting framework."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_3bd51bdd61a53b62",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution evolves neural-network controllers in simulation before deployment and transfers the learned policies to real robots, directly fitting offline learned-policy methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_8ff76b75666a7b2e",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The framework uses randomized RRT-based integrated decision and control to generate feasible cooperative trajectories during operation, directly fitting online search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_abed06023ad1da80",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The method learns decentralized local policies by regressing from centralized optimal-action targets, directly fitting offline learned-policy methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_5aa12e0b901b9bf1",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The method adapts the objective of decentralized receding-horizon control during operation, where actions are generated through runtime optimization."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_cd61214c6f0b69c5",
+        "target_category_id": "category_9b9f2bab8f8d42ff",
+        "round": 1,
+        "audit_reason": "The contribution uses local neighbor information from communication models to drive an immediate force-based swarm coordination response, directly fitting reactive local processing and control."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_39c598cae72ead93",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "ATOC is a learned multi-agent communication and coordination mechanism whose attention and policy capability are trained from data, fitting offline data-driven methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_b4ee6d954644b20b",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "BAD is explicitly a multi-agent reinforcement-learning algorithm that learns belief-based action policies for coordination, fitting offline data-driven methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_2e25e4ac414489c5",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The method explicitly uses hierarchical planning and decentralized MPC to generate trajectories online, directly fitting runtime optimization and search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_52926db07b00f874",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution is a multi-agent reinforcement-learning policy for goal assignment and trajectory generation, with RL explicitly identified as the primary learned capability."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_6ee5165a99b34a4e",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution is an explicit memory mechanism within multi-agent reinforcement learning, directly supporting learned policy behavior and fitting data-driven methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_f98425039152d0dc",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The method generates distributed control actions by solving local stochastic optimal-control problems with path-integral optimization and Monte Carlo sampling."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_948fad526decf895",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The method explicitly optimizes each robot’s force capability online through configuration and nominal task-ellipsoid optimization, directly fitting runtime optimization."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_6b29aac417337920",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "Each agent computes its control action by solving a local optimal-control problem, directly matching online generation of actions through optimization."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_67cb6a391d397ba7",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "Distributed nonlinear MPC generates collision-free trajectories online through runtime optimization over prediction horizons, directly fitting Online Optimization and Search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_378b00787c55fd11",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The method learns decentralized policy and value networks from expert MCTS demonstrations before deployment, directly fitting Offline Data-Driven Methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_ff95b69d58a12dfc",
+        "target_category_id": "category_ed1d6be5b86c9af0",
+        "round": 1,
+        "audit_reason": "The distributed EKF with covariance-intersection communication updates recursively maintains cooperative localization states and uncertainty, directly fitting Recursive Estimation and Probabilistic Inference."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_d6124fe0d24df9ac",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "MACRPO is a multi-agent actor-critic reinforcement-learning method that learns policies and a recurrent critic, fitting the category's explicitly included reinforcement-learning methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_6c21322d626d6929",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The record explicitly identifies an online planning algorithm using Monte Carlo Tree Search and joint-action-space pruning to generate decisions during operation, directly matching Online Optimization and Search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_99fc72b725d6a62a",
+        "target_category_id": "category_6f692df971a01e8a",
+        "round": 1,
+        "audit_reason": "The contribution is an explicit reusable graph-based perception architecture with spatial encoding and cross-attentive message passing, directly fitting the target model/architecture category."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_97f83dd9b907fd64",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The framework generates collision-free paths and jointly optimized trajectories online using MAPF and trajectory optimization, directly fitting online optimization and search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_9edc644a2ad2c9fa",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The method is a distributed receding-horizon planning algorithm that sequentially optimizes agent policies and generates cooperative decisions, directly fitting online optimization and search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_e7f015975a7bf64a",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution is a deep neural cooperative perception architecture that extracts learned features and predicts 3D detections, directly fitting offline data-driven learned perception methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_3804569d00b44901",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The contribution directly performs distributed trajectory optimization and swarm reorganization to generate navigation goals and trajectories during operation, fitting online optimization and search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_337685945109f620",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The framework combines topology-guided path planning, search-based speed initialization, and spatial-temporal optimization for real-time trajectory generation, directly fitting online optimization and search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_bda9401a4d4f6b53",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "MARO centrally trains an autoregressive predictive model before execution and uses the learned model to infer missing observations, directly fitting offline data-driven methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_07f001d2cda732c8",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution learns shared latent action representations and decentralized robot policies, making learned representations and policies its primary capability and fitting offline data-driven methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_beff96818b18bb1a",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The method is explicitly a receding-horizon planner combining MPC with conflict-tree search to generate collision-free trajectories online."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_2a245171cc0cca10",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The record directly describes nonlinear tracking MPC with runtime connectivity constraints and SQP optimization for distributed online control."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_90bdeeec98935a52",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The record directly describes a decentralized sampling-based multi-robot path planner using tree generation, sharing, directed sampling, restart, and line-of-sight processing to search for feasible paths during operation."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_3856573175351248",
+        "target_category_id": "category_6f692df971a01e8a",
+        "round": 1,
+        "audit_reason": "The contribution constructs an approximate POSG model from shared common information and provides formal planning and learning complexity characterizations, directly fitting explicit reusable system abstractions and guarantees."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_6ed56772d1d326a0",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The system performs runtime graph-based selection and approximated gradient descent to optimize transmitted representations under changing latency and network conditions, directly matching online optimization and decision-making."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_2db159f2e1072ba3",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The framework explicitly solves local MPC optimization problems online to generate robot control actions, with centralized and distributed iterative best-response solutions."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_603d3684c8a92b10",
+        "target_category_id": "category_6f692df971a01e8a",
+        "round": 1,
+        "audit_reason": "The contribution is an explicit reusable internal model architecture with encoder, predictor, and decoder modules, directly fitting Explicit Models and Formal Specifications."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_2aa6e8ea9463ef15",
+        "target_category_id": "category_ed1d6be5b86c9af0",
+        "round": 1,
+        "audit_reason": "The method centrally performs probabilistic belief inference by maintaining particle-based marginal distributions and updating them through Stein message passing, fitting Recursive Estimation and Probabilistic Inference."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_001f6a7d7862aa5d",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The contribution is explicitly a decentralized online constraint-based optimization framework that generates convoying decisions during operation, fitting Online Optimization and Search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_c3df9b98210151f3",
+        "target_category_id": "category_9b9f2bab8f8d42ff",
+        "round": 1,
+        "audit_reason": "The contribution directly converts local point-cloud and geometric information into safe Voronoi regions and reactive coverage control, matching the category's sensor-to-action and local obstacle-avoidance criteria."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_f16769eb078ba6c0",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The record explicitly describes a learned multi-agent PPO policy with a graph neural network actor, fitting the category's inclusion of reinforcement learning and learned policies."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_b6b7578d5c4e3ecf",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The hierarchical graph-coordination and individual reinforcement-learning controllers are learned policies, directly matching the category's reinforcement-learning inclusion criterion."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_ccffbc03fcf6f2ba",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution explicitly learns a compositional world model for state prediction and future observation generation, fitting the category's inclusion of learned dynamics and representations."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_aaf4f9dc4e46072f",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The method performs bi-level optimization to select LOS edge trees and solves constrained control online, directly matching runtime optimization and decision generation."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_a3a79648953f3919",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution is a learned multi-agent policy framework based on cooperative deep deterministic policy gradients, directly fitting reinforcement learning and learned policies."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_6a035397825b7d23",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The reward-shaping mechanism is explicitly designed for Independent Q-Learning, making reinforcement learning the central data-driven operating mode."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_32a3eae1d054e598",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "CoHet is a self-supervised intrinsic-reward method used to learn decentralized heterogeneous policies, directly fitting reinforcement learning and learned policy methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_38a113e277393142",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The contribution explicitly uses numerical optimizers in an operational bi-level framework to generate assignments and executable actions under constraints, directly fitting online optimization and search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_8a2cdf5a6ac8e43c",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution is explicitly a hierarchical multi-agent reinforcement-learning framework with centralized training and learned transformer-based decisions, fitting offline data-driven methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_d323a36a5147a97b",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution explicitly uses MADDPG with centralized training to learn cooperative decentralized control policies, directly fitting the reinforcement-learning scope of offline data-driven methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_0f40efab1b7df3f5",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution is a CTDE-compatible cooperative MARL architecture that learns information selection and decentralized decision-making, fitting reinforcement-learning-based offline data-driven methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_c96ebc8049ff14af",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution is a learned decentralized cooperative MARL policy, explicitly using learned inter-agent communication and jointly learned movement and power actions, fitting the category's inclusion of reinforcement learning and learned policies."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_21f9cd1355c1ed82",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "DNA-MARL directly contributes a learned multi-agent reinforcement-learning method, using consensus-based value learning with actor-critic and deep-Q policy learning, fitting learned policies under Offline Data-Driven Methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_7d9a19a04bdaaccb",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The contribution is explicitly a distributed receding-horizon feedback motion planner using PAC-NMPC and stochastic policy optimization to generate trajectories during operation, directly fitting Online Optimization and Search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_0ab25a808de58837",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The method trains an end-to-end learned policy that maps observations to actions for decentralized navigation, directly fitting the category's inclusion of reinforcement learning and learned policies."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_6808310f341295af",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The method explicitly trains agents to learn cross-agent representations and enforce consensus through a global section loss, fitting a learned data-driven solution."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_19b8de58abb48609",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The contribution directly uses decentralized nonlinear tracking MPC to generate constrained control actions and trajectories during operation, fitting online optimization and search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_173c41978f6d082c",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution is a MAPPO reinforcement-learning controller with learned attention and barrier-network policies, fitting the category's explicit inclusion of reinforcement learning and learned policies."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_e26201b3f7b459ea",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution is explicitly a multi-agent reinforcement-learning framework with learned coordination and message passing, fitting the category's inclusion of reinforcement learning and learned policies."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_6ced6862073dbc47",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution directly uses graph-transformer representations and DDQN reinforcement learning to learn and optimize multi-agent policies, matching the category's explicit inclusion of learned representations and reinforcement learning."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_01143b9223cca9a0",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The framework directly integrates predicted obstacle motion into distributed MPC to generate collision-avoiding trajectories during operation, fitting online optimization and runtime control."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_e12842cad80784ac",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution directly learns latent state representations and enhances cooperative MARL policies through exploration, matching the category's inclusion of learned representations and reinforcement learning."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_5fe18afc8fcd65c9",
+        "target_category_id": "category_6f692df971a01e8a",
+        "round": 1,
+        "audit_reason": "The contribution is an explicit reusable analytical dynamics model based on local interaction rules, directly matching the category's model-construction definition."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_8436ea83a84a27f4",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The contribution directly performs online trajectory optimization and receding-horizon control using delay-adaptive consensus ADMM updates."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_40c81adc68a9a975",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution is explicitly MAPPO-based multi-agent reinforcement learning with learned communication representations and policy actions, fitting the category's included reinforcement-learning methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_8462d861cf285610",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The framework directly performs policy-gradient MARL training of learned decentralized policies, which fits the category's explicit inclusion of reinforcement learning and learned policies."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_45e512b3022ce888",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The contribution directly uses GPU-parallel sampling-based MPC online to generate trajectories and control actions, matching online optimization and search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_811d9fbbd8b65113",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution is a learned decentralized policy architecture using learned action dependencies and graph-attention representations, fitting learned policies under offline data-driven methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_ee04dbd7742512eb",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The method directly performs distributed constrained nonlinear optimization during operation to compute formation parameters, matching online optimization and search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_5a608839dea9e535",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution is a learned multimodal 3D perception framework using ViT cross-attention to infer fused representations from sensor data, directly fitting offline data-driven methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_50d671117502b455",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The method performs runtime communication scheduling and data-routing decisions using a maximum-flow optimization strategy, directly fitting online optimization and search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_dc8139cf4a42100e",
+        "target_category_id": "category_ed1d6be5b86c9af0",
+        "round": 1,
+        "audit_reason": "The contribution is a distributed multi-robot SLAM system with pose-graph optimization and shared map reconstruction, directly fitting recursive estimation and probabilistic inference."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_b13f3df7be738565",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The method is explicitly a distributed model predictive control scheme that repeatedly solves constrained local optimization problems during operation, directly fitting online optimization and search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_08b479917b1ce398",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution directly provides a synthetic dataset and benchmark resource for evaluating perception capability from offline generated multimodal data, fitting Offline Data-Driven Methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_1b4daf9b91baa066",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "The contribution uses local relative-state measurements and semidefinite programming in an implementation algorithm to generate formation-containment control actions, directly fitting optimization-based runtime control."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_95b8130282951355",
+        "target_category_id": "category_128dc9970b50d590",
+        "round": 1,
+        "audit_reason": "The contribution is a MADDPG reinforcement-learning controller trained with centralized replay data and prioritized experience sampling, directly fitting offline data-driven methods."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_f9f7f99f00709520",
+        "target_category_id": "category_6f692df971a01e8a",
+        "round": 1,
+        "audit_reason": "The contribution explicitly provides a formal taxonomy of Dec-MDP classes and derives algorithms for tractable subclasses, directly fitting a reusable formal specification and categorization."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_82e1eb84772bc3e8",
+        "target_category_id": "category_6f692df971a01e8a",
+        "round": 1,
+        "audit_reason": "The survey explicitly constructs a reusable sense-decide-act categorization and organizes enabling techniques and software architectures, directly fitting explicit taxonomies and architectures."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_1bd6c9571f7939bf",
+        "target_category_id": "category_9b9f2bab8f8d42ff",
+        "round": 1,
+        "audit_reason": "The contribution explicitly uses an artificial potential field for obstacle-avoiding path planning, which is directly included as reactive local processing and control."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_411cb44a1da64028",
+        "target_category_id": "category_20145d3dc8fcc1e6",
+        "round": 1,
+        "audit_reason": "Each robot performs distributed nonlinear model-predictive trajectory optimization using constraints and predicted neighboring motion, directly matching online optimization and search."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_cbf4f3cc7934da10",
+        "target_category_id": "category_740be1bc011c6ee9",
+        "round": 1,
+        "audit_reason": "The contribution directly centers on cross-modal radar-image fusion, enriching radar point features with image semantics to model target context, which fits relational and contextual integration within representation-based detection."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_3165ebf808fbca12",
+        "target_category_id": "category_5eaedf735f32fe48",
+        "round": 1,
+        "audit_reason": "The contribution explicitly uses a diffusion module to generate smooth continuous action sequences from fused visual and robot-state context, directly fitting generative action synthesis for execution."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_3147890a7cbf2136",
+        "target_category_id": "category_5eaedf735f32fe48",
+        "round": 1,
+        "audit_reason": "The contribution explicitly includes a coordinated flow-matching decoder that generates base–arm action sequences, directly fitting generative action synthesis used for policy execution."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_bd6fe933ec60ff5a",
+        "target_category_id": "category_b55ef032f9d151c2",
+        "round": 1,
+        "audit_reason": "The contribution is a single DRL policy that outputs bounded actions from task inputs; the record reports no persistent decision state, deployment updates, or explicit model-mediated policy mechanism."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_49921e43570031f6",
+        "target_category_id": "category_b55ef032f9d151c2",
+        "round": 1,
+        "audit_reason": "The model-free PPO policy directly generates limb actions, with no reported memory, deployment-time adaptation, belief state, or explicit model-guided execution mechanism."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_70573ba0b490de1c",
+        "target_category_id": "category_b55ef032f9d151c2",
+        "round": 1,
+        "audit_reason": "HOST learns whole-body standing-up control policies through ordinary reinforcement learning; the record identifies curricula and domain randomization but no persistent-state or model-mediated policy mechanism."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_eda8ddf6323e1188",
+        "target_category_id": "category_b55ef032f9d151c2",
+        "round": 1,
+        "audit_reason": "The RL controller predicts joint targets and stiffness values as executable actions, and the record reports no persistent decision state, deployment adaptation, or explicit model-mediated policy mechanism."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_ef8377800d431494",
+        "target_category_id": "category_9b9f2bab8f8d42ff",
+        "round": 2,
+        "audit_reason": "The contribution directly computes generalized forces from current and desired vehicle states and immediately maps them to thruster commands via sliding-mode control and local Lagrange-multiplier allocation, fitting reactive local control."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_7123cc3f27fabcac",
+        "target_category_id": "category_1c074a8a1a56fc73",
+        "round": 3,
+        "audit_reason": "The contribution is explicitly a training and sim-to-real robustness recipe: it uses off-policy learning with massively parallel simulation, replayed simulated data, domain randomization, perturbations, and action-delay randomization to train policies before real-robot deployment, directly matching the target category."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_28f2bd0609e4ebd1",
+        "target_category_id": "category_aa604f5a0bcb9696",
+        "round": 3,
+        "audit_reason": "The contribution directly concerns detecting and localizing objects in large lidar or radar point clouds, matching the category's explicit inclusion of 3D detection."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_9948abbc134c317c",
+        "target_category_id": "category_aa604f5a0bcb9696",
+        "round": 3,
+        "audit_reason": "The contribution addresses computationally costly point-based 3D object detection for large point clouds, which directly fits the category's explicit inclusion of 3D detection as information acquisition."
+      }
+    ]
+  }
+}

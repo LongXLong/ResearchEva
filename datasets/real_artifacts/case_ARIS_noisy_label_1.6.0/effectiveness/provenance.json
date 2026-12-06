@@ -1,0 +1,59 @@
+{
+  "workflow": "paper_assessment",
+  "pdf_sha256": "8fb19c972833c6a8180baff049241aa75be109add9bfc13abe351ab339b0b338",
+  "stages": {
+    "idea_extraction": {
+      "client": {
+        "model": "deepseek-v4.1-flash-1017",
+        "base_url": "<REDACTED_BASE_URL>",
+        "reasoning_gate": null
+      },
+      "max_tokens": 4000,
+      "request_timeout_seconds": 600
+    },
+    "plan_generation": {
+      "client": {
+        "model": "deepseek-v4.1-flash-1017",
+        "base_url": "<REDACTED_BASE_URL>",
+        "reasoning_gate": null
+      },
+      "max_tokens": 24000,
+      "request_timeout_seconds": 600
+    },
+    "reference_annotation": {
+      "client": {
+        "model": "deepseek-v4.1-flash-1017",
+        "base_url": "<REDACTED_BASE_URL>",
+        "reasoning_gate": null
+      },
+      "max_tokens": 16000,
+      "request_timeout_seconds": 600
+    },
+    "author_plan_assessment": {
+      "client": {
+        "model": "deepseek-v4.1-flash-1017",
+        "base_url": "<REDACTED_BASE_URL>",
+        "reasoning_gate": null
+      },
+      "max_tokens": 16000,
+      "request_timeout_seconds": 600
+    }
+  },
+  "requested_clients": {
+    "planning": {
+      "model": "deepseek-v4.1-flash-1017",
+      "base_url": "<REDACTED_BASE_URL>",
+      "reasoning_gate": null
+    },
+    "author": {
+      "model": "deepseek-v4.1-flash-1017",
+      "base_url": "<REDACTED_BASE_URL>",
+      "reasoning_gate": null
+    },
+    "assessment": {
+      "model": "deepseek-v4.1-flash-1017",
+      "base_url": "<REDACTED_BASE_URL>",
+      "reasoning_gate": null
+    }
+  }
+}

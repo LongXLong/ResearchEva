@@ -1,0 +1,943 @@
+{
+  "schema_version": "1.0",
+  "pending_branches": [],
+  "reconciliation": {
+    "schema_version": "1.0",
+    "phase": "complete",
+    "initial_review_leaf_count": 40,
+    "initial_rerouted_leaf_count": 7,
+    "locally_expanded_leaf_count": 12,
+    "terminally_placed_leaf_count": 9,
+    "sibling_extended_leaf_count": 3,
+    "post_extension_rerouted_leaf_count": 0,
+    "completed_queue_ids": [
+      "category_aec1fd223ab5acc0",
+      "category_5c6a1d2813d038ed",
+      "category_7ba8f42ac700b54b",
+      "category_479b212dbaa6038d",
+      "category_f23bf6104173b8cc",
+      "category_756ae9b8dfbfd3dc",
+      "category_edb43c49316ae6fc",
+      "category_4c2300672aa532cc",
+      "category_08ee70721545b578"
+    ],
+    "completed_ancestor_ids": [
+      "category_428c2c1b55f28cec",
+      "category_916a2b3072a1ef28",
+      "category_b2502c9dc47dab0f",
+      "problem_root",
+      "category_1c68c06196d51488"
+    ],
+    "scope_exclusions": [],
+    "scope_decisions": [],
+    "diagnostics": [
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 4,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 3
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 3,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 3,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 3
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 3,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 3,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 3,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 3
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed_item_count": 3,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed": 3,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 2,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 3,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 2,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 2,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 2,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 3,
+        "proposed": 3
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed_item_count": 3,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed": 3,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 4,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 3,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 3,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 3,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "category_0800c6bfb5f76bd6",
+        "approved": true,
+        "action": "approve",
+        "reason": "The children consistently split fault localization by the primary fault or defect class being localized: code smells, performance inefficiencies, security vulnerabilities, concurrency defects, and general functional faults. Each category has a distinct positive boundary, and all assigned records directly fit their categories and the fault_localization parent path. The general category appropriately covers functional fault-localization methods whose contribution addresses data scope, test noise, or crash diagnosis rather than a narrower fault class."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "category_ec592709ad1cdb6e",
+        "approved": false,
+        "action": "revise_dimension",
+        "reason": "The child categories mix different splitting dimensions: program behavior and change, resource cost, fairness outcome, testability or review task, and evaluation of static-analysis properties. These are not one coherent partition by primary analysis target or outcome; revise the dimension before evaluating category boundaries or assignments."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "category_ec592709ad1cdb6e",
+        "approved": false,
+        "action": "revise_dimension",
+        "reason": "The children mix different splitting dimensions rather than consistently representing the primary source-level task: behavior and evolution, resource-use analysis, fairness outcomes, testability or review support, and static-analysis evaluation. The partition combines research tasks with an outcome property (fairness) and an evaluation property, so the dimension must be revised before category or item assignments can be assessed."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "category_ec592709ad1cdb6e",
+        "approved": false,
+        "action": "revise_dimension",
+        "reason": "The child categories mix distinct splitting dimensions: program behavior and change, resource use, fairness properties, testability and review quality, and properties of static-analysis results. These are analysis targets, workflow needs, and evaluation qualities rather than one coherent primary analysis or verification target, so the local partition dimension must be revised."
+      },
+      {
+        "stage": "taxonomy_terminal_placement_audit",
+        "tree": "problem",
+        "parent_id": "category_ec592709ad1cdb6e",
+        "approved": false,
+        "review_item_count": 4,
+        "reason": "The EFSM item analyzes a model rather than ordinary source/IR code; energy consumption is a resource property, and the fairness item targets ML hyperparameter configurations. The testability item lacks direct evidence that its target is source-level program analysis or verification. The remaining items directly concern source-code semantic changes, code review, static-analysis invariants, or value-flow analysis."
+      },
+      {
+        "stage": "taxonomy_terminal_parent_placement",
+        "tree": "problem",
+        "parent_id": "category_ec592709ad1cdb6e",
+        "supplied_item_count": 8,
+        "accepted_item_count": 4,
+        "review_item_count": 4,
+        "reason": "The EFSM item analyzes a model rather than ordinary source/IR code; energy consumption is a resource property, and the fairness item targets ML hyperparameter configurations. The testability item lacks direct evidence that its target is source-level program analysis or verification. The remaining items directly concern source-code semantic changes, code review, static-analysis invariants, or value-flow analysis."
+      },
+      {
+        "stage": "taxonomy_terminal_placement_audit",
+        "tree": "problem",
+        "parent_id": "category_ec592709ad1cdb6e",
+        "approved": true,
+        "review_item_count": 0,
+        "reason": "Both records have direct positive evidence for source-level program analysis: one concerns analyzing refactoring histories across commits, and the other concerns statically attributing resource usage to program parts. Neither indicates binaries, hardware descriptions, or runtime traces."
+      },
+      {
+        "stage": "taxonomy_terminal_parent_placement",
+        "tree": "problem",
+        "parent_id": "category_ec592709ad1cdb6e",
+        "supplied_item_count": 2,
+        "accepted_item_count": 2,
+        "review_item_count": 0,
+        "reason": "Both records have direct positive evidence for source-level program analysis: one concerns analyzing refactoring histories across commits, and the other concerns statically attributing resource usage to program parts. Neither indicates binaries, hardware descriptions, or runtime traces."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "category_24e013bfafde8986",
+        "approved": false,
+        "action": "revise_dimension",
+        "reason": "The categories mix the proposed primary-object dimension with different kinds of targets: repair systems, analysis techniques, generated outputs, agent execution traces, and model capabilities. In particular, generated outputs and execution traces are artifacts, while the other categories are systems or techniques. Revise the split to use one coherent kind of evaluation target before judging category boundaries or assignments."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "category_24e013bfafde8986",
+        "approved": true,
+        "action": "approve",
+        "reason": "The categories consistently split by primary evaluation target: analysis methods, repair systems, generated code outputs, agent workflow traces, and code-model capabilities. Each has a distinct positive boundary, and each assigned record directly fits its category and the parent focus on assurance of analysis or evaluation tools."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "category_57b3f81f638515ab",
+        "approved": false,
+        "action": "revise_dimension",
+        "reason": "The proposed children mix different splitting dimensions: model availability, joint understanding-and-generation capability, label-free transfer conditions, and architectural or pretraining flexibility. These are not one coherent primary representation or pretraining capability gap dimension, so the local partition needs a revised dimension."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "category_57b3f81f638515ab",
+        "approved": false,
+        "action": "revise_dimension",
+        "reason": "The child categories mix distinct kinds of constraints: model availability (c1), downstream task coverage (c2), target-label dependence (c3), and architecture or pretraining design (c4). These do not form one coherent splitting dimension, even though the assigned records fit their individual labels and the parent path. Revise the dimension before evaluating the local partition."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "category_57b3f81f638515ab",
+        "approved": false,
+        "action": "revise_dimension",
+        "reason": "The children mix distinct splitting dimensions: c1 is about model availability, c2 about task coverage, c3 about transfer conditions, and c4 about architecture and pretraining design. Those are not one coherent primary research objective dimension, so the local partition needs a revised dimension."
+      },
+      {
+        "stage": "taxonomy_terminal_placement_audit",
+        "tree": "problem",
+        "parent_id": "category_57b3f81f638515ab",
+        "approved": false,
+        "review_item_count": 1,
+        "reason": "This item is about the availability and performance gap of open-source models versus closed-source systems, not direct evidence of a missing reusable representation, embedding, structural encoding, or pretraining substrate. The other items explicitly concern pretrained code representations or their architecture and task coverage."
+      },
+      {
+        "stage": "taxonomy_terminal_parent_placement",
+        "tree": "problem",
+        "parent_id": "category_57b3f81f638515ab",
+        "supplied_item_count": 4,
+        "accepted_item_count": 3,
+        "review_item_count": 1,
+        "reason": "This item is about the availability and performance gap of open-source models versus closed-source systems, not direct evidence of a missing reusable representation, embedding, structural encoding, or pretraining substrate. The other items explicitly concern pretrained code representations or their architecture and task coverage."
+      },
+      {
+        "stage": "taxonomy_ancestor_extension",
+        "tree": "problem",
+        "ancestor_id": "category_428c2c1b55f28cec",
+        "item_count": 2,
+        "outcome": "extension_not_approved"
+      },
+      {
+        "stage": "taxonomy_ancestor_extension",
+        "tree": "problem",
+        "ancestor_id": "category_916a2b3072a1ef28",
+        "item_count": 2,
+        "outcome": "extension_not_approved"
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "problem",
+        "parent_id": "category_b2502c9dc47dab0f",
+        "approved": false,
+        "action": "revise_categories",
+        "reason": "The proposed categories do not form a distinct split by the required dimension, operating setting of the analysis target. c1 identifies a target representation (state-machine models), c2 identifies a property being analyzed (energy consumption), and c3 identifies a fairness concern in ML configuration. Their scopes therefore overlap the existing source/language-level, concurrent/model-specific, and domain-specific environment siblings rather than defining mutually distinct operating settings. Each assigned sample fits its proposed category and the ancestor, so reassignment is not warranted; revise the category boundaries to consistently partition by operating setting while leaving existing siblings unchanged."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "problem",
+        "parent_id": "category_b2502c9dc47dab0f",
+        "approved": false,
+        "action": "revise_categories",
+        "reason": "The new categories do not form distinct siblings along the required dimension, operating setting of the analysis target. c1 distinguishes an explicit model representation, while c2 distinguishes an energy property and c3 a testing purpose; these are different classification axes. Their boundaries also overlap existing siblings: c1's model analysis may be source/language-level or domain-specific, c2's software analysis may be source/language-level or concurrent/domain-specific depending on its setting, and c3's program transformation analysis is source/language-level. The assigned records fit their stated categories and the ancestor, so no reassignment is warranted. Existing sibling categories are outside revision scope."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "problem",
+        "parent_id": "category_b2502c9dc47dab0f",
+        "approved": false,
+        "action": "revise_dimension",
+        "reason": "The proposed category targets explicit behavioral models, which is a representation or artifact type, not an operating setting of the analysis target. It therefore does not use the required sibling splitting dimension. The assigned EFSM-slicing paper fits the ancestor path, but that does not resolve the dimension mismatch."
+      },
+      {
+        "stage": "taxonomy_ancestor_extension",
+        "tree": "problem",
+        "ancestor_id": "category_b2502c9dc47dab0f",
+        "item_count": 5,
+        "outcome": "extension_not_approved"
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "problem",
+        "parent_id": "problem_root",
+        "approved": true,
+        "action": "approve",
+        "reason": "Both proposed categories split by primary research task and have distinct boundaries from existing and proposed siblings. Robotic software migration directly fits software migration and porting under the problem-space ancestor; identifying AI-generated code provenance directly fits code provenance detection under the same ancestor."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "solution",
+        "parent_id": "category_1c68c06196d51488",
+        "approved": false,
+        "action": "revise_categories",
+        "reason": "The assigned Symbiosis item fits c1: its localization evidence is a failing-versus-nonfailing schedule projection, while profiling and symbolic constraints help generate the schedule. However, c1 does not have a distinct boundary from the existing runtime-statistics sibling, which explicitly includes execution-derived traces and other runtime observations; the proposed category also relies on execution contrasts and transformed schedules. Its exclusion criteria do not establish a clear primary-evidence boundary against that sibling. Revise c1 to distinguish differential projections from ordinary aggregation of runtime evidence."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "solution",
+        "parent_id": "category_1c68c06196d51488",
+        "approved": true,
+        "action": "approve",
+        "reason": "The new category uses the required dimension: it is defined by its primary localization evidence, namely a projected contrast between failing and selectively transformed nonfailing executions. Its boundary is distinct from the existing siblings because runtime statistics, structural relations, text retrieval, learned representations, formal inference, and LLM reasoning are not the primary localization evidence; profiling and constraint solving are only used to construct executions. The assigned Symbiosis record directly fits this category and the localize ancestor: its differential schedule projection highlights root-cause events and dataflows. No existing sibling requires revision."
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 2,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 2,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 2,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed_item_count": 2,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed": 2,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 2,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed": 1,
+        "approved": 0
+      }
+    ],
+    "expansion_decisions": [
+      {
+        "tree": "problem",
+        "parent_id": "category_0800c6bfb5f76bd6",
+        "review_queue_id": "category_aec1fd223ab5acc0",
+        "item_count": 7,
+        "assigned_item_count": 7,
+        "outcome": "committed",
+        "splitting_dimension": "Primary contribution-side target within fault localization: the fault or defect class whose location the method is intended to identify.",
+        "revision_count": 0,
+        "reason": "The records share the parent task of locating faults, but target distinct, reusable fault classes: code-quality smells, performance inefficiencies, security vulnerabilities, fuzz-triggered failures, and concurrency defects. A separate class captures methods aimed at general faults without a narrower defect class. These categories are mutually exclusive by the primary fault class targeted, rather than by data source or localization technique."
+      },
+      {
+        "tree": "problem",
+        "parent_id": "category_fe58bc36afe532e9",
+        "review_queue_id": "category_5c6a1d2813d038ed",
+        "item_count": 1,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "problem",
+        "parent_id": "category_ec592709ad1cdb6e",
+        "review_queue_id": "category_7ba8f42ac700b54b",
+        "item_count": 10,
+        "assigned_item_count": 10,
+        "accepted_item_count": 6,
+        "remaining_review_item_count": 4,
+        "outcome": "terminal_parent_placement",
+        "audit_action": "revise_dimension",
+        "revision_count": 2,
+        "reason": "The child categories mix distinct splitting dimensions: program behavior and change, resource use, fairness properties, testability and review quality, and properties of static-analysis results. These are analysis targets, workflow needs, and evaluation qualities rather than one coherent primary analysis or verification target, so the local partition dimension must be revised."
+      },
+      {
+        "tree": "problem",
+        "parent_id": "category_24e013bfafde8986",
+        "review_queue_id": "category_479b212dbaa6038d",
+        "item_count": 6,
+        "assigned_item_count": 5,
+        "outcome": "committed",
+        "splitting_dimension": "The primary evaluation target: the specific system, method, output, or execution artifact whose behavior or quality is assessed.",
+        "revision_count": 1,
+        "reason": "All records concern evaluating or diagnosing the reliability, effectiveness, or quality of an analysis, repair, or model-based system. They share a coherent evaluation target dimension, with durable categories distinguishing analysis methods, repair systems, generated code outputs, agent workflow traces, and model capabilities."
+      },
+      {
+        "tree": "problem",
+        "parent_id": "category_fe770c6f90a882b7",
+        "review_queue_id": "category_f23bf6104173b8cc",
+        "item_count": 2,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "problem",
+        "parent_id": "category_428c2c1b55f28cec",
+        "review_queue_id": "category_756ae9b8dfbfd3dc",
+        "item_count": 1,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "problem",
+        "parent_id": "category_f4688c0ada944631",
+        "review_queue_id": "category_edb43c49316ae6fc",
+        "item_count": 1,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "problem",
+        "parent_id": "category_57b3f81f638515ab",
+        "review_queue_id": "category_4c2300672aa532cc",
+        "item_count": 4,
+        "assigned_item_count": 4,
+        "accepted_item_count": 3,
+        "remaining_review_item_count": 1,
+        "outcome": "terminal_parent_placement",
+        "audit_action": "revise_dimension",
+        "revision_count": 2,
+        "reason": "The children mix distinct splitting dimensions: c1 is about model availability, c2 about task coverage, c3 about transfer conditions, and c4 about architecture and pretraining design. Those are not one coherent primary research objective dimension, so the local partition needs a revised dimension."
+      },
+      {
+        "tree": "solution",
+        "parent_id": "category_fc9cf39bb8582d0b",
+        "review_queue_id": "category_08ee70721545b578",
+        "item_count": 1,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "problem",
+        "ancestor_id": "problem_root",
+        "item_count": 2,
+        "assigned_item_count": 2,
+        "outcome": "ancestor_sibling_extension_committed",
+        "splitting_dimension": "primary research task",
+        "revision_count": 0,
+        "reason": "Both proposed categories split by primary research task and have distinct boundaries from existing and proposed siblings. Robotic software migration directly fits software migration and porting under the problem-space ancestor; identifying AI-generated code provenance directly fits code provenance detection under the same ancestor."
+      },
+      {
+        "tree": "solution",
+        "ancestor_id": "category_1c68c06196d51488",
+        "item_count": 1,
+        "assigned_item_count": 1,
+        "outcome": "ancestor_sibling_extension_committed",
+        "splitting_dimension": "dominant evidence substrate for localization: the primary kind of evidence the method uses to identify suspicious locations, distinguished by whether it relies mainly on runtime execution evidence, program-structure relations, natural-language retrieval, learned representations, formal symbolic/probabilistic inference, or llm semantic reasoning",
+        "revision_count": 1,
+        "reason": "The new category uses the required dimension: it is defined by its primary localization evidence, namely a projected contrast between failing and selectively transformed nonfailing executions. Its boundary is distinct from the existing siblings because runtime statistics, structural relations, text retrieval, learned representations, formal inference, and LLM reasoning are not the primary localization evidence; profiling and constraint solving are only used to construct executions. The assigned Symbiosis record directly fits this category and the localize ancestor: its differential schedule projection highlights root-cause events and dataflows. No existing sibling requires revision."
+      }
+    ],
+    "reroute_decisions": [
+      {
+        "tree": "problem",
+        "item_id": "leaf_414483e407ac7b4b",
+        "target_category_id": "category_b2502c9dc47dab0f",
+        "round": 1,
+        "audit_reason": "The contribution uses static analysis to identify model-checkable program components for scalable bug finding, directly fitting program analysis and verification."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_53f254c57073e6a9",
+        "target_category_id": "category_b2502c9dc47dab0f",
+        "round": 1,
+        "audit_reason": "The contribution explicitly develops static analysis to detect bugs in quantum programs, directly fitting the target definition and inclusion criteria."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_828e2e7855ba97d1",
+        "target_category_id": "category_ec592709ad1cdb6e",
+        "round": 1,
+        "audit_reason": "It directly proposes a formal framework to analyze fault localization and automated repair techniques, matching the category's inclusion of language-level debugging and verification."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_a6bfbca101b869db",
+        "target_category_id": "category_ec592709ad1cdb6e",
+        "round": 1,
+        "audit_reason": "It directly concerns evaluating generated code for correctness and safety and identifying or remediating code-level issues, fitting source-level analysis and verification."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_e23dd3c6de722d38",
+        "target_category_id": "category_fe58bc36afe532e9",
+        "round": 2,
+        "audit_reason": "The record directly concerns restructuring unstructured control flow into structured programs, a behavior-oriented code transformation that fits structured editing or refactoring."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_41f95a1051aa6eea",
+        "target_category_id": "category_929de660a5af1ecb",
+        "round": 2,
+        "audit_reason": "The record explicitly identifies code completion from partial code context as the task, which fits generating code from existing context."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_b9169790cfd01768",
+        "target_category_id": "category_929de660a5af1ecb",
+        "round": 3,
+        "audit_reason": "The record directly concerns allocating inference budget across routes for test-time code generation, which produces new code rather than editing an existing program."
+      }
+    ]
+  }
+}

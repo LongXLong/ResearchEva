@@ -1,0 +1,30 @@
+<escape>{
+  "problem_match": {
+    "verdict": "matched",
+    "leaf_id": "leaf_72c83cbe78ac4bc4",
+    "reason": "The central research object is identical: robust classification under class-dependent label corruption when the transition structure is unknown and must be estimated from noisy training data. The idea specifically studies sparse directed class transitions and their effect on clean-label classification accuracy, fitting the candidate's definition directly."
+  },
+  "solution_match": {
+    "verdict": "similar",
+    "leaf_id": "leaf_55ff3ba6ee64c425",
+    "reason": "Both approaches estimate an unknown class-transition matrix and incorporate it into training through forward loss correction. However, the proposed idea uses label marginals, a pilot classifier's confusion matrix, and EM refinement to recover sparse directed transitions, whereas the candidate uses high-confidence predictions, slack-variable revision, and weighted loss correction. The central technical mechanism overlaps, but the estimation and refinement procedures differ."
+  },
+  "relationship_edge_id": "contribution_f84df99e07bd8a70",
+  "confidence": 0.94,
+  "reason": "The problem is a direct match to established research on class-dependent label-noise robustness. The solution shares the transition-matrix estimation and forward-correction mechanism with the selected historical contribution, although its particular statistical recovery procedure is different. The edge is therefore a reasonable historical relationship hypothesis, not proof that both papers make the same contribution. Other candidates are less suitable because they focus on instance-dependent noise, similarity-label transformations, sample filtering, or alternative transition-matrix utilization mechanisms.",
+  "shared_aspects": [
+    "Multi-class image classification under class-dependent label corruption.",
+    "Unknown class-transition structure estimated from noisy training data.",
+    "Explicit modeling of transitions between clean and observed labels.",
+    "Forward loss correction using an estimated transition matrix.",
+    "Improving generalization to clean labels without requiring a clean training subset."
+  ],
+  "differentiating_aspects": [
+    "The proposed method exploits sparse directed transitions rather than relying on a generic transition-matrix estimation procedure.",
+    "Label marginals identify three directed transitions, while a pilot classifier's confusion matrix reveals the bidirectional symmetric pair.",
+    "EM refinement is used to improve the recovered transition structure.",
+    "The method distinguishes directed corruption, which benefits from explicit correction, from symmetric corruption, which does not demonstrate measurable improvement.",
+    "CutMix provides complementary augmentation rather than constituting the primary corruption-modeling mechanism.",
+    "The proposed unbiased clean-accuracy estimator addresses model selection under noisy validation labels."
+  ]
+}</escape>

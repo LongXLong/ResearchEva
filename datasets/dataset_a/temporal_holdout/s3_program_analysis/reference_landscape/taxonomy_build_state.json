@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.0",
+  "pending_branches": [],
+  "reconciliation": {
+    "schema_version": "1.0",
+    "phase": "complete",
+    "initial_review_leaf_count": 14,
+    "initial_rerouted_leaf_count": 4,
+    "locally_expanded_leaf_count": 9,
+    "terminally_placed_leaf_count": 0,
+    "sibling_extended_leaf_count": 1,
+    "post_extension_rerouted_leaf_count": 0,
+    "completed_queue_ids": [
+      "category_050b78de5dc5725f"
+    ],
+    "completed_ancestor_ids": [
+      "category_f9f03a200cfa2f2f"
+    ],
+    "scope_exclusions": [],
+    "scope_decisions": [],
+    "diagnostics": [
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 4,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 4,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 4,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 2,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 2,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 2,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 3
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed_item_count": 3,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed": 3,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed_item_count": 4,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed": 4,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed_item_count": 2,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed": 2,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 4,
+        "proposed": 3
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed_item_count": 3,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 3,
+        "proposed": 3,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "category_ed2008dab79efdb9",
+        "approved": false,
+        "action": "revise_dimension",
+        "reason": "The partition mixes incompatible splitting dimensions: c1 and c2 divide by representation or modeling mechanism, while c3 divides by downstream research task. Because the child categories do not share one coherent primary contribution dimension, revise the dimension before evaluating category boundaries or assignments."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "category_ed2008dab79efdb9",
+        "approved": false,
+        "action": "reassign_items",
+        "reason": "The child categories use one coherent splitting dimension—primary deliverable type—with distinct boundaries between reusable representations, explicit semantic reasoning, and task-specific systems. However, leaf_e5f55ecfa060d272 is misassigned: its stated contribution is a program-semantic representation, which fits c1 better than c2."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "category_ed2008dab79efdb9",
+        "approved": true,
+        "action": "approve",
+        "reason": "The child categories consistently split by the primary deliverable type: reusable source-code representations, explicit semantic or behavioral reasoning, and task-specific code intelligence outputs. Each category has a distinct positive boundary, and all assigned items directly fit both their category definitions and the parent path."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "problem",
+        "parent_id": "category_f9f03a200cfa2f2f",
+        "approved": true,
+        "action": "approve",
+        "reason": "The new category uses the required primary-object-of-study dimension, focusing on learned models and representations for program understanding. Its boundary is distinct from source-level artifacts, compiled artifacts, runtime executions, formal abstractions, software history, and general analysis infrastructures because the learned model itself is the primary object. The assigned item directly concerns LLM mechanisms for capturing structural program semantics and fits the ancestor path."
+      }
+    ],
+    "expansion_decisions": [
+      {
+        "tree": "problem",
+        "parent_id": "category_ed2008dab79efdb9",
+        "review_queue_id": "category_050b78de5dc5725f",
+        "item_count": 10,
+        "assigned_item_count": 9,
+        "outcome": "committed",
+        "splitting_dimension": "Primary deliverable type of the source-level contribution",
+        "revision_count": 1,
+        "reason": "The records separate most cleanly by what the research primarily delivers: a reusable program representation, an explicit program-analysis or reasoning capability, or an end-task code-intelligence system. This replaces the prior mixed boundary between modeling mechanisms and downstream tasks."
+      },
+      {
+        "tree": "problem",
+        "ancestor_id": "category_f9f03a200cfa2f2f",
+        "item_count": 1,
+        "assigned_item_count": 1,
+        "outcome": "ancestor_sibling_extension_committed",
+        "splitting_dimension": "primary object of study",
+        "revision_count": 0,
+        "reason": "The new category uses the required primary-object-of-study dimension, focusing on learned models and representations for program understanding. Its boundary is distinct from source-level artifacts, compiled artifacts, runtime executions, formal abstractions, software history, and general analysis infrastructures because the learned model itself is the primary object. The assigned item directly concerns LLM mechanisms for capturing structural program semantics and fits the ancestor path."
+      }
+    ],
+    "reroute_decisions": [
+      {
+        "tree": "problem",
+        "item_id": "leaf_00b7b87c917c5956",
+        "target_category_id": "category_438bfd2732b1b876",
+        "round": 1,
+        "audit_reason": "The contribution directly studies type prediction in gradually typed Python and TypeScript source, fitting a dynamic-typing runtime setting."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_34de3451016c3ee8",
+        "target_category_id": "category_c5754db9b43e09ef",
+        "round": 1,
+        "audit_reason": "The contribution directly targets refactoring opportunities in source-code methods and classes within ordinary software-development artifacts."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_619bc3fe196471cc",
+        "target_category_id": "category_efa48746ea73ba9f",
+        "round": 3,
+        "audit_reason": "Directly fits testing and verification because it concerns defect and vulnerability prediction, an explicit correctness and security assessment task."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_becc313b4669c79d",
+        "target_category_id": "category_f1b63a3575ea6591",
+        "round": 3,
+        "audit_reason": "Directly fits research enablement because it concerns pretraining a reusable code language model with AST structure for multiple downstream generation, transpilation, and understanding tasks."
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+paper_title,github_url
+A Cantilevered DeltaXY Positioning Mechanism Enabling Rackable Digital Fabrication Form Factors,https://github.com/imoyer/deltaxy_designtool
+BanglaSocialBench: A Benchmark for Evaluating Sociopragmatic and Cultural Alignment of LLMs in Bangladeshi Social Interaction,https://github.com/sijantanvir/bangla-social-bench
+Beyond the Final Actor: Modeling the Dual Roles of Creator and Editor for Fine-Grained LLM-Generated Text Detection,https://github.com/ICTMCG/RACE
+Bloom: Designing for LLM-Augmented Behavior Change Interactions,https://github.com/StanfordHCI/Bloom
+Bridges to Self: Silent Web-to-App Tracking on Mobile via Localhost,https://github.com/localmess/localhost-abuse
+CURE: Critique-Driven Unified Reinforcement Learning for Test-Time Self-Improvement,https://github.com/RUCBM/CURE
+Causal Structure Learning for Dynamical Systems with Theoretical Score Analysis,https://github.com/osman-mian/CaDYT
+CoBRA: Programming Cognitive Bias in Social Agents Using Classic Social Science Experiments,https://github.com/AISmithLab/CoBRA
+Enumerating Ill-Typed Programs for Testing Type Analyzers,https://github.com/hephaestus-compiler-project/eris
+Finding Reusable Instructions via E-Graph Anti-Unification,https://github.com/pku-liang/ISAMORE
+Focus: A Streaming Concentration Architecture for Efficient Vision-Language Models,https://github.com/dubcyfor3/Focus
+From Retrieval to Generation: Unifying External and Parametric Knowledge for Medical Question Answering,https://github.com/ll0ruc/MedRGAG
+Fuzzilicon: A Post-Silicon Microcode-Guided x86 CPU Fuzzer,https://github.com/0xCCF4/ufuzz
+Generative Muscle Stimulation: Providing Users with Physical Assistance by Constraining Multimodal-AI with Embodied Knowledge,https://github.com/humancomputerintegration/EmbodiedAI
+GeoVisA11y: An AI-based Geovisualization Question-Answering System for Screen-Reader Users,https://github.com/makeabilitylab/geovisa11y
+Interactive Explainable Ranking,https://github.com/zhangchaodesign/explainable-ranking
+LLM2CLIP: Powerful Language Model Unlocks Richer Cross-Modality Representation,https://github.com/microsoft/LLM2CLIP
+LoCaLUT: Harnessing Capacity–Computation Tradeoffs for LUT-Based Inference in DRAM-PIM,https://github.com/AIS-SNU/LoCaLUT
+Lying with Truths: Open-Channel Multi-Agent Collusion for Belief Manipulation via Generative Montage,https://github.com/CharlesJW222/Lying_with_Truth
+MICRO: A Lightweight Middleware for Optimizing Cross-store Cross-model Graph-Relation Joins,https://github.com/xiz675/MICRO
+Mallob: Scalable Automated Reasoning on Demand,https://github.com/domschrei/mallob
+MauBERT: Universal Phonetic Inductive Biases for Few-Shot Acoustic Units Discovery,https://github.com/bootphon/maubert
+Maximizing Local Entropy Where It Matters: Prefix-Aware Localized LLM Unlearning,https://github.com/nxZhai/PALU
+Memory Efficiency and Resource-Rational Encoding in Sentence Processing,https://github.com/weijiexu-charlie/resource-rational-encoding
+Mixwell: Sharp 2D Fluid Brushes for Progressive Physics-Based Mixing,https://github.com/dougjam/mixwell-2026
+Native and Compact Structured Latents for 3D Generation,https://github.com/microsoft/TRELLIS.2
+PlantTraitNet: An Uncertainty-Aware Multimodal Framework for Global-Scale Plant Trait Inference from Citizen Science Data,https://github.com/GeoSense-Freiburg/PlantTraitNet
+PleaSQLarify: Visual Pragmatic Repair for Natural Language Database Querying,https://github.com/chanr0/pleasqlarify
+Presto: A Match-Action TCP Stack for the Terabit Era,https://github.com/tcp-acceleration-service/Presto
+ReconVLA: Reconstructive Vision-Language-Action Model as Effective Robot Perceiver,https://github.com/OpenHelix-Team/ReconVLA
+Rethinking Entropy Interventions in RLVR: An Entropy Change Perspective,https://github.com/zz-haooo/STEER
+SCOPE: Cost-Efficient Model Selection for Compound AI Systems under Quality Constraints,https://github.com/waetr/SCOPE-LLM-optimizer
+"Sharpen the Spec, Cut the Code: A Case for Generative File System with SYSSPEC",https://github.com/LLMNativeOS/specfs-ae
+Sound2Hap: Learning Audio-to-Vibrotactile Haptic Generation from Human Ratings,https://github.com/Iris1215/Sound2Hap
+TREVEX: A Black-Box Detection Framework For Data-Flow Transient Execution Vulnerabilities,https://github.com/cispa/trevex
+The Imperfective Paradox in Large Language Models,https://github.com/boleima/ImperfectiveParadox
+The olmOCR Project: Building Fully Open OCR using VLMs,https://github.com/allenai/olmocr
+Your Compiler is Backdooring Your Model: Understanding and Exploiting Compilation Inconsistency Vulnerabilities in Deep Learning Compilers,https://github.com/SeekingDream/DLCompilerAttack
+ImplicitMemBench: Measuring Unconscious Behavioral Adaptation in Large Language Models,https://github.com/qinchonghanzuibang/ImplicitMemBench
+CounterPoint: Using Hardware Event Counters to Refute and Refine Microarchitectural Assumptions,https://github.com/NicholasLindsay/counterpoint-public
+Hierarchical Intelligent Acoustic-Semantic Modeling: Modality Separation and Alignment for Full-Duplex SLMs,https://github.com/HITsz-TMG/Lychee-FD
+GimmBO: Interactive Generative Image Model Merging via Bayesian Optimization,https://github.com/squidrice21/gimmbo
+Pome: Parallelizing I/Os and Computations for Efficient LSM-tree-based Data Storage,https://github.com/toast-lab/LSM-Pome

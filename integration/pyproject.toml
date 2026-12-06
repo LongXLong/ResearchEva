@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-eva-integration"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.115", "uvicorn>=0.30", "python-multipart>=0.0.18", "psutil>=6", "certifi", "jsonschema>=4.18", "pydantic>=2", "pymupdf>=1.23", "python-dotenv>=1", "requests>=2.31", "beautifulsoup4>=4.12", "httpx>=0.27", "openai>=1,<2", "pdfminer.six>=20231228", "pypdf>=5", "cryptography>=42"]
+
+[project.optional-dependencies]
+# Development/acceptance only; normal setup installs runtime dependencies without this group.
+# Install with python -m pip install -e "./integration[dev]", then
+# python -m playwright install chromium for the browser verification scripts.
+dev = ["playwright>=1.40"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["research_eva*"]
+
+# Module CLI entry points are registered by fidelity, validity, and novelty packages.
+# Integration must not register duplicates that overwrite those entry points.
+# See repository-root scripts/setup.ps1 for installation.

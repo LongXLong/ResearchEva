@@ -1,0 +1,461 @@
+{
+  "schema_version": "1.2",
+  "report_type": "taxonomy_novelty_evaluation",
+  "idea": {
+    "idea_id": "input_pdf_8fb19c972833c6a8",
+    "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+    "problem_text": "Image classification with structured, class-dependent label corruption in which specific classes are confused asymmetrically, causing conventional training objectives and structure-agnostic robustness methods to learn from systematically incorrect labels. The research problem is to identify the underlying sparse label-transition structure without relying on clean training labels and determine how to exploit that structure to reduce classification errors.\nClass-dependent label noise is not necessarily random or symmetric. Specific classes may be systematically mislabeled as particular other classes, producing directed transitions that distort the observed label distribution and encourage models to memorize corrupted annotations. Generic regularization and augmentation can suppress memorization but do not explicitly identify or reverse the underlying corruption process. The paper investigates how to recover the directed corruption structure from noisy-label statistics and use it to improve classification accuracy, while distinguishing directed corruption that benefits from correction from symmetric corruption that does not show measurable improvement.",
+    "solution_text": "A structure-aware noisy-label learning approach that estimates a sparse class-transition matrix from observed label marginals and a pilot model's confusion matrix, with an EM refinement stage, and incorporates the recovered directed transitions into training through forward loss correction. The approach explicitly distinguishes directed transitions, which are corrected using the estimated transition matrix, from a bidirectional symmetric transition that is not shown to benefit from explicit correction. CutMix is incorporated as complementary augmentation, while an unbiased clean-accuracy estimator supports model selection under noisy validation labels.\nThe method exploits the statistical fingerprint of structured label corruption. Label marginals identify three directed transitions (bird→airplane, truck→automobile, and deer→horse), while a pilot network's confusion matrix reveals the otherwise unidentifiable cat↔dog bidirectional pair. The recovered directed transition structure is incorporated into the training loss through forward correction. CutMix provides complementary regularization, yielding 0.968 clean-subset accuracy compared with 0.852 for plain cross-entropy. The same transition matrix also improves ELR by 4.2 percentage points, supporting the conclusion that the improvement comes from exploiting corruption structure rather than exclusively from the training recipe. Explicit correction of the symmetric pair produces no measurable improvement, and the proposed out-of-fold refinement does not establish a statistically resolved additional gain."
+  },
+  "input_source": {
+    "input_type": "paper_pdf",
+    "paper_id": "input_pdf_8fb19c972833c6a8",
+    "source_path": "<WORKSPACE>/integration\\data\\tasks\\a85b839975224dae9a8d163e5bde242d\\materials\\paper.pdf",
+    "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+    "year": null,
+    "venue": null,
+    "parse_engine": "pymupdf",
+    "parse_status": "success",
+    "source_char_count": 35677,
+    "sha256": "8fb19c972833c6a8180baff049241aa75be109add9bfc13abe351ab339b0b338",
+    "identity_masked_for_matching": false
+  },
+  "method": {
+    "problem_solution_matching": "语义模型独立判断问题节点与方案节点的语义关系。",
+    "relationship_verification": "系统先联合检索论文贡献边，再独立核验研究对象、研究问题、技术机制与贡献主张四项核心维度，关系边的端点连接不直接构成重复结论。",
+    "scope": "结论基于当前冻结的大规模领域space。"
+  },
+  "problem_space": {
+    "standardized_problem": {
+      "label": "Learning under recoverable class-dependent asymmetric label noise",
+      "definition": "Image classification with structured, class-dependent label corruption in which specific classes are confused asymmetrically, causing conventional training objectives and structure-agnostic robustness methods to learn from systematically incorrect labels. The research problem is to identify the underlying sparse label-transition structure without relying on clean training labels and determine how to exploit that structure to reduce classification errors.",
+      "summary": "Class-dependent label noise is not necessarily random or symmetric. Specific classes may be systematically mislabeled as particular other classes, producing directed transitions that distort the observed label distribution and encourage models to memorize corrupted annotations. Generic regularization and augmentation can suppress memorization but do not explicitly identify or reverse the underlying corruption process. The paper investigates how to recover the directed corruption structure from noisy-label statistics and use it to improve classification accuracy, while distinguishing directed corruption that benefits from correction from symmetric corruption that does not show measurable improvement.",
+      "evidence": [
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "1 INTRODUCTION",
+          "quote": "When the corruption process is class-dependent, the noisy label distribution still contains a signature of the process"
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "Training labels are often wrong in a structured, class-dependent way, and the different kinds of structure need different treatment."
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover three directed flips"
+        }
+      ]
+    },
+    "match": {
+      "verdict": "matched",
+      "reason": "The central research object is identical: robust classification under class-dependent label corruption when the transition structure is unknown and must be estimated from noisy training data. The idea specifically studies sparse directed class transitions and their effect on clean-label classification accuracy, fitting the candidate's definition directly.",
+      "node": {
+        "leaf_id": "leaf_72c83cbe78ac4bc4",
+        "label": "Noise-robust classification under class-dependent label noise",
+        "definition": "Learning predictive models from data corrupted by class-conditional label noise, where either the true-to-noisy label transition structure is unavailable or imperfectly estimated, causing models to fit corrupted annotations and lose accuracy on clean labels.",
+        "summary": "The paper targets the unmet need of improving classifier performance on datasets with non-random, class-dependent label corruption when the noise transition matrix must be estimated from noisy data and then used to correct or reweight training.",
+        "paper_id": "w4406033461",
+        "contribution_id": "primary",
+        "path": [
+          "problem_space",
+          "Robust predictive learning",
+          "Categorical-label supervision",
+          "Discriminative classification models",
+          "Centralized single-source supervision",
+          "Noise-robust classification under class-dependent label noise"
+        ],
+        "evidence": [
+          {
+            "paper_id": "w4406033461",
+            "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+            "year": 2025,
+            "venue": "arXiv (Cornell University)",
+            "source_location": "1 Introduction",
+            "quote": "The aim of this project is to explore noise-robust classifiers through two different strategies: (1) leveraging known transition matrices and (2) estimating unknown noise transitions."
+          },
+          {
+            "paper_id": "w4406033461",
+            "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+            "year": 2025,
+            "venue": "arXiv (Cornell University)",
+            "source_location": "1 Introduction",
+            "quote": "Label noise often degrades the performance of machine learning models, particularly in terms of accuracy and generalization ability, increase the demand for training data and model complexity, and change the frequency distribution of categories as the mislabeled sample will mislead the learning process."
+          }
+        ]
+      }
+    },
+    "existing_solutions": [
+      {
+        "node": {
+          "leaf_id": "leaf_55ff3ba6ee64c425",
+          "label": "T-revision transition-matrix estimation with forward correction, importance reweighting, and matrix-preserving corrections",
+          "definition": "A training framework that trains an initial classifier, estimates an initial transition matrix from high-confidence predictions, then refines the matrix with a slack variable while using weighted loss correction; a softmax variant and an alpha-plus-ReLU variant preserve valid probability structure and control correction strength.",
+          "summary": "The paper implements T-revision-style estimation of the label-noise transition matrix and applies it to build noise-robust MLP and ResNet classifiers, adding a softmax correction to maintain row-stochastic probabilities and an alpha/ReLU correction to retain valid non-negative transition entries while adapting T to noisy data.",
+          "paper_id": "w4406033461",
+          "contribution_id": "primary",
+          "path": [
+            "solution_space",
+            "Corruption-Model Estimation and Risk Compensation",
+            "Transition-Operator Representation",
+            "Class-State Transition Operators",
+            "Transition-Operator Estimation and Refinement",
+            "T-revision transition-matrix estimation with forward correction, importance reweighting, and matrix-preserving corrections"
+          ],
+          "evidence": [
+            {
+              "paper_id": "w4406033461",
+              "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+              "year": 2025,
+              "venue": "arXiv (Cornell University)",
+              "source_location": "5.2 Estimate T with T-Revision Method",
+              "quote": "T-Reversion combines the ideas of forward correction and importance reweighting, proposing a framework that simultaneously estimates both the true T and P(Y |X)."
+            },
+            {
+              "paper_id": "w4406033461",
+              "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+              "year": 2025,
+              "venue": "arXiv (Cornell University)",
+              "source_location": "5.2 Estimate T with T-Revision Method",
+              "quote": "The estimation of ˆT is based on the samples with the highest predicted posterior probability P( ¯Y | X = x), assuming that the most confident samples are closer to the clean labels."
+            }
+          ]
+        },
+        "edge_id": "contribution_f84df99e07bd8a70",
+        "citation": {
+          "paper_id": "w4406033461",
+          "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+          "year": 2025,
+          "venue": "arXiv (Cornell University)"
+        }
+      }
+    ],
+    "retrieved_references": [
+      {
+        "leaf_id": "leaf_b9b5a6473183c792",
+        "label": "Robust learning under arbitrary label noise without privileged noise knowledge",
+        "definition": "The research task is to train predictive models from data with non-random, class-dependent label corruption while avoiding fitting corrupted annotations, when the learner has no privileged knowledge about the noise transition structure, no clean labeled subset, and no auxiliary supervision.",
+        "paper_id": "w7152487943",
+        "path": [
+          "problem_space",
+          "Robust predictive learning",
+          "Categorical-label supervision",
+          "Discriminative classification models",
+          "Centralized single-source supervision",
+          "Robust learning under arbitrary label noise without privileged noise knowledge"
+        ]
+      },
+      {
+        "leaf_id": "leaf_4b8d711695ef6bc3",
+        "label": "Class-dependent label-noise overfitting under pointwise noisy-label training",
+        "definition": "In multi-class classification with systematic, class-dependent label corruption, standard pointwise training fits corrupted annotations, so the learned classifier can fail to recover the clean class posterior; the unmet need is a way to reduce the effective noise rate and correct the noisy posterior without relying only on direct noisy-class-label optimization.",
+        "paper_id": "w3167162100",
+        "path": [
+          "problem_space",
+          "Robust predictive learning",
+          "Categorical-label supervision",
+          "Discriminative classification models",
+          "Centralized single-source supervision",
+          "Class-dependent label-noise overfitting under pointwise noisy-label training"
+        ]
+      },
+      {
+        "leaf_id": "leaf_2c6d821ab7888682",
+        "label": "Unreliable softmax prediction under label noise",
+        "definition": "Learning with noisy labels fails because existing loss-correction and example-selection methods rely on softmax predictions that are over-confident and unreliable due to the translation invariance of the softmax function, causing mislabeled examples to be treated as clean.",
+        "paper_id": "w4393160143",
+        "path": [
+          "problem_space",
+          "Robust predictive learning",
+          "Categorical-label supervision",
+          "Discriminative classification models",
+          "Centralized single-source supervision",
+          "Unreliable softmax prediction under label noise"
+        ]
+      }
+    ],
+    "conclusion": "已定位到匹配的历史问题节点：Noise-robust classification under class-dependent label noise。The central research object is identical: robust classification under class-dependent label corruption when the transition structure is unknown and must be estimated from noisy training data. The idea specifically studies sparse directed class transitions and their effect on clean-label classification accuracy, fitting the candidate's definition directly."
+  },
+  "solution_space": {
+    "standardized_solution": {
+      "label": "Sparse transition-matrix recovery with forward loss correction",
+      "definition": "A structure-aware noisy-label learning approach that estimates a sparse class-transition matrix from observed label marginals and a pilot model's confusion matrix, with an EM refinement stage, and incorporates the recovered directed transitions into training through forward loss correction. The approach explicitly distinguishes directed transitions, which are corrected using the estimated transition matrix, from a bidirectional symmetric transition that is not shown to benefit from explicit correction. CutMix is incorporated as complementary augmentation, while an unbiased clean-accuracy estimator supports model selection under noisy validation labels.",
+      "summary": "The method exploits the statistical fingerprint of structured label corruption. Label marginals identify three directed transitions (bird→airplane, truck→automobile, and deer→horse), while a pilot network's confusion matrix reveals the otherwise unidentifiable cat↔dog bidirectional pair. The recovered directed transition structure is incorporated into the training loss through forward correction. CutMix provides complementary regularization, yielding 0.968 clean-subset accuracy compared with 0.852 for plain cross-entropy. The same transition matrix also improves ELR by 4.2 percentage points, supporting the conclusion that the improvement comes from exploiting corruption structure rather than exclusively from the training recipe. Explicit correction of the symmetric pair produces no measurable improvement, and the proposed out-of-fold refinement does not establish a statistically resolved additional gain.",
+      "evidence": [
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "Combining label marginals with a pilot model's confusion matrix and an EM refinement, we recover a sparse transition matrix"
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy) to 0.956"
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "adding CutMix takes it to 0.968"
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "Handing the same recovered matrix to ELR improves it by 4.2 points"
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "Correcting the symmetric pair explicitly adds nothing measurable"
+        },
+        {
+          "paper_id": "input_pdf_8fb19c972833c6a8",
+          "title": "CORRECT THE DIRECTED, REGULARIZE THE SYM-",
+          "year": null,
+          "venue": null,
+          "source_location": "ABSTRACT",
+          "quote": "We give an unbiased clean-accuracy estimator for noisy validation"
+        }
+      ]
+    },
+    "match": {
+      "verdict": "similar",
+      "reason": "Both approaches estimate an unknown class-transition matrix and incorporate it into training through forward loss correction. However, the proposed idea uses label marginals, a pilot classifier's confusion matrix, and EM refinement to recover sparse directed transitions, whereas the candidate uses high-confidence predictions, slack-variable revision, and weighted loss correction. The central technical mechanism overlaps, but the estimation and refinement procedures differ.",
+      "node": {
+        "leaf_id": "leaf_55ff3ba6ee64c425",
+        "label": "T-revision transition-matrix estimation with forward correction, importance reweighting, and matrix-preserving corrections",
+        "definition": "A training framework that trains an initial classifier, estimates an initial transition matrix from high-confidence predictions, then refines the matrix with a slack variable while using weighted loss correction; a softmax variant and an alpha-plus-ReLU variant preserve valid probability structure and control correction strength.",
+        "summary": "The paper implements T-revision-style estimation of the label-noise transition matrix and applies it to build noise-robust MLP and ResNet classifiers, adding a softmax correction to maintain row-stochastic probabilities and an alpha/ReLU correction to retain valid non-negative transition entries while adapting T to noisy data.",
+        "paper_id": "w4406033461",
+        "contribution_id": "primary",
+        "path": [
+          "solution_space",
+          "Corruption-Model Estimation and Risk Compensation",
+          "Transition-Operator Representation",
+          "Class-State Transition Operators",
+          "Transition-Operator Estimation and Refinement",
+          "T-revision transition-matrix estimation with forward correction, importance reweighting, and matrix-preserving corrections"
+        ],
+        "evidence": [
+          {
+            "paper_id": "w4406033461",
+            "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+            "year": 2025,
+            "venue": "arXiv (Cornell University)",
+            "source_location": "5.2 Estimate T with T-Revision Method",
+            "quote": "T-Reversion combines the ideas of forward correction and importance reweighting, proposing a framework that simultaneously estimates both the true T and P(Y |X)."
+          },
+          {
+            "paper_id": "w4406033461",
+            "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+            "year": 2025,
+            "venue": "arXiv (Cornell University)",
+            "source_location": "5.2 Estimate T with T-Revision Method",
+            "quote": "The estimation of ˆT is based on the samples with the highest predicted posterior probability P( ¯Y | X = x), assuming that the most confident samples are closer to the clean labels."
+          }
+        ]
+      }
+    },
+    "major_solved_problems": [
+      {
+        "node": {
+          "leaf_id": "leaf_72c83cbe78ac4bc4",
+          "label": "Noise-robust classification under class-dependent label noise",
+          "definition": "Learning predictive models from data corrupted by class-conditional label noise, where either the true-to-noisy label transition structure is unavailable or imperfectly estimated, causing models to fit corrupted annotations and lose accuracy on clean labels.",
+          "summary": "The paper targets the unmet need of improving classifier performance on datasets with non-random, class-dependent label corruption when the noise transition matrix must be estimated from noisy data and then used to correct or reweight training.",
+          "paper_id": "w4406033461",
+          "contribution_id": "primary",
+          "path": [
+            "problem_space",
+            "Robust predictive learning",
+            "Categorical-label supervision",
+            "Discriminative classification models",
+            "Centralized single-source supervision",
+            "Noise-robust classification under class-dependent label noise"
+          ],
+          "evidence": [
+            {
+              "paper_id": "w4406033461",
+              "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+              "year": 2025,
+              "venue": "arXiv (Cornell University)",
+              "source_location": "1 Introduction",
+              "quote": "The aim of this project is to explore noise-robust classifiers through two different strategies: (1) leveraging known transition matrices and (2) estimating unknown noise transitions."
+            },
+            {
+              "paper_id": "w4406033461",
+              "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+              "year": 2025,
+              "venue": "arXiv (Cornell University)",
+              "source_location": "1 Introduction",
+              "quote": "Label noise often degrades the performance of machine learning models, particularly in terms of accuracy and generalization ability, increase the demand for training data and model complexity, and change the frequency distribution of categories as the mislabeled sample will mislead the learning process."
+            }
+          ]
+        },
+        "edge_id": "contribution_f84df99e07bd8a70",
+        "citation": {
+          "paper_id": "w4406033461",
+          "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+          "year": 2025,
+          "venue": "arXiv (Cornell University)"
+        }
+      }
+    ],
+    "retrieved_references": [
+      {
+        "leaf_id": "leaf_9d4e673c6889a98d",
+        "label": "Noise-transition-corrected loss learning for rating prediction",
+        "definition": "Cast rating prediction as a multiclass problem under class-conditional label noise, train with Forward Correction and Backward Correction objectives, and estimate the unknown noise transition matrix with an anchor-based heuristic so noise handling is incorporated directly into the training objective.",
+        "paper_id": "w7225301863",
+        "path": [
+          "solution_space",
+          "Corruption-Model Estimation and Risk Compensation",
+          "Transition-Operator Representation",
+          "Class-State Transition Operators",
+          "Transition-Operator-Corrected Risk Optimization",
+          "Noise-transition-corrected loss learning for rating prediction"
+        ]
+      },
+      {
+        "leaf_id": "leaf_514e0b4ed9c38b3f",
+        "label": "Cluster-dependent extended transition matrix with unbiased noisy-data estimator",
+        "definition": "A proposed transition matrix that adds a meta class to represent true labels outside the noisy label set, estimated unbiasedly from noisy data via anchor points, and is made cluster-dependent to better approximate instance-dependent label noise; the resulting structure trains a robust classifier.",
+        "paper_id": "w4282938511",
+        "path": [
+          "solution_space",
+          "Corruption-Model Estimation and Risk Compensation",
+          "Transition-Operator Representation",
+          "Class-State Transition Operators",
+          "Transition-Operator Estimation and Refinement",
+          "Cluster-dependent extended transition matrix with unbiased noisy-data estimator"
+        ]
+      },
+      {
+        "leaf_id": "leaf_5aa245eb031601e8",
+        "label": "Noise transition matrix estimated from noisy similarity data",
+        "definition": "A graphical-model-based noise transition matrix T links clean class-posterior probabilities to noisy class labels; under an anchor-point assumption, T is estimated from only noisy-similarity-labeled data and a noise transition matrix layer is added to a deep neural network so the learned classifier assigns noise-free class labels.",
+        "paper_id": "w3006423727",
+        "path": [
+          "solution_space",
+          "Corruption-Model Estimation and Risk Compensation",
+          "Transition-Operator Representation",
+          "Class-State Transition Operators",
+          "Transition-Operator Estimation and Refinement",
+          "Noise transition matrix estimated from noisy similarity data"
+        ]
+      }
+    ],
+    "conclusion": "已定位到相似的历史方案节点：T-revision transition-matrix estimation with forward correction, importance reweighting, and matrix-preserving corrections。Both approaches estimate an unknown class-transition matrix and incorporate it into training through forward loss correction. However, the proposed idea uses label marginals, a pilot classifier's confusion matrix, and EM refinement to recover sparse directed transitions, whereas the candidate uses high-confidence predictions, slack-variable revision, and weighted loss correction. The central technical mechanism overlaps, but the estimation and refinement procedures differ."
+  },
+  "problem_solution_relation": {
+    "idea_relation": {
+      "problem": "Learning under recoverable class-dependent asymmetric label noise",
+      "solution": "Sparse transition-matrix recovery with forward loss correction"
+    },
+    "match": {
+      "verdict": "analogous_relation",
+      "reason": "The candidate belongs to the same research family and addresses essentially the same research object and problem: classification under class-dependent label noise through transition-matrix estimation and loss correction. However, the central technical mechanism differs substantially: T-revision's high-confidence initialization and slack-variable refinement are not the input's marginal-based sparse transition recovery with pilot confusion analysis and EM refinement. Their contribution claims and demonstrated findings also differ. The shared research family and broad methodological connection establish analogy, but the evidence does not support treating these as the same historical contribution.",
+      "aligned_dimensions": [
+        "research_object",
+        "research_problem"
+      ],
+      "shared_core_aspects": [
+        "Both address noise-robust image classification under class-dependent label corruption.",
+        "Both investigate estimating an unavailable or imperfectly known class-transition matrix from noisy training data.",
+        "Both exploit estimated label-transition structure to improve classification under corrupted annotations.",
+        "Both incorporate transition-matrix-based loss correction into model training."
+      ],
+      "essential_differences": [
+        "Technical mechanism: The input contribution recovers sparse directed transitions using label marginals, a pilot model's confusion matrix, and EM refinement. The candidate uses T-revision, estimating an initial transition matrix from high-confidence predictions and refining it with a slack variable.",
+        "Correction mechanism: The input applies forward loss correction with the recovered sparse transition matrix and distinguishes directed transitions from symmetric bidirectional corruption. The candidate emphasizes importance-weighted loss correction and matrix-preserving softmax and alpha-plus-ReLU variants.",
+        "Contribution claim: The input claims recovery of specific directed corruption patterns, measurable clean-accuracy improvements from forward correction, complementary benefits from CutMix, and an unbiased clean-accuracy estimator for noisy validation.",
+        "Contribution claim: The candidate's stated experimental evidence concerns identifying the best transition-matrix estimation method against known true transition matrices, rather than establishing the input's specific sparse directed-transition recovery and correction results."
+      ],
+      "edge": {
+        "edge_id": "contribution_f84df99e07bd8a70",
+        "paper_id": "w4406033461",
+        "contribution_id": "primary",
+        "problem_label": "Noise-robust classification under class-dependent label noise",
+        "solution_label": "T-revision transition-matrix estimation with forward correction, importance reweighting, and matrix-preserving corrections",
+        "citation": {
+          "paper_id": "w4406033461",
+          "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+          "year": 2025,
+          "venue": "arXiv (Cornell University)"
+        },
+        "evidence": [
+          {
+            "paper_id": "w4406033461",
+            "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+            "year": 2025,
+            "venue": "arXiv (Cornell University)",
+            "source_location": "5 Experiment Results and Discussion",
+            "quote": "By calculating the error with respect to the provided true transition matrices, we identified the best transition matrix estimation method to estimate transition matrix of CIFAR-10.",
+            "contribution_id": "primary"
+          },
+          {
+            "paper_id": "w4406033461",
+            "title": "Best Transition Matrix Esitimation or Best Label Noise Robustness Classifier? Two Possible Methods to Enhance the Performance of T-revision",
+            "year": 2025,
+            "venue": "arXiv (Cornell University)",
+            "source_location": "5.2.2 T-Revision Alpha Method",
+            "quote": "Although this method ensures stable improvement of classifier performance during training, applying softmax to the T matrix disrupts the original probability distribution, resulting in a higher Relative Reconstruction Error (RRE) for the corrected T matrix compared to before correction.",
+            "contribution_id": "primary"
+          }
+        ]
+      }
+    },
+    "conclusion": "所选贡献边contribution_f84df99e07bd8a70属于相近研究关系，关键差异已在关系核验结果中列出。"
+  },
+  "summary": {
+    "verdict": "related",
+    "novelty_assessment": {
+      "novelty_type": "analogous_historical_contribution",
+      "novelty_status": "limited_novelty",
+      "novelty_location": "relation_variation",
+      "evidence_completeness": "complete",
+      "legacy_verdict": "related"
+    },
+    "novelty_type": "analogous_historical_contribution",
+    "novelty_type_label": "相邻关系延伸",
+    "novelty_status": "limited_novelty",
+    "novelty_status_label": "有限新颖性",
+    "novelty_location": "relation_variation",
+    "novelty_location_label": "问题—方案关系的局部变化",
+    "evidence_completeness": "complete",
+    "evidence_completeness_label": "完整关系证据",
+    "confidence": 0.94,
+    "basis": [
+      "问题节点判定：匹配。",
+      "方案节点判定：相似。",
+      "问题—方案关系判定：存在相近历史关系。",
+      "共享核心要素：Both address noise-robust image classification under class-dependent label corruption.；Both investigate estimating an unavailable or imperfectly known class-transition matrix from noisy training data.；Both exploit estimated label-transition structure to improve classification under corrupted annotations.；Both incorporate transition-matrix-based loss correction into model training.。",
+      "关键差异：Technical mechanism: The input contribution recovers sparse directed transitions using label marginals, a pilot model's confusion matrix, and EM refinement. The candidate uses T-revision, estimating an initial transition matrix from high-confidence predictions and refining it with a slack variable.；Correction mechanism: The input applies forward loss correction with the recovered sparse transition matrix and distinguishes directed transitions from symmetric bidirectional corruption. The candidate emphasizes importance-weighted loss correction and matrix-preserving softmax and alpha-plus-ReLU variants.；Contribution claim: The input claims recovery of specific directed corruption patterns, measurable clean-accuracy improvements from forward correction, complementary benefits from CutMix, and an unbiased clean-accuracy estimator for noisy validation.；Contribution claim: The candidate's stated experimental evidence concerns identifying the best transition-matrix estimation method against known true transition matrices, rather than establishing the input's specific sparse directed-transition recovery and correction results.。",
+      "The problem is a direct match to established research on class-dependent label-noise robustness. The solution shares the transition-matrix estimation and forward-correction mechanism with the selected historical contribution, although its particular statistical recovery procedure is different. The edge is therefore a reasonable historical relationship hypothesis, not proof that both papers make the same contribution. Other candidates are less suitable because they focus on instance-dependent noise, similarity-label transformations, sample filtering, or alternative transition-matrix utilization mechanisms."
+    ]
+  }
+}

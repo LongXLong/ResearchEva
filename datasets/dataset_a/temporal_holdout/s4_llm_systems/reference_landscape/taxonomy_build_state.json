@@ -1,0 +1,497 @@
+{
+  "schema_version": "1.0",
+  "pending_branches": [],
+  "reconciliation": {
+    "schema_version": "1.0",
+    "phase": "complete",
+    "initial_review_leaf_count": 62,
+    "initial_rerouted_leaf_count": 3,
+    "locally_expanded_leaf_count": 56,
+    "terminally_placed_leaf_count": 0,
+    "sibling_extended_leaf_count": 0,
+    "post_extension_rerouted_leaf_count": 2,
+    "completed_queue_ids": [
+      "category_1c7f0707e95fa316",
+      "category_5af2dbb467fb66c3"
+    ],
+    "completed_ancestor_ids": [
+      "problem_root"
+    ],
+    "scope_exclusions": [],
+    "scope_decisions": [],
+    "diagnostics": [
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 4,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 1,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 4,
+        "proposed": 4
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed_item_count": 4,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed": 4,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "problem",
+        "parent_id": "category_ca2e1f0aa586229b",
+        "approved": true,
+        "action": "approve",
+        "reason": "The children consistently partition Foundation-model training by primary bottleneck or control locus: memory, communication, execution utilization, parallelism planning, and local computation/update efficiency. Each populated category has a distinct positive boundary, and the supplied records fit their assigned category and parent path without mixing incompatible dimensions such as setting, mechanism, or evaluation property."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "problem",
+        "parent_id": "problem_root",
+        "approved": false,
+        "action": "revise_categories",
+        "reason": "c2 is defined primarily by a sustainability objective layered onto inference resource management, rather than a distinct primary research task, and overlaps the existing Inference-service operation and orchestration category. c3 is a narrower subtype of the existing Inference-service operation and orchestration category because autoscaling and elastic capacity management are already encompassed by dynamic resource allocation, placement, scheduling, and service-level optimization. c1 has a sufficiently distinct primary task—deployment configuration search and optimization—and its assigned item directly fits the category and ancestor path."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "problem",
+        "parent_id": "problem_root",
+        "approved": false,
+        "action": "reassign_items",
+        "reason": "The new category uses the required primary-research-task dimension and has a distinct boundary from existing siblings. The first assigned item directly fits configuration-space exploration, but the second centers on service provisioning and scheduling, so it must be reassigned to the existing inference-service operation and orchestration category."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "problem",
+        "parent_id": "problem_root",
+        "approved": false,
+        "action": "reassign_items",
+        "reason": "The proposed category has a distinct boundary as a primary task focused on selecting or optimizing deployment configurations before or independently of ongoing service operation. The first assigned item directly fits this task, but the second concerns ongoing provisioning and scheduling during inference-service operation and should be reassigned to the existing inference-service orchestration category."
+      },
+      {
+        "stage": "taxonomy_ancestor_extension",
+        "tree": "problem",
+        "ancestor_id": "problem_root",
+        "item_count": 3,
+        "outcome": "extension_not_approved"
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 3,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 3,
+        "proposed": 3
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed_item_count": 3,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed": 3,
+        "approved": 2
+      }
+    ],
+    "expansion_decisions": [
+      {
+        "tree": "problem",
+        "parent_id": "category_ca2e1f0aa586229b",
+        "review_queue_id": "category_1c7f0707e95fa316",
+        "item_count": 56,
+        "assigned_item_count": 56,
+        "outcome": "committed",
+        "splitting_dimension": "Primary training-system bottleneck or control locus",
+        "revision_count": 0,
+        "reason": "The records all concern foundation-model training but differ by the main subsystem responsible for the unmet need: fitting model state in memory, moving data across devices, scheduling execution, selecting and expressing distributed strategies, or reducing redundant computation in training operators and updates. This dimension adds information beyond the parent category and yields durable, mutually exclusive boundaries based on the primary bottleneck rather than model type or scale."
+      },
+      {
+        "tree": "problem",
+        "parent_id": "category_0d9371781b6a82ab",
+        "review_queue_id": "category_5af2dbb467fb66c3",
+        "item_count": 3,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      }
+    ],
+    "reroute_decisions": [
+      {
+        "tree": "solution",
+        "item_id": "leaf_721b607b02c5e960",
+        "target_category_id": "category_88ab9f09c05dbdc0",
+        "round": 1,
+        "audit_reason": "The contribution directly uses asynchronous micro-group scheduling and fused communication to control when communication occurs relative to tensor-parallel computation, matching the target definition."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_84616f0e5b48d99b",
+        "target_category_id": "category_fdb21c5575bc8a64",
+        "round": 2,
+        "audit_reason": "Directly concerns inefficient execution and resource management for dynamic long-context LLM inference, explicitly covered by long-context generation and inference-time KV-cache execution."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_91af796579f992e3",
+        "target_category_id": "category_fdb21c5575bc8a64",
+        "round": 2,
+        "audit_reason": "Directly concerns distributed LLM serving bottlenecks involving prefix/KV-cache fetching and decompression during inference, explicitly covered by inference-time KV-cache execution."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_e95a2c3eff46b9ca",
+        "target_category_id": "category_fdb21c5575bc8a64",
+        "round": 2,
+        "audit_reason": "Directly concerns provisioning and scheduling resources for online and offline LLM inference workloads under latency and throughput requirements."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_766ad0d04a75cc15",
+        "target_category_id": "category_fdb21c5575bc8a64",
+        "round": 2,
+        "audit_reason": "Directly addresses scaling and reconfiguring distributed MoE model serving across accelerators while preserving inference continuity."
+      }
+    ]
+  }
+}

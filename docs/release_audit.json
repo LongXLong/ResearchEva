@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-06",
+  "status": "english_system_with_original_research_archives",
+  "external_translation_api_used": false,
+  "license": "pending",
+  "python_parse_files": 254,
+  "json_parse_files": 199,
+  "raw_dataset_hashes_verified": 205,
+  "frontend_runtime_files_without_cjk": 31,
+  "remaining_cjk_files": 34,
+  "remaining_cjk_characters": 606721,
+  "system_files_with_literal_cjk": 0,
+  "cjk_scope": "Original research archives only; escaped legacy-input fixtures and verbatim non-English evidence remain supported.",
+  "common_secret_pattern_hits": 0,
+  "secret_scan_scope": "UTF-8 text and common token/private-key formats only; not an exhaustive security audit",
+  "frontend_build": "passed",
+  "offline_tests": {
+    "model_defaults": 9,
+    "zip": 12,
+    "folder": 17,
+    "space_folder": "passed"
+  },
+  "full_pdf_model_assessment": "not_run_native_pdf_library_blocked",
+  "python_focused_regression": {
+    "tests": 177,
+    "failures": 0,
+    "errors": 0,
+    "scope": "Composite scoring, English applicability, literature settings, validity private memory and output contracts"
+  },
+  "full_integration_suite": "Not passing on this workstation; blocked native subprocesses, isolated private-memory configuration, and teardown locks remain. See VALIDATION.md.",
+  "powershell_syntax": "passed",
+  "live_demo": {
+    "model": "deepseek-flash",
+    "mode": "plan",
+    "status": "planned",
+    "final_experiments": 18,
+    "executed_experiments": 0,
+    "language": "English",
+    "warnings": [
+      "Two annotation responses failed JSON/schema validation before a valid response was received.",
+      "Claim C005 has no experiment assigned in the final plan."
+    ]
+  },
+  "private_memory": {
+    "source_files": 62,
+    "claim_vectors": 347,
+    "encrypted_round_trips": 62,
+    "unit_tests": "passed",
+    "private_store_shipped": false,
+    "private_key_shipped": false,
+    "default_candidate_pruning": false
+  },
+  "excluded": "Installed dependencies, environments, runtime databases, local settings, generated build/test output, original duplicate exports, private preparation files"
+}

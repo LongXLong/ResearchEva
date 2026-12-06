@@ -1,0 +1,51 @@
+.live-run-control {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 11px 12px 11px 14px;
+  border: 1px solid #dbe6d7;
+  border-radius: 10px;
+  background: #f8faf6;
+}
+
+.live-run-copy { min-width: 0; }
+.live-spinner { flex: none; width: 23px; height: 23px; border: 2px solid #d1e0d3; border-top-color: #0d7b5d; border-radius: 50%; animation: live-spin 1.6s linear infinite; will-change: transform; }
+.live-spinner.idle { border-color: #dce4db; border-top-color: #a8b9aa; animation: none; }
+.live-spinner.complete { display: grid; place-items: center; border: 0; color: #fff; background: #0d7b5d; font: 700 14px/1 Manrope, "Noto Sans SC", sans-serif; animation: none; }
+.live-run-copy span { display: flex; align-items: center; gap: 7px; color: #637466; font:var(--fs-base)/1.3 "DM Mono", monospace; letter-spacing: .04em; }
+.live-run-copy b { display: -webkit-box; margin-top: 4px; overflow: hidden; color: #254838; font-size:var(--fs-md); line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.live-pulse { width: 7px; height: 7px; border-radius: 50%; background: #0d8b68; box-shadow: 0 0 0 0 rgba(13,139,104,.32); animation: live-pulse 1.6s infinite; }
+.live-pulse.idle { background: #9aac9f; box-shadow: none; animation: none; }
+.live-run-button { flex: none; min-height: 32px; padding: 0 11px; border: 1px solid #0d5e48; border-radius: 6px; color: #fff; background: #0d5e48; font-size:var(--fs-base); cursor: pointer; }
+.live-run-button:disabled { cursor: wait; opacity: .8; }
+.live-run-actions { display: flex; flex: 0 0 auto; gap: 6px; }
+.live-run-button.secondary-action { color: #285744; background: #fff; }
+.live-run-button.danger-action { border-color: #b9743f; background: #b9743f; }
+
+.live-feed { margin-top: 16px; padding-top: 16px; border-top: 1px solid #e3e9e0; }
+.live-feed > span { color: #78887d; font:var(--fs-sm)/1 "DM Mono", monospace; letter-spacing: .1em; }
+.live-events { display: grid; gap: 10px; margin-top: 12px; }
+.live-event { display: grid; grid-template-columns: 7px 1fr; column-gap: 8px; align-items: start; color: #53665a; font-size:var(--fs-base); line-height: 1.5; }
+.live-event i { width: 6px; height: 6px; margin-top: 6px; border-radius: 50%; background: #8eb4a1; }
+.live-event:first-child i { background: #0d8b68; }
+.live-event small { display: block; margin-top: 2px; color: #7d8b81; font:var(--fs-sm)/1 "DM Mono", monospace; }
+
+.current-stage { margin-left: auto; padding: 4px 8px; border-radius: 999px; color: #46641b; background: #e8f0b9; font:var(--fs-xs)/1 "DM Mono", monospace; font-style: normal; }
+.stage-item.backend-current { background: linear-gradient(90deg, #f5f8ea 0%, transparent 82%); }
+.live-stage-card { min-height: 360px; }
+.live-stage-intro { margin: 17px 0 7px; color: #596a60; font-size:var(--fs-base); line-height: 1.7; }
+.activity-list { display: grid; margin-top: 13px; border-top: 1px solid #e0e7dd; }
+.activity-list > div { display: grid; grid-template-columns: 8px 1fr; gap: 10px; padding: 11px 2px; border-bottom: 1px solid #e8ede6; }
+.activity-list i { width: 6px; height: 6px; margin-top: 6px; border-radius: 50%; background: #0d8b68; }
+.activity-list p { margin: 0; color: #365344; font-size:var(--fs-base); line-height: 1.55; }
+.activity-list small { display: block; margin-top: 3px; color: #77857b; font:var(--fs-sm)/1.3 "DM Mono", monospace; }
+.activity-empty { margin: 22px 0; color: #849087; font-size:var(--fs-base); }
+
+@keyframes live-pulse { 70% { box-shadow: 0 0 0 6px rgba(13,139,104,0); } 100% { box-shadow: 0 0 0 0 rgba(13,139,104,0); } }
+@keyframes live-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 980px) { .live-run-control { align-items: flex-start; } }
+@media (max-width: 560px) { .live-run-control { grid-template-columns: auto minmax(0, 1fr); } .live-run-actions,.live-run-control > .live-run-button { grid-column: 1 / -1; justify-self: stretch; } .live-run-actions .live-run-button { flex: 1; } }

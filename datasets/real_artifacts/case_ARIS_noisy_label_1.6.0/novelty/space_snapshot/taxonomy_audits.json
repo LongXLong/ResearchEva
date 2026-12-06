@@ -1,0 +1,558 @@
+{
+  "schema_version": "1.0",
+  "records": [
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:w7106795080:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:w7106795080:primary",
+          "category_id": "c3",
+          "rationale": "The contribution definition explicitly identifies correcting erroneous individual labels as the central task. Producing a more reliable annotated dataset is the primary objective, while robust predictive learning is the downstream benefit. This directly matches c3's annotation assessment and correction definition rather than c1's predictive-model construction objective."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 86,
+      "reason": "The five categories consistently use the required primary research task dimension, follow the parent path, and establish distinct positive boundaries covering predictive learning, population-level noise estimation, individual annotation assessment and correction, training-process control, and theoretical guarantees. The supplied samples generally match their assignments. However, problem:w7106795080:primary explicitly makes individual label identification and correction its central research task, so it belongs in c3. The category definitions remain valid after removing this misassigned sample; no category revision is necessary."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 86,
+      "reason": "All five populated categories consistently use the required primary research task dimension and follow the parent path. Their boundaries distinguish robust predictive-function learning (c1), population-level label-noise structure estimation (c2), individual annotation assessment and correction (c3), training-process control (c4), and theoretical learnability and guarantees (c5). All supplied contribution-side samples match their assigned category definitions. The distinction between population-level noise estimation and individual annotation assessment is maintained. No sample provides direct evidence requiring reassignment, and every child category has positive support for its defining research task."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All five populated categories consistently use the required primary research task dimension and follow the parent path. Their boundaries distinguish robust predictive-function learning (c1), population-level label-noise structure estimation (c2), individual annotation assessment and correction (c3), training-process control (c4), and theoretical learnability and guarantees (c5). All supplied contribution-side samples match their assigned category definitions. The distinction between population-level noise estimation and individual annotation assessment is maintained. No sample provides direct evidence requiring reassignment, and every child category has positive support for its defining research task."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_2baee378d65d9ead",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 58,
+      "reason": "All four categories consistently partition Robust predictive learning by the representation form of observed supervision. Categorical-label supervision covers instance-level class assignments; structured-label supervision covers multi-entry and spatial annotations; relational-supervision learning covers pairwise instance relationships; and numerical preference supervision covers scalar preference measurements. The definitions establish distinct positive inclusion and exclusion boundaries, preserve the parent category path, and match the assigned samples. The evidence supports the required splitting dimension without relying on technical methods or other contribution-side information."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_2baee378d65d9ead",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All four categories consistently partition Robust predictive learning by the representation form of observed supervision. Categorical-label supervision covers instance-level class assignments; structured-label supervision covers multi-entry and spatial annotations; relational-supervision learning covers pairwise instance relationships; and numerical preference supervision covers scalar preference measurements. The definitions establish distinct positive inclusion and exclusion boundaries, preserve the parent category path, and match the assigned samples. The evidence supports the required splitting dimension without relying on technical methods or other contribution-side information."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_02aa88be70e69d55",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c1"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 48,
+      "reason": "The required dimension, primary learned target artifact, is appropriate, and c2, c3, and c4 have positive evidence for their respective target artifacts. However, c1 contains samples whose definitions and evidence establish robust learning under categorical label noise without explicitly establishing that a discriminative classification model is the primary target artifact. In particular, problem:w4402703078:primary and problem:w4392538055:primary describe noisy-label learning and risk correction but do not positively specify the learned output artifact. They cannot be reassigned to another supplied category based on the available evidence. Revise c1's sample assignments or category boundary to ensure that every included contribution explicitly supports classification as its primary learned target."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_02aa88be70e69d55",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 34,
+      "reason": "All four categories consistently partition robust categorical-label learning by the primary learned target artifact. Their definitions follow the parent hierarchy and establish distinct positive boundaries: discriminative classification functions (c1), class-conditional generative distributions (c2), reusable feature representations (c3), and interpretable classification structures (c4). The assigned samples provide sufficient evidence for their respective target artifacts. In particular, c3 samples establish representation learning as an intended research objective rather than merely an intermediate mechanism for classification. The c4 sample explicitly targets an optimal classification tree. No supplied sample has direct evidence supporting reassignment, and no category boundary requires revision."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_02aa88be70e69d55",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All four categories consistently partition robust categorical-label learning by the primary learned target artifact. Their definitions follow the parent hierarchy and establish distinct positive boundaries: discriminative classification functions (c1), class-conditional generative distributions (c2), reusable feature representations (c3), and interpretable classification structures (c4). The assigned samples provide sufficient evidence for their respective target artifacts. In particular, c3 samples establish representation learning as an intended research objective rather than merely an intermediate mechanism for classification. The c4 sample explicitly targets an optimal classification tree. No supplied sample has direct evidence supporting reassignment, and no category boundary requires revision."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_b4b2544e28e6b6ab",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 26,
+      "reason": "All three categories consistently apply the required operating-setting dimension. c1 covers centrally accessible single-source supervision, c2 covers centralized integration of independently identifiable annotation sources or separately corrupted datasets, and c3 covers decentralized multi-client training requiring cross-client coordination. The definitions have distinct positive boundaries, follow the parent path, and their assigned samples provide direct evidence for the respective distinctions. Multiple corruption mechanisms, annotators, datasets, and decentralized clients are correctly distinguished without conflating them. No category revision or item reassignment is warranted."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_b4b2544e28e6b6ab",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All three categories consistently apply the required operating-setting dimension. c1 covers centrally accessible single-source supervision, c2 covers centralized integration of independently identifiable annotation sources or separately corrupted datasets, and c3 covers decentralized multi-client training requiring cross-client coordination. The definitions have distinct positive boundaries, follow the parent path, and their assigned samples provide direct evidence for the respective distinctions. Multiple corruption mechanisms, annotators, datasets, and decentralized clients are correctly distinguished without conflating them. No category revision or item reassignment is warranted."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_bb68b6c3d824cb54",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c4"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 17,
+      "reason": "Categories c1, c2, and c3 have distinct, evidence-supported annotation units: instance-level class labels, token-level tags, and instance-label pairs. However, the c4 sample establishes annotation noise in an NLP corpus and automatic re-annotation without positively identifying the textual annotation unit or demonstrating that the assessment operates on corpus-level textual annotation records rather than individual structured labels. The c4 assignment therefore does not support its required splitting dimension. Revise c4's definition or boundary to require an explicitly supported annotation representation. The other categories follow the parent path and match their assigned samples."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_bb68b6c3d824cb54",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 17,
+      "reason": "All four populated categories follow the parent path and consistently apply the required dimension: annotation unit and representation being assessed or corrected. Instance-level categorical labels, individual token annotations, instance-label pair assignments, and corpus-level annotation consistency have distinct positive boundaries. The assigned samples match their respective definitions. In particular, the token-level NER sample explicitly identifies individual token annotations, the multi-label sample explicitly identifies independently assessed instance-label pairs, and the corpus-level sample establishes expected uniformity across annotations as its assessment criterion. No category revision or item reassignment is warranted."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_bb68b6c3d824cb54",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All four populated categories follow the parent path and consistently apply the required dimension: annotation unit and representation being assessed or corrected. Instance-level categorical labels, individual token annotations, instance-label pair assignments, and corpus-level annotation consistency have distinct positive boundaries. The assigned samples match their respective definitions. In particular, the token-level NER sample explicitly identifies individual token annotations, the multi-label sample explicitly identifies independently assessed instance-label pairs, and the corpus-level sample establishes expected uniformity across annotations as its assessment criterion. No category revision or item reassignment is warranted."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_2e891252c502ae70",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c1"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "The centralized-versus-federated operating-setting dimension is appropriate, and c2 has direct support from its sample, which explicitly describes distributed clients, federated learning, and cross-client collaboration. However, the four supplied c1 samples describe noisy-label selection, detection, estimation, and correction without positively establishing a centrally managed operating setting. The absence of federated terminology is insufficient evidence of centralization under the required semantic-dimension rule. Revise c1's definition or inclusion boundary to establish a defensible distinction supported by its assigned samples. No supplied c1 item has direct evidence supporting reassignment to c2."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_2e891252c502ae70",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "The categories consistently apply the required operating-setting and locus-of-assessment dimension within the instance-level categorical-label parent. c1 covers annotation reliability assessment within individual noisy-label training datasets, including sample selection, label correction, noise estimation, and class-dependent corruption. c2 has explicit positive support for independently managed federated clients and cross-client information sharing. The federated distinction is directly established by its assigned contribution, while the c1 samples concern individual training datasets without evidence of federated coordination. The category boundaries are distinct, follow the parent path, and match the supplied contribution-side evidence. No reassignment or category revision is warranted."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_2e891252c502ae70",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "The categories consistently apply the required operating-setting and locus-of-assessment dimension within the instance-level categorical-label parent. c1 covers annotation reliability assessment within individual noisy-label training datasets, including sample selection, label correction, noise estimation, and class-dependent corruption. c2 has explicit positive support for independently managed federated clients and cross-client information sharing. The federated distinction is directly established by its assigned contribution, while the c1 samples concern individual training datasets without evidence of federated coordination. The category boundaries are distinct, follow the parent path, and match the supplied contribution-side evidence. No reassignment or category revision is warranted."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_15267eb38cc92f82",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "The four categories consistently partition the research problems by their primary obstacle to reliable annotation assessment and correction. c1 captures ambiguity or insufficiency of sample-level reliability evidence; c2 captures class-structural heterogeneity invalidating shared assessment assumptions; c3 captures dependence on external or dataset-specific calibration; and c4 captures limitations in correction objectives and optimization. The assigned samples provide positive evidence for their respective boundaries. The class-dependent corruption sample in c1 targets the lack of a principled assessment signal rather than explicitly identifying inter-class distribution heterogeneity as its central obstacle. The optimization samples in c4 explicitly support exploration of correction alternatives, preservation of relabeling capability, and nested optimization limitations. No category boundary or reassignment issue requires revision."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_15267eb38cc92f82",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "The four categories consistently partition the research problems by their primary obstacle to reliable annotation assessment and correction. c1 captures ambiguity or insufficiency of sample-level reliability evidence; c2 captures class-structural heterogeneity invalidating shared assessment assumptions; c3 captures dependence on external or dataset-specific calibration; and c4 captures limitations in correction objectives and optimization. The assigned samples provide positive evidence for their respective boundaries. The class-dependent corruption sample in c1 targets the lack of a principled assessment signal rather than explicitly identifying inter-class distribution heterogeneity as its central obstacle. The optimization samples in c4 explicitly support exploration of correction alternatives, preservation of relabeling capability, and nested optimization limitations. No category boundary or reassignment issue requires revision."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 86,
+      "reason": "All five populated categories use the required primary technical intervention mechanism dimension and follow the solution_space parent path. Their definitions establish distinct positive boundaries: reliability-based training-data selection (c1), supervision reconstruction and correction (c2), explicit corruption-process estimation and compensation (c3), direct predictor robustification (c4), and learning-process orchestration and adaptive control (c5). The assigned samples are consistent with their respective principal mechanisms. Mixed-mechanism contributions remain appropriately classified by their defining intervention rather than auxiliary components: TC-Net's clean-sample selection supports c1; self-training pseudo-label generation supports c2; AEON's instance-dependent noise-rate estimation and compensation support c3; augmentation anchoring and distribution calibration support c4; and both early-stopping methods support c5. No category requires revision or item reassignment."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All five populated categories use the required primary technical intervention mechanism dimension and follow the solution_space parent path. Their definitions establish distinct positive boundaries: reliability-based training-data selection (c1), supervision reconstruction and correction (c2), explicit corruption-process estimation and compensation (c3), direct predictor robustification (c4), and learning-process orchestration and adaptive control (c5). The assigned samples are consistent with their respective principal mechanisms. Mixed-mechanism contributions remain appropriately classified by their defining intervention rather than auxiliary components: TC-Net's clean-sample selection supports c1; self-training pseudo-label generation supports c2; AEON's instance-dependent noise-rate estimation and compensation support c3; augmentation anchoring and distribution calibration support c4; and both early-stopping methods support c5. No category requires revision or item reassignment."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_a2440dfc3c60b555",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:w4306914171:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:w4306914171:primary",
+          "category_id": "c3",
+          "rationale": "RCML's noise-detection mechanism is identified as samplewise ranking loss in the group lasso module. Although two CNNs collaborate and their predictions are kept consistent, the supplied definition and evidence do not establish predictive agreement or disagreement as the primary reliability criterion. The explicitly identified detection signal is the individual sample's ranking-loss response, which fits Individual Learning-Response Evidence."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 26,
+      "reason": "The required dimension, primary evidence basis for estimating training-data reliability, is consistently represented by the three categories. SFA, Prune4ReL, TraNFS, and neighborhood-based detection have representation-structural evidence; TC-Net, SSR, and DisagreeNet have explicit predictive-agreement evidence; the remaining c3 samples use individual losses, confidence, posterior probabilities, or learning-response statistics. RCML is the exception: collaborative architecture and prediction consistency do not establish agreement as its primary noise-detection signal. Its samplewise ranking-loss mechanism directly supports reassignment to c3. The category definitions and parent path otherwise remain valid."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_a2440dfc3c60b555",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c3"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 26,
+      "reason": "c1 and c2 consistently represent structural relationships and predictive agreement, respectively. Most c3 samples use individual learning-response evidence, including per-example losses, confidence, and posterior probabilities. However, solution:w7163888731:primary combines KNN local disagreement, global centroid distance, and EL2N learning-dynamics cues into a joint feature space before GMM partitioning. Its reliability evidence is explicitly heterogeneous rather than primarily individual learning response. Neither c1 nor c2 directly accommodates this combined mechanism. Revise c3's boundary or introduce a distinct composite-evidence category so that heterogeneous multi-signal reliability estimation is not incorrectly classified as individual-response evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_a2440dfc3c60b555",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:w4306914171:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:w4306914171:primary",
+          "category_id": "c3",
+          "rationale": "RCML's supplied definition and summary identify the group-lasso module's samplewise ranking loss as the mechanism for detecting noisy labels. The discrepancy module encourages diverse features with consistent predictions, but the evidence does not establish predictive agreement or disagreement between the two classifiers as the principal reliability criterion. The sample-level ranking-loss evidence fits Individual and Integrated Reliability-Statistic Evidence (c3) more directly."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 26,
+      "reason": "The required dimension, primary evidence basis for estimating training-data reliability, is appropriate and the three category boundaries are distinct. The c1 samples use neighborhood or representation-structural evidence; the c2 samples use explicit comparative predictive evidence; and the c3 samples use individual losses, confidence, learning statistics, or integrated indicators. However, RCML is assigned to c2 without sufficient evidence that predictive agreement determines reliability. Its documented samplewise ranking-loss detection supports c3 instead. The remaining assignments are consistent with their category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_a2440dfc3c60b555",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:w4306914171:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:w4306914171:primary",
+          "category_id": "c1",
+          "rationale": "The supplied definition and summary describe samplewise ranking-loss information and dynamically excluding detected noisy samples from backpropagation. The evidence establishes detection of missing and incorrect multi-label annotations but does not establish independent reliability adjudication or separate treatment of individual label entries. The demonstrated operational decision is sample-level, supporting Instance-Level Reliability Adjudication rather than Supervision-Component-Level Reliability Adjudication."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 26,
+      "reason": "The required dimension, unit of reliability adjudication, is consistently applied across the three categories. SFA, TC-Net, adaptive GMM partitioning, and TraNFS make instance-level decisions; NAR explicitly treats individual label entries independently; and Prune4ReL, NGC, and selective-supervised contrastive learning make subset-, subgraph-, or pair-level decisions. RCML lacks sufficient evidence of independently adjudicated supervision components, while its documented samplewise detection and sample exclusion support c1. All category definitions retain distinct positive boundaries after this reassignment."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_a2440dfc3c60b555",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "terminal parent placement approved: All supplied contributions have direct positive evidence of fitting Training-Data Screening and Reliability Selection. Each method's principal robustness intervention involves identifying, scoring, selecting, partitioning, downweighting, filtering, or correcting unreliable training observations or supervision components using confidence, uncertainty, consistency, neighborhood structure, predictive behavior, loss statistics, or learned reliability weights. This includes instance-level, label-entry-level, graph-based, federated, and support-set screening. Auxiliary mechanisms such as relabeling, pseudo-labeling, contrastive learning, and consistency regularization do not displace the documented screening or reliability-selection mechanism as the principal intervention. RCML also fits because its samplewise ranking-loss detection and exclusion of noisy labels directly establish reliability-based filtering, irrespective of its previous child-assignment issue."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_40e19f864c51ee70",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:w4409262537:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:w4409262537:primary",
+          "category_id": "c1",
+          "rationale": "The method converts noisy hard labels into soft training targets within an iterative dual-network learning framework. Its defining operation is target refinement rather than explicit joint optimization of label-change decision variables and predictive-model parameters. The evidence describes clean-sample selection, soft-label derivation, and network updates, but does not establish the coupled label-decision optimization required by c5. c1 is the closest supplied category because it covers iterative collaborative target refinement."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 17,
+      "reason": "The taxonomy uses the required operational-mechanism dimension and has coherent, distinguishable category boundaries. The assigned samples generally support their categories: c1 covers prediction-based refinement, c2 detection-triggered repair, c3 learned correction operators, c4 explicit corruption modeling and decomposition, and c5 joint predictive and label-decision optimization. The self-relaxed joint-training sample is the exception: soft-label generation from noisy hard labels does not establish jointly optimized label-change decisions. The remaining c5 sample directly supports its definition, so the category itself does not require revision."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_40e19f864c51ee70",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 17,
+      "reason": "All five populated categories use the required operational-form dimension and follow the parent path. Their boundaries distinguish prediction-based target refinement, detection-triggered repair, learned correction operators, explicit corruption modeling and decomposition, and jointly optimized label decisions. Assigned samples have direct technical support for their respective mechanisms. The prediction-based samples use pseudo-labeling, prediction aggregation, or adaptive predictive refinement; detection-based samples explicitly identify suspicious annotations before repair; learned-correction samples employ dedicated correction functions or policies; corruption-modeling samples explicitly estimate noise or decompose corrupted supervision; and the joint-optimization sample couples relabeling decisions with classifier construction. No reassignment or category revision is warranted."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_40e19f864c51ee70",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All five populated categories use the required operational-form dimension and follow the parent path. Their boundaries distinguish prediction-based target refinement, detection-triggered repair, learned correction operators, explicit corruption modeling and decomposition, and jointly optimized label decisions. Assigned samples have direct technical support for their respective mechanisms. The prediction-based samples use pseudo-labeling, prediction aggregation, or adaptive predictive refinement; detection-based samples explicitly identify suspicious annotations before repair; learned-correction samples employ dedicated correction functions or policies; corruption-modeling samples explicitly estimate noise or decompose corrupted supervision; and the joint-optimization sample couples relabeling decisions with classifier construction. No reassignment or category revision is warranted."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_f18c31bab9c99a63",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 25,
+      "reason": "All three categories consistently implement the required mathematical-representation dimension and follow the parent path. c1 contains explicit transition operators estimated or exploited for corruption compensation. c2 contains scalar or instance-dependent corruption probabilities and rates, including per-instance transition-rate estimation. c3 contains direct corrected-risk formulations, unbiased loss estimators, and risk decomposition without an explicitly identified transition operator or scalar corruption-rate estimate as the central representation. The supplied samples support the positive boundaries of their assigned categories. The centroid-estimation sample's auxiliary row transformation matrix does not, on the supplied evidence, establish an explicit clean-to-corrupted transition representation. No reassignment or category revision is warranted."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_f18c31bab9c99a63",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All three categories consistently implement the required mathematical-representation dimension and follow the parent path. c1 contains explicit transition operators estimated or exploited for corruption compensation. c2 contains scalar or instance-dependent corruption probabilities and rates, including per-instance transition-rate estimation. c3 contains direct corrected-risk formulations, unbiased loss estimators, and risk decomposition without an explicitly identified transition operator or scalar corruption-rate estimate as the central representation. The supplied samples support the positive boundaries of their assigned categories. The centroid-estimation sample's auxiliary row transformation matrix does not, on the supplied evidence, establish an explicit clean-to-corrupted transition representation. No reassignment or category revision is warranted."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_46a2ed01f4729700",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 19,
+      "reason": "All three child categories consistently implement the required dimension: the semantic state space transformed by the transition operator. c1 covers operators mapping individual class identities or class-posterior distributions, including transition estimation and refinement mechanisms. c2 covers transformations of structured supervision states, with direct support from pairwise similarity, part-level labeling, and pixel-level displacement examples. c3 covers transformations of predictive representations, supported by the evidential opinion and noise-correlation mechanism. The definitions establish distinct positive boundaries and mutually consistent exclusions. All supplied samples follow the parent path and match their assigned categories. No reassignment or category revision is warranted."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_46a2ed01f4729700",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All three child categories consistently implement the required dimension: the semantic state space transformed by the transition operator. c1 covers operators mapping individual class identities or class-posterior distributions, including transition estimation and refinement mechanisms. c2 covers transformations of structured supervision states, with direct support from pairwise similarity, part-level labeling, and pixel-level displacement examples. c3 covers transformations of predictive representations, supported by the evidential opinion and noise-correlation mechanism. The definitions establish distinct positive boundaries and mutually consistent exclusions. All supplied samples follow the parent path and match their assigned categories. No reassignment or category revision is warranted."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_7c7257cfbaec9a59",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "All four categories consistently implement the required dimension: the primary operational role of the class-state transition operator. Their boundaries are distinct and positively defined: operator estimation and refinement (c1), corrected risk optimization (c2), training resampling (c3), and transition-conditioned generative modeling (c4). All ten assigned samples match their respective operational roles. In particular, SLT explicitly uses predictive dynamics to refine the transition matrix, RENT changes the sampling distribution, and TDSM and rGAN substantively incorporate transition information into generative modeling. The parent hierarchy and semantic progression are valid, with no unsupported child split or evident misassignment."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_7c7257cfbaec9a59",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All four categories consistently implement the required dimension: the primary operational role of the class-state transition operator. Their boundaries are distinct and positively defined: operator estimation and refinement (c1), corrected risk optimization (c2), training resampling (c3), and transition-conditioned generative modeling (c4). All ten assigned samples match their respective operational roles. In particular, SLT explicitly uses predictive dynamics to refine the transition matrix, RENT changes the sampling distribution, and TDSM and rGAN substantively incorporate transition information into generative modeling. The parent hierarchy and semantic progression are valid, with no unsupported child split or evident misassignment."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_9f0d6ccb12d4ff01",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:w4304092157:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:w4304092157:primary",
+          "category_id": "c2",
+          "rationale": "The contribution explicitly models pre-corruption classes as feature-level multivariate Gaussian distributions and corrects their noise-shifted means and covariances. Its intervention operates on class-conditional feature distributions rather than predictive output probabilities or uncertainty calibration. This is more directly aligned with representation structure shaping (c2)."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "The required dimension, primary functional locus of robustness control, is suitable and consistently distinguishes optimization feedback (c1), internal representation structure (c2), predictive distribution modeling (c3), and hypothesis construction (c4). The assigned samples otherwise have adequate semantic support. However, w4304092157 is incorrectly assigned to c3 because its distribution correction operates on feature-level class distributions, not predictive output distributions. The remaining category definitions retain valid boundaries after reassignment."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_9f0d6ccb12d4ff01",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All four categories consistently instantiate the required dimension, primary functional locus of robustness control, and have distinct, positively supported boundaries. The assigned samples match their respective mechanisms: optimization-signal modification (c1), internal feature-representation restructuring (c2), predictive distribution modeling and calibration (c3), and alternative hypothesis-construction procedures (c4). The feature-distribution calibration method in c2 operates on internal class-conditioned feature distributions rather than predictive output probabilities. The joint representation and optimization mechanisms in PCD-Net provide positive support for the representation-level assignment. No category has a demonstrated boundary defect or a sample with sufficiently clear evidence for reassignment."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_9f0d6ccb12d4ff01",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All four categories consistently instantiate the required dimension, primary functional locus of robustness control, and have distinct, positively supported boundaries. The assigned samples match their respective mechanisms: optimization-signal modification (c1), internal feature-representation restructuring (c2), predictive distribution modeling and calibration (c3), and alternative hypothesis-construction procedures (c4). The feature-distribution calibration method in c2 operates on internal class-conditioned feature distributions rather than predictive output probabilities. The joint representation and optimization mechanisms in PCD-Net provide positive support for the representation-level assignment. No category has a demonstrated boundary defect or a sample with sufficiently clear evidence for reassignment."
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 4,
+      "approved_item_count": 1
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 4,
+      "approved_item_count": 1
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 4,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 2,
+      "approved_item_count": 1
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 3,
+      "proposed_item_count": 4,
+      "approved_item_count": 3
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 3,
+      "proposed_item_count": 3,
+      "approved_item_count": 1
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "local_child_partition",
+      "tree": "problem",
+      "parent_id": "category_02aa88be70e69d55",
+      "approved": true,
+      "action": "approve",
+      "reason": "The expansion uses one coherent splitting dimension: the primary source of difficulty in learning from corrupted categorical supervision. The three categories distinguish noise-process characterization and identifiability (c1), optimization and utilization of noisy supervision (c2), and noise-induced training-dynamics failures (c3). Each populated category has a distinct positive boundary. All four c1 contributions directly concern identifying, characterizing, or modeling corruption mechanisms; all four c2 contributions concern improving the utilization or optimization of noisy supervision; and all three c3 contributions directly concern memorization, overfitting, or confirmation bias during training. Although some contributions mention secondary effects belonging to neighboring categories, their primary research difficulties match their assigned categories. All assignments are consistent with the categorical-label supervision parent path. No category revision, item reassignment, or splitting-dimension revision is necessary."
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 1
+    }
+  ]
+}

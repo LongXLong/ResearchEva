@@ -1,0 +1,1784 @@
+{
+  "schema_version": "1.0",
+  "records": [
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2507_03220v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2507_03220v3:primary",
+          "category_id": "c5",
+          "rationale": "The problem explicitly spans adapter-specific inference and fine-tuning, with shared execution, KV-cache, optimizer-state, placement, and isolation challenges; this is cross-workload execution infrastructure rather than adaptation alone."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 356,
+      "reason": "The partition uses primary research task appropriately, but one assigned sample spans inference and fine-tuning and therefore fits the cross-workload execution category."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 356,
+      "reason": "All populated categories use the required primary research task dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary research task dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_ca2e1f0aa586229b",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 94,
+      "reason": "The populated categories and samples are partitioned by dominant problem constraint—memory, communication, execution capacity, resource heterogeneity, and workload imbalance—while the parent path declares primary research task. The required splitting dimension is dominant problem constraint, so the parent dimension must be revised before validating the category partition."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_ca2e1f0aa586229b",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2504_03662v1:primary",
+        "problem:2412_14374v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2504_03662v1:primary",
+          "category_id": "c1",
+          "rationale": "Evidence describes static planning in conventional distributed-training frameworks but does not support heterogeneous or dynamically changing accelerator resources."
+        },
+        {
+          "item_id": "problem:2412_14374v1:primary",
+          "category_id": "c1",
+          "rationale": "The contribution explicitly concerns homogeneous pipeline stages and SPMD execution constraints, not a heterogeneous or dynamic accelerator operating environment."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 63,
+      "reason": "Two c2 samples lack positive evidence that resource heterogeneity or changing accelerator availability defines the operating environment; both fit the conventional cluster setting better."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_ca2e1f0aa586229b",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2504_03662v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2504_03662v1:primary",
+          "category_id": "c2",
+          "rationale": "The contribution explicitly concerns heterogeneous GPU resources and adaptation to changing hardware conditions, which directly fits c2 rather than conventional homogeneous clusters."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 63,
+      "reason": "One c1 sample is directly defined by heterogeneous and changing accelerator conditions; the remaining assignments match the training-operating-environment categories."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_ca2e1f0aa586229b",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2504_03662v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2504_03662v1:primary",
+          "category_id": "c1",
+          "rationale": "The supplied evidence supports a conventional distributed-training setting with static parallelism planning, but does not positively establish heterogeneous or dynamically changing accelerator resources required by c2."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 63,
+      "reason": "c2 is otherwise supported, but this item lacks direct evidence for heterogeneous or dynamic accelerator conditions and fits the conventional-cluster category better."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_ca2e1f0aa586229b",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c1"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 63,
+      "reason": "Category c1 is not positively supported by its remaining samples as a homogeneous, stable accelerator environment; one assigned item explicitly describes heterogeneous GPU resources and would fit c2, while the other c1 samples do not evidence the required operating-environment boundary."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_ca2e1f0aa586229b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 38,
+      "reason": "All populated categories consistently use the required training-operating-environment dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem samples directly match those boundaries."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_ca2e1f0aa586229b",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently use the required training-operating-environment dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem samples directly match those boundaries."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_691d6b523770c092",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2506_02787v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2506_02787v1:primary",
+          "category_id": "c5",
+          "rationale": "The contribution centers on automatic parallel-planning under interacting heterogeneity, topology changes, and failures; no single availability bottleneck dominates, matching configuration and performance uncertainty better than resource volatility."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "Most assignments match their dominant operational constraints, but the c4 sample is primarily an automatic planning and interaction problem rather than a resource-availability problem."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_691d6b523770c092",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories use the required dominant operational-constraint dimension, follow the parent path, have distinct boundaries, and their assigned contribution-side problems directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_691d6b523770c092",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dominant operational-constraint dimension, follow the parent path, have distinct boundaries, and their assigned contribution-side problems directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_bdec95be1a067560",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All populated categories consistently partition irregular training workloads by dominant source: sequence/context length, architecture/routing heterogeneity, pipeline placement/scheduling, or training-control policy. Definitions have distinct positive boundaries, follow the parent path, and assigned samples provide direct evidence for their categories."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_bdec95be1a067560",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently partition irregular training workloads by dominant source: sequence/context length, architecture/routing heterogeneity, pipeline placement/scheduling, or training-control policy. Definitions have distinct positive boundaries, follow the parent path, and assigned samples provide direct evidence for their categories."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_fdb21c5575bc8a64",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 97,
+      "reason": "All populated categories use the required primary system artifact dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem records directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_fdb21c5575bc8a64",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary system artifact dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem records directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_56cb3e17159efbce",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2402_02750v2:primary",
+        "problem:2602_22603v2:primary",
+        "problem:2512_01278v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2402_02750v2:primary",
+          "category_id": "c2",
+          "rationale": "The contribution explicitly centers on batched long-context inference and KV-cache pressure, matching single-accelerator long-context serving."
+        },
+        {
+          "item_id": "problem:2602_22603v2:primary",
+          "category_id": "c6",
+          "rationale": "The problem is defined by long-horizon agentic reasoning and dynamically managed state across reasoning steps, matching long-horizon stateful serving."
+        },
+        {
+          "item_id": "problem:2512_01278v1:primary",
+          "category_id": "c2",
+          "rationale": "The contribution concerns long-generation inference with growing KV-cache bandwidth pressure and does not establish persistent cross-session state, matching single-accelerator long-context serving."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 52,
+      "reason": "The deployment-setting dimension is valid overall, but three samples are assigned to categories with mismatched primary settings."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_56cb3e17159efbce",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2503_10714v3:primary",
+        "problem:2511_00868v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2503_10714v3:primary",
+          "category_id": "c2",
+          "rationale": "The contribution explicitly centers on long-context generation, linear KV-cache growth, and GPU-capacity pressure, matching single-accelerator long-context serving."
+        },
+        {
+          "item_id": "problem:2511_00868v2:primary",
+          "category_id": "c2",
+          "rationale": "The contribution explicitly describes long-context and long-generation requests whose KV-cache growth exhausts GPU memory and constrains batch size, matching c2."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 52,
+      "reason": "The category partition uses the required deployment-setting dimension, but two samples assigned to local accelerator memory are directly defined by single-accelerator long-context KV-cache pressure and belong in c2."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_56cb3e17159efbce",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2503_00392v1:primary",
+        "problem:w4415160673:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2503_00392v1:primary",
+          "category_id": "c2",
+          "rationale": "Explicitly concerns long-context generation, KV-cache growth, GPU-memory pressure, and long-context cache selection."
+        },
+        {
+          "item_id": "problem:w4415160673:primary",
+          "category_id": "c2",
+          "rationale": "Explicitly concerns long-context inference, growing KV caches, GPU-memory constraints, and long-context latency and quality trade-offs."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 52,
+      "reason": "The deployment-setting dimension is valid and categories have distinct boundaries, but two c1 samples explicitly describe long-context KV-cache pressure and therefore fit c2."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_56cb3e17159efbce",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2412_20166v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2412_20166v3:primary",
+          "category_id": "c2",
+          "rationale": "The contribution explicitly centers on long-context LLM decoding and KV-cache growth under a PIM accelerator memory system, matching single-accelerator long-context serving rather than bounded local-memory inference."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 52,
+      "reason": "One c1 sample is defined by long-context KV-cache pressure, which is the positive boundary for c2; the remaining category definitions and assignments fit the required deployment-setting dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_56cb3e17159efbce",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2505_02922v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2505_02922v3:primary",
+          "category_id": "c2",
+          "rationale": "The contribution is explicitly defined by long-context KV-cache growth, full-cache scans, GPU memory pressure, and long-context serving constraints, which directly fit single-accelerator long-context serving rather than ordinary local accelerator memory."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 52,
+      "reason": "One c1 sample is directly characterized by long-context KV-cache pressure and should be reassigned to c2; the remaining category definitions and samples align with the required deployment-setting dimension."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_56cb3e17159efbce",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2512_24449v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2512_24449v2:primary",
+          "category_id": "c2",
+          "rationale": "Its definition and evidence explicitly identify long-context inference where KV-cache growth, memory capacity, and bandwidth constrain feasibility."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 52,
+      "reason": "All populated categories use the required deployment-setting dimension and have valid boundaries, but this sample is directly defined by long-context KV-cache pressure and belongs in c2 rather than c1."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_56cb3e17159efbce",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2507_21433v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2507_21433v3:primary",
+          "category_id": "c2",
+          "rationale": "The contribution is explicitly defined by long autoregressive reasoning sequences, KV-cache growth, and GPU-memory pressure, which directly fits single-accelerator long-context serving rather than bounded local accelerator memory."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 52,
+      "reason": "One supplied c1 sample is explicitly a long-context reasoning inference problem and conflicts with c1's exclusion of long-context cache pressure; it directly fits c2."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_56cb3e17159efbce",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2509_00579v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2509_00579v1:primary",
+          "category_id": "c2",
+          "rationale": "Directly describes long-context LLM inference where KV-cache growth limits context length and batch size, matching single-accelerator long-context serving rather than bounded local accelerator memory."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 52,
+      "reason": "The partition uses the required deployment-setting dimension, but one c1 sample explicitly centers on long-context KV-cache pressure and belongs in c2."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_56cb3e17159efbce",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 52,
+      "reason": "All populated categories use the required deployment-setting dimension, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly match the stated local, long-context, external-memory, distributed, CPU/edge, or persistent-state serving definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_56cb3e17159efbce",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required deployment-setting dimension, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly match the stated local, long-context, external-memory, distributed, CPU/edge, or persistent-state serving definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_ab7fcad73f8806bc",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 19,
+      "reason": "All populated categories use the required dominant-failure-mode dimension, follow the parent path, have distinct positive boundaries, and their assigned samples provide direct evidence for capacity, access/bandwidth, allocation/layout, reuse continuity, or management/policy overhead."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_ab7fcad73f8806bc",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dominant-failure-mode dimension, follow the parent path, have distinct positive boundaries, and their assigned samples provide direct evidence for capacity, access/bandwidth, allocation/layout, reuse continuity, or management/policy overhead."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_4381e5732b02dfa0",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2512_24449v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2512_24449v2:primary",
+          "category_id": "c2",
+          "rationale": "Its evidence identifies memory bandwidth and memory traffic during decoding as the primary bottleneck, matching KV-cache movement and access bottlenecks rather than capacity exhaustion."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "One sample in c1 is dominated by KV-cache bandwidth and access cost, so it belongs in c2; the remaining category boundaries and assignments are supported by the supplied evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_4381e5732b02dfa0",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "All populated categories partition the parent by dominant problem constraint, with distinct boundaries covering capacity exhaustion, KV-cache access bottlenecks, quality loss from cache reduction, and workload/resource adaptation. Assigned samples provide direct evidence matching their category definitions and parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_4381e5732b02dfa0",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the parent by dominant problem constraint, with distinct boundaries covering capacity exhaustion, KV-cache access bottlenecks, quality loss from cache reduction, and workload/resource adaptation. Assigned samples provide direct evidence matching their category definitions and parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_ea52a3a9911860ff",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 24,
+      "reason": "The populated partition mixes incompatible dimensions: workload heterogeneity, intrinsic operator bottlenecks, device scope, distributed coordination, and specialized platforms. The required primary coordination locus is not applied consistently; for example, c3 is defined as centralized-device scope but its sample is primarily an intrinsic decode-attention bottleneck, while c1 and c2 are challenge-type categories rather than coordination loci."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_ea52a3a9911860ff",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 24,
+      "reason": "All populated categories partition execution-coordination problems by distinct primary execution constraints, follow the parent path, have positive boundaries, and their assigned samples directly support the stated workload, phase/operator, capacity, inter-device, or platform constraints."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_ea52a3a9911860ff",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition execution-coordination problems by distinct primary execution constraints, follow the parent path, have positive boundaries, and their assigned samples directly support the stated workload, phase/operator, capacity, inter-device, or platform constraints."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_0d9371781b6a82ab",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2502_00722v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2502_00722v2:primary",
+          "category_id": "c1",
+          "rationale": "The contribution explicitly concerns homogeneous GPU resources and workload-specific mismatch, with no heterogeneous-device coordination or distinct shared-workload identity; it fits local co-located serving rather than heterogeneous shared-site clusters."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 149,
+      "reason": "One c2 sample directly contradicts the category boundary by defining the problem around homogeneous GPU resources, while the remaining category assignments match their stated deployment topologies."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_0d9371781b6a82ab",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 149,
+      "reason": "All populated categories consistently split inference-service problems by service deployment topology, with distinct boundaries and directly matching evidence. Samples support local co-located serving, heterogeneous single-site clusters, disaggregated stage pipelines, geographically distributed serving, shared multi-workload substrates, or workflow-integrated serving as assigned."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_0d9371781b6a82ab",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split inference-service problems by service deployment topology, with distinct boundaries and directly matching evidence. Samples support local co-located serving, heterogeneous single-site clusters, disaggregated stage pipelines, geographically distributed serving, shared multi-workload substrates, or workflow-integrated serving as assigned."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_a0a4795cb776eb89",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 53,
+      "reason": "All populated categories consistently split by dominant operational constraint, follow the serving-pool parent path, have distinct positive boundaries, and their assigned samples provide direct evidence for capacity, variability, allocation, guarantee, or availability constraints."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_a0a4795cb776eb89",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split by dominant operational constraint, follow the serving-pool parent path, have distinct positive boundaries, and their assigned samples provide direct evidence for capacity, variability, allocation, guarantee, or availability constraints."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_d75f11242ebf8a1e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "All populated categories use the required specific capacity bottleneck dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem samples provide direct support for the stated KV-cache, state-movement, cross-GPU imbalance, or model-residency bottlenecks."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_d75f11242ebf8a1e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required specific capacity bottleneck dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem samples provide direct support for the stated KV-cache, state-movement, cross-GPU imbalance, or model-residency bottlenecks."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_c42ccc4485e62532",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories use the primary serving control surface dimension, follow the parent path, have distinct boundaries, and their assigned contribution-side samples directly match request scheduling, batch formation/execution, resource placement/allocation, or execution-configuration adaptation."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_c42ccc4485e62532",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the primary serving control surface dimension, follow the parent path, have distinct boundaries, and their assigned contribution-side samples directly match request scheduling, batch formation/execution, resource placement/allocation, or execution-configuration adaptation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_78d4b80c8bd116b3",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories use the required primary service-guarantee dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly support the stated latency/deadline, priority/fairness, interactive-experience, or coupled-resource-feasibility definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_78d4b80c8bd116b3",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary service-guarantee dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly support the stated latency/deadline, priority/fairness, interactive-experience, or coupled-resource-feasibility definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_b5258b859630beec",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "problem:2602_18755v3:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "problem:2602_18755v3:primary",
+          "category_id": "c1",
+          "rationale": "The contribution centers on phase-asymmetric bottlenecks, power/frequency control, and resource provisioning across heterogeneous prefill and decode demands; workload fluctuation is contextual rather than the dominant constraint."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 43,
+      "reason": "The category partition is otherwise valid, but this sample is misassigned to workload variability; its dominant operational constraint is resource-capacity and power-provisioning mismatch."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_b5258b859630beec",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 43,
+      "reason": "All populated categories use the required dominant operational constraint dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples are supported by the supplied definitions, summaries, and evidence quotes."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_b5258b859630beec",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dominant operational constraint dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples are supported by the supplied definitions, summaries, and evidence quotes."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_3cf4b0ab953a28f7",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories use the required operating-setting dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_3cf4b0ab953a28f7",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required operating-setting dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_e9ae5c5090fd5060",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories use the required primary coordination boundary dimension, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly match the stated coordination scope."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_e9ae5c5090fd5060",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary coordination boundary dimension, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly match the stated coordination scope."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_867c662303c41e30",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 13,
+      "reason": "All populated categories partition the parent by dominant operational constraint, maintain the parent path, have distinct positive boundaries, and their assigned problem-side samples provide direct evidence for capacity, communication, workload/SLA, or privacy/compliance constraints."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_867c662303c41e30",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the parent by dominant operational constraint, maintain the parent path, have distinct positive boundaries, and their assigned problem-side samples provide direct evidence for capacity, communication, workload/SLA, or privacy/compliance constraints."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_f484a5d14c06c052",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 31,
+      "reason": "All populated categories use the dominant shared-resource constraint dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem samples directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_f484a5d14c06c052",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the dominant shared-resource constraint dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side problem samples directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_e11ba6696b20afa9",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories use the required dimension of primary managed inference-state artifact, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_e11ba6696b20afa9",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of primary managed inference-state artifact, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly match the definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "problem",
+      "parent_id": "category_ea3c4fdb4611583e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "All populated categories use the required co-served workload composition dimension, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly match the respective definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "problem",
+      "parent_id": "category_ea3c4fdb4611583e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required co-served workload composition dimension, follow the parent path, have distinct positive boundaries, and their assigned problem-side samples directly match the respective definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "error": "APIStatusError: Error code: 402 - {'error': {'message': '当前通道不可用，请稍后重试或切换线路', 'type': 'bad_response_status_code', 'param': '', 'code': 'bad_response_status_code'}}"
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "error": "APIStatusError: Error code: 402 - {'error': {'message': '当前通道不可用，请稍后重试或切换线路', 'type': 'bad_response_status_code', 'param': '', 'code': 'bad_response_status_code'}}"
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 356,
+      "reason": "All populated categories use the required technical approach family dimension, follow the solution-space parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "solution_root",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required technical approach family dimension, follow the solution-space parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms directly match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_d8db8a423fe18793",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 91,
+      "reason": "All populated categories consistently partition solutions by primary control target, with distinct boundaries across request ordering, batch/token composition, runtime state residency, infrastructure allocation, and workflow or multi-workload coordination. Assigned samples directly match their category definitions and parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_d8db8a423fe18793",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently partition solutions by primary control target, with distinct boundaries across request ordering, batch/token composition, runtime state residency, infrastructure allocation, and workflow or multi-workload coordination. Assigned samples directly match their category definitions and parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_9b0132f2aa06619d",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2503_22562v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2503_22562v1:primary",
+          "category_id": "c4",
+          "rationale": "Its primary mechanism is QoS-driven prioritization and admission to preserve explicit latency/QoS targets, which fits utility- or entitlement-driven scheduling more directly than state-feedback scheduling."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "The partition uses the required core operating mechanism dimension, but the QoS-driven co-scheduling sample is primarily governed by explicit QoS objectives and should move from c2 to c4."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_9b0132f2aa06619d",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "All populated categories partition request-ordering and admission solutions by core operating mechanism, with distinct positive boundaries and direct evidence supporting each assigned sample."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_9b0132f2aa06619d",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition request-ordering and admission solutions by core operating mechanism, with distinct positive boundaries and direct evidence supporting each assigned sample."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_b74631f6256c8bee",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 26,
+      "reason": "All populated categories use the required core operating mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms directly support the definitions. Predictive estimation, explicit solving, runtime feedback control, and parallelized or structurally recomposed execution are consistently separated."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_b74631f6256c8bee",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required core operating mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side mechanisms directly support the definitions. Predictive estimation, explicit solving, runtime feedback control, and parallelized or structurally recomposed execution are consistently separated."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_55a70a3c7738559a",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "The populated partition consistently splits by technical approach family—optimization, feedback control, graph/search, heuristics, intent compilation, and predictive planning—rather than the required primary decision representation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_55a70a3c7738559a",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2405_06856v1:primary",
+        "solution:2504_05897v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2405_06856v1:primary",
+          "category_id": "c3",
+          "rationale": "The mechanism co-adaptively scales GPU resources and worker configuration in response to workload and SLO conditions, making closed-loop resource control primary rather than request assignment."
+        },
+        {
+          "item_id": "solution:2504_05897v1:primary",
+          "category_id": "c3",
+          "rationale": "The mechanism dynamically allocates experts across CPU and GPU and adapts prefetching and caching using workload and activation state, fitting state-dependent resource control rather than request assignment."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "Two samples assigned to request assignment are primarily adaptive resource-control mechanisms; the remaining populated categories use the primary decision artifact dimension with distinct boundaries."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_55a70a3c7738559a",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c3"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "The required dimension is suitable, but c3 lacks positive evidence that its samples emit repeated state-dependent control actions. Aladdin, phase-aware tiling, and TMA-MASAC are described mainly as resource/configuration optimizers or allocation frameworks, while only DualScale explicitly supports adaptive per-iteration control."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_55a70a3c7738559a",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2504_05897v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2504_05897v1:primary",
+          "category_id": "c3",
+          "rationale": "The primary mechanisms dynamically allocate activated experts between CPU and GPU, prefetch experts, and adjust expert caching during execution, fitting runtime resource-state decisions rather than request assignment."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "HybriMoE's contribution directly changes runtime compute placement and resource state; the other populated categories have distinct planning, assignment, runtime-control, and declarative boundaries supported by their samples."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_55a70a3c7738559a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 23,
+      "reason": "All populated categories use the primary decision artifact dimension, follow the infrastructure placement and capacity allocation path, have distinct positive boundaries, and their assigned contribution-side mechanisms match the stated plan, assignment, runtime-state, or declarative-specification definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_55a70a3c7738559a",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the primary decision artifact dimension, follow the infrastructure placement and capacity allocation path, have distinct positive boundaries, and their assigned contribution-side mechanisms match the stated plan, assignment, runtime-state, or declarative-specification definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_92f9148105a43b2f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 12,
+      "reason": "All populated categories use the required core operating mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned samples provide direct evidence of optimization, feedback control, prediction, learned policies, or hand-designed heuristics."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_92f9148105a43b2f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required core operating mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned samples provide direct evidence of optimization, feedback control, prediction, learned policies, or hand-designed heuristics."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1f974c1f8d4a9649",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "All populated categories use coordination mechanism as the splitting dimension, follow the parent path, have distinct positive boundaries, and their assigned samples directly support the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_1f974c1f8d4a9649",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use coordination mechanism as the splitting dimension, follow the parent path, have distinct positive boundaries, and their assigned samples directly support the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_53788eac8507b6f2",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2503_16525v2:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2503_16525v2:primary",
+          "category_id": "c5",
+          "rationale": "Its primary mechanism is selective recomputation to restore attention fidelity under reused KV-cache context, which directly matches context alignment and state reconstruction rather than retention or eviction."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 88,
+      "reason": "Most samples match their primary state-lifecycle operation, but KVShare is assigned to retention and selection despite its defining mechanism being context-validity restoration through selective recomputation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_53788eac8507b6f2",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 88,
+      "reason": "All populated categories use the required primary state-lifecycle operation dimension, follow the parent path, have distinct positive boundaries, and their assigned mechanisms match the category definitions. Mixed mechanisms are classified by the stated primary operation."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_53788eac8507b6f2",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary state-lifecycle operation dimension, follow the parent path, have distinct positive boundaries, and their assigned mechanisms match the category definitions. Mixed mechanisms are classified by the stated primary operation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1aefbb81d69da308",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2505_03756v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2505_03756v1:primary",
+          "category_id": "c3",
+          "rationale": "The defining selector is dependency-aware management of LoRA and KV-cache relationships, with usage dependencies determining swap actions; this directly fits structural and dependency relationships rather than access-history utility signals."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 26,
+      "reason": "FASTLIBRA is misassigned to c1 because its primary decision basis is explicit dependency structure among LoRAs and KV caches, matching c3."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1aefbb81d69da308",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 26,
+      "reason": "All populated categories consistently split retention and selection mechanisms by primary decision basis. Assigned samples match their category boundaries: utility and risk signals in c1, content or similarity in c2, structural or dependency relationships in c3, execution progression and layer/workflow order in c4, and system-level resource, placement, or constraint coordination in c5."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_1aefbb81d69da308",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently split retention and selection mechanisms by primary decision basis. Assigned samples match their category boundaries: utility and risk signals in c1, content or similarity in c2, structural or dependency relationships in c3, execution progression and layer/workflow order in c4, and system-level resource, placement, or constraint coordination in c5."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_e39bc396427e0d17",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 34,
+      "reason": "All populated categories partition the placement-and-transfer mechanisms by distinct core operating mechanisms—reactive demand, predictive anticipation, execution-coupled scheduling, and distributed sharing or replication—and each assigned sample has direct evidence matching its category boundary and parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_e39bc396427e0d17",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the placement-and-transfer mechanisms by distinct core operating mechanisms—reactive demand, predictive anticipation, execution-coupled scheduling, and distributed sharing or replication—and each assigned sample has direct evidence matching its category boundary and parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_57a0131aef556ab4",
+      "approved": false,
+      "action": "revise_dimension",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "The partition mixes orchestration decision strategies (compiler representation, offline synthesis, runtime adaptation) with heterogeneous computation partitioning, which is an execution-allocation dimension rather than the required orchestration decision strategy."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_57a0131aef556ab4",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 14,
+      "reason": "All populated categories use the required dimension of computational counterpart for state movement, follow the parent path, and have distinct positive boundaries. The assigned samples directly match: primary-stream overlap in c1, redundant recomputation in c2, bidirectional compute/load fronts in c3, and substantive heterogeneous computation partitioning in c4."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_57a0131aef556ab4",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of computational counterpart for state movement, follow the parent path, and have distinct positive boundaries. The assigned samples directly match: primary-stream overlap in c1, redundant recomputation in c2, bidirectional compute/load fronts in c3, and substantive heterogeneous computation partitioning in c4."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_3bb92d94000c3083",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All populated categories use the required core operating mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned samples directly match the stated technical mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_3bb92d94000c3083",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required core operating mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned samples directly match the stated technical mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_11346ea09e7df774",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 96,
+      "reason": "All populated categories use the required primary solution role dimension, have distinct boundaries under distributed execution, and their assigned samples directly match the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_11346ea09e7df774",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary solution role dimension, have distinct boundaries under distributed execution, and their assigned samples directly match the stated mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_774befac621e1944",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2601_02360v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2601_02360v1:primary",
+          "category_id": "c3",
+          "rationale": "The primary mechanism is selective sparse gradient and activation communication compression across heterogeneous participant groups; grouping participants into pipeline stages supports the communication design rather than defining the main intervention."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 54,
+      "reason": "Most category boundaries and samples match the required primary runtime intervention locus, but this item is communication orchestration rather than computation decomposition and placement."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_774befac621e1944",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 54,
+      "reason": "All populated categories use the required primary runtime intervention locus, maintain valid parent paths and distinct boundaries, and their assigned contribution-side mechanisms match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_774befac621e1944",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary runtime intervention locus, maintain valid parent paths and distinct boundaries, and their assigned contribution-side mechanisms match the stated definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_bbc8c4c451edc509",
+      "approved": false,
+      "action": "revise_categories",
+      "category_ids_needing_revision": [
+        "c3"
+      ],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 17,
+      "reason": "c3 classifies work and state allocation, which does not follow the parent category’s execution scheduling and synchronization scope; its boundary is outside the stated parent path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_bbc8c4c451edc509",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All populated categories partition the solution space by dominant runtime control object, follow the parent path, have distinct positive boundaries, and their assigned mechanisms match the stated definitions and evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_bbc8c4c451edc509",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories partition the solution space by dominant runtime control object, follow the parent path, have distinct positive boundaries, and their assigned mechanisms match the stated definitions and evidence."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_3e86a0b173878f5c",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 16,
+      "reason": "All populated categories use the required primary partitioning target dimension, have distinct positive boundaries, and their assigned mechanisms match model-graph units, sequence positions, or independent work items respectively."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_3e86a0b173878f5c",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary partitioning target dimension, have distinct positive boundaries, and their assigned mechanisms match model-graph units, sequence positions, or independent work items respectively."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1b07e0a91d70aa78",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2506_02787v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2506_02787v1:primary",
+          "category_id": "c2",
+          "rationale": "The supplied definition and evidence identify simulation-based performance evaluation as a central planning mechanism, with branch-and-bound used within that simulation-guided framework; this fits simulation-driven planning better than analytical optimization."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 37,
+      "reason": "One item is misassigned: solution:2506_02787v1:primary is simulation-driven rather than primarily analytical optimization. The remaining populated categories use the required decision-engine dimension and have distinct supported boundaries."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_1b07e0a91d70aa78",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 37,
+      "reason": "All populated categories use the required dimension of primary decision engine for producing or revising execution plans. The category boundaries are distinct, follow the parent path, and the assigned contribution-side mechanisms provide direct support for analytical optimization, simulation-driven planning, representation-driven synthesis, runtime feedback control, or topology-resource mapping."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_1b07e0a91d70aa78",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of primary decision engine for producing or revising execution plans. The category boundaries are distinct, follow the parent path, and the assigned contribution-side mechanisms provide direct support for analytical optimization, simulation-driven planning, representation-driven synthesis, runtime feedback control, or topology-resource mapping."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_98b9b1b6ccf128ef",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2512_14256v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2512_14256v1:primary",
+          "category_id": "c4",
+          "rationale": "The contribution is organized around tensor-stream partitioning and dual-level search, with no direct evidence that a graph or edge-connectivity structure is the primary optimization representation."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "TEMP does not match the graph-structured boundary of c2; its staged, multi-level partitioning mechanism fits c4 more directly."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_98b9b1b6ccf128ef",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "All populated categories use the required primary optimization-problem representation dimension, follow the parent path, have distinct boundaries, and their assigned samples provide direct support for symbolic, graph, explicit constraint-program, hierarchical partition, or enumerated configuration representations."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_98b9b1b6ccf128ef",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary optimization-problem representation dimension, follow the parent path, have distinct boundaries, and their assigned samples provide direct support for symbolic, graph, explicit constraint-program, hierarchical partition, or enumerated configuration representations."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_ee0809904196d978",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2602_06072v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2602_06072v1:primary",
+          "category_id": "c2",
+          "rationale": "Its primary mechanism is token packing and contiguous, locality-aware KV-cache layout under memory and sharing constraints; request grouping supports the transformed data path rather than serving as the main execution-control contribution."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 27,
+      "reason": "Most assignments match their technical-mechanism boundaries, but PackInfer is primarily a data-representation and movement transformation rather than execution-control transformation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_ee0809904196d978",
+      "approved": false,
+      "action": "reassign_items",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [
+        "solution:2310_18547v1:primary"
+      ],
+      "item_reassignments": [
+        {
+          "item_id": "solution:2310_18547v1:primary",
+          "category_id": "c3",
+          "rationale": "Its defining mechanism is the SGMV CUDA kernel, which changes the operator/kernel computation through segmented gather matrix-vector multiplication; scheduling is secondary."
+        }
+      ],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 27,
+      "reason": "The category partition uses a suitable computational-locus dimension, but the SGMV-centered contribution is assigned to execution control despite direct evidence of a specialized kernel transformation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_ee0809904196d978",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 27,
+      "reason": "All populated categories use the required primary locus of computational transformation, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples match the stated technical mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_ee0809904196d978",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required primary locus of computational transformation, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples match the stated technical mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_c8d3c9023d8ddc51",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 50,
+      "reason": "All populated categories use the required core operating mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated technical mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_c8d3c9023d8ddc51",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required core operating mechanism dimension, follow the parent path, have distinct positive boundaries, and their assigned contribution-side samples directly match the stated technical mechanisms."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_7689414aab2ff34e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 17,
+      "reason": "All populated categories consistently use the primary disaggregation boundary, follow the parent path, have distinct positive boundaries, and their assigned solution mechanisms directly match phase, model-computation, or state/shared-service disaggregation."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_7689414aab2ff34e",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories consistently use the primary disaggregation boundary, follow the parent path, have distinct positive boundaries, and their assigned solution mechanisms directly match phase, model-computation, or state/shared-service disaggregation."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "tree": "solution",
+      "parent_id": "category_e6d7e272b7a9409f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "item_reassignments": [],
+      "ignored_empty_category_ids": [],
+      "assigned_item_count": 15,
+      "reason": "All populated categories use the required dimension of the primary runtime artifact being reconfigured, follow the parent path, have distinct positive boundaries, and their assigned solution mechanisms directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_layer_audit_final",
+      "tree": "solution",
+      "parent_id": "category_e6d7e272b7a9409f",
+      "approved": true,
+      "action": "approve",
+      "category_ids_needing_revision": [],
+      "item_ids_needing_reassignment": [],
+      "reason": "All populated categories use the required dimension of the primary runtime artifact being reconfigured, follow the parent path, have distinct positive boundaries, and their assigned solution mechanisms directly match the category definitions."
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "solution",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 1
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 2,
+      "proposed_item_count": 4,
+      "approved_item_count": 2
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 2,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "local_child_partition",
+      "tree": "problem",
+      "parent_id": "category_ca2e1f0aa586229b",
+      "approved": true,
+      "action": "approve",
+      "reason": "The children consistently partition Foundation-model training by primary bottleneck or control locus: memory, communication, execution utilization, parallelism planning, and local computation/update efficiency. Each populated category has a distinct positive boundary, and the supplied records fit their assigned category and parent path without mixing incompatible dimensions such as setting, mechanism, or evaluation property."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": false,
+      "action": "revise_categories",
+      "reason": "c2 is defined primarily by a sustainability objective layered onto inference resource management, rather than a distinct primary research task, and overlaps the existing Inference-service operation and orchestration category. c3 is a narrower subtype of the existing Inference-service operation and orchestration category because autoscaling and elastic capacity management are already encompassed by dynamic resource allocation, placement, scheduling, and service-level optimization. c1 has a sufficiently distinct primary task—deployment configuration search and optimization—and its assigned item directly fits the category and ancestor path."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": false,
+      "action": "reassign_items",
+      "reason": "The new category uses the required primary-research-task dimension and has a distinct boundary from existing siblings. The first assigned item directly fits configuration-space exploration, but the second centers on service provisioning and scheduling, so it must be reassigned to the existing inference-service operation and orchestration category."
+    },
+    {
+      "stage": "taxonomy_layer_audit",
+      "operation": "ancestor_sibling_extension",
+      "tree": "problem",
+      "parent_id": "problem_root",
+      "approved": false,
+      "action": "reassign_items",
+      "reason": "The proposed category has a distinct boundary as a primary task focused on selecting or optimizing deployment configurations before or independently of ongoing service operation. The first assigned item directly fits this task, but the second concerns ongoing provisioning and scheduling during inference-service operation and should be reassigned to the existing inference-service orchestration category."
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 1,
+      "proposed_item_count": 1,
+      "approved_item_count": 0
+    },
+    {
+      "stage": "taxonomy_reroute_audit",
+      "tree": "problem",
+      "round": 2,
+      "proposed_item_count": 3,
+      "approved_item_count": 2
+    }
+  ]
+}

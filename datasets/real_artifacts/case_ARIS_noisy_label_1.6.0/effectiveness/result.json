@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "status": "completed",
+  "workflow": "paper_assessment",
+  "report": "<WORKSPACE>/integration\\data\\tasks\\a85b839975224dae9a8d163e5bde242d\\runs\\ad90f7f0ffea4d848adff4e62c0d2180\\output\\report.md",
+  "assessment": "<WORKSPACE>/integration\\data\\tasks\\a85b839975224dae9a8d163e5bde242d\\runs\\ad90f7f0ffea4d848adff4e62c0d2180\\output\\assessment.json"
+}

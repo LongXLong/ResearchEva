@@ -1,0 +1,422 @@
+{
+  "schema_version": "1.0",
+  "pending_branches": [],
+  "reconciliation": {
+    "schema_version": "1.0",
+    "phase": "complete",
+    "initial_review_leaf_count": 13,
+    "initial_rerouted_leaf_count": 4,
+    "locally_expanded_leaf_count": 5,
+    "terminally_placed_leaf_count": 0,
+    "sibling_extended_leaf_count": 3,
+    "post_extension_rerouted_leaf_count": 1,
+    "completed_queue_ids": [
+      "category_21566da54c9d598d",
+      "category_2dc9081993a53bd0",
+      "category_b95427765cf80ac3",
+      "category_9f8abae764c20793"
+    ],
+    "completed_ancestor_ids": [
+      "category_3d0078939ddad11f",
+      "category_c3668d74b92bc7fc",
+      "solution_root"
+    ],
+    "scope_exclusions": [],
+    "scope_decisions": [],
+    "diagnostics": [
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 2,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 2,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 2,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 2,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 2,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 4,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 1,
+        "items": 2,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 1,
+        "proposed": 1,
+        "approved": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 2,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 2,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 2,
+        "items": 2,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 2,
+        "items": 4,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 2,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 2,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 2,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 3,
+        "items": 1,
+        "proposed": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "solution",
+        "round": 3,
+        "items": 2,
+        "proposed": 2
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "solution",
+        "round": 3,
+        "proposed_item_count": 2,
+        "approved_item_count": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "solution",
+        "round": 3,
+        "proposed": 2,
+        "approved": 2
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 4,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 4,
+        "proposed_item_count": 1,
+        "approved_item_count": 0
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 4,
+        "proposed": 1,
+        "approved": 0
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "local_child_partition",
+        "tree": "solution",
+        "parent_id": "category_70fe650af69ba271",
+        "approved": true,
+        "action": "approve",
+        "reason": "The child categories consistently split by the primary runtime target being monitored or intervened upon: uncertainty signals, reasoning artifacts, or concrete execution failures. Each category has a distinct positive boundary, and all assigned records directly fit both their category and the parent path."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "problem",
+        "parent_id": "category_3d0078939ddad11f",
+        "approved": false,
+        "action": "revise_categories",
+        "reason": "c1 uses the required substrate-based dimension and its sample fits the proposed ancestor path, but its boundary is not distinct from the existing Structured symbolic or tabular knowledge sibling because c1 includes evolving graphs, while that sibling explicitly includes graph-based reasoning. Revise c1 to narrowly require spatially and temporally evolving signals or sensor fields under disruptive-event shifts, excluding graph-based symbolic or relational knowledge unless the core problem is dynamic spatiotemporal forecasting."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "problem",
+        "parent_id": "category_3d0078939ddad11f",
+        "approved": true,
+        "action": "approve",
+        "reason": "The new category uses the required sibling dimension by defining a distinct primary substrate: evolving spatial-temporal sensor and physical signals under disruptive distribution shifts. Its boundary is positive and non-overlapping with language-only reasoning, external text, structured knowledge, generic multimodal grounding, operational deployment constraints, and user-item interaction evidence. The assigned item directly describes spatiotemporal forecasting failures caused by sparse, heterogeneous, non-recurring disruptive events and fits the ancestor path."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "problem",
+        "parent_id": "category_c3668d74b92bc7fc",
+        "approved": false,
+        "action": "revise_categories",
+        "reason": "The proposed category does not have a distinct positive boundary from the existing siblings. Its evidence-coverage and missing-grounding cases overlap with Evidence acquisition bottlenecks, while unverifiability, hallucinations, factual inaccuracies, and unsupported generation overlap with Evidence adjudication and application bottlenecks. The assigned item is broadly within the ancestor path, but its current description does not establish a primary bottleneck distinct from those existing categories."
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "problem",
+        "parent_id": "category_c3668d74b92bc7fc",
+        "approved": false,
+        "action": "revise_categories",
+        "reason": "The proposed category does not have a distinct positive boundary from the existing Evidence adjudication and application bottlenecks sibling, which already explicitly includes unsupported generation despite available evidence and failure to apply accepted evidence faithfully. The assigned sample is also too broad and emphasizes factual inaccuracies, unverifiable outputs, and missing domain knowledge rather than a clearly grounded-text-specific realization bottleneck. Revise c1 to separate it from existing evidence adjudication/application failures and to require an explicit post-grounding generation bottleneck."
+      },
+      {
+        "stage": "taxonomy_ancestor_extension",
+        "tree": "problem",
+        "ancestor_id": "category_c3668d74b92bc7fc",
+        "item_count": 1,
+        "outcome": "extension_not_approved"
+      },
+      {
+        "stage": "taxonomy_layer_audit",
+        "operation": "ancestor_sibling_extension",
+        "tree": "solution",
+        "parent_id": "solution_root",
+        "approved": true,
+        "action": "approve",
+        "reason": "Both new categories use the required primary solution operating mode dimension, have distinct positive boundaries from each other and all existing siblings, and their assigned records directly fit their categories and the solution_space ancestor path. c1 covers direct generation of deployable parameters from input evidence, while c2 covers inference-time optimization of restricted parameters."
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_proposal",
+        "tree": "problem",
+        "round": 1,
+        "items": 1,
+        "proposed": 1
+      },
+      {
+        "stage": "taxonomy_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed_item_count": 1,
+        "approved_item_count": 1
+      },
+      {
+        "stage": "taxonomy_neighbour_reroute_audit",
+        "tree": "problem",
+        "round": 1,
+        "proposed": 1,
+        "approved": 1
+      }
+    ],
+    "expansion_decisions": [
+      {
+        "tree": "problem",
+        "parent_id": "category_c3668d74b92bc7fc",
+        "review_queue_id": "category_21566da54c9d598d",
+        "item_count": 1,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "problem",
+        "parent_id": "category_c8fb077b7f683137",
+        "review_queue_id": "category_2dc9081993a53bd0",
+        "item_count": 1,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "solution",
+        "parent_id": "solution_root",
+        "review_queue_id": "category_b95427765cf80ac3",
+        "item_count": 2,
+        "outcome": "deferred_to_ancestor_extension",
+        "reason": "the queue is resolved with records sharing its ancestor layer"
+      },
+      {
+        "tree": "solution",
+        "parent_id": "category_70fe650af69ba271",
+        "review_queue_id": "category_9f8abae764c20793",
+        "item_count": 5,
+        "assigned_item_count": 5,
+        "outcome": "committed",
+        "splitting_dimension": "Primary runtime target of monitoring or intervention",
+        "revision_count": 0,
+        "reason": "The records share a focus on observing or controlling runtime behavior, but differ by the runtime target being analyzed: predictive uncertainty, reasoning or explanation validity, operational failure states, or tool-mediated execution reliability. These targets form durable, mutually exclusive categories based on the solution’s primary diagnostic signal."
+      },
+      {
+        "tree": "problem",
+        "ancestor_id": "category_3d0078939ddad11f",
+        "item_count": 1,
+        "assigned_item_count": 1,
+        "outcome": "ancestor_sibling_extension_committed",
+        "splitting_dimension": "primary information substrate or operating environment whose limitations define the inference problem",
+        "revision_count": 1,
+        "reason": "The new category uses the required sibling dimension by defining a distinct primary substrate: evolving spatial-temporal sensor and physical signals under disruptive distribution shifts. Its boundary is positive and non-overlapping with language-only reasoning, external text, structured knowledge, generic multimodal grounding, operational deployment constraints, and user-item interaction evidence. The assigned item directly describes spatiotemporal forecasting failures caused by sparse, heterogeneous, non-recurring disruptive events and fits the ancestor path."
+      },
+      {
+        "tree": "solution",
+        "ancestor_id": "solution_root",
+        "item_count": 2,
+        "assigned_item_count": 2,
+        "outcome": "ancestor_sibling_extension_committed",
+        "splitting_dimension": "primary solution operating mode",
+        "revision_count": 0,
+        "reason": "Both new categories use the required primary solution operating mode dimension, have distinct positive boundaries from each other and all existing siblings, and their assigned records directly fit their categories and the solution_space ancestor path. c1 covers direct generation of deployable parameters from input evidence, while c2 covers inference-time optimization of restricted parameters."
+      }
+    ],
+    "reroute_decisions": [
+      {
+        "tree": "problem",
+        "item_id": "leaf_1278846f1daed267",
+        "target_category_id": "category_71d3a09ce7b7a010",
+        "round": 1,
+        "audit_reason": "Directly describes factual hallucinations caused by insufficient integration of external knowledge in knowledge-grounded dialogue, matching failure to faithfully use available evidence."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_e66ca57d1e748769",
+        "target_category_id": "category_c65f78d3cb1fafa8",
+        "round": 1,
+        "audit_reason": "The method explicitly assigns confidence at each reasoning step using prior context, directly matching the category’s inclusion of stepwise confidence monitoring during unfolding generation."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_c34036b541fe98f3",
+        "target_category_id": "category_8353147dd9acd1b1",
+        "round": 3,
+        "audit_reason": "Uses prior generated answers as hints in subsequent prompts, directly changing the next reasoning step in a sequential interaction loop."
+      },
+      {
+        "tree": "solution",
+        "item_id": "leaf_e76d6af2b16cb211",
+        "target_category_id": "category_8353147dd9acd1b1",
+        "round": 3,
+        "audit_reason": "Generates feedback on its current output and uses that feedback to refine the next output iteratively within the same ongoing episode."
+      },
+      {
+        "tree": "problem",
+        "item_id": "leaf_3aa50cc37330cc1e",
+        "target_category_id": "category_71d3a09ce7b7a010",
+        "round": 1,
+        "audit_reason": "The record directly concerns factual inaccuracies and hallucinations, which are explicitly included as unsupported claims and failures to faithfully use available external evidence."
+      }
+    ]
+  }
+}

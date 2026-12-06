@@ -1,0 +1,750 @@
+{
+  "experiments": [
+    {
+      "experiment_id": "R001",
+      "name": "结构恢复与干净探针验证",
+      "category": "正确性测试",
+      "attribution": "本文新实验",
+      "claim": "仅利用标签边缘分布和试点模型的混淆矩阵，可以在无干净数据的情况下恢复稀疏的类依赖噪声转移矩阵，并识别出三个有向翻转对和一个双向对称对；同时，无入翻转的类别子集构成干净探针，可用于无偏准确率测量。",
+      "objective": "验证从噪声标签中恢复转移矩阵的可行性，并确认干净子集（无入翻转的类别）的可用性。",
+      "factors": {
+        "datasets": [
+          "CIFAR-10 训练集（45,000 图像）",
+          "CIFAR-10 验证集（5,000 图像，标签含噪）"
+        ],
+        "task_setting": "10 类图像分类，类依赖标签噪声，噪声率与结构未知；训练预算至多 100 轮。",
+        "metrics": [
+          "恢复的转移矩阵 T 与真实结构的吻合度（定性）",
+          "干净子集大小（1,868 图像）"
+        ],
+        "subjects": [
+          "PreActResNet-18 试点模型（交叉熵训练 100 轮）"
+        ],
+        "controls": [
+          "无（未设置对照）"
+        ],
+        "additional_conditions": [
+          {
+            "name": "噪声结构假设",
+            "value": "每个类至多一个出翻转且翻转率相等；类先验均匀"
+          },
+          {
+            "name": "EM 精炼",
+            "value": "使用折外后验对翻转率进行 EM 精炼，收敛到 0.38–0.41"
+          }
+        ]
+      },
+      "procedure": [
+        "计算训练集标签的边缘分布，观察到三个类过表达（约 0.14）和三个类欠表达（约 0.06），推断出三个有向翻转对（bird→airplane, truck→automobile, deer→horse）及翻转率 r=0.40。",
+        "训练一个普通交叉熵试点模型（100 轮），检查其混淆矩阵，发现 cat↔dog 双向对在边缘分布中不可见，但在试点模型的预测中表现为机会水平（给定 cat 验证图像 47% 预测为 dog，给定 dog 42% 预测为 cat）。",
+        "利用折外后验进行 EM 精炼，估计所有翻转对的翻转率在 0.38–0.41 之间，与 r=0.40 一致。",
+        "根据恢复的转移矩阵，确定无入翻转的类别集合 {2,4,6,8,9}，从验证集中选出 1,868 张给定标签属于这些类的图像作为干净探针。"
+      ],
+      "evidence": {
+        "claim": [
+          {
+            "paragraph_id": "p001_00014",
+            "quote": "From label marginals alone, under the sparse transition structure we state explicitly in Section 2, we recover three directed flips (bird→airplane, truck→automobile, deer→horse); a pilot network’s confusion matrix exposes a fourth, bidirectional pair (cat↔dog) that the marginals cannot reveal."
+          },
+          {
+            "paragraph_id": "p002_00035",
+            "quote": "receive no corrupted labels under the recovered model; the 1,868 such validation images\ntherefore form a clean probe whose only assumption is T itself, and we use it throughout.\nWe state the conditional explicitly and bound how wrong it could be (Section 2)."
+          }
+        ],
+        "objective": [
+          {
+            "paragraph_id": "p002_00044",
+            "quote": "What makes the recovery well posed is a sparsity assumption, which we therefore state rather than leave implicit. We assume (i) each class has at most one outgoing flip and all flip rates are equal, so the excess/deficit pattern determines both the direction and the rate, and (ii) the class prior is uniform, which holds by construction here (4,500 training images per class)."
+          },
+          {
+            "paragraph_id": "p003_00121",
+            "quote": "pilot model trained with plain cross-entropy on the noisy labels (100 epochs) assigns 47% of givencat validation images to dog and 42% of given-dog images to cat — essentially chance within the\npair — while its estimated accuracy on frog and ship, the two classes that are neither corrupted nor\nintrinsically confusable, is 0.97–0.99. Chance-level behaviour inside one pair, in a network that\nseparates everything else, is the signature of a symmetric flip. Two further facts are consistent with\nthis reading: EM refinement puts the bidirectional flip rate at 0.40 like the others, and the corrected\n"
+          }
+        ],
+        "factors": [
+          {
+            "paragraph_id": "p002_00042",
+            "quote": "Train and validation arrays are uint8 CIFAR-10 images; the validation labels are corrupted by the same process as the training labels, so noisy-label agreement is not a valid model-selection criterion. The backbone is exactly the provided PreActResNet-18; no pretrained weights and no external data are used. Every training run uses at most 100 epochs over 45,000 images."
+          },
+          {
+            "paragraph_id": "p002_00044",
+            "quote": "We assume (i) each class has at most one outgoing flip and all flip rates are equal, so the excess/deficit pattern determines both the direction and the rate, and (ii) the class prior is uniform, which holds by construction here (4,500 training images per class). Under (i)–(ii) the observed excess and deficit give r = 0.40."
+          },
+          {
+            "paragraph_id": "p003_00122",
+            "quote": "Estimated matrix.\nEM refinement of the flip rates using out-of-fold posteriors converges to 0.38–\n0.41 for every pair, consistent with a single rate r = 0.40:"
+          }
+        ],
+        "procedure": [
+          {
+            "paragraph_id": "p002_00043",
+            "quote": "Marginal signatures.\nLet T[i, j] = P(given = j | true = i) and let nj be the observed fraction\nof given label j. If the true class prior is uniform, then n = T ⊤c with ci = 1/10. The observed\nmarginals (Fig. 1, right) show three classes over-represented at ≈0.14 (airplane, automobile, horse)\nand three depleted at ≈0.06 (bird, deer, truck), while cat and dog sit at the uniform value. This is\nthe signature of three directed flips at rate r: r/(1 −r) ≈0.4/0.6 explains the observed 0.14 vs\n0.06 exactly."
+          },
+          {
+            "paragraph_id": "p003_00121",
+            "quote": "pilot model trained with plain cross-entropy on the noisy labels (100 epochs) assigns 47% of givencat validation images to dog and 42% of given-dog images to cat — essentially chance within the\npair — while its estimated accuracy on frog and ship, the two classes that are neither corrupted nor\nintrinsically confusable, is 0.97–0.99. Chance-level behaviour inside one pair, in a network that\nseparates everything else, is the signature of a symmetric flip. Two further facts are consistent with\nthis reading: EM refinement puts the bidirectional flip rate at 0.40 like the others, and the corrected\n"
+          },
+          {
+            "paragraph_id": "p003_00122",
+            "quote": "Estimated matrix.\nEM refinement of the flip rates using out-of-fold posteriors converges to 0.38–\n0.41 for every pair, consistent with a single rate r = 0.40:"
+          },
+          {
+            "paragraph_id": "p003_00124",
+            "quote": "An important consequence of the graph of flips is that classes {2, 4, 6, 8, 9} receive no corrupted labels from any other class: every sample given one of those labels is genuinely that class. The subset is selected by the given label alone, from the provided validation labels; it does not depend on any model of ours, so a reader can reconstruct the same 1,868 images from the released data without re-running our pipeline."
+          }
+        ]
+      }
+    },
+    {
+      "experiment_id": "R002",
+      "name": "无偏干净准确率估计器的蒙特卡洛验证",
+      "category": "正确性测试",
+      "attribution": "本文新实验",
+      "claim": "基于全矩阵求逆的结构化估计器能够从噪声验证标签中无偏地估计干净准确率，其偏差和标准差在可接受范围内，可用于模型选择。",
+      "objective": "验证所提出的干净准确率估计器的无偏性和方差，并确定其分辨率。",
+      "factors": {
+        "datasets": [
+          "模拟数据：100 次蒙特卡洛重复，每次从新的干净类先验和干净混淆矩阵中采样 5,000 个点，通过恢复的 T 生成噪声标签"
+        ],
+        "task_setting": "蒙特卡洛模拟，评估估计器在已知真实准确率下的偏差和标准差。",
+        "metrics": [
+          "偏差（bias）",
+          "估计值的标准差（standard deviation）",
+          "估计值落在真实值 2 点范围内的比例"
+        ],
+        "subjects": [
+          "结构求逆估计器（公式 4）"
+        ],
+        "controls": [
+          "退化预测器（复制自身噪声训练标签）作为阴性对照"
+        ],
+        "additional_conditions": [
+          {
+            "name": "蒙特卡洛重复次数",
+            "value": "100"
+          },
+          {
+            "name": "每次采样点数",
+            "value": "5,000"
+          },
+          {
+            "name": "真实验证集自助法",
+            "value": "在真实验证集上自助法得到标准差 0.016（单种子模型）和 0.017（三种子集成）"
+          }
+        ]
+      },
+      "procedure": [
+        "进行 100 次蒙特卡洛重复：每次抽取新的干净类先验和干净混淆矩阵，采样 5,000 个点，通过恢复的转移矩阵 T 生成噪声标签，并仅从预测中估计干净准确率。",
+        "计算估计值的偏差和标准差，并统计落在真实值 2 点范围内的比例。",
+        "在真实验证集上使用自助法计算估计值的标准差，与蒙特卡洛结果比较。",
+        "使用一个退化预测器（复制自身噪声训练标签）测试估计器，确认其输出为 1.46，表明估计器仅对真实分类器有意义。"
+      ],
+      "evidence": {
+        "claim": [
+          {
+            "paragraph_id": "p001_00014",
+            "quote": "We give an unbiased clean-accuracy estimator for noisy validation, validated by 100 MonteCarlo replicates (bias −0.001, standard deviation 0.015), and use it rather than noisy-label agreement for model selection."
+          },
+          {
+            "paragraph_id": "p002_00037",
+            "quote": "noisy confusion and characterise it properly: across 100 Monte-Carlo replicates with fresh\npriors and fresh confusion matrices it is unbiased (bias −0.001) with a standard deviation of\n0.015, which sets the resolution of every estimate we report. We use it for model selection\ninstead of noisy-label agreement."
+          }
+        ],
+        "objective": [
+          {
+            "paragraph_id": "p004_00162",
+            "quote": "We validated the estimator in a Monte-Carlo study rather than a single run. In 100 replicates, each drawing a fresh clean class prior and a fresh clean confusion matrix, sampling 5,000 points through the recovered T and estimating from predictions only, the bias is −0.001 and the standard deviation of the estimate around the truth is 0.015; 82% of estimates land within 2 points."
+          }
+        ],
+        "factors": [
+          {
+            "paragraph_id": "p004_00162",
+            "quote": "We validated the estimator in a Monte-Carlo study rather than a single run. In 100 replicates, each\ndrawing a fresh clean class prior and a fresh clean confusion matrix, sampling 5,000 points through\nthe recovered T and estimating from predictions only, the bias is −0.001 and the standard deviation\nof the estimate around the truth is 0.015; 82% of estimates land within 2 points. The bootstrap on\nthe real validation set gives the same spread (0.016 for the single-seed model, 0.017 for the threeseed ensemble), which is the honest resolution of every estimate in Table 1. A degenerate predictor\nth"
+          },
+          {
+            "paragraph_id": "p004_00162",
+            "quote": "A degenerate predictor that copies its own (noisy) training label is estimated at 1.46, confirming that the inversion is only meaningful for a genuine classifier — which is why we never interpret single-class values and never let the estimator overturn the clean-subset measurement."
+          }
+        ],
+        "procedure": [
+          {
+            "paragraph_id": "p004_00162",
+            "quote": "We validated the estimator in a Monte-Carlo study rather than a single run. In 100 replicates, each drawing a fresh clean class prior and a fresh clean confusion matrix, sampling 5,000 points through the recovered T and estimating from predictions only, the bias is −0.001 and the standard deviation of the estimate around the truth is 0.015; 82% of estimates land within 2 points."
+          },
+          {
+            "paragraph_id": "p004_00162",
+            "quote": "The bootstrap on\nthe real validation set gives the same spread (0.016 for the single-seed model, 0.017 for the threeseed ensemble), which is the honest resolution of every estimate in Table 1. A degenerate predictor\nthat copies its own (noisy) training label is estimated at 1.46, confirming that the inversion is only\nmeaningful for a genuine classifier — which is why we never interpret single-class values and never\nlet the estimator overturn the clean-subset measurement."
+          },
+          {
+            "paragraph_id": "p004_00162",
+            "quote": "A degenerate predictor that copies its own (noisy) training label is estimated at 1.46, confirming that the inversion is only meaningful for a genuine classifier — which is why we never interpret single-class values and never let the estimator overturn the clean-subset measurement."
+          }
+        ]
+      }
+    },
+    {
+      "experiment_id": "R003",
+      "name": "前向校正与CutMix的主进展比较",
+      "category": "性能与效率测试",
+      "attribution": "本文新实验",
+      "claim": "使用恢复的转移矩阵进行前向损失校正，结合CutMix数据增强，能显著提升干净子集上的准确率，且优于强基线（ELR、仅CutMix等）。",
+      "objective": "评估前向校正和CutMix对干净子集准确率的影响，并与交叉熵、ELR、仅CutMix等基线进行统计比较。",
+      "factors": {
+        "datasets": [
+          "CIFAR-10 训练集（45,000 图像，含噪标签）",
+          "干净子集：1,868 张验证图像（给定标签属于无入翻转类别）"
+        ],
+        "task_setting": "10 类图像分类，类依赖标签噪声；所有模型共享 PreActResNet-18 骨干、RandAugment + CutMix 增强配方（除仅交叉熵条件外）、100 轮训练预算。",
+        "metrics": [
+          "干净子集准确率",
+          "配对 McNemar 检验 p 值",
+          "干净准确率估计值（结构求逆）",
+          "噪声验证准确率（仅参考）"
+        ],
+        "subjects": [
+          "交叉熵（无校正）",
+          "交叉熵 + CutMix",
+          "ELR（结构不可知，相同预算）",
+          "ELR + 前向校正",
+          "前向校正（仅三个有向对）",
+          "前向校正（三个有向对）+ CutMix",
+          "前向校正（三个有向对）+ CutMix，3 种子",
+          "前向校正（完整 T）+ CutMix，45k"
+        ],
+        "controls": [
+          "交叉熵（无校正）",
+          "ELR（结构不可知，相同预算）",
+          "交叉熵 + CutMix（无校正）"
+        ],
+        "additional_conditions": [
+          {
+            "name": "训练轮数",
+            "value": "100"
+          },
+          {
+            "name": "优化器",
+            "value": "SGD with Nesterov momentum, cosine schedule with 5-epoch warmup"
+          },
+          {
+            "name": "权重衰减",
+            "value": "5×10−4"
+          },
+          {
+            "name": "评估",
+            "value": "指数移动平均权重"
+          },
+          {
+            "name": "统计检验",
+            "value": "配对 McNemar 检验（同一 1,868 图像）"
+          }
+        ]
+      },
+      "procedure": [
+        "在相同骨干和训练预算下，训练多个模型：交叉熵（无校正）、交叉熵+CutMix、ELR、ELR+前向校正、前向校正（仅三个有向对）、前向校正（三个有向对）+CutMix、前向校正（三个有向对）+CutMix 三种子集成、前向校正（完整 T）+CutMix。",
+        "在 1,868 张干净子集上测量每个模型的准确率。",
+        "使用配对 McNemar 检验比较模型间的差异，报告 p 值和 discordant 图像数。",
+        "同时报告结构求逆估计的干净准确率和噪声验证准确率（仅参考）。"
+      ],
+      "evidence": {
+        "claim": [
+          {
+            "paragraph_id": "p001_00014",
+            "quote": "Forward loss correction with the directed flips raises accuracy on a 1,868-image clean validation subset from 0.852 (plain cross-entropy) to 0.956, and adding CutMix takes it to 0.968 — a +11.6 point paired gain (McNemar p < 10−53) and +5.1 points over a budget-matched ELR baseline (p = 3×10−19)."
+          },
+          {
+            "paragraph_id": "p005_00179",
+            "quote": "Against plain cross-entropy the gain is +11.6 points with only 12 images lost and 229 gained (p = 3.6 × 10−53). Against ELR — the strongest structure-agnostic baseline we could build under the same budget — the three-seed pipeline gains +6.2 points (120 lost, 4 gained, p = 9.1 × 10−31)."
+          }
+        ],
+        "objective": [
+          {
+            "paragraph_id": "p005_00178",
+            "quote": "Table 1 summarises the results. Plain cross-entropy reaches 0.852 on the clean subset and the budget-matched ELR baseline reaches 0.917. Strong augmentation alone — CutMix on top of plain cross-entropy — reaches 0.923, so most of the gap to the corrected models cannot be attributed to augmentation. Forward correction with only the three marginal-visible pairs improves the clean subset to 0.956; adding CutMix gives 0.968, and using the full matrix on all 45,000 images gives 0.971."
+          }
+        ],
+        "factors": [
+          {
+            "paragraph_id": "p005_00177",
+            "quote": "All models share the backbone, the augmentation recipe and the 100-epoch budget. We report two numbers: (i) clean-subset accuracy on the 1,868 validation images whose given labels are uncorrupted under the recovered model — a clean measurement that assumes only that no undetected flip enters {2, 4, 6, 8, 9}; (ii) the structure-inversion estimate over all 5,000 noisy validation images. Noisy-label agreement is never used for selection."
+          },
+          {
+            "paragraph_id": "p004_00150",
+            "quote": "We combine it with standard CIFAR training: SGD with Nesterov momentum, cosine schedule with 5-epoch warmup, RandAugment (Cubuk et al., 2020), CutMix (Yun et al., 2019), weight decay 5×10−4, and an exponential moving average of the weights used at evaluation."
+          },
+          {
+            "paragraph_id": "p005_00179",
+            "quote": "Because every model is evaluated on the same 1,868 images, we test paired differences with McNemar’s test."
+          }
+        ],
+        "procedure": [
+          {
+            "paragraph_id": "p005_00178",
+            "quote": "Plain cross-entropy reaches 0.852 on the clean subset and the budget-matched ELR baseline reaches 0.917. Strong augmentation alone — CutMix on top of plain cross-entropy — reaches 0.923, so most of the gap to the corrected models cannot be attributed to augmentation. Forward correction with only the three marginal-visible pairs improves the clean subset to 0.956; adding CutMix gives 0.968, and using the full matrix on all 45,000 images gives 0.971."
+          },
+          {
+            "paragraph_id": "p005_00179",
+            "quote": "Against plain cross-entropy the gain is +11.6 points with only 12 images lost and 229 gained (p = 3.6 × 10−53). Against ELR — the strongest structure-agnostic baseline we could build under the same budget — the three-seed pipeline gains +6.2 points (120 lost, 4 gained, p = 9.1 × 10−31)."
+          },
+          {
+            "paragraph_id": "p005_00179",
+            "quote": "The single-model refinement gain over forward correction is +0.6 points (14 lost, 25 gained, p = 0.11) and is not resolved; seed ensembling on top of it adds +0.5 (p = 0.049, borderline). Holding ensembling fixed settles the question: a three-seed forward+CutMix ensemble reaches 0.9743 against SCoRE’s 0.9786 (+0.43, p = 0.13), so the refinement increment does not survive a matched comparison."
+          }
+        ]
+      }
+    },
+    {
+      "experiment_id": "R004",
+      "name": "折外后验精炼（SCoRE）的验证",
+      "category": "消融实验",
+      "attribution": "本文新实验",
+      "claim": "折外后验精炼（SCoRE）在干净子集上相对于前向校正模型没有统计上可分辨的提升，因此作为零结果报告。",
+      "objective": "测试折外后验精炼是否能带来可测量的准确率提升，并比较折外与折内变体。",
+      "factors": {
+        "datasets": [
+          "CIFAR-10 训练集（45,000 图像，含噪标签）",
+          "干净子集：1,868 张验证图像"
+        ],
+        "task_setting": "两阶段训练：第一阶段前向校正模型，第二阶段使用折外后验软目标重新训练；k=5 折。",
+        "metrics": [
+          "干净子集准确率",
+          "配对 McNemar 检验 p 值"
+        ],
+        "subjects": [
+          "前向校正基础模型",
+          "折外后验精炼（1 种子）",
+          "折外后验精炼（3 种子）",
+          "折内后验精炼",
+          "硬目标精炼",
+          "软目标+置信度加权"
+        ],
+        "controls": [
+          "前向校正基础模型",
+          "折内后验精炼"
+        ],
+        "additional_conditions": [
+          {
+            "name": "折数 k",
+            "value": "5"
+          },
+          {
+            "name": "温度缩放参数",
+            "value": "t = 0.650（通过最小化前向校正的噪声标签负对数似然拟合）"
+          },
+          {
+            "name": "第二阶段训练",
+            "value": "在全部 45,000 图像上使用相同配方重新训练，并平均多次运行及其水平翻转"
+          }
+        ]
+      },
+      "procedure": [
+        "对于每个折（k=5），在四折上使用前向校正损失训练模型，对温度缩放的 softmax 应用公式 (3) 得到真实类后验，为留出折生成折外后验。",
+        "使用折外后验作为软目标，在全部 45,000 图像上以相同配方进行第二阶段训练，并平均多次运行及其水平翻转。",
+        "在干净子集上评估精炼模型的准确率，并与前向校正基础模型进行配对 McNemar 检验。",
+        "比较折外与折内变体、硬目标与软目标、以及置信度加权的影响。"
+      ],
+      "evidence": {
+        "claim": [
+          {
+            "paragraph_id": "p001_00014",
+            "quote": "An out-of-fold refinement stage, which we built and tuned, produces no resolved improvement (p = 0.11 for a single seed, p = 0.13 for a matched ensemble comparison) and we report it as a null result."
+          },
+          {
+            "paragraph_id": "p004_00155",
+            "quote": "The out-of-fold variant reaches 0.9738, i.e. +0.27 over its own forward-corrected base model (p = 0.46) and +0.21 over the in-sample variant (p = 0.59). The ordering is the one the memorisation argument predicts, so the mechanism is plausible, but at the resolution of our 1,868-image clean subset no refinement increment is statistically resolved."
+          }
+        ],
+        "objective": [
+          {
+            "paragraph_id": "p004_00155",
+            "quote": "We report this stage as a tested hypothesis, not as an established gain. Replacing out-of-fold targets with targets taken from a single model’s own training posteriors (the in-sample variant) changes nothing measurable: 0.9716 vs. 0.9711, p = 1.00 on the clean subset."
+          }
+        ],
+        "factors": [
+          {
+            "paragraph_id": "p004_00152",
+            "quote": "Forward correction removes the systematic part of the noise, but the corrected model can still be\npulled toward whichever corrupted label it most recently memorised. A natural second stage replaces\nthe labels with model-derived soft targets. Training on the noisy labels and then re-using that same\nmodel’s predictions on its own training data is biased — the model has memorised part of the noise\n— so we build the targets out of fold. For each of k = 5 folds, a model is trained on four folds with\nthe forward-corrected loss; its temperature-scaled softmax is converted into a posterior over the tr"
+          },
+          {
+            "paragraph_id": "p004_00154",
+            "quote": "These posteriors become soft targets for a second training run over all 45,000 images with the same recipe, and we average several such runs and their horizontal flips."
+          }
+        ],
+        "procedure": [
+          {
+            "paragraph_id": "p004_00152",
+            "quote": "Forward correction removes the systematic part of the noise, but the corrected model can still be\npulled toward whichever corrupted label it most recently memorised. A natural second stage replaces\nthe labels with model-derived soft targets. Training on the noisy labels and then re-using that same\nmodel’s predictions on its own training data is biased — the model has memorised part of the noise\n— so we build the targets out of fold. For each of k = 5 folds, a model is trained on four folds with\nthe forward-corrected loss; its temperature-scaled softmax is converted into a posterior over the tr"
+          },
+          {
+            "paragraph_id": "p004_00154",
+            "quote": "These posteriors become soft targets for a second training run over all 45,000 images with the same recipe, and we average several such runs and their horizontal flips."
+          },
+          {
+            "paragraph_id": "p004_00155",
+            "quote": "Replacing out-of-fold targets with targets taken from a single model’s own training posteriors (the in-sample variant) changes nothing measurable: 0.9716 vs. 0.9711, p = 1.00 on the clean subset. The out-of-fold variant reaches 0.9738, i.e. +0.27 over its own forward-corrected base model (p = 0.46) and +0.21 over the in-sample variant (p = 0.59)."
+          }
+        ]
+      }
+    },
+    {
+      "experiment_id": "R005",
+      "name": "矩阵与增强的3×2消融实验",
+      "category": "消融实验",
+      "attribution": "本文新实验",
+      "claim": "恢复的转移矩阵在强增强（CutMix）之上仍带来显著提升，且校正有向翻转对是主要增益来源；而显式校正对称对（cat↔dog）没有可测量的帮助。",
+      "objective": "探究转移矩阵校正与CutMix增强是否重叠，以及对称对校正是否必要。",
+      "factors": {
+        "datasets": [
+          "CIFAR-10 训练集（45,000 图像，含噪标签）",
+          "干净子集：1,868 张验证图像"
+        ],
+        "task_setting": "3×2 网格：三种矩阵条件（无校正、三个有向对、完整T含cat↔dog）× 两种增强条件（无CutMix、有CutMix），其他配方相同，每个单元格为独立的100轮运行（种子0）。",
+        "metrics": [
+          "干净子集准确率",
+          "配对 McNemar 检验 p 值"
+        ],
+        "subjects": [
+          "交叉熵（无校正）",
+          "前向校正（三个有向对）",
+          "前向校正（完整T）",
+          "各条件加CutMix"
+        ],
+        "controls": [
+          "无校正条件",
+          "无CutMix条件"
+        ],
+        "additional_conditions": [
+          {
+            "name": "种子",
+            "value": "种子0（每个单元格独立运行）"
+          },
+          {
+            "name": "训练轮数",
+            "value": "100"
+          }
+        ]
+      },
+      "procedure": [
+        "在相同配方下训练六个模型：交叉熵（无校正）、前向校正（三个有向对）、前向校正（完整T），每种分别在有/无CutMix条件下。",
+        "在干净子集上测量准确率，构建3×2表格。",
+        "计算列方向（校正效果）和行方向（CutMix效果）的配对McNemar差异。",
+        "比较三个有向对与完整T（包含cat↔dog）的差异，评估对称对校正的效果。"
+      ],
+      "evidence": {
+        "claim": [
+          {
+            "paragraph_id": "p007_00234",
+            "quote": "The matrix survives strong augmentation. On its own, CutMix lifts plain cross-entropy by +7.2 points (p = 4×10−20), from 0.852 to 0.923, which is a large effect — the same failure, memorising corrupted labels, is being suppressed two different ways. But the matrix is still worth +4.4 points on top of CutMix (0.923 →0.968, 99 vs. 16 discordant images, p = 9 × 10−16), and +4.3 in a seed-matched two-seed ensemble comparison (0.929 vs. 0.972, p = 6 × 10−18)."
+          },
+          {
+            "paragraph_id": "p007_00235",
+            "quote": "Comparing the two corrected rows, adding cat↔dog to the matrix is worth +0.3 points with CutMix (p = 0.41) and −0.5 without it (p = 0.32): in neither condition is it measurably better, and the point estimates do not share a sign."
+          }
+        ],
+        "objective": [
+          {
+            "paragraph_id": "p007_00233",
+            "quote": "in the absence of strong augmentation would be a curiosity, not a method. Second, should the\nsymmetric pair be corrected with the matrix we recovered, or left alone? We therefore cross three\nmatrix conditions (no correction, the three directed pairs, the full T including cat↔dog) with the\npresence of CutMix, at otherwise identical recipes (Tables 2 and 3)."
+          }
+        ],
+        "factors": [
+          {
+            "paragraph_id": "p007_00228",
+            "quote": "Table 2: The 3 × 2 ablation on the 1,868-image clean validation subset (seed 0; each cell a separate 100-epoch run). The effect rows are paired McNemar differences computed column-wise for the correction and row-wise for CutMix."
+          },
+          {
+            "paragraph_id": "p007_00232",
+            "quote": "Table 3: The symmetric-pair half of the grid of Table 2: adding the cat↔dog exchange to the\ntransition matrix does not help in either augmentation condition."
+          }
+        ],
+        "procedure": [
+          {
+            "paragraph_id": "p007_00233",
+            "quote": "We therefore cross three matrix conditions (no correction, the three directed pairs, the full T including cat↔dog) with the presence of CutMix, at otherwise identical recipes (Tables 2 and 3)."
+          },
+          {
+            "paragraph_id": "p007_00234",
+            "quote": "On its own, CutMix lifts plain cross-entropy by +7.2 points (p = 4×10−20), from 0.852 to 0.923, which is a large effect — the same failure, memorising corrupted labels, is being suppressed two different ways. But the matrix is still worth +4.4 points on top of CutMix (0.923 →0.968, 99 vs. 16 discordant images, p = 9 × 10−16), and +4.3 in a seed-matched two-seed ensemble comparison (0.929 vs. 0.972, p = 6 × 10−18). CutMix in turn is worth only +1.2 on top of correction (p = 0.010)."
+          },
+          {
+            "paragraph_id": "p007_00235",
+            "quote": "Comparing the two corrected rows, adding cat↔dog to the matrix is worth +0.3 points with CutMix (p = 0.41) and −0.5 without it (p = 0.32): in neither condition is it measurably better, and the point estimates do not share a sign."
+          }
+        ]
+      }
+    },
+    {
+      "experiment_id": "R006",
+      "name": "ELR基线及其与前向校正的结合",
+      "category": "性能与效率测试",
+      "attribution": "本文新实验",
+      "claim": "在相同预算下，结构感知的前向校正优于结构不可知的ELR基线；且将恢复的转移矩阵提供给ELR也能带来显著提升，表明增益来源于结构而非训练配方。",
+      "objective": "比较结构感知方法与结构不可知基线ELR的性能，并分离转移矩阵的贡献。",
+      "factors": {
+        "datasets": [
+          "CIFAR-10 训练集（45,000 图像，含噪标签）",
+          "干净子集：1,868 张验证图像"
+        ],
+        "task_setting": "ELR在相同骨干、增强和100轮预算下实现；ELR+前向校正将恢复的T融入ELR损失。",
+        "metrics": [
+          "干净子集准确率",
+          "配对 McNemar 检验 p 值"
+        ],
+        "subjects": [
+          "ELR（结构不可知，相同预算）",
+          "ELR + 前向校正（使用恢复的T）",
+          "前向校正+CutMix",
+          "三种子结构感知流程"
+        ],
+        "controls": [
+          "ELR（无校正）"
+        ],
+        "additional_conditions": [
+          {
+            "name": "ELR训练轮数",
+            "value": "100（原文指出ELR发表配方为300轮，100轮时仍在改进）"
+          },
+          {
+            "name": "ELR实现",
+            "value": "相同骨干、增强和100轮预算"
+          }
+        ]
+      },
+      "procedure": [
+        "在相同骨干、增强和100轮预算下实现ELR基线，并在干净子集上评估。",
+        "将恢复的转移矩阵融入ELR损失（ELR+前向校正），在干净子集上评估并比较。",
+        "将ELR+前向校正与前向校正+CutMix及三种子流程进行配对McNemar检验。"
+      ],
+      "evidence": {
+        "claim": [
+          {
+            "paragraph_id": "p001_00014",
+            "quote": "Handing the same recovered matrix to ELR improves it by 4.2 points (p < 10−15), locating the gain in the structure rather than in the training recipe."
+          },
+          {
+            "paragraph_id": "p008_00251",
+            "quote": "What the comparison does establish is that, with a single 100-epoch run, recovering\nthe structure buys more accuracy than a state-of-the-art structure-agnostic regulariser. We also run\nELR with the recovered matrix in its loss, to separate the contribution of the transition matrix from\nthat of our training recipe. Given T, ELR improves from 0.917 to 0.959 on the clean subset (+4.2\npoints, p = 3.5 × 10−16), so the transition matrix helps even inside a structure-agnostic objective.\nIt still trails forward correction with CutMix by 0.9 points (p = 0.036) and the three-seed pipeline\nby 2.0 points,"
+          },
+          {
+            "paragraph_id": "p008_00251",
+            "quote": "Given T, ELR improves from 0.917 to 0.959 on the clean subset (+4.2 points, p = 3.5 × 10−16), so the transition matrix helps even inside a structure-agnostic objective."
+          }
+        ],
+        "objective": [
+          {
+            "paragraph_id": "p008_00251",
+            "quote": "We also run ELR with the recovered matrix in its loss, to separate the contribution of the transition matrix from that of our training recipe."
+          }
+        ],
+        "factors": [
+          {
+            "paragraph_id": "p008_00251",
+            "quote": "Sample-selection and regularisation methods such as ELR (Liu et al., 2020),\nCo-teaching (Han et al., 2018) and DivideMix (Li et al., 2020) are structure-agnostic; we implement\nELR under an identical backbone, augmentation and 100-epoch budget and measure a 6.2-point\ndeficit against the structure-aware pipeline. That number must be read as a statement about the\nfixed-budget regime, not about ELR’s asymptotics: ELR’s published recipe uses 300 epochs, and at\n100 epochs our run is still improving steeply at the end of its cosine schedule (0.87 →0.92 over the\nlast 20 epochs). What the comparison do"
+          },
+          {
+            "paragraph_id": "p008_00251",
+            "quote": "Given T, ELR improves from 0.917 to 0.959 on the clean subset (+4.2 points, p = 3.5 × 10−16), so the transition matrix helps even inside a structure-agnostic objective. It still trails forward correction with CutMix by 0.9 points (p = 0.036) and the three-seed pipeline by 2.0 points, and its cat/dog estimate is 0.62, below the 0.77–0.83 of the CutMix models (intervals overlap, so we read this as suggestive)."
+          }
+        ],
+        "procedure": [
+          {
+            "paragraph_id": "p008_00251",
+            "quote": "Sample-selection and regularisation methods such as ELR (Liu et al., 2020),\nCo-teaching (Han et al., 2018) and DivideMix (Li et al., 2020) are structure-agnostic; we implement\nELR under an identical backbone, augmentation and 100-epoch budget and measure a 6.2-point\ndeficit against the structure-aware pipeline. That number must be read as a statement about the\nfixed-budget regime, not about ELR’s asymptotics: ELR’s published recipe uses 300 epochs, and at\n100 epochs our run is still improving steeply at the end of its cosine schedule (0.87 →0.92 over the\nlast 20 epochs). What the comparison do"
+          },
+          {
+            "paragraph_id": "p008_00251",
+            "quote": "We also run ELR with the recovered matrix in its loss, to separate the contribution of the transition matrix from that of our training recipe. Given T, ELR improves from 0.917 to 0.959 on the clean subset (+4.2 points, p = 3.5 × 10−16), so the transition matrix helps even inside a structure-agnostic objective."
+          }
+        ]
+      }
+    },
+    {
+      "experiment_id": "R007",
+      "name": "对称对（cat↔dog）的专项分析与负结果",
+      "category": "案例分析",
+      "attribution": "本文新实验",
+      "claim": "对称对（cat↔dog）的估计主要受种子方差支配，显式校正该对没有可测量的提升；专用二分类器和测试时先验校正均未能改善该对的表现。",
+      "objective": "探究对称对难以恢复的原因，并测试多种针对性改进方法的效果。",
+      "factors": {
+        "datasets": [
+          "CIFAR-10 训练集（45,000 图像，含噪标签）",
+          "干净子集：1,868 张验证图像",
+          "cat/dog 子集：9,000 张图像（用于专用二分类器）",
+          "bird-vs-frog 对照实验（合成 40% 对称噪声）"
+        ],
+        "task_setting": "分析 cat/dog 对的估计方差；训练专用二分类器；测试时平衡先验校正；种子间比较。",
+        "metrics": [
+          "cat/dog 对的估计准确率（结构求逆）",
+          "配对 McNemar 检验 p 值",
+          "种子间方差",
+          "干净物种准确率（专用二分类器）"
+        ],
+        "subjects": [
+          "多种子前向校正模型（有/无CutMix）",
+          "SCoRE 模型",
+          "专用 cat/dog 二分类器（2×2 前向校正）",
+          "bird-vs-frog 对照模型",
+          "测试时平衡先验校正"
+        ],
+        "controls": [
+          "10 类通用模型",
+          "无 CutMix 种子",
+          "bird-vs-frog 对照实验"
+        ],
+        "additional_conditions": [
+          {
+            "name": "种子数",
+            "value": "每个条件两个种子（部分为单种子）"
+          },
+          {
+            "name": "专用二分类器训练数据",
+            "value": "9,000 张 cat/dog 图像，从零训练，2×2 前向校正"
+          },
+          {
+            "name": "bird-vs-frog 对照",
+            "value": "合成 40% 对称噪声，训练 6 轮内达到 0.74 干净验证准确率"
+          }
+        ]
+      },
+      "procedure": [
+        "比较不同种子下 cat/dog 对的估计准确率，发现种子 0 的无 CutMix 模型为 0.52，而 CutMix 种子为 0.83；第二个无 CutMix 种子为 0.82，表明种子方差主导。",
+        "使用独立的一致性统计量（基于给定标签的 agreement）验证相同排序，包括种子反转。",
+        "训练一个专用 cat/dog 二分类器（从零开始，9,000 图像，2×2 前向校正），在干净子集上评估其物种准确率。",
+        "进行 bird-vs-frog 对照实验（合成 40% 对称噪声），验证训练流程本身的有效性。",
+        "测试测试时平衡先验（Sinkhorn）校正对估计干净准确率的影响。"
+      ],
+      "evidence": {
+        "claim": [
+          {
+            "paragraph_id": "p001_00014",
+            "quote": "Correcting the symmetric pair explicitly adds nothing measurable, and the pair is dominated by seed variance rather than by any modelling choice we tested."
+          },
+          {
+            "paragraph_id": "p005_00181",
+            "quote": "Seed 0 of the no-CutMix recipe scored 0.52 on cat/dog while the CutMix seed scored 0.83, which looked like evidence that CutMix — rather than the pair correction — is what recovers the symmetric pair. A second no-CutMix seed scores 0.82, and the independent agreement statistic says the same (implied 0.46 vs. 0.76 without CutMix, 0.75 and 0.71 with it). The CutMix effect on this pair is therefore not resolved at two seeds per condition, and we do not claim it."
+          },
+          {
+            "paragraph_id": "p007_00237",
+            "quote": "A dedicated binary cat/dog specialist, trained from scratch on the 9,000 cat/dog images with a 2 × 2 forward correction, is worse than the 10-class model: it reaches clean species accuracy of 0.55–0.60, at or below the bottom of the generalist’s 0.52–0.83 pair range."
+          },
+          {
+            "paragraph_id": "p008_00249",
+            "quote": "mated clean accuracy from 0.936 to 0.932; the model’s marginal skew is informative and should not\nbe removed."
+          }
+        ],
+        "objective": [
+          {
+            "paragraph_id": "p005_00180",
+            "quote": "The cat/dog estimate is the exception: across corrected models it ranges from 0.52 to 0.83, and the spread is driven by the seed rather than by the method."
+          },
+          {
+            "paragraph_id": "p007_00237",
+            "quote": "A control experiment on bird-vs-frog with synthetic 40% symmetric noise on the training labels reaches 0.74 clean validation accuracy within six epochs (the validation labels for that pair are uncorrupted, so this is a direct clean measurement), so the failure is specific to the cat/dog labels rather than to the training pipeline."
+          }
+        ],
+        "factors": [
+          {
+            "paragraph_id": "p005_00181",
+            "quote": "Seed 0 of the no-CutMix recipe scored 0.52 on cat/dog while the CutMix seed scored 0.83, which looked like evidence that CutMix — rather than the pair correction — is what recovers the symmetric pair. A second no-CutMix seed scores 0.82, and the independent agreement statistic says the same (implied 0.46 vs. 0.76 without CutMix, 0.75 and 0.71 with it)."
+          },
+          {
+            "paragraph_id": "p007_00237",
+            "quote": "A dedicated binary cat/dog specialist, trained from scratch on the 9,000 cat/dog images with a 2 × 2 forward correction, is worse than the 10-class model: it reaches clean species accuracy of 0.55–0.60, at or below the bottom of the generalist’s 0.52–0.83 pair range."
+          },
+          {
+            "paragraph_id": "p007_00237",
+            "quote": "A control experiment on bird-vs-frog with synthetic 40% symmetric noise on the training labels reaches 0.74 clean validation accuracy within six epochs (the validation labels for that pair are uncorrupted, so this is a direct clean measurement), so the failure is specific to the cat/dog labels rather than to the training pipeline."
+          },
+          {
+            "paragraph_id": "p008_00249",
+            "quote": "mated clean accuracy from 0.936 to 0.932; the model’s marginal skew is informative and should not\nbe removed."
+          }
+        ],
+        "procedure": [
+          {
+            "paragraph_id": "p005_00181",
+            "quote": "Seed 0 of the no-CutMix recipe scored 0.52 on cat/dog while the CutMix seed scored 0.83, which looked like evidence that CutMix — rather than the pair correction — is what recovers the symmetric pair. A second no-CutMix seed scores 0.82, and the independent agreement statistic says the same (implied 0.46 vs. 0.76 without CutMix, 0.75 and 0.71 with it). The CutMix effect on this pair is therefore not resolved at two seeds per condition, and we do not claim it."
+          },
+          {
+            "paragraph_id": "p006_00212",
+            "quote": "Using only the observed agreement on given-cat/given-dog validation images and r = 0.4 gives 0.60 (CE), 0.46 and 0.76 (no-CutMix seeds 0 and 1), 0.75 and 0.71 (CutMix seeds 0 and 2) and 0.71 (SCoRE, three seeds), which reproduces the full estimates’ ordering, including the seed reversal."
+          },
+          {
+            "paragraph_id": "p007_00237",
+            "quote": "A dedicated binary cat/dog specialist, trained from scratch on the 9,000 cat/dog images with a 2 × 2 forward correction, is worse than the 10-class model: it reaches clean species accuracy of 0.55–0.60, at or below the bottom of the generalist’s 0.52–0.83 pair range. A control experiment on bird-vs-frog with synthetic 40% symmetric noise on the training labels reaches 0.74 clean validation accuracy within six epochs (the validation labels for that pair are uncorrupted, so this is a direct clean measurement), so the failure is specific to the cat/dog labels rather than to the training pipeline."
+          },
+          {
+            "paragraph_id": "p008_00249",
+            "quote": "mated clean accuracy from 0.936 to 0.932; the model’s marginal skew is informative and should not\nbe removed."
+          }
+        ]
+      }
+    },
+    {
+      "experiment_id": "R008",
+      "name": "其他消融：硬目标、置信度加权、TTA与集成",
+      "category": "消融实验",
+      "attribution": "本文新实验",
+      "claim": "硬精炼目标略差于软目标，置信度加权无帮助；测试时水平翻转平均和多裁剪TTA在噪声范围内中性；集成精炼运行不改变干净子集测量。",
+      "objective": "评估精炼阶段的不同设计选择（硬目标、置信度加权）以及测试时增强和集成的影响。",
+      "factors": {
+        "datasets": [
+          "CIFAR-10 训练集（45,000 图像，含噪标签）",
+          "干净子集：1,868 张验证图像"
+        ],
+        "task_setting": "在SCoRE框架下比较硬目标与软目标、置信度加权；测试时水平翻转平均和多裁剪TTA；集成多个精炼运行。",
+        "metrics": [
+          "干净子集准确率",
+          "估计干净准确率"
+        ],
+        "subjects": [
+          "SCoRE软目标（1种子）",
+          "SCoRE硬目标",
+          "SCoRE软目标+置信度加权",
+          "SCoRE三种子集成",
+          "带TTA的模型"
+        ],
+        "controls": [
+          "SCoRE软目标（1种子）"
+        ],
+        "additional_conditions": [
+          {
+            "name": "TTA类型",
+            "value": "水平翻转平均；多裁剪TTA（速度慢10倍）"
+          }
+        ]
+      },
+      "procedure": [
+        "在SCoRE框架下，将软目标替换为硬目标，在干净子集上比较准确率。",
+        "在软目标基础上添加置信度权重，评估其效果。",
+        "对模型应用测试时水平翻转平均和多裁剪TTA，比较准确率变化。",
+        "集成多个精炼运行（三种子），观察干净子集测量的变化。"
+      ],
+      "evidence": {
+        "claim": [
+          {
+            "paragraph_id": "p007_00236",
+            "quote": "Hard refined targets lose about one point relative to soft targets, and confidence weighting does not help. Ensembling refined runs does not move the clean-subset measurement outside its sampling noise (±0.4% at n = 1,868). Test-time horizontal-flip averaging is neutral within noise (0.972 without TTA vs. 0.974 with); multi-crop TTA is also neutral (0.9781 vs. 0.9786 on the three-seed ensemble) and ten times slower, so we do not use it."
+          }
+        ],
+        "objective": [
+          {
+            "paragraph_id": "p007_00236",
+            "quote": "Other ablations. Hard refined targets lose about one point relative to soft targets, and confidence weighting does not help. Ensembling refined runs does not move the clean-subset measurement outside its sampling noise (±0.4% at n = 1,868). Test-time horizontal-flip averaging is neutral within noise (0.972 without TTA vs. 0.974 with); multi-crop TTA is also neutral (0.9781 vs. 0.9786 on the three-seed ensemble) and ten times slower, so we do not use it."
+          }
+        ],
+        "factors": [
+          {
+            "paragraph_id": "p007_00236",
+            "quote": "Hard refined targets lose about one point relative to soft targets, and confidence weighting does not help. Ensembling refined runs does not move the clean-subset measurement outside its sampling noise (±0.4% at n = 1,868). Test-time horizontal-flip averaging is neutral within noise (0.972 without TTA vs. 0.974 with); multi-crop TTA is also neutral (0.9781 vs. 0.9786 on the three-seed ensemble) and ten times slower, so we do not use it."
+          }
+        ],
+        "procedure": [
+          {
+            "paragraph_id": "p007_00236",
+            "quote": "Hard refined targets lose about one point relative to soft targets, and confidence weighting does not help. Ensembling refined runs does not move the clean-subset measurement outside its sampling noise (±0.4% at n = 1,868). Test-time horizontal-flip averaging is neutral within noise (0.972 without TTA vs. 0.974 with); multi-crop TTA is also neutral (0.9781 vs. 0.9786 on the three-seed ensemble) and ten times slower, so we do not use it."
+          }
+        ]
+      }
+    }
+  ]
+}
