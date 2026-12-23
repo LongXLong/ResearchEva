@@ -38,17 +38,17 @@ APPLICABILITY_RULES = (
      re.compile(r"\u95ee\u9898|\u7591\u95ee|\u4e0d\u8db3|\u5b58\u7591|\u7f3a\u9677|\u786e\u8ba4|\u6838\u5b9e")),
     ("system_scope_out_of_range",
      re.compile(r"(?:\u7cfb\u7edf(?:\u5efa\u8bae|\u9a8c\u8bc1|\u5b9e\u9a8c|\u65b9\u6848|\u8981\u6c42)|\u751f\u6210(?:\u5b9e\u9a8c|\u65b9\u6848|\u8981\u6c42)|\u8bc4\u4f30\u57fa\u51c6|\u57fa\u51c6\u65b9\u6848)"
-                r"[^。；;\n，,]{0,20}?(?:\u8d85\u51fa|\u8d8a\u51fa|\u4e0d\u5c5e\u4e8e)[^。；;\n，,]{0,14}?(?:(?:\u7814\u7a76|idea|\u8bfe\u9898|\u8bba\u6587|\u672c\u6587|\u652f\u6301|\u8bc4\u4f30)\u8303\u56f4|idea\u652f\u6301\u8303\u56f4)", re.I),
+                r"[^\u3002\uff1b;\n\uff0c,]{0,20}?(?:\u8d85\u51fa|\u8d8a\u51fa|\u4e0d\u5c5e\u4e8e)[^\u3002\uff1b;\n\uff0c,]{0,14}?(?:(?:\u7814\u7a76|idea|\u8bfe\u9898|\u8bba\u6587|\u672c\u6587|\u652f\u6301|\u8bc4\u4f30)\u8303\u56f4|idea\u652f\u6301\u8303\u56f4)", re.I),
      re.compile(r"\u8d85\u51fa|\u8d8a\u51fa|\u4e0d\u5c5e\u4e8e")),
     ("baseline_not_applicable",
-     re.compile(r"(?:\u57fa\u51c6|\u7cfb\u7edf(?:\u5efa\u8bae|\u9a8c\u8bc1|\u5b9e\u9a8c|\u65b9\u6848|\u8981\u6c42))[^。；;\n，,]{0,15}?(?:\u4e0d\u9002\u7528|\u65e0\u6cd5\u9002\u7528|\u4e0d\u9002\u7528\u4e8e)"),
+     re.compile(r"(?:\u57fa\u51c6|\u7cfb\u7edf(?:\u5efa\u8bae|\u9a8c\u8bc1|\u5b9e\u9a8c|\u65b9\u6848|\u8981\u6c42))[^\u3002\uff1b;\n\uff0c,]{0,15}?(?:\u4e0d\u9002\u7528|\u65e0\u6cd5\u9002\u7528|\u4e0d\u9002\u7528\u4e8e)"),
      re.compile(r"\u4e0d\u9002\u7528|\u65e0\u6cd5\u9002\u7528")),
     ("idea_scope_exceeded",
-     re.compile(r"(?:\u7cfb\u7edf\u5efa\u8bae|\u7cfb\u7edf\u9a8c\u8bc1|\u7cfb\u7edf\u5b9e\u9a8c|\u7cfb\u7edf\u65b9\u6848|\u57fa\u51c6\u65b9\u6848)?[^。；;\n，,]{0,12}?"
-                r"\u8d85\u51fa[^。；;\n，,]{0,10}?idea[^。；;\n，,]{0,8}?\u652f\u6301\u8303\u56f4", re.I),
+     re.compile(r"(?:\u7cfb\u7edf\u5efa\u8bae|\u7cfb\u7edf\u9a8c\u8bc1|\u7cfb\u7edf\u5b9e\u9a8c|\u7cfb\u7edf\u65b9\u6848|\u57fa\u51c6\u65b9\u6848)?[^\u3002\uff1b;\n\uff0c,]{0,12}?"
+                r"\u8d85\u51fa[^\u3002\uff1b;\n\uff0c,]{0,10}?idea[^\u3002\uff1b;\n\uff0c,]{0,8}?\u652f\u6301\u8303\u56f4", re.I),
      re.compile(r"\u8d85\u51fa")),
     ("baseline_applicability_uncertain",
-     re.compile(r"(?:\u5c1a\u4e0d\u80fd|\u65e0\u6cd5|\u96be\u4ee5|\u5c1a\u672a|\u4e0d\u80fd|\u672a)[^。；;\n，,]{0,10}?\u786e\u8ba4[^。；;\n，,]{0,12}?\u57fa\u51c6\u9002\u7528"),
+     re.compile(r"(?:\u5c1a\u4e0d\u80fd|\u65e0\u6cd5|\u96be\u4ee5|\u5c1a\u672a|\u4e0d\u80fd|\u672a)[^\u3002\uff1b;\n\uff0c,]{0,10}?\u786e\u8ba4[^\u3002\uff1b;\n\uff0c,]{0,12}?\u57fa\u51c6\u9002\u7528"),
      None),
 )
 NEGATION = re.compile(r"(?:\u672a\u53d1\u73b0|\u672a\u8bc6\u522b|\u672a\u5224\u65ad|\u672a\u51fa\u73b0|\u672a\u89c1|\u6ca1\u6709|\u4e0d\u5b58\u5728|\u65e0|\u5e76\u975e|\u4e0d\u662f|\u6392\u9664|\u672a)")
@@ -138,7 +138,7 @@ def _applicability_flags(assessment: dict, requirement_id: str) -> list[dict]:
         if assessment.get(key):
             fields.append((key, str(assessment[key])))
     flags = []
-    quoted = re.compile(r'（([^（）]*)）|\(([^()]*)\)|“([^”]*)”|"([^"]*)"')
+    quoted = re.compile(r'\uff08([^\uff08\uff09]*)\uff09|\(([^()]*)\)|“([^”]*)”|"([^"]*)"')
     subject_rules = {"system_scope_out_of_range", "baseline_not_applicable"}
     for field, text in fields:
         # Examine quoted assertions separately, without joining an outer subject
@@ -147,7 +147,7 @@ def _applicability_flags(assessment: dict, requirement_id: str) -> list[dict]:
         for rule_id, pattern, predicate in APPLICABILITY_RULES:
             inputs = pieces if rule_id in subject_rules else [text]
             for source in inputs:
-                for sentence in re.split(r"[。；;！？\n，,]|\u4f46", source):
+                for sentence in re.split(r"[\u3002\uff1b;\uff01\uff1f\n\uff0c,]|\u4f46", source):
                     sentence = sentence.strip()
                     for match in pattern.finditer(sentence):
                         if rule_id in subject_rules and re.search(r"(?:\u7cfb\u7edf(?:\u5b9e\u9a8c|\u9a8c\u8bc1)|\u751f\u6210\u5b9e\u9a8c)\s*[A-Za-z0-9_-]{0,12}\s*(?:\u9a8c\u8bc1|\u6d4b\u8bd5|\u68c0\u9a8c|\u8bc4\u4f30|\u9488\u5bf9|\u68c0\u67e5|\u8861\u91cf)", match.group(0)):
@@ -354,7 +354,7 @@ def score_effectiveness(binding: dict, applicability: dict[str, dict] | None = N
             result["applicability_flags"].extend(flags)
             result["warnings"].append(
                 f"Source reasons for {rid} raise requirement applicability concerns requiring human review: " +
-                "；".join(f"{flag['field']}：{flag['text']}" for flag in flags))
+                "; ".join(f"{flag['field']}: {flag['text']}" for flag in flags))
         if record and record.get("decision") == "excluded":
             excluded.append({"requirement_id": rid, "record": record})
             result["applicability"].append({"requirement_id": rid, "decision": "excluded",
@@ -376,7 +376,7 @@ def score_effectiveness(binding: dict, applicability: dict[str, dict] | None = N
         return result
     if source_flagged_unresolved:
         result["warnings"].append("The source flags applicability concerns for the following requirements; human review is required before formal scoring: "
-                                  + "、".join(source_flagged_unresolved))
+                                  + ", ".join(source_flagged_unresolved))
 
     blockers: list[str] = []
     evidence_issues: list[str] = []
@@ -418,7 +418,7 @@ def score_effectiveness(binding: dict, applicability: dict[str, dict] | None = N
         if bad_authors:
             issue = "Referenced author experiments not found: " + ", ".join(map(str, bad_authors))
             issues.append(issue)
-        evidence_issues.extend(f"{rid}：{issue}" for issue in issues)
+        evidence_issues.extend(f"{rid}: {issue}" for issue in issues)
         result["requirements"].append({
             "requirement_id": rid,
             "name": requirements_by_id[rid].get("name"),
@@ -454,7 +454,7 @@ def score_effectiveness(binding: dict, applicability: dict[str, dict] | None = N
         detail = []
         for rid in source_flagged_unresolved:
             flags = [flag for flag in result["applicability_flags"] if flag["requirement_id"] == rid]
-            detail.append(rid + (f"（{'；'.join(flag['field'] + '：' + flag['text'] for flag in flags)}）"
+            detail.append(rid + (f" ({'; '.join(flag['field'] + ': ' + flag['text'] for flag in flags)})"
                                  if flags else ""))
         blockers.append("Requirement applicability awaiting human review: " + "; ".join(detail))
     if blockers:

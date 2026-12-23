@@ -296,9 +296,9 @@ def refresh_models(request: Request, cid: str):
         if 200 <= response.status_code < 300:
             models, error = _catalog_models(response)
             if error:
-                credentials.mark_catalog_failed(cid, f"HTTP {status}，{error}", base_url, key_gen)
+                credentials.mark_catalog_failed(cid, f"HTTP {status}, {error}", base_url, key_gen)
                 return {"ok": False, "status": status, "endpoint": urlsplit(url).path,
-                        "detail": f"HTTP {status}，{error}"}
+                        "detail": f"HTTP {status}, {error}"}
             # A late response must not republish an older catalog onto a newer
             # address/key: commit_catalog refuses when the config changed mid-fetch.
             committed = credentials.commit_catalog(cid, models, base_url, key_gen)

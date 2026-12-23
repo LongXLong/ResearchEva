@@ -6,7 +6,7 @@ from pathlib import Path
 from uuid import uuid4
 from threading import Thread
 import psutil
-from . import storage as s, model_config, execution, literature
+from . import storage as s, model_config, literature
 from . import module_entry
 
 MODULES={'fidelity':'Code Fidelity Assessment','effectiveness':'Idea Effectiveness Assessment','novelty':'Idea Novelty Assessment'}
@@ -64,6 +64,8 @@ def queue_models(resolved):
     the concurrent reasoning calls later are assumed to be tolerated by the
     services.  Every other module (and novelty reuse) keeps the full set.
     """
+    if resolved.get("module") == "effectiveness" and not resolved.get("roles"):
+        return ["local:planning-preview"]
     if resolved.get("module") == "novelty" and resolved.get("mode") == "build":
         construction = [role["model"] for role in resolved["roles"]
                         if role["name"] == "novelty_construction"]
@@ -138,8 +140,10 @@ def normalize(raw):
         item=raw.get(name,{})
         if not isinstance(item,dict): raise ValueError('Module options must be an object')
         mode=item.get('mode',{'fidelity':'presence','effectiveness':'paper','novelty':'reuse'}[name])
-        if mode not in {'fidelity':{'presence'},'effectiveness':{'paper','plan','execute'},'novelty':{'reuse','build'}}[name]: raise ValueError('Unsupported module mode: '+str(mode))
+        if mode not in {'fidelity':{'presence'},'effectiveness':{'paper','plan'},'novelty':{'reuse','build'}}[name]: raise ValueError('Unsupported module mode: '+str(mode))
         result[name]={**item,'enabled':item.get('enabled') is True,'mode':mode}
+        if name == 'effectiveness':
+            result[name]['offline'] = mode == 'plan' and item.get('offline') is True
         if name=='novelty':
             result[name]['input']=item.get('input','paper')
             if result[name]['input'] not in {'paper','idea'}: raise ValueError('Novelty input must be paper or idea')
@@ -211,9 +215,6 @@ def missing(tid,module,settings,inputs=None):
         if settings['mode']=='paper': need('paper','Paper PDF',{'.pdf'})
         else:
             need('proposal','Research proposal',s.PROPOSAL_SUFFIXES)
-            if settings['mode']=='execute':
-                need('code_root','Source directory')
-                if settings.get('execution_confirmed') is not True: errors.append('Explicitly confirm execution of validation scripts')
     else:
         input_kind=settings.get('input','paper')
         idea_source=settings.get('idea_source','manual')
@@ -246,9 +247,9 @@ def missing(tid,module,settings,inputs=None):
     return errors
 
 def environment_errors(module,settings):
-    result=execution.environment_errors(module,settings)
+    result=[]
     if module=='effectiveness':
-        from effectiveness_eva.core.private_memory import resolve_memory
+        from effectiveness_eva.core.vector_memory import resolve_memory
         try:
             resolve_memory(s.ROOT/'validity'/'long_term_memory')
         except (ValueError, OSError) as exc:
@@ -335,7 +336,7 @@ def start(tid,module,rerun=False,*,checkpoint_run=None):
         if r['status'] in {'queued','running'}: return r
     if active and not rerun: return active[0]
     problems=missing(tid,module,settings)+runtime(module,settings)+environment_errors(module,settings)
-    if problems: raise ValueError(MODULES[module]+'：'+'；'.join(problems))
+    if problems: raise ValueError(MODULES[module]+': '+'; '.join(problems))
     resolved=model_config.resolve(module,settings)
     rid=uuid4().hex; timestamp=s.now(); payload={'inputs':json.loads(s.get_task(tid)['inputs']),'settings':settings}
     if checkpoint_run:
@@ -679,7 +680,7 @@ def view(tid):
         runs=[r for r in records if r['module']==name]; last=runs[0] if runs else None; latest[name]=last
         selected=cfg[name]['enabled']; check=ready['modules'][name]
         state=last['status'] if last else 'blocked' if selected and (check['material_errors'] or check['runtime_errors'] or check['environment_errors']) else 'draft' if selected else 'skipped'
-        modules.append({'id':name,'number':f'{i+1:02}','name':label,'status':state,'detail':last['stage'] if last else '；'.join(check['material_errors']+check['runtime_errors']+check['environment_errors']) if selected else 'Not run','run_id':last['id'] if last else None,'selected':selected,'model':model_config.describe_selection(name,cfg[name])})
+        modules.append({'id':name,'number':f'{i+1:02}','name':label,'status':state,'detail':last['stage'] if last else '; '.join(check['material_errors']+check['runtime_errors']+check['environment_errors']) if selected else 'Not run','run_id':last['id'] if last else None,'selected':selected,'model':model_config.describe_selection(name,cfg[name])})
         if last and last['result']: insights[name]=last['result']
     report=report_status(list_runs(tid),cfg,ready)
     selected=[m['status'] for m in modules if m['selected'] or m['status'] in {'queued','running'}]; status=aggregate(selected)
@@ -718,7 +719,7 @@ def light_view(tid):
     for i,(name,label) in enumerate(MODULES.items(),2):
         last=latest[name]; check=ready['modules'][name]; selected=cfg[name]['enabled']
         state=last['status'] if last else 'blocked' if selected and (check['material_errors'] or check['runtime_errors'] or check['environment_errors']) else 'draft' if selected else 'skipped'
-        modules.append({'id':name,'number':f'{i:02}','name':label,'status':state,'detail':last['stage'] if last else '；'.join(check['material_errors']+check['runtime_errors']+check['environment_errors']) if selected else 'Not run','run_id':last['id'] if last else None,'selected':selected})
+        modules.append({'id':name,'number':f'{i:02}','name':label,'status':state,'detail':last['stage'] if last else '; '.join(check['material_errors']+check['runtime_errors']+check['environment_errors']) if selected else 'Not run','run_id':last['id'] if last else None,'selected':selected})
     report=report_status(raw,cfg,ready)
     selected=[m['status'] for m in modules if m['selected'] or m['status'] in {'queued','running'}]; status=aggregate(selected)
     active=next((m for m in modules if m['status'] in {'running','queued'}),None)

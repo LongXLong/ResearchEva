@@ -141,13 +141,22 @@ if ($pythonFound) {
     } else {
         $blockers.Add("Credential encryption error: $($crypto.error). The workbench will refuse to save model keys on this machine.")
     }
-    Remove-Item -Recurse -Force $tmpCrypto -ErrorAction SilentlyContinue
+    $tmpRoot = [System.IO.Path]::GetFullPath([System.IO.Path]::GetTempPath()).TrimEnd('\')
+    $resolvedCrypto = (Resolve-Path -LiteralPath $tmpCrypto).Path
+    if ((Split-Path -Parent $resolvedCrypto) -eq $tmpRoot -and
+        (Split-Path -Leaf $resolvedCrypto) -match '^research-eva-doctor-[a-f0-9]{8}$') {
+        Remove-Item -Recurse -Force -LiteralPath $resolvedCrypto -ErrorAction SilentlyContinue
+    }
 
     Write-Step 'Model configuration status (read only; no requests)'
     $llm = Invoke-DoctorCheck -Check 'llm' -DataDir $dataDir
     $allConfigured = $true
-    if ($null -eq $llm) {
-        $notes.Add('Cannot read model configuration status. The data directory may not be initialized; startup creates it automatically.')
+    if ($null -ne $llm -and $llm.ok) {
+        if ($llm.memory_errors) { $blockers.Add("Vector memory: $($llm.memory_errors -join ', ')") }
+        else { Write-Ok 'Idea Effectiveness vector memory is readable.' }
+    }
+    if ($null -eq $llm -or -not $llm.ok) {
+        $blockers.Add('Could not check the module configuration or load the vector memory. Check the installation and run setup again.')
     } else {
         foreach ($p in $llm.profiles.PSObject.Properties) {
             if (-not $p.Value.configured) {
@@ -211,7 +220,7 @@ if (Test-Path $vitePkg) {
 }
 
 # ---------- 6. Capability limits ----------
-$unsupported.Add('Idea Effectiveness script execution is disabled in the integrated workbench because isolation is unavailable. Installing Docker alone does not enable it.')
+$unsupported.Add('Idea Effectiveness plans experiments and checks reported evidence. It does not execute experiments.')
 $unsupported.Add('The integrated landscape builder does not yet pass --unpaywall-email to the module.')
 
 # ---------- 7. External connectivity (only with -Online) ----------

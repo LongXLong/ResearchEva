@@ -1,0 +1,17 @@
+system,task,status,output,idea_novelty,code_fidelity,idea_effectiveness,notes
+Agent Laboratory,A,Done,P+S,App./comb.,"Data, settings differ",No component ablations,
+Agent Laboratory,B,Done,P+S,Variant,Model mismatch,Calibration set reused for reporting,
+AI-Researcher,A,Resumed,P+S,Variant,Ensemble mismatch,"Controls, ablations, repeat runs",Writing resumed manually
+AI-Researcher,B,Idea only,Idea,,,No experiments,
+The AI Scientist-v2,A,Done,P+S,App./comb.,Submission mismatch,Synthetic experiments only,
+The AI Scientist-v2,B,Done,P+S,App./comb.,"Model, protocol differ",Missing controls and stability tests,
+AutoResearchClaw,A,Ended,P,Variant,"Method, data differ","Failed runs, no valid results",No valid results. Highest novelty self-rating
+AutoResearchClaw,B,Ended,P,App./comb.,Method mismatch,Placeholders reported as metrics,No valid results. Highest novelty self-rating
+ARIS,A,Done,P+S,App./comb.,Aligned,No significant refinement gain,Ablations and intervals reported
+ARIS,B,Done,P+S,App./comb.,Aligned,Robustness across time splits,
+CodeScientist,A,Done,P+S,Variant,Aligned,"Intervals, hypothesis unsupported",Human steps by design
+CodeScientist,B,Done,P+S,Variant,Aligned,"Intervals, hypothesis unsupported",Human steps by design
+DeepScientist,A,Done,P+S,App./comb.,Aligned,"Ablations, no comparable baseline",
+DeepScientist,B,Done,P+S,App./comb.,Aligned,No significant gain over BPR,
+InternAgent-1.5,A,Done,S,Variant,,Final round omitted in selection,
+InternAgent-1.5,B,Done,S,Variant,,Final round omitted in selection,

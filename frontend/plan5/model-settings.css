@@ -135,7 +135,7 @@
 .cmp-model-test.is-error { color: var(--ms-bad); }
 .cmp-model-note { margin: 0 0 12px; color: var(--ms-muted); font-size:var(--fs-base); }
 
-/* Model selection: 「Model recommendations by stage」：Stage × Tier + Brief rationale */
+/* Explain the recommended model and its role in the selected stages. */
 .cmp-model-guide { display: grid; gap: 7px; margin: 10px 0 0; padding: 10px 12px; border: 1px dashed var(--ms-border); background: #fbfdfc; }
 .cmp-model-guide > b { color: var(--ms-ink); font-size: var(--fs-sm); }
 .cmp-guide-row { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
@@ -196,3 +196,19 @@
   .ms-lit-sources { grid-template-columns: 1fr; }
   .ms-lit-status li b { min-width: 0; }
 }
+
+.preview-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #eff5ec;
+  padding: 14px 16px;
+  margin: 14px 0;
+  border: 1px solid #d2e2cf;
+  color: var(--green);
+  cursor: pointer;
+}
+.preview-option input { margin-top: 4px; accent-color: var(--green); }
+.preview-option small { display: block; color: #526557; line-height: 1.55; margin-top: 4px; }
+.composer-rail, .composer-rail .cmp-card { min-width: 0; overflow-wrap: anywhere; }
+.cmp-rail-models li, .cmp-readiness li { flex-wrap: wrap; gap: 6px; }

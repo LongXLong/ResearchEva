@@ -5,24 +5,24 @@ const esc = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<',
 const pretty = data => `<pre>${esc(JSON.stringify(data ?? null,null,2))}</pre>`;
 const detail = (name,value) => `<details><summary>${esc(name)}</summary>${pretty(value)}</details>`;
 export const defaults = () => ({fidelity:{enabled:true,mode:'presence'},effectiveness:{enabled:true,mode:'paper'},novelty:{enabled:false,mode:'reuse',input:'paper',idea_source:'paper',space_path:'',reuse_run_id:'',idea:{title:'',problem_text:'',solution_text:''},domain:'',min_papers:10,max_papers:30,max_candidates:120}});
-// Determine the  idea  source for new landscape construction; task creation and the workspace share these rules.
-// Legacy / configurations missing  idea_source  are interpreted as manual （manual） input.
+// Determine the idea source for new landscape construction; task creation and the workspace share these rules.
+// Older configurations without idea_source use manual input.
 export const noveltySeedFromPaper = v => v.mode === 'build' && (v.idea_source || 'manual') === 'paper';
 export const noveltyManualIdeaRequired = v => (v.mode === 'build' && (v.idea_source || 'manual') === 'manual') || (v.input === 'idea' && !noveltySeedFromPaper(v));
 export const noveltyNeedsPaper = v => v.input === 'paper' || noveltySeedFromPaper(v);
 function field(path,label,value,type='text') { return `<label class="multi-field"><b>${label}</b>${type==='textarea' ? `<textarea data-module-field="${path}">${esc(value)}</textarea>` : `<input type="${type}" data-module-field="${path}" value="${esc(value)}"/>`}</label>`; }
 function select(path,label,options,value,disabled=[]) { return `<label class="multi-field"><b>${label}</b><select data-module-field="${path}">${options.map(([id,text]) => `<option value="${esc(id)}" ${value===id?'selected':''} ${disabled.includes(id)?'disabled':''}>${esc(text)}</option>`).join('')}</select></label>`; }
-export function configFields(cfg, candidates={}, previous=[], options={}) {
+export function configFields(cfg, candidates={}, previous=[]) {
   cfg=cfg || defaults(); const e=cfg.effectiveness,n=cfg.novelty;
   const builds=previous.filter(r=>r.module==='novelty'&&r.build_status==='completed');
   const spaces=candidates.spaces||[];
-  const executionReady=options.execution?.available===true;
-  const spaceSources=`${spaces.length?select('novelty.space_path','Frozen landscape in the uploaded package',[['','Select a landscape'],...spaces.map(p=>[p,p])],n.space_path):''}${builds.length?select('novelty.reuse_run_id','or reuse one built in this task',[['','Do not reuse a historical run'],...builds.map(r=>[r.id,`${r.id} · ${statusLabel(r.status)}`])],n.reuse_run_id||''):''}${!spaces.length&&!builds.length?'<p class="run-error">No frozen landscape is available in this task. Upload materials or build a new landscape.</p>':'<p>The two sources are mutually exclusive: selecting an uploaded landscape clears the historical run and vice versa. Startup calls the module  validate-space; ; frozen copies and hashes are archived with the run.</p>'}`;
+
+  const spaceSources=`${spaces.length?select('novelty.space_path','Frozen landscape in the uploaded package',[['','Select a landscape'],...spaces.map(p=>[p,p])],n.space_path):''}${builds.length?select('novelty.reuse_run_id','or reuse one built in this task',[['','Do not reuse a historical run'],...builds.map(r=>[r.id,`${r.id} · ${statusLabel(r.status)}`])],n.reuse_run_id||''):''}${!spaces.length&&!builds.length?'<p class="run-error">No frozen landscape is available in this task. Upload materials or build a new landscape.</p>':'<p>Select one source. The system validates the landscape and archives a frozen copy and its hashes with the run.</p>'}`;
   return `<section class="multi-options">${Object.entries(labels).map(([id,label]) => `<label><input type="checkbox" data-module-enabled="${id}" ${cfg[id]?.enabled?'checked':''}/> ${label}</label>`).join('')}</section>
-  ${e.enabled?`<article class="content-card">${select('effectiveness.mode','Effectiveness mode',[['paper','Paper assessment: system requirements  → Reported experiments → Coverage assessment'],['plan','Research proposal: generate a validation plan only'],['execute','Research proposal+Code: generate and execute validation scripts']],e.mode,executionReady?[]:['execute'])}<p>Paper coverage does not mean the reported experiments were executed. Script mode stores plans, run records, and results separately.</p>${e.mode==='execute'?`<label><input type="checkbox" data-execution-confirmed ${e.execution_confirmed?'checked':''}/> I confirm using the selected proposal and code to run validation scripts in the task workspace</label>`:''}${e.mode==='execute'&&!executionReady?`<p class="run-error">${esc(options.execution?.reason||'Script execution is unavailable')}</p>`:''}</article>`:''}
-  ${n.enabled?`<article class="content-card">${select('novelty.mode','Novelty mode',[['reuse','Use an existing frozen landscape'],['build','Build a landscape: retrieve, screen, construct, then assess']],n.mode)}${select('novelty.input','Assessment input',[['paper','Confirmed paper PDF'],['idea','Confirmed research  idea']],n.input)}${n.mode==='build'?select('novelty.idea_source','Build landscape idea Source',[['paper','Extract from paper idea: Parse the shared paper and extract its problem and solution'],['manual','User input idea: Enter the problem and solution manually']],n.idea_source||'manual'):''}${n.mode==='reuse'?spaceSources:''}
-  ${n.mode==='build'&&noveltySeedFromPaper(n)?`<p>Seed input comes from the task paper(“paper under Input overrides PDF): First generate two separate outputs——the main paper contribution (for assessment after construction) and a domain-level description (for retrieval, ScopeCard, and screening).Failed domain-description generation stops construction without falling back to the main contribution. Paper assessment reuses the same extraction output.</p>`:''}
-  ${noveltyManualIdeaRequired(n)?`${field('novelty.idea.title','Research title',n.idea?.title)}${field('novelty.idea.problem_text','Research  idea: Problem',n.idea?.problem_text,'textarea')}${field('novelty.idea.solution_text','Research  idea: Solution',n.idea?.solution_text,'textarea')}`:''}
+  ${e.enabled?`<article class="content-card">${select('effectiveness.mode','Effectiveness mode',[['paper','Assess the coverage of reported experiments'],['plan','Generate an evaluation plan from a proposal']],e.mode)}${e.mode==='plan'?`<label class="cmp-check preview-option"><input type="checkbox" data-module-field="effectiveness.offline" ${e.offline===true?'checked':''}/><span><b>Offline preview</b><small>Generate a deterministic sample plan from the bundled vectors. This dimension makes no model API calls in preview mode.</small></span></label>`:''}<p>Neither mode executes experiments.</p></article>`:''}
+  ${n.enabled?`<article class="content-card">${select('novelty.mode','Novelty mode',[['reuse','Use an existing frozen landscape'],['build','Build a landscape: retrieve, screen, construct, then assess']],n.mode)}${select('novelty.input','Assessment input',[['paper','Confirmed paper PDF'],['idea','Confirmed research idea']],n.input)}${n.mode==='build'?select('novelty.idea_source','Source of the research idea',[['paper','Extract the problem and solution from the shared paper'],['manual','Enter the problem and solution manually']],n.idea_source||'manual'):''}${n.mode==='reuse'?spaceSources:''}
+  ${n.mode==='build'&&noveltySeedFromPaper(n)?`<p>The paper provides the main contribution for assessment and a separate research area for literature retrieval and screening. Landscape construction stops if the research area cannot be extracted.</p>`:''}
+  ${noveltyManualIdeaRequired(n)?`${field('novelty.idea.title','Research title',n.idea?.title)}${field('novelty.idea.problem_text','Research idea: Problem',n.idea?.problem_text,'textarea')}${field('novelty.idea.solution_text','Research idea: Solution',n.idea?.solution_text,'textarea')}`:''}
   ${n.mode==='build'?`${field('novelty.domain','Research area (optional; inferred if empty)',n.domain)}<div class="result-columns">${field('novelty.min_papers','Minimum reference papers',n.min_papers,'number')}${field('novelty.max_papers','Suggested maximum (scope review)',n.max_papers,'number')}${field('novelty.max_candidates','Review limit per round',n.max_candidates,'number')}</div><p>The review limit is a per-round cost budget: remaining candidates stay pending rather than being discarded by database order. The suggested maximum triggers scope review without truncating eligible papers. Construction and reasoning models are called separately, and construction/assessment states are retained independently.</p>`:''}</article>`:''}`;
 }
 export function inputFields(inputs,candidates={}) {
@@ -36,13 +36,13 @@ export function materialErrors(cfg,inputs) {
   return Object.entries(cfg).filter(([,v])=>v.enabled).map(([m,v])=>{
     const missing=[]; const need=(key,label)=>{if(!inputs[key])missing.push('Missing '+label);};
     if(m==='fidelity'){need('paper','Paper');need('code_root','Code');}
-    if(m==='effectiveness'){if(v.mode==='paper')need('paper','Paper');else{need('proposal','Research proposal');if(v.mode==='execute'){need('code_root','Code');if(!v.execution_confirmed)missing.push('Script execution confirmation required');}}}
-    if(m==='novelty'){if(noveltyNeedsPaper(v))need('paper','Paper');if(v.mode==='reuse'&&!v.space_path&&!v.reuse_run_id)missing.push('Frozen landscape missing');if(v.mode==='reuse'&&v.space_path&&v.reuse_run_id)missing.push('Select only one landscape source');if(noveltyManualIdeaRequired(v)&&(!v.idea?.problem_text?.trim()||!v.idea?.solution_text?.trim()))missing.push('Missing research  idea  problem and solution');}
+    if(m==='effectiveness'){if(v.mode==='paper')need('paper','Paper');else need('proposal','Research proposal');}
+    if(m==='novelty'){if(noveltyNeedsPaper(v))need('paper','Paper');if(v.mode==='reuse'&&!v.space_path&&!v.reuse_run_id)missing.push('Frozen landscape missing');if(v.mode==='reuse'&&v.space_path&&v.reuse_run_id)missing.push('Select only one landscape source');if(noveltyManualIdeaRequired(v)&&(!v.idea?.problem_text?.trim()||!v.idea?.solution_text?.trim()))missing.push('Missing research idea problem and solution');}
     return {module:m,errors:missing};
   });
 }
 const LIT_LABELS={openalex:'OpenAlex',semantic_scholar:'Semantic Scholar',arxiv:'arXiv',ieee:'IEEE'};
-const LIT_PREFLIGHT_LABELS={available:'Accessible',authentication_failed:'Authentication failed',rate_limited:'Rate limited',timeout:'Timeout',network_error:'Network failure',invalid_response:'Invalid response',http_error:'API error',missing_key:'Missing  Key'};
+const LIT_PREFLIGHT_LABELS={available:'Accessible',authentication_failed:'Authentication failed',rate_limited:'Rate limited',timeout:'Timeout',network_error:'Network failure',invalid_response:'Invalid response',http_error:'API error',missing_key:'Missing key'};
 const ERROR_CATEGORY_LABELS={retrieval_unavailable:'Retrieval service unavailable',retrieval_auth_failed:'Retrieval authentication failed',retrieval_rate_limited:'Retrieval rate limited',retrieval_network_failed:'Retrieval network failure',insufficient_candidates:'Insufficient reference literature',insufficient_parsing:'Insufficient parsed full texts',insufficient_extractions:'Insufficient extracted contributions',screening_incomplete:'Screening incomplete (pending candidates)',scope_review_required:'Scope review (eligible count exceeds suggested maximum)',taxonomy_review_required:'Taxonomy review required',taxonomy_resume_required:'Taxonomy construction can resume',model_failure:'Model request or output failed',other:'Construction failed'};
 // Historical runs show frozen literature settings and preflight results, never current global settings substituted for historical values.
 function literatureRunBlock(run){
@@ -51,10 +51,10 @@ function literatureRunBlock(run){
   const creds=Object.entries(snap.credentials||{}).map(([name,item])=>`<li>${esc(LIT_LABELS[name]||name)} · ${item.key_set?'Authenticated':'Anonymous'}(${esc(item.source_label||item.source||'')})</li>`).join('');
   const preflight=run?.literature_preflight;
   const preflightLine=preflight?.results?.length
-    ?`<p><b>Startup preflight(${esc(preflight.checked_at||'')})</b>: ${preflight.results.map(item=>`${esc(LIT_LABELS[item.source]||item.source)} ${esc(LIT_PREFLIGHT_LABELS[item.status]||item.status)}`).join('; ')}${preflight.partial?' · Some sources accessible; coverage may be limited':''}${preflight.unpaywall?.enabled?' · Unpaywall Enabled for construction; not checked separately':''}</p>`
+    ?`<p><b>Startup preflight (${esc(preflight.checked_at||'')})</b>: ${preflight.results.map(item=>`${esc(LIT_LABELS[item.source]||item.source)} ${esc(LIT_PREFLIGHT_LABELS[item.status]||item.status)}`).join('; ')}${preflight.partial?' · Some sources accessible; coverage may be limited':''}${preflight.unpaywall?.enabled?' · Unpaywall enabled for construction; not checked separately':''}</p>`
     :'<p><b>Startup preflight</b>: Not recorded (this run predates literature preflight).</p>';
   return `<div class="run-model-snapshot run-lit-snapshot"><b>Literature settings used in this run (frozen at startup)</b>
-    <p>Retrieval sources: ${esc((snap.database_labels||snap.databases||[]).join(', '))} · Years ${esc(snap.start_year)}–${esc(snap.end_year)} · Unpaywall Email: ${snap.unpaywall_enabled?'Enable':'Not enabled'}${snap.captured?` · Effective from ${esc(snap.captured)}`:''}</p>
+    <p>Retrieval sources: ${esc((snap.database_labels||snap.databases||[]).join(', '))} · Years ${esc(snap.start_year)}–${esc(snap.end_year)} · Unpaywall email: ${snap.unpaywall_enabled?'Enabled':'Not enabled'}${snap.captured?` · Effective from ${esc(snap.captured)}`:''}</p>
     <ul>${creds}</ul>
     ${preflightLine}
     <p>Preflight checks API reachability only. Full-text counts are known after download and parsing; configured or checked does not mean construction is complete.</p>
@@ -76,8 +76,8 @@ function statisticsBlock(run){
   if(!s?.recorded) return '';
   const r=s.retrieval||{}, f=s.screening||{}, b=s.build||{};
   const rate=(f.eligible_pass_rate===null||f.eligible_pass_rate===undefined)?'Not recorded':`${(Number(f.eligible_pass_rate)*100).toFixed(1)}%`;
-  return `<div class="run-model-snapshot"><b>Literature statistics by stage)</b>
-    <p>Retrieval: database results ${shown(r.returned_records)}  connections · After source filtering ${shown(r.source_filtered_records)}  connections · After local term filtering ${shown(r.local_retained_records)}  connections · Deduplicated candidates ${shown(r.merged_candidates)}  papers</p>
+  return `<div class="run-model-snapshot"><b>Literature statistics by stage</b>
+    <p>Retrieval: database results ${shown(r.returned_records)} records · After source filtering ${shown(r.source_filtered_records)} records · After local term filtering ${shown(r.local_retained_records)} records · Deduplicated candidates ${shown(r.merged_candidates)} papers</p>
     <p>Screening: reviewed this round ${shown(f.screened_this_round_count)} · Reviewed overall ${shown(f.screened_cumulative_count)} · Pending ${shown(f.pending_record_count)} · Eligible ${shown(f.eligible_record_count)} · Selected for full text ${shown(f.selected_for_build_count)} · Acceptance rate ${rate}</p>
     <p>Construction: ${b.started?`Download ${shown(b.downloaded_pdf_count)} · Parsing ${shown(b.parsed_paper_count)} · Contribution extraction ${shown(b.extracted_paper_count)} · Admission ${shown(b.admitted_paper_count)} · <b>Final collection ${shown(b.final_space_paper_count)}</b>`:'Not constructed'}</p>
   </div>`;
@@ -97,9 +97,9 @@ function resumeBlock(run,root){
     <p><b>Construction progress</b>: ${esc(state.message||state.status)}${run.error_category?' · The outer run status is retained for compatibility; use the underlying manifest as the source of truth':''}</p>
     <p>Reviewed this round ${shown(c.screened_this_round_count)} · Reviewed overall ${shown(c.screened_cumulative_count)} · Pending ${shown(pending)} · Eligible overall ${shown(c.eligible_record_count)}${c.min_space_papers!==undefined&&c.min_space_papers!==null?` · Minimum required ${esc(c.min_space_papers)}`:''}</p>
     ${scope?`<p>Area: ${esc(run.space_sources?.construction?.domain||'Not recorded')} · Suggested maximum ${shown(c.max_space_papers)} · Eligible ${shown(c.eligible_record_count)} · Acceptance rate ${c.eligible_pass_rate===undefined?'Not recorded':`${(Number(c.eligible_pass_rate||0)*100).toFixed(1)}%`}</p>`:''}
-    ${taxonomy?`<p>The taxonomy was archived but not frozen. Quality reports and checkpoints distinguish this from network or /model failures.</p>`:''}
+    ${taxonomy?`<p>The taxonomy was archived but not frozen. Quality reports and checkpoints distinguish this from network or model failures.</p>`:''}
     <p>${state.scope_card?file(root,state.scope_card,'View ScopeCard'):''} ${state.screening_report?file(root,state.screening_report,'View screening report'):''} ${state.eligible_records?file(root,state.eligible_records,'View all eligible papers'):''} ${state.build_report?file(root,state.build_report,'View taxonomy construction report'):''}</p>
-    ${actions.length?`<div class="asset-actions">${actions.map(a=>`<button class="primary" data-resume-run="${esc(run.id)}" data-resume-action="${esc(a.id)}" ${busy?'disabled':''}>${esc(a.label)}</button>`).join('')}</div>`:`<p>Pending count is  ${shown(pending)}, ; no continuation is available. Review details or add materials and screen again.</p>`}
+    ${actions.length?`<div class="asset-actions">${actions.map(a=>`<button class="primary" data-resume-run="${esc(run.id)}" data-resume-action="${esc(a.id)}" ${busy?'disabled':''}>${esc(a.label)}</button>`).join('')}</div>`:`<p>Pending candidates: ${shown(pending)}. The run cannot resume. Review details or add materials and screen again.</p>`}
   </div>`;
 }
 const runBase=(base,tid,rid)=>`${base}/evaluations/${encodeURIComponent(tid)}/runs/${encodeURIComponent(rid)}`;
@@ -124,34 +124,118 @@ export function runPanel(view,module,selections,base,body) {
   const seedText=v=>v?`Title: ${esc(v.title||'')}; Problem: ${esc(v.problem_text||'')}; Solution: ${esc(v.solution_text||'')}`:'Not recorded';
   const space=ss?`<div class="space-sources">${construction?`<p><b>Landscape construction input</b>: ${esc(ideaSourceLabel||'Not recorded')} · ${esc(construction.build_input==='domain_seed'?'Domain-level construction description':construction.build_input==='manual_idea'?'User input idea':'Main paper contribution')}${seed?` · Seed paper <code>${esc(seed.paper||'')}</code>(Content identifier <code>${esc(seed.sha256||'')}</code>)`:''}</p>
     <p><b>Domain-level description (for retrieval, ScopeCard, and screening)</b>: ${seedText(domainSeed?.idea||buildIdea)} · Area ${esc(construction.domain||'Awaiting inference')}(${esc(domainSourceLabel)})</p>
-    ${construction.idea_source==='paper'?`<p><b>Main contribution (for assessing this paper only)</b>: ${seedText(paperContribution)}</p>`:''}`:'<p><b>Landscape construction input</b>: This run reused an existing landscape without constructing a new one.</p>'}<p><b>Paper or idea assessed in this run:  idea</b>: ${esc(ss.evaluation?.input||'')} · ${esc(ss.evaluation?.paper||ss.evaluation?.idea?.title||ss.evaluation?.idea?.problem_text||'')}${ss.evaluation?.reused_seed_extraction?' · Reused the seed extraction; no duplicate extraction':''}</p></div>`:'';
+    ${construction.idea_source==='paper'?`<p><b>Main contribution (for assessing this paper only)</b>: ${seedText(paperContribution)}</p>`:''}`:'<p><b>Landscape construction input</b>: This run reused an existing landscape without constructing a new one.</p>'}<p><b>Assessment target</b>: ${esc(ss.evaluation?.input||'')} · ${esc(ss.evaluation?.paper||ss.evaluation?.idea?.title||ss.evaluation?.idea?.problem_text||'')}${ss.evaluation?.reused_seed_extraction?' · Reused the seed extraction; no duplicate extraction':''}</p></div>`:'';
   const snapshot=run?.model_snapshot;
   const snapshotBlock=snapshot?.recorded
     ?`<div class="run-model-snapshot"><b>Models used in this run</b><ul>${(snapshot.roles||[]).map(role=>`<li>${esc(role.label)} · ${esc(role.source_label)} · Model <code>${esc(role.model||'Not recorded')}</code> · URL <code>${esc(role.base_url||'Not recorded')}</code></li>`).join('')}</ul>${Object.keys(snapshot.steps||{}).length?`<p>Reasoning-stage models: ${Object.entries(snapshot.steps).map(([key,value])=>`${esc(key)}=<code>${esc(value)}</code>`).join('; ')}</p>`:''}${snapshot.resolution?`<p>${esc(snapshot.resolution)}</p>`:''}</div>`
-    :`<p class="run-model-snapshot is-missing"><b>Models used in this run</b>: Not recorded${esc(snapshot?.detail||'(This run predates model snapshots)')}</p>`;
+    :`<p class="run-model-snapshot is-missing"><b>Models used in this run</b>: Not recorded ${esc(snapshot?.detail||'(This run predates model snapshots)')}</p>`;
   const literatureBlock=module==='novelty'?literatureRunBlock(run):'';
-  return `<section class="result-stack"><article class="content-card"><div class="card-head"><h2>${labels[module]}</h2><span>${run?statusLabel(run.status):enabled?'Waiting to start':'Not run'}</span></div><p>${(ready?.material_errors||[]).concat(ready?.runtime_errors||[]).concat(ready?.environment_errors||[]).map(esc).join('; ')}</p>
-  <div class="asset-actions">${enabled?`<button class="primary" data-run-module="${module}" data-rerun="${Boolean(latest)}" ${active?'disabled':''}>${active?'Module running':latest?'Create a new run':'Start module'}</button>`:'<span>This module is not selected; change it under Materials and modules</span>'}${run?file(root,'logs/run.log','Assessment log for this run')+file(root,'logs/worker.log','Supervisor log for this run'):''}</div>
-  ${records.length?`<label class="multi-field">Displayed run<select data-run-selection="${module}">${records.map(item=>`<option value="${esc(item.id)}" ${item.id===run.id?'selected':''}>${esc(item.id)} · ${statusLabel(item.status)} · ${esc(item.mode)} · ${esc(item.created)}</option>`).join('')}</select></label><p>Run inputs: ${esc(JSON.stringify(run.inputs))}</p><p>Current stage: ${esc(run.stage)}</p>${snapshotBlock}${literatureBlock}${failureBlock(run)}${resumeBlock(run,root)}${statisticsBlock(run)}${run.error?`<p class="run-error">${esc(run.error)}</p>`:''}${run.detail_error?`<p class="run-error">Could not load details: ${esc(run.detail_error)} <button class="quiet" data-retry-run="${esc(run.id)}">Retry loading details</button></p>`:''}${module==='novelty'?`<p>Landscape construction／Validation: ${esc(run.build_status)} · Input assessment: ${esc(run.evaluation_status)}</p>${space}`:''}${detail('Recent events',run.events)}`:''}</article>
+  const problems = [...(ready?.material_errors || []), ...(ready?.runtime_errors || []), ...(ready?.environment_errors || [])];
+  const runLabel = item => {
+    const created = new Date(item.created);
+    const pad = n => String(n).padStart(2, '0');
+    const timestamp = Number.isNaN(created.getTime()) ? '' :
+      [created.getFullYear(), pad(created.getMonth() + 1), pad(created.getDate())].join('-') +
+      ' ' + pad(created.getHours()) + ':' + pad(created.getMinutes());
+    const mode = item.result?.offline || item.inputs?.settings?.offline ? 'Offline preview' : item.mode;
+    return [timestamp, mode, statusLabel(item.status), String(item.id).slice(0, 8)].filter(Boolean).join(' · ');
+  };
+  const runPicker = records.length ? `<label class="run-picker">
+    <span class="eyebrow">DISPLAYED RUN</span>
+    <select data-run-selection="${module}">
+      ${records.map(item=>`<option value="${esc(item.id)}" ${item.id===run.id?'selected':''}>${esc(runLabel(item))}</option>`).join('')}
+    </select>
+  </label>` : '';
+  const runDetails = run ? `<details class="run-details">
+    <summary>Run details and logs</summary>
+    <p>Run ID <code>${esc(run.id)}</code></p>
+    ${detail('Run inputs',run.inputs)}
+    ${snapshotBlock}${literatureBlock}
+    ${detail('Recent events',run.events)}
+    <div class="asset-actions">${file(root,'logs/run.log','Assessment log')}${file(root,'logs/worker.log','Supervisor log')}</div>
+  </details>` : '';
+  return `<section class="result-stack">
+  <article class="content-card run-controls">
+    <div class="run-toolbar">${runPicker}
+      ${enabled?`<button class="primary" data-run-module="${module}" data-rerun="${Boolean(latest)}" ${active?'disabled':''}>${active?'Module running':latest?'Create a new run':'Start module'}</button>`:'<span>Enable this module in the intake settings.</span>'}
+    </div>
+    ${problems.length ? `<p class="run-error">${problems.map(esc).join('; ')}</p>` : ''}
+    ${run?`${active && run.stage ? `<p>Current stage: ${esc(run.stage)}</p>` : ''}
+    ${runDetails}${failureBlock(run)}${resumeBlock(run,root)}${statisticsBlock(run)}
+    ${run.error?`<p class="run-error">${esc(run.error)}</p>`:''}
+    ${run.detail_error?`<p class="run-error">Could not load details: ${esc(run.detail_error)} <button class="quiet" data-retry-run="${esc(run.id)}">Retry loading details</button></p>`:''}
+    ${module==='novelty'?`<p>Landscape preparation: ${esc(run.build_status)} · Input assessment: ${esc(run.evaluation_status)}</p>${space}`:''}`:''}
+  </article>
   ${run?.result?body(run.result,root,run):`<article class="content-card"><p>No findings published yet. Other completed modules and historical runs remain accessible.</p></article>`}
   ${run?`<article class="content-card"><h3>Original run outputs</h3><div class="artifact-links">${(run.artifacts||[]).map(path=>file(root,path)).join('')}</div></article>`:''}</section>`;
 }
 export function fidelityResult(data,root) {
-  const levels={black:'Consistent · black',half:'Partially Consistent · half',white:'Inconsistent / Unconfirmed · white'};
-  return `<article class="content-card"><p>Original  V5  grades, review flags, and evidence gates are shown separately. Unscored does not mean missing implementation.</p><p>Run completeness: ${esc(JSON.stringify(data.execution?.run_complete??null))}</p></article>${(data.blocks||[]).map(b=>`<article class="content-card fidelity-block" data-block-id="${esc(b.block_id)}"><code>${esc(b.block_id)}</code><h2>${esc(b.block_name)}</h2><div class="result-columns"><div><b>Final grade</b><p class="saved-level">${esc(levels[b.level]||'Insufficient evidence · Not scored')}</p></div><div><b>Review needed</b><p class="saved-review">${esc(JSON.stringify(b.review_required??null))}</p></div><div><b>Original score</b><p>${esc(b.score??'Not scored')}</p></div></div><p>Evidence gate: ${esc(JSON.stringify(b.white_fact_gate??null))}</p><p>${esc((b.reasons||[]).join('; '))}</p>${(b.locations||[]).map(loc=>`<p>${link(root+'/source?location='+encodeURIComponent(loc),loc)}</p>`).join('')||'<p>The module did not publish locatable source references.</p>'}${detail('Original claims and evidence fields',b.commitment_judgments)}</article>`).join('')}`;
+  const levels={black:'Consistent',half:'Partially Consistent',white:'Inconsistent or unconfirmed'};
+  return `<article class="content-card"><p>Each block includes a grade, a review flag, and supporting evidence. An unscored block may still have an implementation.</p><p>Run completeness: ${esc(JSON.stringify(data.execution?.run_complete??null))}</p></article>${(data.blocks||[]).map(b=>`<article class="content-card fidelity-block" data-block-id="${esc(b.block_id)}"><code>${esc(b.block_id)}</code><h2>${esc(b.block_name)}</h2><div class="result-columns"><div><b>Final grade</b><p class="saved-level">${esc(levels[b.level]||'Insufficient evidence · Not scored')}</p></div><div><b>Review needed</b><p class="saved-review">${esc(JSON.stringify(b.review_required??null))}</p></div><div><b>Original score</b><p>${esc(b.score??'Not scored')}</p></div></div><p>Evidence gate: ${esc(JSON.stringify(b.white_fact_gate??null))}</p><p>${esc((b.reasons||[]).join('; '))}</p>${(b.locations||[]).map(loc=>`<p>${link(root+'/source?location='+encodeURIComponent(loc),loc)}</p>`).join('')||'<p>The module did not publish locatable source references.</p>'}${detail('Original claims and evidence fields',b.commitment_judgments)}</article>`).join('')}`;
 }
-function readablePlan(data, root) {
+function readablePlan(data, root, run) {
+  const preview = data.offline === true || run?.inputs?.settings?.offline === true || data.planned_experiments?.planning_mode === 'offline_preview';
   const plan = data.planned_experiments || {};
-  const groups = [['main_experiments', 'Main experiments'], ['ablation_experiments', 'Ablation experiments'], ['auxiliary_experiments', 'Supplementary experiments']];
+  const groups = [
+    ['main_experiments', 'Main experiments'],
+    ['ablation_experiments', 'Ablation experiments'],
+    ['auxiliary_experiments', 'Supplementary experiments'],
+  ];
   const total = groups.reduce((n, [key]) => n + (plan[key] || []).length, 0);
-  const items = values => `<ul>${(values || []).map(value => `<li>${esc(typeof value === 'string' ? value : JSON.stringify(value))}</li>`).join('')}</ul>`;
-  return `<article class="content-card"><span class="eyebrow">GENERATED EVALUATION PLAN</span><h2>${total} proposed experiments</h2><p>The plan specifies how to examine the research claims. No experiments were executed in this run; expected evidence is a verification target, not an observed result.</p><div class="result-columns">${groups.map(([key, title]) => `<div><b>${(plan[key] || []).length}</b><p>${title}</p></div>`).join('')}</div><div class="asset-actions">${file(root,'output/to_plan/evaluation_plan.md','Read plan report')}${file(root,'output/to_plan/evaluation_plan.json','Download structured plan')}</div></article>${groups.map(([key, title]) => `<article class="content-card"><h2>${title}</h2>${(plan[key] || []).map(e => `<details class="plan-experiment"><summary><code>${esc(e.experiment_id)}</code> ${esc(e.name)}</summary><p>${esc(e.description)}</p><h3>Metrics</h3>${items(e.factors?.metrics)}<h3>Controls</h3>${items(e.factors?.controls)}<h3>Procedure</h3><ol>${(e.procedure || []).map(step => `<li>${esc(step)}</li>`).join('')}</ol><h3>Expected evidence (not measured)</h3>${items(e.expected_evidence)}</details>`).join('') || '<p>No items generated.</p>'}</article>`).join('')}<article class="content-card"><h2>Information to confirm</h2>${items(plan.missing_information)}${detail('Full structured plan',plan)}</article>`;
+  const list = value => Array.isArray(value) ? value : value ? [value] : [];
+  const itemText = value => typeof value === 'string' ? value : JSON.stringify(value);
+  const items = (values, ordered = false) => {
+    const tag = ordered ? 'ol' : 'ul';
+    return `<${tag}>${list(values).map(value => `<li>${esc(itemText(value))}</li>`).join('')}</${tag}>`;
+  };
+  const section = (title, values, ordered = false) =>
+    list(values).length ? `<h3>${esc(title)}</h3>${items(values, ordered)}` : '';
+  const metrics = new Map(list(plan.metrics).filter(m => m?.canonical_key).map(m => [m.canonical_key, m.name]));
+  const interfaces = new Map(list(plan.experiment_interface).map(x => [x.experiment_id, x]));
+  const experiment = e => {
+    const spec = interfaces.get(e.experiment_id);
+    const expected = list(spec?.expected_metrics).map(key => metrics.get(key) || key);
+    const reportedMetrics = list(e.factors?.metrics);
+    const claims = list(spec?.claim_ids).map(id => plan.reference_catalog?.claims?.[id] || id);
+    return `<details class="plan-experiment">
+      <summary><code>${esc(e.experiment_id)}</code> ${esc(e.name)}</summary>
+      <p>${esc(e.description || e.objective || '')}</p>
+      ${section('Related claims', claims)}
+      ${section('Metrics', reportedMetrics.length ? reportedMetrics : expected)}
+      ${section('Controls', e.factors?.controls)}
+      ${section('Procedure', e.procedure, true)}
+      ${section('Expected evidence (not measured)', e.expected_evidence)}
+    </details>`;
+  };
+  const cards = groups.map(([key, title]) => `<article class="content-card">
+    <h2>${title}</h2>${list(plan[key]).map(experiment).join('') || '<p>No items generated.</p>'}
+  </article>`).join('');
+  const summary = groups.map(([key, title]) => {
+    const n = list(plan[key]).length;
+    return `<div><b>${n}</b><p>${n === 1 ? title.slice(0, -1) : title}</p></div>`;
+  }).join('');
+  const context = [
+    ['Claims from the proposal', plan.claims],
+    ['Proposed baselines', plan.baselines],
+    ['Information to confirm', plan.missing_information],
+  ].filter(([, rows]) => list(rows).length).map(([heading, rows]) =>
+    `<details class="plan-experiment"><summary>${heading}</summary>${items(rows)}</details>`
+  ).join('');
+  return `<article class="content-card plan-summary">
+    <span class="eyebrow">${preview ? 'OFFLINE PREVIEW' : 'GENERATED EVALUATION PLAN'}</span>
+    <h2>${total} proposed ${total === 1 ? 'experiment' : 'experiments'}</h2>
+    <p>${preview ? 'This deterministic preview uses the bundled vectors without a model API call. ' : 'The plan describes how to test the research claims. '}No experiments ran during planning.</p>
+    <div class="result-columns">${summary}</div>
+    <div class="asset-actions">${file(root,'output/to_plan/evaluation_plan.md','Read plan report')}${file(root,'output/to_plan/evaluation_plan.json','Download structured plan')}</div>
+  </article>
+  ${cards}
+  <article class="content-card"><h2>Planning context</h2>${context}${detail('Full structured plan',plan)}</article>`;
 }
 
-export function effectivenessResult(data,root) {
-  if(data.mode==='plan') return readablePlan(data,root);
-  if(data.mode!=='paper') return `<article class="content-card"><h2>${esc(data.conclusion)}</h2><p>Run mode: ${esc(data.mode)}; Plan-only mode does not display execution results.</p>${file(root,'output/to_plan/evaluation_plan.json','Original plan JSON')}${detail('Planned experiments',data.planned_experiments)}${detail('Validation script plan',data.script_plans)}${detail('Actual execution records',data.execution_records)}<h3>Executed results validated by the module</h3>${data.measured_results?.length?pretty(data.measured_results):'<p>No execution results to display.</p>'}${detail('Original extracted records (including unvalidated items)',data.extracted_records)}${detail('Run health',data.health)}</article>`;
-  return `<article class="content-card"><h2>${esc(data.conclusion||'No coverage findings yet')}</h2><p>This view assesses reported experiments against independently generated validation requirements; it does not imply that validation scripts ran.</p><div class="asset-actions">${file(root,'output/plan.json','Independently generated validation plan')}${file(root,'output/author_experiments.json','Experiments extracted from the paper')}${file(root,'output/assessment.json','Original coverage judgments')}${file(root,'output/paper_source.json','Original paper paragraphs')}</div>${detail('Complete independently generated plan',data.plan)}${detail('Reported experiment list',data.author_experiments)}</article>${(data.requirements||[]).map(req=>{
+export function effectivenessResult(data,root,run) {
+  if(data.mode==='plan') return readablePlan(data,root,run);
+  if(data.mode!=='paper') return '<article class="content-card"><h2>Unsupported assessment mode</h2><p>Choose paper coverage or evaluation planning.</p></article>';
+  return `<article class="content-card"><h2>${esc(data.conclusion||'No coverage findings yet')}</h2><p>This view compares reported experiments with independently generated validation requirements. ResearchEva does not rerun these experiments.</p><div class="asset-actions">${file(root,'output/plan.json','Independently generated validation plan')}${file(root,'output/author_experiments.json','Experiments extracted from the paper')}${file(root,'output/assessment.json','Original coverage judgments')}${file(root,'output/paper_source.json','Original paper paragraphs')}</div>${detail('Complete independently generated plan',data.plan)}${detail('Reported experiment list',data.author_experiments)}</article>${(data.requirements||[]).map(req=>{
     const assessment=(data.assessments||[]).find(a=>a.system_experiment_id===req.experiment_id),authors=(data.author_experiments||[]).filter(a=>assessment?.author_experiment_ids?.includes(a.experiment_id));
     return `<article class="content-card effectiveness-requirement" data-requirement="${esc(req.experiment_id)}"><code>${esc(req.experiment_id)}</code><h2>${esc(req.name)}</h2><p>${esc(req.description)}</p><h3 class="coverage">${esc(assessment?.coverage||'No coverage judgments yet')}</h3>${link(root+'/requirements/'+encodeURIComponent(req.experiment_id),'Trace requirements, reported experiments, and paper evidence')}${detail('Original system validation requirements',req)}${detail('Corresponding reported experiments',authors)}${Object.entries(assessment?.criteria||{}).map(([dimension,item])=>`<section class="criterion"><b>${esc(dimension)} · aligned=${esc(JSON.stringify(item.aligned))}</b><p>${esc(item.reason)}</p>${(item.reference_evidence||[]).map(e=>`<blockquote><code>${esc(e.paragraph_id)}</code> ${esc(e.quote)}</blockquote>`).join('')}${detail('Original plan-side evidence',item.generated_evidence)}</section>`).join('')}${detail('Original coverage judgments',assessment)}</article>`;
   }).join('')}`;
@@ -169,7 +253,7 @@ export function noveltyResult(data,root,run) {
   }).join('')}`;
 }
 export function unifiedView(view,selections,base,scoreState={}) {
-  return `${compositeScoreView(view,scoreState,base)}<section class="result-stack"><article class="content-card"><h2>Three-dimensional report</h2><p>Each module retains its run status, findings, and evidence. Composite scores are published only when all three dimensions have formal scores. Each download links to a specific run.</p><p><b>Report status</b>: ${esc(view.report?.summary||'Waiting for module run')} · Per-module : ${(view.report?.dimensions||[]).map(x=>`${labels[x.module]||x.module}=${statusLabel(x.status)}`).join('; ')}</p><div class="asset-actions">${link(`${base}/evaluations/${view.id}/unified-report`,'Download integrated  Markdown')}${link(`${base}/evaluations/${view.id}/unified-report?format=json`,'Download integrated  JSON')}${link(`${base}/evaluations/${view.id}/report-bundle`,'Download all historical reports')}</div></article>${Object.keys(labels).map(m=>{
+  return `${compositeScoreView(view,scoreState,base)}<section class="result-stack"><article class="content-card"><h2>Three-dimensional report</h2><p>Each module retains its run status, findings, and evidence. Composite scores are published only when all three dimensions have formal scores. Each download links to a specific run.</p><p><b>Report status</b>: ${esc(view.report?.summary||'Waiting for module run')}</p><p>${(view.report?.dimensions||[]).map(x=>`${esc(labels[x.module]||x.module)} · ${esc(statusLabel(x.status))}`).join('<br>')}</p><div class="asset-actions">${link(`${base}/evaluations/${view.id}/unified-report`,'Download integrated Markdown')}${link(`${base}/evaluations/${view.id}/unified-report?format=json`,'Download integrated JSON')}${link(`${base}/evaluations/${view.id}/report-bundle`,'Download all historical reports')}</div></article>${Object.keys(labels).map(m=>{
     const run=selectedRun(view,m,selections),root=run?runBase(base,view.id,run.id):'';
     return `<article class="content-card"><h2>${labels[m]}</h2><p>${run?statusLabel(run.status):'Not run'} · Currently displayed ${esc(run?.id||'No runs')}</p>${run?.error?`<p class="run-error">${esc(run.error)}</p>`:''}${detail('Original findings and uncertainty',run?.result)}${run?.artifacts?.filter(x=>x.endsWith('.md')||x.endsWith('.json')).map(path=>file(root,path)).join('')||'<p>No module reports available for download.</p>'}</article>`;
   }).join('')}</section>`;
@@ -186,15 +270,17 @@ export function configOverview(cfg, runtime, options={}) {
   const profiles=runtime.profiles||{};
   const selected=Object.entries(cfg||{}).filter(([,v])=>v.enabled);
   const blocks=selected.map(([module,value])=>{
+    if (module === 'effectiveness' && value.mode === 'plan' && value.offline === true) {
+      return '<section><b>Idea Effectiveness · Offline preview</b><p>No model credentials are required for this preview.</p></section>';
+    }
     const key=module==='novelty'?`${module}:${value.mode}:${value.input||'paper'}`:`${module}:${value.mode}`;
     const profile=profiles[key]||profiles[`${module}:${value.mode}`];
-    if(!profile)return `<section><b>${labels[module]}</b><p>Configuration unknown (missing  ${esc(key)} check results), ). Try again.</p></section>`;
+    if(!profile)return `<section><b>${labels[module]}</b><p>No configuration check is available for ${esc(key)}. Recheck the settings.</p></section>`;
     const deps=(profile.dependencies||[]).map(dep=>`<div class="config-dependency"><b>${esc(dep.label||dep.kind)}</b>${(dep.tasks||[]).length?`<small>Task: ${dep.tasks.map(esc).join(', ')}</small>`:''}<p>URL: <code>${esc(safeAddress(dep.safe_base_url||dep.base_url)||'Not configured')}</code> · Source: ${esc(dep.base_url_source)}</p><p>Model: <code>${esc(dep.model)}</code> · Source: ${esc(dep.model_source)}</p>${dep.credential_name?`<p>Credential: <code>${esc(dep.credential_name)}</code>${dep.overridden_by_selection?' · This selection overrides stage-specific model variables':''}</p>`:''}<p>Key source: <code>${esc(dep.api_key_env)}</code> · ${dep.api_key_configured?'Configured (connectivity not verified)':'Missing'}</p></div>`).join('');
     return `<section><b>${labels[module]} · ${esc(profile.mode)}${module==='novelty'?` · ${esc(profile.input||value.input||'paper')} Input`:''}</b>${deps}${(profile.missing||[]).length?`<p class="run-error">Missing: ${profile.missing.map(esc).join('; ')}</p>`:'<p>Configuration fields exist, but connectivity has not been tested. Routine polling does not call the model.</p>'}</section>`;
   }).join('');
-  const execution=runtime.execution;
-  const executionBlock=cfg?.effectiveness?.enabled&&cfg.effectiveness.mode==='execute'?`<section><b>Script execution mode</b><p class="run-error">${esc(execution?.reason||'Unavailable')}</p></section>`:'';
-  return `<article class="content-card config-overview"><h2>Model configuration overview</h2><p>Only safe fields are shown. Keys are read by the server and excluded from browser responses, task snapshots, logs, and command arguments. Configured does not mean connected; test explicitly in Model settings or during a run.</p>${blocks||'<p>No modules selected.</p>'}${executionBlock}</article>`;
+
+  return `<article class="content-card config-overview"><h2>Model configuration overview</h2><p>To check connectivity, test the selected model under Model connections.</p>${blocks||'<p>No modules selected.</p>'}</article>`;
 }
 
 // Composite scoring requires explicit source-run selection. Candidate scores use a different style from formal scores.
@@ -234,9 +320,9 @@ function scoreFidelityTable(fidelity,ruleVersion){
   const coverage=fidelity?.coverage;
   const blend=['composite-scoring-1.5.0','composite-scoring-1.6.0'].includes(ruleVersion)||coverage?.block_mean_score!=null||coverage?.block_min_score!=null;
   const penalty=ruleVersion==='composite-scoring-1.6.0'||coverage?.critical_missing_block_ids!=null;
-  const formula=blend?'Using  0.5×Mean block score + 0.5×Minimum block score  to aggregate published block values and penalize the weakest block.':'Equally aggregate the original published block values.';
+  const formula=blend?'The score gives equal weight to the mean and minimum block scores.':'Each published block score receives the same weight.';
   const breakdown=blend?`<p>Mean block score ${esc(scoreNumber(coverage?.block_mean_score))} · Minimum block score ${esc(scoreNumber(coverage?.block_min_score))} · Weakest block ID ${esc((coverage?.min_block_ids||[]).join(', ')||'—')}</p>`:'';
-  return `<article class="content-card"><h3>Fidelity Capability Blocks</h3><p>${formula}${penalty?'Blocks missing core claims are discounted by  0.5  before computing the mean and minimum.':''}Numeric scores do not replace the original grades or conflict findings.</p>${breakdown}<table class="score-table"><thead><tr><th>Capability Block</th><th>Original value</th>${penalty?'<th>Adjusted block score</th>':''}<th>Grade</th><th>Review needed</th><th>Conflict</th><th>Note</th></tr></thead><tbody>${(fidelity?.blocks||[]).map(block=>`<tr><td>${esc(block.block_id)} ${esc(block.block_name||'')}</td><td>${esc(block.adjusted_score??'—')}</td>${penalty?`<td>${esc(block.effective_score??'—')}</td>`: ''}<td>${esc(block.level||'Not scored')}</td><td>${esc(String(block.review_required))}</td><td>${esc((block.conflicts||[]).map(x=>x.reason||x.source).join('; ')||'None')}</td><td>${block.review_hint?`<span class="score-warning">${esc(block.review_hint)}</span>`:'—'}</td></tr>`).join('')}</tbody></table></article>`;
+  return `<article class="content-card"><h3>Fidelity Capability Blocks</h3><p>${formula} ${penalty?'Scores for blocks missing core claims are halved before aggregation.':''} Numeric scores do not replace the original grades or conflict findings.</p>${breakdown}<table class="score-table"><thead><tr><th>Capability Block</th><th>Original value</th>${penalty?'<th>Adjusted block score</th>':''}<th>Grade</th><th>Review needed</th><th>Conflict</th><th>Note</th></tr></thead><tbody>${(fidelity?.blocks||[]).map(block=>`<tr><td>${esc(block.block_id)} ${esc(block.block_name||'')}</td><td>${esc(block.adjusted_score??'—')}</td>${penalty?`<td>${esc(block.effective_score??'—')}</td>`: ''}<td>${esc(block.level||'Not scored')}</td><td>${esc(String(block.review_required))}</td><td>${esc((block.conflicts||[]).map(x=>x.reason||x.source).join('; ')||'None')}</td><td>${block.review_hint?`<span class="score-warning">${esc(block.review_hint)}</span>`:'—'}</td></tr>`).join('')}</tbody></table></article>`;
 }
 function scoreEffectivenessTable(effectiveness,result){
   const dimensions=['claim','objective','factors','procedure'];
@@ -245,8 +331,8 @@ function scoreEffectivenessTable(effectiveness,result){
   const flags=(effectiveness?.applicability_flags||[]).map(flag=>`<p class="score-warning">${esc(flag.requirement_id)} · ${esc(flag.field)} · ${esc(flag.rule_id)}: ${esc(flag.text)}</p>`).join('');
   const snapshot=result?.applicability_snapshot;
   const coverage=effectiveness?.coverage;
-  const dedup=coverage?.deduplicated_count>0?`<p class="score-note">Before deduplication ${esc(coverage.raw_requirement_total)}  items · Removed  ${esc(coverage.deduplicated_count)}  duplicate validation requirements · Retained ${esc(coverage.requirement_total)}  items</p>`:'';
-  return `<article class="content-card"><h3>Four coverage criteria</h3><p>Reported experiments in the paper ${esc(effectiveness?.coverage?.author_experiment_total??'—')} · Applicable requirements K=${esc(effectiveness?.coverage?.applicable_total??'—')} · Full coverage rate ${esc(scoreNumber(effectiveness?.coverage?.full_coverage_display))}%</p>${dedup}<table class="score-table"><thead><tr><th>Requirement</th><th>Claim</th><th>Objective</th><th>Factors</th><th>Procedure</th><th>Score</th><th>Matching experiments</th></tr></thead><tbody>${rows}</tbody></table>${(effectiveness?.reason_contradictions||[]).map(x=>`<p class="score-warning">${esc(x.requirement_id)} · ${esc(x.dimension)}: ${esc(x.text)}</p>`).join('')}${flags?`<h3>Benchmark-applicability questions triggered by source rationales</h3>${flags}`:''}${snapshot?`<p class="score-note">Fixed applicability snapshot for this score: ${esc((snapshot.records||[]).length)}  records · Effectiveness run <code>${esc(snapshot.source_run_id||'')}</code></p>`:''}${exclusions?`<h3>Applicability review records</h3>${exclusions}`:''}</article>`;
+  const dedup=coverage?.deduplicated_count>0?`<p class="score-note">Before deduplication ${esc(coverage.raw_requirement_total)} items · Removed ${esc(coverage.deduplicated_count)} duplicate validation requirements · Retained ${esc(coverage.requirement_total)} items</p>`:'';
+  return `<article class="content-card"><h3>Four coverage criteria</h3><p>Reported experiments in the paper ${esc(effectiveness?.coverage?.author_experiment_total??'—')} · Applicable requirements K=${esc(effectiveness?.coverage?.applicable_total??'—')} · Full coverage rate ${esc(scoreNumber(effectiveness?.coverage?.full_coverage_display))}%</p>${dedup}<table class="score-table"><thead><tr><th>Requirement</th><th>Claim</th><th>Objective</th><th>Factors</th><th>Procedure</th><th>Score</th><th>Matching experiments</th></tr></thead><tbody>${rows}</tbody></table>${(effectiveness?.reason_contradictions||[]).map(x=>`<p class="score-warning">${esc(x.requirement_id)} · ${esc(x.dimension)}: ${esc(x.text)}</p>`).join('')}${flags?`<h3>Benchmark-applicability questions triggered by source rationales</h3>${flags}`:''}${snapshot?`<p class="score-note">Fixed applicability snapshot for this score: ${esc((snapshot.records||[]).length)} records · Effectiveness run <code>${esc(snapshot.source_run_id||'')}</code></p>`:''}${exclusions?`<h3>Applicability review records</h3>${exclusions}`:''}</article>`;
 }
 function scoreNoveltyTable(novelty){
   const rows=['P','M','R'].map(code=>{
@@ -271,18 +357,18 @@ export function compositeScoreView(view,scoreState={},base=''){
   const totalCandidate=total.candidate_score!==null&&total.candidate_score!==undefined&&total.score===null?`Candidate total (provisional) ${scoreNumber(total.candidate_score)}`:'';
   const sourceSelects=['fidelity','effectiveness','novelty'].map(module=>{
     const chosen=(score.sources||{})[module]||latest(module)?.id;
-    return `<label class="multi-field"><b>${esc(moduleNames[module])}Source run</b><select data-score-source="${module}">${scoreRunOptions(view,module,chosen)||'<option value="">No available runs</option>'}</select></label>`;
+    return `<label class="multi-field"><b>${esc(moduleNames[module])} · Source run</b><select data-score-source="${module}">${scoreRunOptions(view,module,chosen)||'<option value="">No available runs</option>'}</select></label>`;
   }).join('');
-  const recordSelect=records.length?`<article class="content-card"><label class="multi-field"><b>Score records</b><select data-score-select>${records.map(record=>`<option value="${esc(record.id)}" ${record.id===selected?.id?'selected':''}>${esc(record.id)} · Job${esc(scoreStatusLabel(record.job_status||record.status))} · Formal component scores ${esc(formalModuleCount(record))}/3 · Total${esc(scoreStatusLabel(record.total?.status))} ${esc((record.total?.blockers||[]).join('; '))} · ${esc(record.created)} · Total ${esc(record.total?.score===null||record.total?.score===undefined?'Not available yet':scoreNumber(record.total.score))}</option>`).join('')}</select></label>
-      <div class="asset-actions">${selected?`${link(`${base}/evaluations/${view.id}/scores/${encodeURIComponent(selected.id)}/report`,'Download score report Markdown')}${link(`${base}/evaluations/${view.id}/scores/${encodeURIComponent(selected.id)}/report?format=json`,'Download score  JSON')}`:''}</div></article>`:'';
+  const recordSelect=records.length?`<article class="content-card"><label class="multi-field"><b>Score records</b><select data-score-select>${records.map(record=>`<option value="${esc(record.id)}" ${record.id===selected?.id?'selected':''}>${esc(record.id)} · Job status: ${esc(scoreStatusLabel(record.job_status||record.status))} · Formal component scores ${esc(formalModuleCount(record))}/3 · Total: ${esc(scoreStatusLabel(record.total?.status))} ${esc((record.total?.blockers||[]).join('; '))} · ${esc(record.created)} · Total ${esc(record.total?.score===null||record.total?.score===undefined?'Not available yet':scoreNumber(record.total.score))}</option>`).join('')}</select></label>
+      <div class="asset-actions">${selected?`${link(`${base}/evaluations/${view.id}/scores/${encodeURIComponent(selected.id)}/report`,'Download score report Markdown')}${link(`${base}/evaluations/${view.id}/scores/${encodeURIComponent(selected.id)}/report?format=json`,'Download score JSON')}`:''}</div></article>`:'';
   return `<section class="result-stack composite-score">
     <article class="content-card score-hero ${total.status==='scored'?'is-formal':'is-candidate'}">
       <span class="eyebrow">COMPOSITE SCORE · ${esc(result?.rule_version||selected?.rule_version||'Scoring rules')}</span>
-      <h2>Three-dimensional composite research score</h2><p>Job${esc(scoreStatusLabel(selected?.job_status||selected?.status))} · Formal component scores ${esc(total.formal_module_count??formalModuleCount(selected))}/3 · Total${esc(scoreStatusLabel(total.status))} ${esc((total.blockers||[]).join('; '))}</p>
+      <h2>Three-dimensional composite research score</h2><p>Job status: ${esc(scoreStatusLabel(selected?.job_status||selected?.status))} · Formal component scores ${esc(total.formal_module_count??formalModuleCount(selected))}/3 · Total: ${esc(scoreStatusLabel(total.status))} ${esc((total.blockers||[]).join('; '))}</p>
       <p class="score-number ${total.status==='scored'?'':'candidate'}">${esc(totalText)}${total.status==='scored'?'<small> / 100</small>':''}</p>
       ${totalCandidate?`<p class="score-warning">${esc(totalCandidate)}</p>`:''}
-      ${total.proxy?.formal===false?`<p class="score-warning"><strong>Composite proxy (informal reference) ${esc(scoreNumber(total.proxy.display))} / 100</strong><br>Aggregate formal fidelity and effectiveness scores and the novelty  P/M  proxy using a weighted harmonic mean.R  remains unknown.</p>`:''}
-      <p>${total.aggregation==='fidelity_gated_weighted_harmonic_mean'?'Discount novelty using the fidelity factor  √(F/100) , then combine it with fidelity and effectiveness using a weighted harmonic mean':'The formal total uses a weighted harmonic mean to emphasize weaker dimensions'}${total.components?.novelty?.effective_display!=null?`(Implementation-adjusted novelty ${esc(scoreNumber(total.components.novelty.effective_display))})`:''}; All three modules require formal scores and matching paper hashes.</p>
+      ${total.proxy?.formal===false?`<p class="score-warning"><strong>Composite proxy (informal reference) ${esc(scoreNumber(total.proxy.display))} / 100</strong><br>The weighted harmonic mean combines the fidelity and effectiveness scores with the novelty P/M proxy. R remains unknown.</p>`:''}
+      <p>${total.aggregation==='fidelity_gated_weighted_harmonic_mean'?'Discount novelty using the fidelity factor √(F/100), then combine it with fidelity and effectiveness using a weighted harmonic mean':'The formal total uses a weighted harmonic mean to emphasize weaker dimensions'}${total.components?.novelty?.effective_display!=null?` (implementation-adjusted novelty ${esc(scoreNumber(total.components.novelty.effective_display))})`:''}. All three modules require formal scores and matching paper hashes.</p>
       <p><b>Source run</b>: ${['fidelity','effectiveness','novelty'].map(module=>`${esc(moduleNames[module])}=<code>${esc(selected?.source_runs?.[module]||(score.sources||{})[module]||latest(module)?.id||'Not selected')}</code>`).join('; ')}</p>
       ${(total.blockers||[]).length?`<div class="score-warning">${total.blockers.map(esc).join('; ')}</div>`:''}
       ${(total.reasons||[]).map(reason=>`<p class="${total.status==='scored'?'':'score-warning'}">${esc(reason)}</p>`).join('')}

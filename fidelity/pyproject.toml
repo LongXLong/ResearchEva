@@ -21,6 +21,3 @@ fidelity-eva = "fidelity_eva.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.setuptools.package-data]
-fidelity_eva = ["report_narratives/*.json"]

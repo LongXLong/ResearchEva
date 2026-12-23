@@ -1,4 +1,4 @@
-// Read and write in the browser ZIP：The integration layer extracts only the first archive level. Expand source and landscape archives locally before repackaging.
+// Expand nested source and landscape ZIP files in the browser before uploading a single archive.
 export const CODE_SUFFIXES = new Set([".py", ".js", ".ts", ".tsx", ".jsx", ".java", ".cpp", ".c", ".h", ".cs", ".rs", ".go", ".rb", ".sh", ".m", ".r", ".jl", ".ipynb"]);
 export const PROJECT_MARKERS = new Set(["pyproject.toml", "package.json", "setup.py", "setup.cfg", "Cargo.toml", "go.mod", "pom.xml", "build.gradle", "build.gradle.kts", "Gemfile", "composer.json", "CMakeLists.txt"]);
 export const SPACE_FILES = ["problem_taxonomy.json", "solution_taxonomy.json", "contribution_edges.json"];
@@ -39,7 +39,7 @@ export function pathParts(path) {
   return String(path).replaceAll("\\", "/").split("/").filter((part) => part && part !== ".");
 }
 
-// Match the integration-layer  storage.inside / extract  rejection rules to explain problems before upload.
+// Match the integration-layer storage.inside / extract rejection rules to explain problems before upload.
 export function unsafePathReason(path) {
   const raw = String(path ?? "");
   if (!raw) return "Empty path";
@@ -51,7 +51,7 @@ export function unsafePathReason(path) {
   if (String(raw).replaceAll("\\", "/").split("/").includes("..")) return "Path contains a parent-directory reference";
   for (const part of parts) {
     if (part.endsWith(" ") || part.endsWith(".")) return `Path component ends with a space or period: ${part}`;
-    if (WINDOWS_DEVICES.has(part.split(".")[0].toUpperCase())) return `Path contains a  Windows  reserved name: ${part}`;
+    if (WINDOWS_DEVICES.has(part.split(".")[0].toUpperCase())) return `Path contains a Windows reserved name: ${part}`;
   }
   return "";
 }
@@ -70,7 +70,7 @@ export function canInflate() {
 }
 
 async function inflateRaw(bytes) {
-  if (!canInflate()) throw new Error("This browser does not support  DecompressionStream, ; import an already extracted artifact package instead.");
+  if (!canInflate()) throw new Error("This browser does not support DecompressionStream. Import an extracted artifact package instead.");
   return transform(bytes, DecompressionStream, "deflate-raw");
 }
 
@@ -108,7 +108,7 @@ function readZip64Extra(entry, view, need) {
   }
 }
 
-// The central directory provides authoritative sizes, allowing entries with  data descriptor  to be read correctly.
+// The central directory provides authoritative sizes, allowing entries with data descriptor to be read correctly.
 export async function openZip(file) {
   const buffer = await file.arrayBuffer();
   const view = new DataView(buffer);
@@ -118,13 +118,13 @@ export async function openZip(file) {
   let directoryOffset = view.getUint32(end + 16, true);
   if (count === 0xffff || directoryOffset === 0xffffffff) {
     const locator = end - 20;
-    if (locator < 0 || view.getUint32(locator, true) !== 0x07064b50) throw new Error("The archive contains an unlocatable  ZIP64  structure.");
+    if (locator < 0 || view.getUint32(locator, true) !== 0x07064b50) throw new Error("The archive contains an unlocatable ZIP64 structure.");
     const zip64 = Number(view.getBigUint64(locator + 8, true));
-    if (view.getUint32(zip64, true) !== 0x06064b50) throw new Error("Archive  ZIP64  central directory is corrupt.");
+    if (view.getUint32(zip64, true) !== 0x06064b50) throw new Error("Archive ZIP64 central directory is corrupt.");
     count = Number(view.getBigUint64(zip64 + 32, true));
     directoryOffset = Number(view.getBigUint64(zip64 + 48, true));
   }
-  if (count > LIMITS.entries) throw new Error(`Extraction limit: at most  ${LIMITS.entries}  entries; found  ${count}  entries.`);
+  if (count > LIMITS.entries) throw new Error(`Extraction limit: at most ${LIMITS.entries} entries; found ${count} entries.`);
   const entries = [];
   let cursor = directoryOffset;
   let expanded = 0;
@@ -153,7 +153,7 @@ export async function openZip(file) {
     if (!entry.directory) expanded += entry.size;
     entries.push(entry);
   }
-  if (expanded > LIMITS.expanded) throw new Error(`Extraction limit: expanded size  ${formatBytes(expanded)}  exceeds the  1 GiB.`);
+  if (expanded > LIMITS.expanded) throw new Error(`Extraction limit: expanded size ${formatBytes(expanded)} exceeds the  1 GiB.`);
   return { buffer, view, entries, expanded };
 }
 
@@ -183,15 +183,15 @@ export async function readZipEntry(zip, entry) {
 
 const IGNORED = /(^|\/)(__MACOSX\/|\.DS_Store$|Thumbs\.db$)/;
 
-// 「Select source folder」 exclusion rules match complete directory components.，node_modules_backup
-//  similarly named source directories are retained. This is consistent with the server;—— these directories would be redundant after upload.
+// Exclude exact directory names. A similar source directory such as node_modules_backup is kept.
+
 export const IGNORED_DIR_NAMES = new Set([
   ".git", ".hg", ".svn", ".cvs", ".tox", ".nox", ".eggs",
   "node_modules", ".venv", "venv", "__pycache__",
   ".pytest_cache", ".mypy_cache", ".ruff_cache", ".idea", ".vscode", ".gradle",
 ]);
 export const IGNORED_FILE_NAMES = new Set([".DS_Store", "Thumbs.db", "desktop.ini"]);
-export const CODE_DIR_IGNORE_NOTE = ".git, .hg, .svn, node_modules, .venv, venv, __pycache__  dependency and cache directories, and  .DS_Store, Thumbs.db  system files";
+export const CODE_DIR_IGNORE_NOTE = ".git, .hg, .svn, node_modules, .venv, venv, __pycache__ dependency and cache directories, and .DS_Store, Thumbs.db system files";
 
 // Return an empty string to retain the file; otherwise return a brief exclusion reason.
 export function folderSkipReason(relativePath) {
@@ -203,8 +203,8 @@ export function folderSkipReason(relativePath) {
   return hit ? `Excluded directory ${hit}` : "";
 }
 
-// Read a browser-selected folder （File.webkitRelativePath） into package entries.
-// items: [{ file, relative }]，relative  includes the selected folder name. Read sequentially to avoid memory spikes.
+// Read a browser-selected folder (File.webkitRelativePath) into package entries.
+// items: [{ file, relative }]. The relative path includes the selected folder name. Read sequentially to avoid memory spikes.
 // Validate entry count, total size, and paths before reading. Return only after all checks pass; on failure the caller retains previous materials.
 export function readCodeFolder(items, options = {}) {
   return readMaterialFolder(items, { ...options, kind: "code" });
@@ -237,7 +237,7 @@ async function readMaterialFolder(items, { prefix = "code", onProgress, kind } =
     const reason = unsafePathReason(relative);
     if (reason) throw new Error(`${reason}: ${relative}`);
     const size = file.size || 0;
-    if (size > LIMITS.compressed) throw new Error(`File  ${formatBytes(size)}  exceeds the  256 MiB Upload limit: ${path}`);
+    if (size > LIMITS.compressed) throw new Error(`File ${formatBytes(size)} exceeds the  256 MiB Upload limit: ${path}`);
     const data = new Uint8Array(await file.arrayBuffer());
     expanded += size;
     files.push({ path: `${prefix}/${path}`, relative: path, data, size, lastModified: file.lastModified });
@@ -246,7 +246,7 @@ async function readMaterialFolder(items, { prefix = "code", onProgress, kind } =
   const sourceCount = files.filter((item) => CODE_SUFFIXES.has(suffixOf(item.path))).length;
   if (kind === "code" && !sourceCount) throw new Error("No supported source files were found (.py, .js, .ts, .go, or other supported extensions). Select the source-code directory.");
   const spaceRoots = kind === "space" ? findSpaceRoot(files.map((item) => item.relative)) : [];
-  if (kind === "space" && !spaceRoots.length) throw new Error("Incomplete frozen landscape: the same directory must contain  problem_taxonomy.json, solution_taxonomy.json  and  contribution_edges.json.");
+  if (kind === "space" && !spaceRoots.length) throw new Error("Incomplete frozen landscape: the same directory must contain problem_taxonomy.json, solution_taxonomy.json and contribution_edges.json.");
   const dirCounts = new Map();
   for (const item of files) {
     const top = pathParts(item.relative)[0] || "";
@@ -281,7 +281,7 @@ export async function expandArchive(file, { prefix = "", keep = () => true } = {
   return { files, skippedLinks, skippedNoise, expanded: files.reduce((total, item) => total + item.size, 0) };
 }
 
-// Use the same criteria as the server  detect_code_roots : project-root markers first, then source distribution, then package-root source files.
+// Use the same criteria as the server detect_code_roots : project-root markers first, then source distribution, then package-root source files.
 export function detectRoots(paths, base = "") {
   const relative = paths.map((path) => (base && path.startsWith(`${base}/`) ? path.slice(base.length + 1) : path)).filter(Boolean);
   const join = (path) => (base ? (path === "." ? base : `${base}/${path}`) : path);
@@ -314,7 +314,7 @@ export function detectRoots(paths, base = "") {
   return candidates.filter((item) => !seen.has(item.path) && seen.add(item.path)).sort((a, b) => a.path.localeCompare(b.path));
 }
 
-// Typical  GitHub  download archives add a repository-name/-branch-name directory; detect it and use it as  code_root。
+// Typical GitHub download archives add a repository-name/-branch-name directory; detect it and use it as code_root.
 export function commonWrapper(relativePaths) {
   const first = new Set();
   let nested = 0;
@@ -356,7 +356,7 @@ function dosDateTime(value) {
   };
 }
 
-// Create the single-level  /packages/upload  archive accepted by the integration-layer  ZIP；. Shared materials such as the paper are included only once.
+// Create one ZIP archive for /packages/upload. Include each shared material only once.
 export async function buildZip(entries, { onProgress } = {}) {
   const unique = new Map();
   let expanded = 0;
@@ -369,8 +369,8 @@ export async function buildZip(entries, { onProgress } = {}) {
     expanded += entry.size ?? entry.data?.length ?? entry.file?.size ?? 0;
   }
   if (!unique.size) throw new Error("No materials to package. Add files first.");
-  if (unique.size > LIMITS.entries) throw new Error(`Packaging limit: at most  ${LIMITS.entries}  entries; found  ${unique.size}  entries.`);
-  if (expanded > LIMITS.expanded) throw new Error(`Packaging limit: expanded size  ${formatBytes(expanded)}  exceeds the  1 GiB.`);
+  if (unique.size > LIMITS.entries) throw new Error(`Packaging limit: at most ${LIMITS.entries} entries; found ${unique.size} entries.`);
+  if (expanded > LIMITS.expanded) throw new Error(`Packaging limit: expanded size ${formatBytes(expanded)} exceeds the  1 GiB.`);
   const chunks = [];
   const central = [];
   let offset = 0;
@@ -422,6 +422,6 @@ export async function buildZip(entries, { onProgress } = {}) {
   end.setUint32(12, centralSize, true);
   end.setUint32(16, offset, true);
   const blob = new Blob([...chunks, ...central, new Uint8Array(end.buffer)], { type: "application/zip" });
-  if (blob.size > LIMITS.compressed) throw new Error(`Upload limit: packaged size  ${formatBytes(blob.size)}  exceeds the  256 MiB, . Reduce the source-code scope.`);
+  if (blob.size > LIMITS.compressed) throw new Error(`The archive (${formatBytes(blob.size)}) exceeds 256 MiB. Select fewer source files.`);
   return { blob, count: unique.size, expanded, paths: [...unique.keys()] };
 }

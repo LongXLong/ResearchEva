@@ -692,7 +692,7 @@ def build_block_assessment_prompt(
         "Legacy input/operation/result evidence remains readable. open_questions contains only "
         "unresolved function correspondence, definition or call questions; optional behavior and "
         "result-consumption questions belong in unconfirmed_details. Write rationale and detail "
-        "notes in Simplified Chinese. Explain what functions were defined and called and which "
+        "notes in English. Explain what functions were defined and called and which "
         "function definitions/calls remain missing or unconfirmed.\n"
         + ("FUNCTION BLOCK AGGREGATION: judge every supplied function commitment, and never omit "
            "one. Mark the block implemented when strictly more than half of its supplied function "
@@ -803,9 +803,9 @@ def _undecorate(text: str) -> str:
     once. Requiring one exact spelling dropped ten real citations in the case1
     course block, so the decorations come off before matching.
     """
-    value = re.sub(r"\s*[（(][^（()）]*[)）]\s*$", "", text)
+    value = re.sub(r"\s*[\uff08(][^\uff08()\uff09]*[)\uff09]\s*$", "", text)
     value = re.sub(r"[,\s]+(?:lines?|line)\s*[\d\s,\-–—]+$", "", value, flags=re.IGNORECASE)
-    return value.strip().rstrip(",;。；").strip()
+    return value.strip().rstrip(",;\u3002\uff1b").strip()
 
 
 def _symbol_name(text: str) -> str:
@@ -1817,9 +1817,9 @@ def _offered_symbol_sources(
 _ABSENCE_CONCESSION = re.compile(
     # Correspondence denied as a whole.
     r"(?:\u4e0d\u8db3\u4ee5|\u4e0d\u80fd|\u65e0\u6cd5|\u5c1a\u4e0d\u80fd|\u5c1a\u672a|\u672a\u80fd|\u6ca1\u6709)(?:\u786e\u8ba4|\u8bc1\u660e|\u5efa\u7acb|\u8bf4\u660e|\u8868\u660e)"
-    r"[^。；;]{0,40}(?:\u5bf9\u5e94|\u6240\u8ff0|\u6240\u6307|\u8be5\u80fd\u529b|\u8be5\u529f\u80fd|\u8be5\u627f\u8bfa)|"
-    r"(?:\u5bf9\u5e94\u5173\u7cfb|\u5bf9\u5e94\u6027)[^。；;]{0,12}(?:\u672a|\u6ca1\u6709|\u5c1a\u672a|\u65e0\u6cd5)[^。；;]{0,8}(?:\u5efa\u7acb|\u786e\u8ba4|\u660e\u786e)|"
-    r"(?:\u4e0d\u662f|\u5e76\u975e)[^。；;]{0,12}(?:\u8bba\u6587\u6240\u8ff0|\u8bba\u6587\u6240\u8981\u6c42|\u6240\u8981\u6c42\u7684)[^。；;]{0,10}(?:\u51fd\u6570|\u529f\u80fd|\u80fd\u529b)|"
+    r"[^\u3002\uff1b;]{0,40}(?:\u5bf9\u5e94|\u6240\u8ff0|\u6240\u6307|\u8be5\u80fd\u529b|\u8be5\u529f\u80fd|\u8be5\u627f\u8bfa)|"
+    r"(?:\u5bf9\u5e94\u5173\u7cfb|\u5bf9\u5e94\u6027)[^\u3002\uff1b;]{0,12}(?:\u672a|\u6ca1\u6709|\u5c1a\u672a|\u65e0\u6cd5)[^\u3002\uff1b;]{0,8}(?:\u5efa\u7acb|\u786e\u8ba4|\u660e\u786e)|"
+    r"(?:\u4e0d\u662f|\u5e76\u975e)[^\u3002\uff1b;]{0,12}(?:\u8bba\u6587\u6240\u8ff0|\u8bba\u6587\u6240\u8981\u6c42|\u6240\u8981\u6c42\u7684)[^\u3002\uff1b;]{0,10}(?:\u51fd\u6570|\u529f\u80fd|\u80fd\u529b)|"
     # Correspondence denied with the promise named between the two halves.
     r"(?:\u672a|\u4e0d\u80fd|\u65e0\u6cd5|\u4e0d\u8db3\u4ee5)\u8bc1\u660e\s*(?:\u5b83|\u8be5|\u6b64|\u8fd9|\u5019\u9009)|"
     r"\u6ca1\u6709\u8bc1\u660e\s*(?:\u5b83|\u8be5|\u6b64|\u8fd9|\u5019\u9009)|"
@@ -2886,7 +2886,7 @@ def _parse_commitment_judgments(
                     # empty, and the implementation the paper promised is gone.
                     verdict = "not_found"
                     gap_impact = (
-                        f"{offered[commitment_id].statement}："
+                        f"{offered[commitment_id].statement}: "
                         f"{unreached_symbol or 'The function'} is defined but its call chain is unreachable from every entry point; "
                         "the capability is not executed."
                     )
@@ -3302,7 +3302,7 @@ def parse_block_assessment(
               if isinstance(ref, dict) and ref.get("evidence_id") in known),
         ]))
         if accepted_checks:
-            rationale = "；".join(check["explanation"] for check in accepted_checks)
+            rationale = "; ".join(check["explanation"] for check in accepted_checks)
     elif require_core_gap_checks and status in {"partially_implemented", "not_found"}:
         core_gap_checks, accepted, gap_refs = _validate_core_gaps(
             payload, missing_stages, source_rows, paper_ids, status=status,
@@ -3321,7 +3321,7 @@ def parse_block_assessment(
                     unconfirmed.append(text)
         missing_stages = accepted
         references = list(dict.fromkeys([*references, *gap_refs]))
-        rationale = "；".join(c["explanation"] for c in core_gap_checks if c["validation_status"] == "accepted")
+        rationale = "; ".join(c["explanation"] for c in core_gap_checks if c["validation_status"] == "accepted")
         if not accepted:
             status = "insufficient_evidence"
             rationale = "The review did not establish a main capability gap satisfying responsibility and evidence requirements; absence or partial implementation remains unconfirmed."

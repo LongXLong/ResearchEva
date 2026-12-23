@@ -39,7 +39,6 @@ from fidelity_eva.system_report import (
     case_label,
     _safe_name,
     _consistency_label,
-    _cn_number,
     _display_path,
     _one_line,
     _boundary_under_review,
@@ -275,7 +274,7 @@ def _run_system_fidelity_analysis(
     if applicability_exclusions:
         scope_notes.append(
             "Merged review found that the following capabilities do not require implementation in this repository; excluded from code review: "
-            + "；".join(applicability_exclusions)
+            + "; ".join(applicability_exclusions)
         )
     # Last point before the repository is handed to the result. Every internal
     # producer of relations has had its chance by now, and at least one of them can

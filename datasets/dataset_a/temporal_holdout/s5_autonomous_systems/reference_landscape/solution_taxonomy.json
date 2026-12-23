@@ -7038,8 +7038,8 @@
       "node_id": "leaf_b4ee6d954644b20b",
       "tree": "solution",
       "node_kind": "paper_leaf",
-      "label": "基于公共信念状态的贝叶斯动作解码器",
-      "definition": "一种多智能体强化学习算法，通过所有智能体共享的公共可观测信息推断其他智能体私有特征的公共后验信念，并将该信念用于动作策略解码，从而支持隐式通信和协同决策。",
+      "label": "Bayesian Action Decoder based on a public belief state",
+      "definition": "A multi-agent reinforcement learning algorithm uses public observations to infer a shared posterior belief over agents' private features. It uses this belief to decode action policies, supporting implicit communication and coordinated decisions.",
       "parent_id": "category_2c450ef7e93650ea",
       "semantic_rank": 3,
       "splitting_dimension": "",
@@ -7047,7 +7047,7 @@
       "exclusion_criteria": "",
       "paper_id": "1811_01458v3",
       "contribution_id": "primary",
-      "summary": "Bayesian Action Decoder 使用公共观测计算私有特征的公共信念，并据此生成策略，使各智能体能够一致推断并利用行动中的信息。",
+      "summary": "The Bayesian Action Decoder uses public observations to compute a shared belief about private features. It generates policies from this belief so that agents can consistently infer and use information conveyed by actions.",
       "evidence": [
         {
           "paper_id": "1811_01458v3",

@@ -9,12 +9,8 @@ from __future__ import annotations
 from dataclasses import asdict
 import hashlib
 import json
-from pathlib import Path
 import re
 from typing import Any
-
-
-NARRATIVE_DIRECTORY = Path(__file__).with_name("report_narratives")
 
 
 def compile_narrative(markdown: str, result: Any) -> dict:
@@ -38,7 +34,7 @@ def compile_narrative(markdown: str, result: Any) -> dict:
     summary, correspondence = table(bodies[0]), table(bodies[1])
     details = re.split(r"^### 3\.(\d+) (.+)\n", bodies[2], flags=re.M)
     paths = re.findall(r"```text\nPaper description:\n.*?Code implementation:\n(.*?)\n        │\n        └── ([⬤◐◯])\n```", bodies[3], re.S)
-    overall = re.findall(r"^- (.+)：([⬤◐◯])。", bodies[5], re.M)
+    overall = re.findall(r"^- (.+)[:\uff1a]\s*([⬤◐◯])[.\u3002]", bodies[5], re.M)
     gaps = re.split(r"^### (.+)\n", bodies[4], flags=re.M)
     gap_map = {gaps[i]: gaps[i + 1].strip().removesuffix("---").strip() for i in range(1, len(gaps), 2)}
     count = len(result.blocks)
@@ -96,17 +92,13 @@ def evidence_fingerprint(result: Any) -> str:
 def saved_narrative(result: Any) -> dict | None:
     """Load authored content only on a complete evidence/grade binding match.
 
-    The optional metadata form uses the same contract as packaged narratives.
     A changed source, gap, judgment or grade falls back to the ordinary evidence
     renderer; it must never keep a stale, polished conclusion.
     """
-    digest = evidence_fingerprint(result)
     candidate = result.run_metadata.get("report_narrative")
     if candidate is None:
-        path = NARRATIVE_DIRECTORY / f"{digest}.json"
-        if not path.is_file():
-            return None
-        candidate = json.loads(path.read_text(encoding="utf-8"))
+        return None
+    digest = evidence_fingerprint(result)
     if not isinstance(candidate, dict) or candidate.get("source_fingerprint") != digest:
         return None
     if candidate.get("schema_version") != "1":

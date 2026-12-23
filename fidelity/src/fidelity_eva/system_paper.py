@@ -1855,7 +1855,7 @@ def build_block_projection_prompt(description: SystemDescription) -> tuple[str, 
         "do not list that promise in a hosting, deployment or algorithm block's "
         "members, name or purpose. Each block cites the evidence "
         "IDs of the quotes that best identify it. Write each block's name and "
-        "purpose in Simplified Chinese: they are the report's headings and its "
+        "purpose in English: they are the report's headings and its "
         "description column.\n"
         "Each block also lists its independent major commitments, which the "
         "block's code review judges one by one. Only two classes qualify: a "

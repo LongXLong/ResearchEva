@@ -162,7 +162,7 @@ def build_payload(binding: dict) -> tuple[dict, dict]:
             existing = known[key]
             raise ValueError(
                 f"Archived material ID conflicts or duplicates: {key} (existing {existing['kind']}; "
-                f"{'/' + existing.get('tree', '') if existing.get('tree') else ''}，"
+                f"{'/' + existing.get('tree', '') if existing.get('tree') else ''}, "
                 f"new {entry['kind']}{'/' + entry.get('tree', '') if entry.get('tree') else ''})")
         known[key] = entry
 
@@ -490,7 +490,7 @@ def _validate_output(output: dict, payload: dict, context: dict) -> None:
                 "single_side_anchor", "neighbor_upper_bound"} and not cited_edge:
             errors.append("R lacks verifiable historical contribution-edge evidence")
     if errors:
-        raise NoveltyOutputError("；".join(errors))
+        raise NoveltyOutputError("; ".join(errors))
     for code in ("P", "M", "R"):
         item = output[code]
         item["target_evidence"] = [{k: targets[str(eid)].get(k) for k in ("evidence_id", "quote", "location")} for eid in (item.get("target_evidence_ids") or []) if str(eid) in targets]
@@ -590,7 +590,7 @@ def score_novelty(binding: dict, judge: NoveltyJudge | None, *, model_record: di
             return result
         def fail(stage, category, exc, rejected=None):
             status = getattr(exc, "status_code", None)
-            errors = str(exc).split("；")
+            errors = str(exc).split("; ")
             result["status"] = STATUS_FAILED
             result["failure_detail"] = {"stage": stage, "category": category, "http_status": status, "errors": errors}
             result["_novelty_debug"] = {"stage": stage, "category": category, "errors": errors, "rejected_output": rejected if rejected is not None else getattr(exc, "raw_text", "")}

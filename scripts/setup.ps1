@@ -27,12 +27,12 @@ Write-Host "Repository: $repo"
 # ---------- 1. Select Python ----------
 Write-Step 'Check Python'
 
-# Prior installation checks covered 3.12 and 3.14; 3.10/3.11/3.13 are declared but not individually tested.
+# Prefer Python 3.12. Python 3.13 was also tested with the bundled vectors.
 $supported = @(
     @{ Major = 3; Minor = 12; Verified = $true },
     @{ Major = 3; Minor = 14; Verified = $true },
     @{ Major = 3; Minor = 11; Verified = $false },
-    @{ Major = 3; Minor = 13; Verified = $false },
+    @{ Major = 3; Minor = 13; Verified = $true },
     @{ Major = 3; Minor = 10; Verified = $false }
 )
 
@@ -55,7 +55,7 @@ if ($Python) {
     }
     $v = Get-PythonCandidateInfo @($Python)
     if (-not $v) { Write-Fail "Cannot run Python: $Python" 'Confirm that this file is a usable Python interpreter.' }
-    $chosen = @{ Prefix = @($Python); Version = $v; Verified = ($v -eq '3.12') }
+    $chosen = @{ Prefix = @($Python); Version = $v; Verified = ($v -in @('3.12','3.13','3.14')) }
 } else {
     foreach ($cand in $supported) {
         $v = Get-PythonCandidateInfo @('py', "-$($cand.Major).$($cand.Minor)")
@@ -69,7 +69,7 @@ if ($Python) {
         if ($v) {
             $major = [int]($v.Split('.')[0]); $minor = [int]($v.Split('.')[1])
             if ($major -eq 3 -and $minor -ge 10 -and $minor -le 14) {
-                $verified = ($v -eq '3.12' -or $v -eq '3.14')
+                $verified = ($v -in @('3.12','3.13','3.14'))
                 $chosen = @{ Prefix = @('python'); Version = $v; Verified = $verified }
             }
         }
@@ -100,7 +100,7 @@ $nodeSatisfiesVite = (($nodeMajor -eq 20 -and $nodeMinor -ge 19) -or ($nodeMajor
 if (-not $nodeSatisfiesVite) {
     Write-Fail "Node.js $nodeVersion does not meet frontend requirements (^20.19.0 or >=22.12.0)." 'Install Node.js 22 LTS and retry.'
 }
-$nodeVerifiedNote = if ($nodeMajor -eq 22) { '(22.x previously tested)' } else { '(20.19+ not individually tested; meets declared Vite 8 requirements)' }
+$nodeVerifiedNote = if ($nodeMajor -in @(22,24)) { '(tested major version)' } else { '(meets the Vite version requirement)' }
 Write-Ok "Node.js $nodeVersion / npm $npmVersion $nodeVerifiedNote"
 
 # ---------- 3. Create or reuse the virtual environment ----------
@@ -124,7 +124,7 @@ Write-Step 'Install backend dependencies (editable fidelity / validity / novelty
 if ($LASTEXITCODE -ne 0) {
     Write-Notice 'pip upgrade failed (possibly offline). Attempting installation with the existing pip.'
 }
-& $venvPython -m pip install -e "$repo\fidelity" -e "$repo\validity" -e "$repo\novelty" -e "$repo\integration"
+& $venvPython -m pip install -c "$repo\requirements-constraints.txt" -e "$repo\fidelity" -e "$repo\validity" -e "$repo\novelty" -e "$repo\integration"
 if ($LASTEXITCODE -ne 0) {
     Write-Fail 'Backend dependency installation failed.' 'Review the final pip messages for network or Python-version compatibility errors. Fix the cause and rerun to resume.'
 }

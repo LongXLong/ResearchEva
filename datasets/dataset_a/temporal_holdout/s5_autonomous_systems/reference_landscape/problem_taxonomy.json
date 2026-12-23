@@ -3175,8 +3175,8 @@
       "node_id": "leaf_b75eec82a8c2256f",
       "tree": "problem",
       "node_kind": "paper_leaf",
-      "label": "部分可观测且无廉价通信环境中的多智能体协同决策与隐式通信",
-      "definition": "多智能体需要在只能获得局部私有信息、依赖公共观测并缺乏独立廉价通信信道的环境中，通过行动形成有效协作策略与通信约定；现有可扩展方法难以在此类设置中发现高质量协同行为。",
+      "label": "Multi-agent coordination and implicit communication under partial observability without cheap talk",
+      "definition": "Agents have access to local private information and public observations but lack a separate low-cost communication channel. They must learn to coordinate and communicate through their actions. Existing scalable methods struggle to discover effective coordination strategies in this setting.",
       "parent_id": "category_853b3ba3bfb0cebf",
       "semantic_rank": 4,
       "splitting_dimension": "",
@@ -3184,7 +3184,7 @@
       "exclusion_criteria": "",
       "paper_id": "1811_01458v3",
       "contribution_id": "primary",
-      "summary": "研究如何让合作智能体在部分可观测、无廉价通信信道的环境中利用彼此可观察的行动形成有效策略与通信约定。",
+      "summary": "How can cooperative agents use mutually observable actions to develop effective strategies and communication conventions under partial observability without a low-cost communication channel?",
       "evidence": [
         {
           "paper_id": "1811_01458v3",

@@ -1,62 +1,41 @@
-# Idea Effectiveness Assessment
+# Idea Effectiveness
 
-Given a paper or research proposal, the module routes its domain, retrieves two layers of evaluation knowledge, independently generates an evaluation plan, and checks coverage by the experiments reported in the paper. An optional execution workflow can plan, generate, and run validation scripts when a repository is supplied; this is separate from plan generation and coverage assessment.
+ResearchEva designs experiments to test a research idea. Given a paper, it also compares the proposed checks with experiments reported by the authors. A coverage judgment indicates what the paper tested. It does not establish that the method improved performance. This module never runs the submitted code.
 
-## Directory Structure
+## Try a proposal offline
 
-- `src/effectiveness_eva/`: module source
-  - `cli.py`: command-line entry point
-  - `paper_*.py`, `plan_alignment.py`: paper workflow, including material preparation, idea extraction, plan generation, and comparison with reported experiments
-  - `core/`: shared model client, pipeline, working memory, and sandbox utilities
-  - `stages/`: 13 stages
-    - `phase0_to_plan`: plan generation
-    - `phase1` through `phase6`: repository inspection
-    - `phase7` through `phase12`: script planning, generation, execution, diagnosis, repair, and result extraction
-- `long_term_memory/`: configuration documentation; private knowledge is loaded from an encrypted vector store (see `../docs/PRIVATE_MEMORY.md`)
-  - `taxonomy.json`: domain taxonomy used for routing, inside the private store
-  - `claim_kb_split/`: domain-specific Claim Memory, inside the private store
-  - `layer2_evaluation_schema/`: evaluation dimensions, contribution patterns (`contribution_patterns.json`), and domain profiles (`domain_profiles.json`), inside the private store
-
-## Installation
-
-Requires Python 3.10 or later. The original module was exercised on Python 3.11.
+Run these commands from the repository root with Python 3.10 or later in an activated virtual environment. Skip installation if you have already installed the full application.
 
 ```bash
-python3 -m pip install -e .
+python -m pip install -c requirements-constraints.txt -e ./validity
+python -m effectiveness_eva.cli --proposal datasets/real_artifacts/aris_proposal.json --plan-only --no-llm --output output/aris-preview
 ```
 
-Install in editable mode (`-e`), or run from this directory with `PYTHONPATH=src`. Configure your own private knowledge store before planning; the public release does not contain the private knowledge corpus.
+Open `output/aris-preview/to_plan/evaluation_plan.md`. The preview preserves the supplied claims and suggests checks using a general domain and the top three retrieved facets. It requires no network connection after installation. The preview uses a rule-based template and does not assess the paper.
 
-## Configuration
+## Generate a plan or assess a paper
+
+Set `OPENAI_API_KEY`, `OPENAI_BASE_URL` and `EFFECTIVENESS_MODEL` for a model that accepts OpenAI-compatible chat requests and structured JSON output. Use environment variables or a local `.env` file. The model service receives the supplied research material, including paper text in paper mode. Keep credentials and generated output directories private.
 
 ```bash
-cp .env.example .env
+python -m effectiveness_eva.cli --proposal datasets/real_artifacts/aris_proposal.json --plan-only --output output/aris-plan
+python -m effectiveness_eva.cli --paper path/to/paper.pdf --output output/paper
 ```
 
-Set `OPENAI_API_KEY` in `.env`, and optionally set `OPENAI_BASE_URL` and `EFFECTIVENESS_MODEL`. Configure the private memory store as described in `../docs/PRIVATE_MEMORY.md`.
+- **Proposal mode** accepts text, Markdown or JSON. The planner selects a research domain and relevant validation facets, designs experiments and links them to claims. Read the Markdown plan or inspect `to_plan/evaluation_plan.json` for the generated design and vector references.
+- **Paper mode** requires a PDF with extractable text. ResearchEva generates a plan from the extracted idea and separately identifies the authors’ reported experiments. It checks each requirement against the paper for agreement on the claim, objective, experimental factors and procedure. Open `report.md` for citations or inspect `assessment.json` for individual judgments. Use a fresh output directory for each paper. Add `--resume` to reuse compatible checkpoints.
 
-## Usage
+## What the vectors contain
 
-Paper input (PDF):
+The four files in [long_term_memory](long_term_memory/) contain only numeric vectors. Each row has 15 little-endian float32 values in the order of `EVALUATION_DIMENSIONS` in [contracts.py](src/effectiveness_eva/core/contracts.py). Each coordinate describes a broad validation facet such as robustness or scalability.
 
-```bash
-effectiveness-eva --paper path/to/paper.pdf --output output/effectiveness
-```
+| File | Rows | Source and purpose |
+| --- | ---: | --- |
+| `claims.f32` | 42 | Domain-level weights pooled from 347 claim records guide retrieval. |
+| `profiles.f32` | 42 | Domain profiles prioritize common validation criteria. |
+| `patterns.f32` | 14 | Contribution types suggest complementary checks. |
+| `facets.f32` | 15 | Pairs of schema records describe the relatedness of validation facets. |
 
-Research proposal and repository:
+We grouped source cues by facet, applied logarithmic weighting, pooled normalized contributions within each group and coarsened the weights before final normalization. The public files omit source sentences, individual records, token vocabularies and keys. Aggregate weights remain visible. This representation loses details such as named benchmarks and individual study protocols. Results can therefore differ from experiments that used the full knowledge base.
 
-```bash
-effectiveness-eva --proposal path/to/proposal.md --code-root path/to/code --output output/effectiveness
-```
-
-Common options:
-
-- `--plan-only`: generate an evaluation plan without `--code-root`
-- `--no-llm`: run deterministic stages without model calls
-- `--model`, `--base-url`: override model and endpoint environment variables
-- `--start-from`, `--stop-after`, `--phase`: select pipeline stages
-- `--resume`: reuse completed, compatible results
-- `--sandbox-type subprocess|docker`: choose the script execution backend
-- `--no-proxy`: ignore environment and system proxy settings
-
-See `effectiveness-eva --help` for all options.
+[Retrieval](src/effectiveness_eva/core/vector_memory.py) combines direct English query cues with similarity to the facet vectors and a mixture of domain-specific and general claim weights. A configured model selects applicable facets from the ranked candidates and uses the domain profile and contribution patterns when planning. The JSON trace records selected facet identifiers. These identifiers refer to validation criteria.

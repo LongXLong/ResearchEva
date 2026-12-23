@@ -5,13 +5,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-from datetime import date, datetime
+from datetime import datetime
 from pathlib import Path
 
 from novelty_eva.llm.router import LLMTask, NoveltyModelRouter
 from novelty_eva.research.corpus import RecordNormalizer
 from novelty_eva.research.domain_seed import DomainSeedBuilder
-from novelty_eva.research.evaluation_corpus import EvaluationCorpusPreparer
 from novelty_eva.research.metadata import LandingPageAbstractEnricher, OpenAlexMetadataEnricher, PdfAbstractEnricher, SemanticScholarMetadataEnricher
 from novelty_eva.schemas.evaluation import IdeaInput
 from novelty_eva.schemas.research import PaperEvidencePack, ResearchRequest, SeedPaperIdentity
@@ -107,11 +106,6 @@ def _build_space_parser(subparsers) -> None:
         "--scope-card-file",
         help="Supply a verified scope_card.json with matching scope for a legacy collection without an archived scope card",
     )
-    parser.add_argument(
-        "--scope-membership-mode",
-        choices=("revalidate", "inherit_frozen"),
-        help="Membership policy: review scope for regular construction; inherit frozen membership for hold-out experiments",
-    )
     parser.add_argument("--accept-over-limit", action="store_true",
                         help="Build from the complete eligible list even when it exceeds the suggested maximum")
     parser.add_argument("--taxonomy-min-split-items", type=int, help="Minimum papers required to split a taxonomy level")
@@ -142,24 +136,6 @@ def _pause_space_parser(subparsers) -> None:
     parser.add_argument("--collection-dir", required=True)
 
 
-def _prepare_holdout_space_parser(subparsers) -> None:
-    parser = subparsers.add_parser("prepare-holdout-space", help="Create an independent paper hold-out construction pool from a frozen landscape")
-    parser.add_argument("--collection-dir", required=True, help="Run directory containing the frozen landscape")
-    parser.add_argument("--holdout-manifest", required=True, help="Contribution manifest to hold out; must include paper_id")
-    parser.add_argument("--output-dir", required=True, help="New derived construction directory")
-
-
-def _prepare_cutoff_space_parser(subparsers) -> None:
-    parser = subparsers.add_parser("prepare-cutoff-space", help="Create a historical construction pool by applying a date cutoff to a frozen landscape")
-    parser.add_argument("--collection-dir", required=True, help="Run directory containing the frozen landscape")
-    parser.add_argument("--cutoff-date", required=True, help="Historical reference cutoff in YYYY-MM-DD format")
-    parser.add_argument("--output-dir", required=True, help="New derived construction directory")
-    parser.add_argument(
-        "--date-audit-tsv",
-        help="Verified first-publication dates for cutoff-year papers, with record_id, first_public_date, and cutoff_partition columns",
-    )
-
-
 def _evaluate_space_parser(subparsers) -> None:
     parser = subparsers.add_parser("evaluate-space", help="Assess IdeaInput or paper PDF inputs against a frozen landscape")
     parser.add_argument("--space-dir", required=True)
@@ -170,7 +146,6 @@ def _evaluate_space_parser(subparsers) -> None:
     parser.add_argument("--output-dir", required=True, help="Archive directory for assessment results and model responses")
     parser.add_argument("--candidate-limit", type=int, default=16)
     parser.add_argument("--max-paper-chars", type=int, default=12000, help="Evidence-package character limit for contribution extraction from the candidate PDF")
-    parser.add_argument("--mask-paper-identity", action="store_true", help="Experimental mode: mask candidate-paper identity clues in matching-model input")
     parser.add_argument("--resume", action="store_true", help="Reuse completed cases; retry only failed or unprocessed inputs")
 
 
@@ -178,13 +153,6 @@ def _refresh_evaluation_reports_parser(subparsers) -> None:
     parser = subparsers.add_parser("refresh-evaluation-reports", help="Rebuild user reports from archived assessment JSON")
     parser.add_argument("--space-dir", required=True)
     parser.add_argument("--output-dir", required=True, help="Batch directory containing assessment JSON and reports")
-
-
-def _prepare_evaluation_corpus_parser(subparsers) -> None:
-    parser = subparsers.add_parser("prepare-evaluation-corpus", help="Convert a paper manifest into a reproducible local PDF corpus")
-    parser.add_argument("--manifest", required=True, help="CSV or TSV paper manifest with unique IDs, titles, and public-source URLs")
-    parser.add_argument("--output-dir", required=True, help="Archive directory for PDFs, download mappings, and status records")
-    parser.add_argument("--resume", action="store_true", help="Reuse validated PDFs and retry failed downloads")
 
 
 def _metadata_enrich_parser(subparsers) -> None:
@@ -387,13 +355,10 @@ def main(argv: list[str] | None = None) -> int:
     _prepare_space_parser(subparsers)
     _screen_space_parser(subparsers)
     _pause_space_parser(subparsers)
-    _prepare_holdout_space_parser(subparsers)
-    _prepare_cutoff_space_parser(subparsers)
     _build_space_parser(subparsers)
     _evaluate_space_parser(subparsers)
     _prepare_paper_input_parser(subparsers)
     _refresh_evaluation_reports_parser(subparsers)
-    _prepare_evaluation_corpus_parser(subparsers)
     _metadata_enrich_parser(subparsers)
     _evidence_enrich_parser(subparsers)
     _semantic_metadata_enrich_parser(subparsers)
@@ -412,53 +377,6 @@ def main(argv: list[str] | None = None) -> int:
         report = _refresh_evaluation_reports(Path(args.space_dir), Path(args.output_dir))
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return 0 if report["ok"] else 1
-
-    if args.command == "prepare-evaluation-corpus":
-        preparer = EvaluationCorpusPreparer()
-        summary = preparer.prepare(
-            Path(args.manifest),
-            Path(args.output_dir),
-            resume=args.resume,
-            progress_callback=lambda completed, total, item: _print_progress(
-                f"Evaluation PDFs: processed {completed}/{total}; latest status: {item['download_status']}.",
-                "extract",
-            ),
-        )
-        print(json.dumps({"ok": summary["failed"] == 0, **summary}, ensure_ascii=False, indent=2))
-        return 0 if summary["failed"] == 0 else 2
-
-    if args.command == "prepare-holdout-space":
-        run_dir = TaxonomyResearchService.prepare_holdout_collection(
-            Path(args.collection_dir),
-            Path(args.holdout_manifest),
-            Path(args.output_dir),
-            progress_callback=_print_progress,
-        )
-        manifest_path = Path(run_dir) / "space_manifest.json"
-        status = json.loads(manifest_path.read_text(encoding="utf-8")).get("status")
-        print(json.dumps({"ok": True, "run_dir": str(run_dir), "status": status}, ensure_ascii=False, indent=2))
-        return 0
-
-    if args.command == "prepare-cutoff-space":
-        try:
-            cutoff_date = date.fromisoformat(args.cutoff_date)
-        except ValueError as exc:
-            raise ValueError("--cutoff-date must use YYYY-MM-DD format") from exc
-        run_dir = TaxonomyResearchService.prepare_cutoff_collection(
-            Path(args.collection_dir),
-            cutoff_date,
-            Path(args.output_dir),
-            date_audit_path=Path(args.date_audit_tsv) if args.date_audit_tsv else None,
-            progress_callback=_print_progress,
-        )
-        manifest = json.loads((Path(run_dir) / "space_manifest.json").read_text(encoding="utf-8"))
-        print(json.dumps({
-            "ok": True,
-            "run_dir": str(run_dir),
-            "status": manifest.get("status"),
-            "selected_paper_count": manifest.get("selected_paper_count"),
-        }, ensure_ascii=False, indent=2))
-        return 0
 
     if args.command == "prepare-paper-input":
         pdf_path = Path(args.paper).expanduser().resolve()
@@ -614,7 +532,6 @@ def main(argv: list[str] | None = None) -> int:
                         paper_input = preparer.prepare(
                             input_path,
                             max_chars=max(1000, args.max_paper_chars),
-                            mask_identity_for_matching=args.mask_paper_identity,
                         )
                         # Provenance parity with the build path: the evaluation
                         # report must record the paper content hash so later
@@ -634,7 +551,7 @@ def main(argv: list[str] | None = None) -> int:
                     idea,
                     candidate_limit=max(1, args.candidate_limit),
                     idea_card=paper_input.idea_card if paper_input else None,
-                    mask_input_identity=bool(paper_input and (args.mask_paper_identity or paper_input.identity_masked_for_matching)),
+                    mask_input_identity=bool(paper_input and paper_input.identity_masked_for_matching),
                 )
                 if paper_input:
                     result["input_source"] = paper_input.source
@@ -663,7 +580,7 @@ def main(argv: list[str] | None = None) -> int:
                     "idea_id": idea.idea_id,
                     "input_file": str(input_path),
                     "input_type": input_kind,
-                    "identity_masked_for_matching": bool(paper_input and args.mask_paper_identity),
+                    "identity_masked_for_matching": bool(paper_input and paper_input.identity_masked_for_matching),
                     "result_file": str(result_path),
                     "report_json": str(report_json),
                     "report_markdown": str(report_markdown),
@@ -841,7 +758,6 @@ def main(argv: list[str] | None = None) -> int:
                 rebuild_taxonomy=args.rebuild_taxonomy,
                 resume_taxonomy=args.resume,
                 retry_review_tree=args.retry_review_tree,
-                scope_membership_mode=args.scope_membership_mode,
                 accept_over_limit=args.accept_over_limit,
             )
     else:

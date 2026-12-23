@@ -6140,7 +6140,7 @@
       "node_id": "leaf_78e7b77babe35309",
       "tree": "solution",
       "node_kind": "paper_leaf",
-      "label": "基于自调试的UT数据蒸馏与CoT压缩",
+      "label": "Self-debugging for unit test data distillation and chain-of-thought compression",
       "definition": "A data-distillation approach named Repo-Smith that uses guided test repair in a self-debugging loop to iteratively diagnose and fix generated tests, then compresses original and debugging CoTs into concise explanations aligned with correct tests.",
       "parent_id": "category_2f6fc91e48cbbf20",
       "semantic_rank": 4,

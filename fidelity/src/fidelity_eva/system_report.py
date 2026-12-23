@@ -1,4 +1,4 @@
-"""Pure Chinese report rendering; completion comes from execution_state."""
+"""English report rendering; completion comes from execution_state."""
 from __future__ import annotations
 import re
 from collections import Counter
@@ -40,7 +40,7 @@ def _safe_name(value: str) -> str:
     return cleaned or "case"
 
 
-#: Chinese labels for the status vocabulary and the consistency judgment the
+#: English labels for the status vocabulary and the consistency judgment the
 #: report derives from it: readers see Consistent/Partially Consistent; raw codes remain in
 #: the JSON.
 _CONSISTENCY_LABELS = {
@@ -93,11 +93,6 @@ _EXCLUDED_SECTIONS_PREFIX = "Paper sections excluded from input"
 
 def _consistency_label(status: str) -> str:
     return _CONSISTENCY_LABELS.get(status, status)
-
-
-def _cn_number(index: int) -> str:
-    numerals = "\u4e00\u4e8c\u4e09\u56db\u4e94\u516d\u4e03\u516b\u4e5d\u5341"
-    return numerals[index - 1] if 1 <= index <= len(numerals) else str(index)
 
 
 def _display_path(value: str) -> str:
@@ -236,7 +231,7 @@ def _commitment_rows(result: Any, block: Any, mapping: Any) -> list[dict[str, An
                                         else "The gap certificate has not been reconciled with the reviewed material.")
         questions = judgment.execution_evidence.get("open_questions", []) if judgment else []
         if not unresolved and status != "implemented":
-            unresolved = "；".join(str(item) for item in questions if item)
+            unresolved = "; ".join(str(item) for item in questions if item)
         own_gaps = [check for check in gaps if check.get("commitment_id") == commitment.commitment_id]
         not_connected = function_id and status == "partially_implemented" and any(
             check.get("kind") == "omission" and check.get("impact") == "function_not_called"
@@ -438,7 +433,7 @@ def _subject_line(result: system_fidelity.SystemFidelityResult) -> str:
         parts.append(f"Repository `{_display_path(result.repository.root)}`")
     if result.repository.repository_hash:
         parts.append(f"Repository fingerprint `{result.repository.repository_hash[:16]}...`")
-    return "，".join(parts) + "。"
+    return ", ".join(parts) + "."
 
 
 def _implementation_sentence(item: dict[str, Any]) -> str:
@@ -455,8 +450,8 @@ def _implementation_sentence(item: dict[str, Any]) -> str:
 
 def _trim_excluded_sections(caveat: str, shown: int = 5, limit: int = 200) -> str:
     """Keep the exclusion list short; a paper can leave out twenty-odd sections."""
-    prefix, separator, rest = caveat.partition("：")
-    entries = [item for item in rest.split("，") if item]
+    prefix, separator, rest = caveat.partition(": ")
+    entries = [item for item in rest.split(", ") if item]
     if not separator or (len(entries) <= shown and len(caveat) <= limit):
         return caveat
     return f"{prefix}: {', '.join(entries[:shown])}, among {len(entries)} sections"
@@ -502,11 +497,12 @@ def _conclusion_text(item: dict[str, Any]) -> str:
     text = item.get("rationale", "")
     for detail in item.get("unconfirmed_details", []):
         text = text.replace(detail, "")
-    sentences = re.split(r"(?<=[。！？；;])|[\n\r]+", text)
+    sentences = re.split(r"(?<=[\u3002\uff01\uff1f\uff1b;])|(?<=[.!?])\s+|[\n\r]+", text)
     pending = re.compile(r"\u5f85\u6838|\u5f85\u786e|\u5f85\u590d\u6838|\u672a\u6838\u5b9e|\u672a\u786e\u8ba4|\u5c1a\u672a\u786e\u8ba4|\u65e0\u6cd5\u786e\u8ba4|\u672a\u80fd\u786e\u8ba4|"
                          r"\u8bc1\u636e\u4e0d\u8db3|\u65e0\u6cd5\u5224\u65ad|\u65e0\u6cd5\u9a8c\u8bc1|\u672a\u9a8c\u8bc1|\u7f3a\u5c11\u8bc1\u636e|\u8865\u8bc1|"
-                         r"insufficient_evidence|not_reviewed", re.IGNORECASE)
-    return "".join(sentence.rstrip() for sentence in sentences
+                         r"insufficient[_ ]evidence|not[_ ]reviewed|unverified|unconfirmed|"
+                         r"cannot (?:confirm|verify)|pending (?:review|confirmation)", re.IGNORECASE)
+    return " ".join(sentence.strip() for sentence in sentences
                    if sentence.strip() and not pending.search(sentence)).strip()
 
 
@@ -519,13 +515,15 @@ def _recorded_differences(item: dict[str, Any]) -> list[str]:
         return []
     findings = []
     for text in [item.get("rationale", ""), *item.get("unconfirmed_details", [])]:
-        for clause in re.split(r"(?<=[。！？；;])|[\n\r]+", text):
+        for clause in re.split(r"(?<=[\u3002\uff01\uff1f\uff1b;])|(?<=[.!?])\s+|[\n\r]+", text):
             cleaned = _conclusion_text({"rationale": clause})
-            if (not cleaned or re.search(r"\u662f\u5426|\u53ef\u80fd|\u7591\u4f3c|\u4e0d\u786e\u5b9a|\u9700.{0,4}(?:\u6838|\u786e\u8ba4)|[?？]", cleaned)
+            if (not cleaned or re.search(r"\b(?:possible|possibly|whether|might|may|uncertain)\b", cleaned, re.I)
+                    or re.search(r"\b(?:no|not|without)\b[^.;]*\b(?:mismatch|discrepanc\w*|inconsisten\w*|differ\w*)\b", cleaned, re.I)
+                    or re.search(r"\u662f\u5426|\u53ef\u80fd|\u7591\u4f3c|\u4e0d\u786e\u5b9a|\u9700.{0,4}(?:\u6838|\u786e\u8ba4)|[?\uff1f]", cleaned)
                     or not re.search(r"\u8bba\u6587|\u7eb8\u9762|paper", cleaned, re.I)
                     or not re.search(r"\u4ee3\u7801|\u5b9e\u73b0|code|implementation", cleaned, re.I)
-                    or not re.search(r"\u4e0d\u4e00\u81f4|\u4e0d\u540c|\u4e0d\u76f8\u7b26|\u4e0d\u7b26|\u4f4e\u4e8e|\u9ad8\u4e8e|\u800c\u975e|instead of|differs? from", cleaned, re.I)
-                    or re.search(r"(?:\u6ca1\u6709|\u672a\u53d1\u73b0|\u4e0d\u5b58\u5728|\u5e76\u65e0)[^。！？；;]*(?:\u4e0d\u4e00\u81f4|\u4e0d\u540c|\u5dee\u5f02)", cleaned)):
+                    or not re.search(r"\u4e0d\u4e00\u81f4|\u4e0d\u540c|\u4e0d\u76f8\u7b26|\u4e0d\u7b26|\u4f4e\u4e8e|\u9ad8\u4e8e|\u800c\u975e|instead of|differs? from|inconsistent with|mismatch", cleaned, re.I)
+                    or re.search(r"(?:\u6ca1\u6709|\u672a\u53d1\u73b0|\u4e0d\u5b58\u5728|\u5e76\u65e0)[^\u3002\uff01\uff1f\uff1b;]*(?:\u4e0d\u4e00\u81f4|\u4e0d\u540c|\u5dee\u5f02)", cleaned)):
                 continue
             if cleaned not in findings:
                 findings.append(cleaned)
@@ -576,8 +574,8 @@ def _render_commitment_rows(item: dict[str, Any]) -> list[str]:
                   else commitment["unresolved"] if commitment["status"] != "implemented" else "—")
         label = "Defined but disconnected" if commitment.get("not_connected") else _consistency_label(commitment["status"])
         if function_units:
-            locations = "；".join(commitment.get("function_locations", [])) or "—"
-            calls = "；".join(commitment.get("call_locations", [])) or "—"
+            locations = "; ".join(commitment.get("function_locations", [])) or "—"
+            calls = "; ".join(commitment.get("call_locations", [])) or "—"
             rows.append(f"| {_md(commitment['statement'])} | {_md(locations)} | {_md(calls)} | {label} | {_md(detail or '—')} |")
         else:
             rows.append(f"| {_md(commitment['statement'])} | {label} | {_md(detail or '—')} |")
@@ -611,7 +609,7 @@ def _render_independent_gaps(item: dict[str, Any]) -> list[str]:
     if not checks:
         return []
     rows = ["**Confirmed commitment gaps:**", ""]
-    rows.extend(f"- {_md(check['gap'])}：{_md(check['capability_loss'])}" for check in checks)
+    rows.extend(f"- {_md(check['gap'])}: {_md(check['capability_loss'])}" for check in checks)
     locations = list(dict.fromkeys(location for check in checks for location in check["code_locations"]))
     if locations:
         rows.extend(["", "**Code evidence for gaps:** " + "; ".join(f"`{_md(value)}`" for value in locations)])
@@ -654,7 +652,7 @@ def _render_report_item(index: int, item: dict[str, Any]) -> list[str]:
             label = ("Function-level gaps (block meets the majority threshold)" if item.get("majority_confirmed") else
                      "Implementation gaps within the reviewed scope" if item["status"] in {"not_found", "not_found_in_scope"}
                      else "Confirmed implementation gaps")
-            rows.extend([f"**{label}：**", ""])
+            rows.extend([f"**{label}:**", ""])
             rows.extend(f"- {_md(stage)}" for stage in gaps)
             rows.append("")
         rows.extend([f"**Function presence: {_consistency_label(item['status'])}.**", ""])
@@ -721,7 +719,7 @@ def render_system_fidelity_report(result: system_fidelity.SystemFidelityResult) 
         lines.extend([f"This run lists **{len(all_items)} capability blocks**.", ""])
     capabilities = execution_summary(result)["major_capability_summary"]
     if capabilities["has_confirmed_major_gap"]:
-        names = "、".join(dict.fromkeys(gap["name"] for gap in capabilities["gaps"]))
+        names = ", ".join(dict.fromkeys(gap["name"] for gap in capabilities["gaps"]))
         lines.extend(["**Main capability review: confirmed critical capability gaps.**", "",
                       f"Affected capabilities: {_md(names)}. See Section 5 for losses and code evidence; module-count coverage does not offset these gaps.", ""])
     elif capabilities["status"] == "insufficient_evidence":
@@ -815,7 +813,7 @@ def render_system_fidelity_report(result: system_fidelity.SystemFidelityResult) 
             losses = list(dict.fromkeys(check["capability_loss"] for check in item.get("confirmed_core_gaps", [])))
             if losses:
                 lines.extend(["**Capability loss:** " + _md("; ".join(losses)), ""])
-            rationale = (_conclusion_text({"rationale": "；".join(
+            rationale = (_conclusion_text({"rationale": "; ".join(
                 check["explanation"] for check in item.get("confirmed_core_gaps", []))}) or _conclusion_text(item))
             if structural and rationale:
                 lines.extend(["**Rationale:** " + _md(rationale), ""])

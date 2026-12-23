@@ -144,18 +144,18 @@ def check_crypto(data_dir: str) -> dict:
 
 def check_llm(data_dir: str) -> dict:
     """Report configuration presence without model calls or plaintext key access."""
-    result: dict = {"ok": True, "profiles": {}, "execution": {}}
+    result: dict = {"ok": True, "profiles": {}, "memory_errors": []}
     try:
         os_env = __import__("os").environ
         os_env["RESEARCH_EVA_DATA"] = data_dir
-        from research_eva import execution, model_config
+        from research_eva import runs, model_config
 
         for name, profile in model_config.profiles().items():
             result["profiles"][name] = {
                 "configured": bool(profile.get("configured")),
                 "missing": [str(m) for m in profile.get("missing", [])],
             }
-        result["execution"] = execution.status()
+        result["memory_errors"] = runs.environment_errors("effectiveness", {"mode": "plan"})
     except Exception as exc:  # noqa: BLE001
         result["error"] = f"{type(exc).__name__}: {exc}"
         result["ok"] = False

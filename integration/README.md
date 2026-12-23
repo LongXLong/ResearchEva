@@ -44,7 +44,7 @@ Configure OpenAlex, Semantic Scholar, arXiv, or IEEE for new-landscape construct
 | Idea Novelty: reuse | Frozen Research Landscape and paper or idea | Historical matches and novelty assessment |
 | Idea Novelty: build | Research area and paper-derived or manually entered seed idea | Constructed landscape and assessment |
 
-Execution mode is disabled in the integrated workbench until an isolated executor is available. Plans are not executed experiments, and paper-mode coverage does not reproduce reported results. Configure private evaluation knowledge as described in [PRIVATE_MEMORY.md](../docs/PRIVATE_MEMORY.md).
+Both Idea Effectiveness modes use the bundled [vector memory](../validity/README.md). Neither runs experiments or executes uploaded code. The offline preview in plan mode runs locally without credentials. Normal model-backed modes require a configured connection.
 
 For new landscapes, a paper-derived seed must have a unique main contribution. Extraction failures stop construction rather than falling back to manual input. The seed paper is excluded by recognized identity (normalized title/DOI), with exclusions archived; unrecognized title variants can remain. Uploaded and previously validated landscape sources are mutually exclusive.
 
@@ -53,7 +53,3 @@ For new landscapes, a paper-derived seed must have a unique main contribution. E
 The default data directory is `integration/data/`. Runs preserve input snapshots, logs, command records, model snapshots, outputs, and manifests. A failed module does not remove completed reports from other modules. Lightweight progress polling uses run IDs and timestamps; detailed projections load separately. Historical selections survive refreshes, and late responses cannot overwrite newer selections.
 
 Useful API routes include `GET /api/runtime/readiness`, `GET /api/evaluations/:id/readiness`, and `GET /api/evaluations/:id/runs/:run`. Consult `research_eva/api.py` for the complete interface. The module entry points are registered by their respective packages, not duplicated by integration.
-
-## Verification
-
-See [current release validation](../docs/VALIDATION.md) and [historical acceptance scope](ACCEPTANCE.md). Offline tests use synthetic fixtures or local endpoints unless explicitly documented otherwise. They do not establish the quality of a real provider's assessment.

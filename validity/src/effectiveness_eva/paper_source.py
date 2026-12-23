@@ -15,13 +15,13 @@ from effectiveness_eva.core.logging_utils import task_label
 
 logger = logging.getLogger(__name__)
 
-SECTION_NUMBER = re.compile(r"^(?:\d+(?:\.\d+)*\.?|[IVX]+\.?)\s+[A-Z\u4e00-\u9fff]")
+SECTION_NUMBER = re.compile(r"^(?:\d+(?:\.\d+)*\.?|[IVX]+\.?)\s+[A-Z]")
 SEMANTIC_HEADING = re.compile(
     r"^(?:(?:\d+(?:\.\d+)*\.?|[IVX]+\.?)\s+)?(?:introduction|"
     r"experimental\s+(?:results|evaluation|setup)|experiments?|evaluation|"
     r"empirical\s+(?:study|results)|user\s+stud(?:y|ies)|case\s+stud(?:y|ies)|"
     r"performance\s+evaluation|implementation\s+and\s+evaluation|"
-    r"results\s+and\s+discussion|\u5f15\u8a00|\u5b9e\u9a8c|\u8bc4\u4f30|\u8bc4\u6d4b)\b", re.I,
+    r"results\s+and\s+discussion)\b", re.I,
 )
 
 
@@ -84,7 +84,7 @@ def resolve_paragraph_ids(document: Any, allowed, task: str) -> list[tuple[str, 
     visit(document)
     if corrections:
         logger.warning("%s | Corrected page prefixes in evidence paragraph IDs: count=%d, IDs=%s.", task_label(task), len(corrections),
-                       "；".join(f"{old}→{new}" for old, new in corrections))
+                       "; ".join(f"{old}→{new}" for old, new in corrections))
     return corrections
 
 

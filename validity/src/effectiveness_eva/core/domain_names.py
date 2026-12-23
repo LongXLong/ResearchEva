@@ -43,15 +43,3 @@ DOMAIN_PATHS = {
     "cs_formal_methods_automated_reasoning": "Computer Science / Theoretical Computer Science and Formal Methods / Formal Methods and Automated Reasoning",
     "cs_systems_realtime_embedded": "Computer Science / Computer Systems / Real-Time and Embedded Systems",
 }
-
-
-def domain_display_path(item):
-    """Prefer an explicit English path, then the verified ID mapping.
-
-    Custom private taxonomies should provide domain_path_en for localized labels.
-    An unknown localized path is represented by its stable ID, not guessed.
-    """
-    import re
-    identifier = item["domain_id"]
-    path = item.get("domain_path_en") or DOMAIN_PATHS.get(identifier) or item.get("domain_path", "")
-    return identifier if re.search(r"[\u3400-\u9fff]", path) else path or identifier

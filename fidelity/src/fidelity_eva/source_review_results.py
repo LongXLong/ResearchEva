@@ -278,8 +278,8 @@ def _settle_absent_capabilities(ctx: Any, block: Any, merged: Any) -> Any:
 #: unconfirmed call deliberately does not match: a defined function whose call
 #: stayed unproven is not a missing function.
 _MISSING_DEFINITION = re.compile(
-    r"\u51fd\u6570\u5b9a\u4e49[^。；;]{0,24}(?:\u672a|\u6ca1\u6709|\u65e0\u6cd5|\u5c1a\u672a|\u4e0d\u80fd|\u4e0d\u5b58\u5728|\u7f3a\u5c11|\u7f3a\u5931)"
-    r"|(?:\u672a|\u6ca1\u6709|\u65e0\u6cd5|\u5c1a\u672a|\u4e0d\u80fd|\u4e0d\u5b58\u5728|\u7f3a\u5c11|\u7f3a\u5931)[^。；;]{0,24}\u51fd\u6570\u5b9a\u4e49"
+    r"\u51fd\u6570\u5b9a\u4e49[^\u3002\uff1b;]{0,24}(?:\u672a|\u6ca1\u6709|\u65e0\u6cd5|\u5c1a\u672a|\u4e0d\u80fd|\u4e0d\u5b58\u5728|\u7f3a\u5c11|\u7f3a\u5931)"
+    r"|(?:\u672a|\u6ca1\u6709|\u65e0\u6cd5|\u5c1a\u672a|\u4e0d\u80fd|\u4e0d\u5b58\u5728|\u7f3a\u5c11|\u7f3a\u5931)[^\u3002\uff1b;]{0,24}\u51fd\u6570\u5b9a\u4e49"
     r"|(?:no|not|never|cannot|can\s?not|can't|unable\s+to)\s+(?:\w+\s+){0,4}(?:definition|defined)"
     r"|definition[^.;]{0,24}(?:not|missing|absent|unavailable|never)",
     re.IGNORECASE,

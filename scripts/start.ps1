@@ -355,4 +355,4 @@ Write-Host 'Workbench URL: ' -NoNewline
 Write-Host "http://127.0.0.1:$FrontendPort/plan5/" -ForegroundColor Green
 Write-Host 'Stop with: scripts\stop.ps1'
 Write-Host "Log directory: $logDir"
-Write-Host 'First use: open Model connections to add an LLM service. You can browse the interface without one.'
+Write-Host 'Try the offline planning preview without credentials, or add a service under Model connections.'

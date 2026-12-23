@@ -25,7 +25,6 @@ TASK_LABELS = {
     "phase0_to_plan_annotation": "Plan interface annotation",
     "plan_generation": "Plan generation",
     "reference_annotation": "Reference experiment annotation",
-    "plan_alignment": "Plan alignment",
     "author_plan_assessment": "Reported experiment assessment",
     "report_generation": "Report generation",
 }
@@ -52,7 +51,7 @@ def redact_text(text: str, api_key: str = "") -> str:
 def public_log_text(text: str, api_key: str = "") -> str:
     """Hide connection addresses as well as credentials in public errors."""
     text = redact_text(text, api_key)
-    text = re.sub(r"https?://[^\s\"'<>，。；）】]+", "[address hidden]", text, flags=re.I)
+    text = re.sub(r"https?://[^\s\"'<>]+", "[address hidden]", text, flags=re.I)
     return re.sub(r"\bhost\s*=\s*(['\"])[^'\"]*\1", "host=[address hidden]", text, flags=re.I)
 
 
@@ -70,7 +69,7 @@ class EffectivenessLogFormatter(logging.Formatter):
             stage, message = "System", record.getMessage()
         rendered.stage = stage
         paper = CURRENT_PAPER.get()
-        rendered.msg, rendered.args = (f"{paper}：{message}" if paper else message), ()
+        rendered.msg, rendered.args = (f"{paper} - {message}" if paper else message), ()
         text = super().format(rendered)
         for key in self.secrets or ("",):
             text = public_log_text(text, key)

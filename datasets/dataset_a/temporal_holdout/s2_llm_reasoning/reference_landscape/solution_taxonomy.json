@@ -15389,7 +15389,7 @@
           "year": 2024,
           "venue": "arXiv (Cornell University)",
           "source_location": "3.2 Contrast Inter-Perspective Discrepancies",
-          "quote": "The LLM compares results 1, 2, and 5, and identifies that their primary differences lie in the use of different verbs to express \"被枪毙\"."
+          "quote": "The LLM compares results 1, 2, and 5, and identifies that their primary differences lie in the use of different verbs to express \"to be executed by shooting\"."
         },
         {
           "paper_id": "w4390647700",
@@ -15494,7 +15494,7 @@
       "tree": "solution",
       "node_kind": "paper_leaf",
       "label": "Executable intent–constraint representation as search controller",
-      "definition": "A structured intermediate representation that converts each reasoning step into an 〈intent, constraint〉pair, where the constraint is an executable predicate evaluated by a domain validator. These constraints restrict the feasible action set Aκt(s) ⊆ A(s) prior to node expansion in search, transforming reasoning from descriptive rationale into a real-time control mechanism.",
+      "definition": "A structured intermediate representation that converts each reasoning step into an ⟨intent, constraint⟩pair, where the constraint is an executable predicate evaluated by a domain validator. These constraints restrict the feasible action set Aκt(s) ⊆ A(s) prior to node expansion in search, transforming reasoning from descriptive rationale into a real-time control mechanism.",
       "parent_id": "category_10f9c5c9efd81371",
       "semantic_rank": 3,
       "splitting_dimension": "",
@@ -17880,7 +17880,7 @@
           "year": 2024,
           "venue": "arXiv",
           "source_location": "4.2 Rounds-Scheduled Strategy",
-          "quote": "Inspired by process scheduling in operating system management, which utilizes the First-Come-First-Serve (FCFS) scheduling policy for all re- 4 v1 v1 c3 + How many duck much c1 + How many eggs c1 + How many eggs Draft Model 1 Draft Model 2 Draft Model 3 c1 Queue （FCFS） Target Model Target Model Target Model c2 c2 + What is total c3 + How many duck c3 c1 + How many eggs c2 + What is total c3 + How many duck c2 + What is total the Draft Model 2 Draft Model 3 Target Model Draft Model 1 it0 it0 v1 it1 it2 it0 it1 v3 it1 v2 v1 it2 v3 it2 it3 v2 v2 v3 it3 v3 v2 it3 it4 v3 Time (a) (b) Figure 3: (a) The scenario where the target model manages the verification of target models at the beginning; (b) Overall scheduling diagram for one target model and three draft models."
+          "quote": "Inspired by process scheduling in operating system management, which utilizes the First-Come-First-Serve (FCFS) scheduling policy for all re- 4 v1 v1 c3 + How many duck much c1 + How many eggs c1 + How many eggs Draft Model 1 Draft Model 2 Draft Model 3 c1 Queue (FCFS) Target Model Target Model Target Model c2 c2 + What is total c3 + How many duck c3 c1 + How many eggs c2 + What is total c3 + How many duck c2 + What is total the Draft Model 2 Draft Model 3 Target Model Draft Model 1 it0 it0 v1 it1 it2 it0 it1 v3 it1 v2 v1 it2 v3 it2 it3 v2 v2 v3 it3 v3 v2 it3 it4 v3 Time (a) (b) Figure 3: (a) The scenario where the target model manages the verification of target models at the beginning; (b) Overall scheduling diagram for one target model and three draft models."
         }
       ],
       "created_at": "2026-09-30T17:58:53.326165Z",

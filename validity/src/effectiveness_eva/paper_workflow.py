@@ -1,4 +1,4 @@
-"""Reusable production paper workflow; E3 adds its own comparison and statistics."""
+"""Paper assessment with compatible stage checkpoints."""
 
 from __future__ import annotations
 
@@ -108,9 +108,9 @@ def idea_revision() -> str:
 def generation_revision() -> str:
     from effectiveness_eva.stages.phase0_to_plan import runner
     from effectiveness_eva.core import contracts
-    from effectiveness_eva.core import research_rules
+    from effectiveness_eva.core import research_rules, domain_names, vector_memory
     files = [Path(runner.__file__), Path(contracts.__file__), Path(research_rules.__file__),
-             *sorted(runner.LTM_DIR.rglob("*.json"))]
+             Path(domain_names.__file__), Path(vector_memory.__file__), *sorted(runner.LTM_DIR.glob("*.f32"))]
     return digest({"planner_inputs": [(str(p.relative_to(runner.LTM_DIR)) if p.is_relative_to(runner.LTM_DIR) else p.name,
                     hashlib.sha256(p.read_bytes()).hexdigest()) for p in files],
                    "paper_planning": inspect.getsource(generate_plan)})
@@ -123,7 +123,7 @@ def generate_plan(idea: dict, folder: Path, client, max_tokens: int) -> dict:
     atomic_json(idea_path, planning_input(idea))
     wm = WorkingMemory()
     ctx = PipelineContext(proposal_path=idea_path, output_dir=folder, llm=client,
-                          allow_plan_fallback=False, isolate_workspace=False, plan_max_tokens=max_tokens)
+                          allow_plan_fallback=False, plan_max_tokens=max_tokens)
     run_to_plan(wm, ctx, folder / "to_plan")
     document = read_json(folder / "to_plan/evaluation_plan.json")
     links = {entry["experiment_id"]: entry for entry in document["structured_plan"].get("experiment_interface", [])}
@@ -152,11 +152,12 @@ def ensure_planning_exports(idea: dict, document: dict, folder: Path) -> None:
     try:
         wm.load(path)
         saved = wm.get_node("evaluation_plan", document["schema_version"]) or {}
-        if wm.is_phase_completed("to_plan") and all(saved.get(k) == v for k, v in expected.items()):
+        if (wm.is_phase_completed("to_plan") and all(saved.get(k) == v for k, v in expected.items())
+                and saved.get("long_term_memory") == document["long_term_memory"]):
             return
     except (OSError, ValueError, TypeError, KeyError, AttributeError):
         pass
-    # A changed or missing plan state must not retain execution facts from an old plan.
+    # A changed or missing plan state must not retain content from an old plan.
     wm = WorkingMemory()
     wm.upsert("evaluation_plan", document["schema_version"], {
         **expected, "long_term_memory": document["long_term_memory"],

@@ -220,10 +220,10 @@ def score_level(adjusted: float | None, conflicts: list[Any]) -> tuple[str | Non
     if adjusted is None:
         return None, ["No scorable functions; unreviewed items are not treated as missing. Score and grade remain empty."]
     if adjusted < WHITE_THRESHOLD:
-        return "white", ["adjusted_score < 0.4。"]
+        return "white", ["adjusted_score < 0.4."]
     if adjusted >= BLACK_THRESHOLD:
         return "black", ["adjusted_score >= 0.8; functions receive equal weight. Core or required flags do not gate the grade."]
-    return "half", ["0.4 <= adjusted_score < 0.8。"]
+    return "half", ["0.4 <= adjusted_score < 0.8."]
 
 
 def _aggregate_result(value: Any, *, facts_type: type[SavedFacts] = SavedFacts) -> dict[str, Any]:

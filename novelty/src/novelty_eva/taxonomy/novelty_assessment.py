@@ -105,7 +105,7 @@ def assess_novelty_from_payload(decision: dict[str, object]) -> TaxonomyNoveltyA
 
 
 def assessment_display(assessment: TaxonomyNoveltyAssessment) -> dict[str, str]:
-    """Return the stable Chinese presentation fields shared by reports and workbench views."""
+    """Return the stable English presentation fields shared by reports and workbench views."""
     novelty_type = assessment.novelty_type.value
     novelty_status = assessment.novelty_status.value
     novelty_location = assessment.novelty_location.value

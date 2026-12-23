@@ -9466,7 +9466,7 @@
       "node_id": "leaf_6526dab06f20565a",
       "tree": "problem",
       "node_kind": "paper_leaf",
-      "label": "缺乏高质量、带忠实推理的文件级单元测试训练数据",
+      "label": "Lack of high-quality file-level unit test training data with faithful reasoning",
       "definition": "Unit-test generation models need training data that includes complete, correct file-level test files and faithful chain-of-thought explanations, but repository-mined tests lack developer CoTs and LLM-distilled CoTs are often incorrect or incomplete.",
       "parent_id": "category_fda23a524a2ed588",
       "semantic_rank": 5,
@@ -10211,8 +10211,8 @@
       "node_id": "leaf_5bdbf4a1b8e8cfe3",
       "tree": "problem",
       "node_kind": "paper_leaf",
-      "label": "缺少面向时间敏感热修复的可复现评测基准",
-      "definition": "研究对象是生产环境中的 hot fix（针对时间关键问题的紧急、未计划变更），现有软件修复/调试基准主要覆盖一般 bug 修复，而没有专门聚焦 hot fix 场景的标准化、可复现评测资源。",
+      "label": "Lack of a reproducible benchmark for time-critical hot fixes",
+      "definition": "Hot fixes are urgent, unplanned changes that address time-critical problems in production. Existing software repair and debugging benchmarks focus on general bug fixes, leaving a need for a standardized, reproducible evaluation resource specific to hot fixes.",
       "parent_id": "category_851833ee005527f4",
       "semantic_rank": 6,
       "splitting_dimension": "",
@@ -10220,7 +10220,7 @@
       "exclusion_criteria": "",
       "paper_id": "2510_07529v1",
       "contribution_id": "primary",
-      "summary": "论文指出 hot fixes are urgent, unplanned changes and that \"no existing evaluation benchmark focuses specifically on hot fixes,\" leaving a gap for studying their unique characteristics and evaluating repair/debugging tools.",
+      "summary": "The paper notes that hot fixes are urgent, unplanned changes and that \"no existing evaluation benchmark focuses specifically on hot fixes,\" leaving a gap for studying their unique characteristics and evaluating repair/debugging tools.",
       "evidence": [
         {
           "paper_id": "2510_07529v1",

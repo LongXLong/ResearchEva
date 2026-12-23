@@ -4,7 +4,7 @@ import json, os, re, shutil, subprocess, sys, time, hashlib
 from pathlib import Path
 import psutil
 from . import storage as s, runs as r, adapters as a
-from . import model_config, execution
+from . import model_config
 from . import module_entry
 
 def _secret_values(env):
@@ -248,7 +248,7 @@ def workflow(run):
     reserved_models=json.loads(run.get('queue_models') or '[]')
     if reserved_models and r.queue_models(resolved)!=reserved_models:
         raise ValueError('Resolved model changed while queued; restart the run to assign the correct model queue')
-    if not resolved['configured']: raise ValueError('；'.join(resolved['missing']))
+    if not resolved['configured']: raise ValueError('; '.join(resolved['missing']))
     r.save_json(directory/'model_snapshot.json',model_config.snapshot(module,resolved,captured=s.now()))
     if module=='fidelity':
         s.validate_inputs(materials,paths)
@@ -293,18 +293,17 @@ def workflow(run):
                         shutil.copy2(archived/name,output/name)
                 command.append('--resume')
                 r.event(run['id'],'Checking stage checkpoints from previous effectiveness run: '+previous['id'])
+        elif mode == 'plan':
+            command += ['--proposal', path('proposal'), '--plan-only']
         else:
-            command+=['--proposal',path('proposal')]
-            if mode=='plan': command+=['--plan-only']
-            else:
-                if settings.get('execution_confirmed') is not True: raise ValueError('Script execution has not been confirmed')
-                execution.require()
-                command+=['--code-root',path('code_root'),'--workspace-root',str(directory/'output'/'workspace'),'--sandbox-type','subprocess']
+            raise ValueError('Choose either paper assessment or proposal planning.')
         command.extend(model_config.effectiveness_cli_options(settings,resolved))
-        execute(run,command,'Paper validation requirement assessment' if mode=='paper' else 'Evaluation plan generation' if mode=='plan' else 'Validation script workflow',
-                model_config.child_environment('effectiveness',settings,resolved))
+        execute(run,command,'Paper validation requirement assessment' if mode=='paper' else 'Evaluation plan generation',
+                model_config.child_environment('effectiveness',settings,resolved),
+                model_config.child_env_removals('effectiveness', settings))
         projected=a.effectiveness(output,mode)
-        status='planned' if mode=='plan' else 'completed_with_issues' if mode=='execute' and (not projected['measured_results'] or projected['health'].get('failed_runs')) else 'completed'
+        projected['offline'] = mode == 'plan' and settings.get('offline') is True
+        status='planned' if mode=='plan' else 'completed'
         return projected,status
     mode=run['mode']
     # Validate the model profile for this exact novelty mode before any CLI call.
@@ -324,7 +323,7 @@ def workflow(run):
         # configuration edits must not touch this snapshot or the running build.
         r.save_json(directory/'literature_snapshot.json',literature.snapshot(literature_config,captured=s.now()))
         problems=literature.errors(literature_config)
-        if problems: raise ValueError('；'.join(problems))
+        if problems: raise ValueError('; '.join(problems))
         r.update(run['id'],stage='Literature retrieval preflight')
         r.event(run['id'],'Checking selected retrieval services without LLM calls or full-text count verification')
         report=literature.check(literature_config)
@@ -511,12 +510,14 @@ def main(rid):
             r.reconcile()
             next_reconcile=time.monotonic()+5
         time.sleep(.5)
-    r.event(rid,'Required models are available; starting this module')
+    settings = json.loads(queued['config'])['settings']
+    preview = queued['module'] == 'effectiveness' and queued['mode'] == 'plan' and settings.get('offline') is True
+    r.event(rid, 'Starting offline planning with local vectors' if preview else 'Starting the selected model workflow')
     run=r.get(rid); directory=r.run_dir(run); output=directory/'output'; result=None
     try:
         result,status=workflow(run); r.save_json(directory/'projection.json',result)
         r.save_json(directory/'artifacts.json',a.index_artifacts(directory))
-        r.update(rid,status=status,stage='Plan generated' if status=='planned' else 'Original results published'); r.event(rid,'Exit status and required artifacts validated; results belong to this run')
+        r.update(rid,status=status,stage='Plan generated' if status=='planned' else 'Original results published'); r.event(rid, 'Plan and supporting files verified' if status == 'planned' else 'Report and supporting files verified')
     except Exception as exc:
         fresh=r.get(rid); message=f'Stage {fresh["stage"]}: {exc}'
         resumable=isinstance(exc,BuildFailure) and bool(exc.run_status)

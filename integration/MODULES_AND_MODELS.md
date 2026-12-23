@@ -10,7 +10,7 @@ Plan mode accepts a research proposal and generates a structured evaluation plan
 
 Paper mode extracts the research idea and reported experiments, generates validation requirements, and compares reported evidence with each requirement along four dimensions: claim, objective, key experimental factors, and evidence-producing procedure. It exports `plan.json`, `author_experiments.json`, `assessment.json`, `paper_source.json`, and `report.md`. Coverage is labeled Fully covered, Partially covered, or Insufficient evidence. These are assessments of paper-reported evidence, not independent reproductions.
 
-The legacy module contains script-planning/execution stages, but the integrated workbench blocks execution mode because an isolated executor is not established. Private knowledge must be configured separately; see [private memory](../docs/PRIVATE_MEMORY.md).
+Both modes use the bundled [vector memory](../validity/README.md). Neither runs experiments or executes uploaded code.
 
 ## Idea Novelty
 
@@ -37,4 +37,4 @@ Service defaults use module-specific addresses (`FIDELITY_BASE_URL`, `EFFECTIVEN
 
 ## Typical workflow
 
-Upload materials, choose modes and model connections, check readiness, run the ready modules, inspect judgments and evidence, and download reports. Drafts may be incomplete. Reruns preserve earlier outputs. Composite scoring is separate from module execution and depends on the available evidence and scoring gates. See [current validation](../docs/VALIDATION.md) for what has actually been tested.
+Upload materials, choose modes and model connections, check readiness, run the ready modules, inspect judgments and evidence, and download reports. Drafts may be incomplete. Reruns preserve earlier outputs. Composite scoring is separate from module execution and depends on the available evidence and scoring gates.

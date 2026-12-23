@@ -1,23 +1,29 @@
-# ResearchEva evaluation data
+# ResearchEva data
 
-This directory separates reference inputs, annotations, and recorded evaluation outputs. The repository does not contain installed dependencies, local credentials, task databases, or duplicate dataset exports.
+The collections below correspond to distinct analyses in the paper. Each directory includes a data card explaining its inputs, labels, and limits.
 
-| Collection | Paper experiment | Contents | Size |
-| --- | --- | --- | --- |
-| [Dataset A](dataset_a/README.md) | Idea Novelty | Reference landscapes and held-out paper manifests | 2,563 papers across five areas |
-| [Dataset B](dataset_b/README.md) | Code Fidelity | Paper/repository manifest and reference Capability Blocks | 43 papers; 207 blocks |
-| [Dataset C](dataset_c/README.md) | Idea Effectiveness | Paper manifest and reference experiments | 200 papers; 1,683 new experiments |
-| [AAAR-1.0](aaar_1_0/README.md) | External experiment-planning comparison | ExperimentDesign inputs and reference outputs | 100 papers; 570 experiments |
-| [Real artifacts](real_artifacts/README.md) | Real-artifact assessment | Score summary and one ARIS case report bundle | 25 cases; 22 scored |
+| Collection | Unit of analysis | Released material |
+| --- | --- | --- |
+| [Workflow audit](motivation/README.md) | 16 runs, eight systems, two tasks | Observations transcribed from Table 1 |
+| [Dataset A · Idea Novelty](dataset_a/README.md) | Five areas and two hold-out protocols | Ten frozen Research Landscapes and test manifests. Random Hold-out uses 2,307 reference and 256 test papers. Temporal Hold-out uses 2,072 reference and 491 test papers. |
+| [Dataset B · Code Fidelity](dataset_b/README.md) | 43 paper–repository pairs | Repository links and 207 human-reference Capability Blocks |
+| [Dataset C · Idea Effectiveness](dataset_c/README.md) | 200 papers across ten areas | 1,683 new experiments and six reviews of prior work, with evidence passages |
+| [AAAR-1.0 · ExperimentDesign](aaar_1_0/README.md) | 100 papers | Evaluation inputs and 570 reference experiments |
+| [Real AutoResearch artifacts](real_artifacts/README.md) | 25 cases across three areas | 22 scored cases, three without a manuscript, and one example proposal |
 
-Two Dataset A splits refer to the same literature collection; do not add their sizes together. AAAR-1.0 is separate from Dataset C. The 25 real-artifact cases are separate from the 16 runs in the paper's motivation study.
+## Using the collections
 
-## Evidence and reproducibility
+- Treat the two Dataset A protocols separately. Adding their counts would double-count shared papers. For the workbench, supply one `reference_landscape/` folder with the paper or research idea to assess.
+- For Dataset B, distinguish reference blocks used to evaluate extraction from labels assigned to system outputs. The latter require separate human and system judgments.
+- Do not pass reference experiments to the planner as part of the idea. Dataset C and AAAR-1.0 are independent collections.
+- The workflow audit and the 25-case evaluation use different protocols. The [example proposal](real_artifacts/aris_proposal.json) is a planning input. The score table records historical assessments.
 
-Reference annotations alone do not reproduce model predictions. Each dataset card states which materials are present and which additional materials are needed to reproduce the corresponding experiment. No absent annotation or prediction has been reconstructed from a summary statistic.
+## Provenance and integrity
 
-English translations are derivative representations. Stable identifiers, numeric values, formulas, source URLs, and the distinction between reference labels and system predictions must be retained. Translation does not constitute reannotation or a new evaluation run. The local preparation process preserves the original files outside this publication tree.
+English translations preserve the identifiers used for joining records. Some descriptions were translated locally with machine assistance. Consult the linked papers or evidence excerpts when exact technical wording matters. The cards document adaptations and missing materials. The release does not include all original papers, repository snapshots, model responses, or run logs.
 
-## Third-party material
+[SHA256SUMS](SHA256SUMS) covers the distributed data files, excluding Markdown and the checksum file itself. Paths are relative to this directory. To verify them on a system with GNU coreutils, run `sha256sum -c SHA256SUMS` from `datasets/`.
 
-Dataset records may contain third-party paper text, quotations, metadata, and benchmark annotations. Their applicable rights and source terms remain separate from the ResearchEva code license. Inclusion here does not grant additional rights to the underlying papers, repositories, or third-party benchmarks. See [data rights](../docs/DATA_RIGHTS.md).
+## Data attribution
+
+This release includes research metadata, annotations, paper excerpts, and a subset of AAAR-1.0 ExperimentDesign. Third-party materials remain subject to their original licenses and terms of use, including when translated. Retain source links and credits, and check the applicable terms before redistributing these materials.

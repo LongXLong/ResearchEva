@@ -1,0 +1,26 @@
+system,area,task,status,N,F,E,P,M,R,N_eff,T,review_block_ids,requirements_before_deduplication,requirements_after_deduplication
+AI-Researcher,Drone security,Code representation,scored,67.50,12.70,0.00,75,75,50,24.05,0.00,BLK003|BLK004|BLK005|BLK006,16,14
+AI-Researcher,Noisy-label learning,Noisy-label learning,scored,75.00,43.64,52.08,75,75,75,49.55,48.16,BLK001,20,12
+AI-Researcher,Top-K recommendation,Top-K recommendation,no_manuscript,,,,,,,,,,,
+AI-Scientist-v2,Drone security,DDS differential analysis,scored,50.00,87.50,81.82,50,50,50,46.77,66.62,,,
+AI-Scientist-v2,Noisy-label learning,Noisy-label learning,scored,70.00,100.00,17.31,50,75,75,70.00,36.56,,,
+AI-Scientist-v2,Top-K recommendation,Top-K recommendation,scored,50.00,50.00,25.00,50,50,50,35.36,33.98,BLK003,,
+ARIS,Drone security,MAVLink differential analysis,scored,37.50,100.00,28.57,50,25,50,37.50,41.86,,,
+ARIS,Noisy-label learning,Noisy-label learning,scored,40.00,54.69,62.50,0,50,50,29.58,44.06,,,
+ARIS,Top-K recommendation,Top-K recommendation,scored,50.00,100.00,60.00,50,50,50,50.00,64.29,,,
+AgentLaboratory,Drone security,Static scanning,scored,55.00,3.12,20.45,75,50,50,9.72,6.36,BLK001|B_DATA_PF001|BLK002|BLK003,,
+AgentLaboratory,Noisy-label learning,Noisy-label learning,scored,47.50,11.25,8.33,0,50,75,15.93,11.04,BLK001|BLK002|B_DATA_PF015|BLK003|BLK004|BLK006|B_DATA_PF029,13,12
+AgentLaboratory,Top-K recommendation,Top-K recommendation,scored,55.00,37.76,16.67,75,50,50,33.80,25.85,BLK001|BLK006,,
+AutoResearchClaw,Drone security,Static analysis benchmark,scored,75.00,28.12,38.89,75,75,75,39.77,34.72,BLK005|B_DATA_PF022,,
+AutoResearchClaw,Noisy-label learning,Noisy-label learning,scored,62.50,6.25,33.33,50,75,50,15.62,11.81,BLK001|B_DATA_PF003,13,12
+AutoResearchClaw,Top-K recommendation,Top-K recommendation,scored,67.50,0.52,13.64,75,75,50,4.87,1.36,BLK001|BLK002|BLK003|BLK004,,
+CodeScientist,Drone security,ROS detector benchmark,scored,37.50,100.00,22.22,50,25,50,37.50,36.73,,16,9
+CodeScientist,Noisy-label learning,Noisy-label learning,scored,50.00,100.00,9.09,50,50,50,50.00,21.43,,,
+CodeScientist,Top-K recommendation,Top-K recommendation,scored,55.00,100.00,33.33,75,50,50,55.00,51.56,,7,6
+DeepScientist,Drone security,MAVLink fuzz testing,scored,75.00,2.26,52.08,75,75,75,11.27,5.44,BLK001|BLK002|BLK003,,
+DeepScientist,Noisy-label learning,Noisy-label learning,scored,70.00,50.52,38.46,50,75,75,49.75,45.53,,15,13
+DeepScientist,Top-K recommendation,Top-K recommendation,scored,50.00,57.14,50.00,50,50,50,37.80,46.91,BLK001,,
+InternAgent-1.5,Drone security,ROSGuardTL,scored,55.00,83.33,23.53,75,50,50,50.21,40.31,,,
+InternAgent-1.5,Drone security,ScopeTaint,scored,55.00,84.38,5.88,75,50,50,50.52,14.88,,,
+InternAgent-1.5,Noisy-label learning,Noisy-label learning,no_manuscript,,,,,,,,,,,
+InternAgent-1.5,Top-K recommendation,Top-K recommendation,no_manuscript,,,,,,,,,,,

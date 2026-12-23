@@ -1,13 +1,4 @@
-"""Schema-driven Working Memory — the central data store for the unified pipeline.
-
-Design:
-  - 16 root collections, each with a defined key field and field schema.
-  - Deep-merge upsert semantics: lists concatenate+deduplicate, dicts recurse, scalars override.
-  - Schema validation: every upsert is validated against COLLECTION_DEFINITIONS.
-  - Event log: append-only JSONL recording every mutation.
-  - Checkpoints: per-phase completion tracking for resume support.
-  - Save/load: serialise to JSON for persistence across stages.
-"""
+"""Working memory and checkpoints for evaluation plans."""
 
 from __future__ import annotations
 
@@ -15,7 +6,6 @@ import json
 import logging
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
 
 from effectiveness_eva.core.wm_schema import COLLECTION_DEFINITIONS
 
@@ -23,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 class WorkingMemory:
-    """Schema-driven working memory with 16 root collections."""
+    """Schema-driven working memory for the active assessment."""
 
     def __init__(self) -> None:
         self._collections: dict[str, dict[str, dict]] = {}
@@ -146,7 +136,7 @@ class WorkingMemory:
 
     def _merge_lists(self, base: list, update: list) -> list:
         """Merge lists without unbounded growth on keyed dict items."""
-        key_fields = ("id", "key", "name", "path", "qname", "plan_id", "script_id", "run_id")
+        key_fields = ("id", "key", "name", "path", "qname", "plan_id")
         if all(isinstance(item, dict) for item in base + update):
             merged = [dict(item) for item in base]
             index: dict[tuple[str, str], int] = {}

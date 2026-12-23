@@ -205,9 +205,9 @@ def _paragraphs(value: Any) -> list[str]:
         if part.startswith("`"):
             pending += part
             continue
-        for token in re.split(r"(?<=[。；;])|(?<=[.!?])(?=\s+[A-Z])|(?<=[、，])", part):
+        for token in re.split(r"(?<=[\u3002\uff1b;])|(?<=[.!?])(?=\s+[A-Z])|(?<=[\u3001\uff0c])", part):
             pending += token
-            if re.search(r"[。；;.!?、，]$", token):
+            if re.search(r"[\u3002\uff1b;.!?\u3001\uff0c]$", token):
                 units.append(pending)
                 pending = ""
     if pending:
@@ -352,8 +352,8 @@ def _summary(rows: list[dict], records: list[dict], score: dict, mapping: Any) -
     if gaps and gaps[0]["category"] == "Implementation not found (original judgment)":
         boundary = "Implementation not found: " + boundary
     if positive and boundary:
-        return _brief(positive, 100).rstrip("。；") + "；" + _brief(boundary, 100).rstrip("。；") + "。"
-    return (positive + "。" if positive else "") + _judgment_note(score, mapping)
+        return _brief(positive, 100).rstrip(".; ") + ". " + _brief(boundary, 100).rstrip(".; ") + "."
+    return (positive + ". " if positive else "") + _judgment_note(score, mapping)
 
 
 def _capability_rows(rows: list[dict]) -> list[dict]:
@@ -396,7 +396,7 @@ def _summary_sentences(value: Any) -> list[str]:
         opaque[key] = match.group()
         return key
     text = re.sub(r"`+[^`]*`+", protect, str(value or ""))
-    parts = re.split(r"(?<=[。；])|(?<=[.!?])\s+(?=[A-Z])", text)
+    parts = re.split(r"(?<=[\u3002\uff1b])|(?<=[.!?])\s+(?=[A-Z])", text)
     result = []
     for part in parts:
         for key, original in opaque.items():
@@ -413,7 +413,7 @@ def _gap_summary(record: dict, number: int, key: str) -> list[str]:
     first = next(iter(_summary_sentences(record["name"])), "")
     topic = first if len(first) <= 70 else "See the corresponding record for the complete original gap description."
     ids = record["ids"][1:2] or record["ids"][:1]
-    identity = "、".join(_code(v) for v in ids)
+    identity = ", ".join(_code(v) for v in ids)
     candidates = [s for value in record["impact"] for s in _summary_sentences(value) if len(s) <= 70]
     negative = re.compile(r"\u672a|\u7f3a|\u4e0d\u80fd|\u65e0\u6cd5|\u6ca1\u6709|\u4e0d\u5b58\u5728|\u4e0d\u8db3|\u4e0d\u4e00\u81f4|\b(?:missing|cannot|unable|not|no|absent|without)\b", re.I)
     impact = next((s for s in candidates if negative.search(s)), "")
@@ -481,7 +481,7 @@ def _authored_overview(content: dict, rows: list[dict]) -> str:
                     if re.search(r"\.(?:py|js|ts|cpp|c|h|md)(?::\d+)?$", p) and p not in refs)
         location = "; ".join(_code(p) for p in refs[:2]) or "See original location records below for candidate scope"
         table.append(f"| {capability} | {implementation} | {location} |")
-        notes.append(f"- **{capability}：** {description}")
+        notes.append(f"- **{capability}:** {description}")
     return text[:match.start()] + "\n".join(table) + "\n\n**Implementation notes and verification status:**\n\n" + "\n".join(notes) + text[match.end():]
 
 
@@ -509,7 +509,7 @@ def _authored_audit(text: str) -> str:
     text = re.sub(r"(?m)^\*\*Validated gap record:\*\*", "**1. Gap description**\n\n**Validated gap record:**", text)
     text = re.sub(r"(?m)(^\*\*1\. Gap description\*\*\s*){2,}", "**1. Gap description**\n\n", text)
     for n, label in [(2, "Review scope"), (3, "Impact"), (4, "Rationale")]:
-        text = re.sub(r"(?m)^" + label + "：", f"**{n}. {label}**\n\n", text)
+        text = re.sub(r"(?m)^" + label + r"[:\uff1a]\s*", f"**{n}. {label}**\n\n", text)
     text = text.replace("**Missing links in original review records:**", "**5. Related block or function IDs**\n\n**Missing links in original review records:**")
     text = re.sub(r"(?m)(^\*\*5\. Related block or function IDs\*\*\s*){2,}", "**5. Related block or function IDs**\n\n", text)
     warning = "**Scope wording requires review:** the original impact statement says the capability cannot execute in this repository, but evidence covers only the listed candidate source. The original judgment is retained without treating it as a complete repository-wide review."
@@ -600,7 +600,7 @@ def render_v5_report(result: Any) -> str:
             if _main_gap(record):
                 lines.extend(_gap_summary(record, n, _gap_key(b.block_id, n)))
             else:
-                lines.extend([f"{n}. **{_md(record['category'])}：**", "", *_paragraphs(record["name"])])
+                lines.extend([f"{n}. **{_md(record['category'])}:**", "", *_paragraphs(record["name"])])
                 for value in dict.fromkeys([*record["impact"], *record["basis"]]):
                     lines.extend(_paragraphs(value))
                 lines.extend(["Review scope: " + _prose(record["scope"]), ""])
@@ -616,7 +616,7 @@ def render_v5_report(result: Any) -> str:
             lines.extend(["Review execution status: " + EXECUTION_LABELS.get(m.execution_status, "Unknown") + ".", ""])
         for d in score.get("details", []):
             if penalty := _penalty_note(d):
-                lines.extend([_code(d["commitment_id"]) + "：" + _md(penalty), ""])
+                lines.extend([_code(d["commitment_id"]) + ": " + _md(penalty), ""])
         stale = any(r["id"] == d["commitment_id"] and r["judgment"].status != d.get("status") for r in rows for d in score.get("details", []))
         conflict = score.get("level") == "black" and any(r["category"] in {"Recorded behavioral conflict", "Validated gap record"} for r in records)
         if stale or conflict:
@@ -651,7 +651,7 @@ def render_v5_report(result: Any) -> str:
         lines.extend(["The original record lists no established main gap; see Section 3 for unresolved items.", ""])
     lines.extend(["---", "", "## 6. Overall Fidelity Judgment", "", "Correspondence of the main capabilities:", ""])
     for i, b, m, score, rows, records, refs in blocks:
-        lines.append(f"- {_md(name(b))}：{_badge(score)}。")
+        lines.append(f"- {_md(name(b))}: {_badge(score)}.")
     lines.extend(["", "The symbols retain the original block judgments; implementation differences and evidence boundaries are detailed above.", ""])
     return "\n".join(lines)
 

@@ -8,7 +8,7 @@ from threading import Thread
 from fastapi import FastAPI, UploadFile, File, HTTPException, Request
 from fastapi.responses import FileResponse, PlainTextResponse, Response
 from . import storage as s, runs as mr
-from . import model_config, execution, model_settings, admin_api
+from . import model_config, model_settings, admin_api
 
 @asynccontextmanager
 async def lifespan(app):
@@ -35,13 +35,17 @@ def readiness():
     profiles=model_config.profiles()
     modules={m:{'ready':cfg['configured'],'errors':cfg['missing'],'config':cfg} for m,cfg in profiles.items()}
     fidelity=modules['fidelity:presence']
+    memory_errors = mr.environment_errors('effectiveness', {'mode': 'plan'})
+    for name in ('effectiveness:paper', 'effectiveness:plan'):
+        if name in modules and memory_errors:
+            modules[name]['ready'] = False
+            modules[name]['errors'] = [*modules[name]['errors'], *memory_errors]
     return {'ready':fidelity['ready'],
             'all_profiles_configured':all(cfg['configured'] for cfg in profiles.values()),
             'checks':[{'label':'Model settings by module and mode','ready':fidelity['ready'],'hint':'; '.join(fidelity['errors'])},
-                      {'label':'Script execution isolation','ready':not execution.environment_errors('effectiveness',{'mode':'execute'}),'hint':execution.REASON}],
+                      {'label':'Idea Effectiveness vector memory','ready':not memory_errors,'hint':'; '.join(memory_errors) or 'Vector files loaded'}],
             'summary':'Checks configuration presence by module and mode without model requests; actual runs verify connectivity.',
             'profiles':profiles,
-            'execution':execution.status(),
             'modules':modules}
 
 @app.get('/api/runtime/readiness')
@@ -50,7 +54,7 @@ def runtime(): return readiness()
 @app.get('/api/evaluations/{tid}/readiness')
 def task_readiness(tid: str):
     if mr.config(tid):
-        result=mr.readiness(tid); result['execution']=execution.status(); return result
+        return mr.readiness(tid)
     row=s.get_task(tid); bundle=readiness(); bundle['legacy_fidelity']={'ready':bundle['modules']['fidelity:presence']['ready'],
         'errors':bundle['modules']['fidelity:presence']['errors']}; bundle['task_id']=tid; return bundle
 
@@ -120,7 +124,7 @@ def start(tid: str):
     if row['status']!='draft': return view(tid)
     s.validate_inputs(s.task_dir(tid)/'materials',json.loads(row['inputs']))
     ready=readiness()
-    if not ready['ready']: raise HTTPException(409,'；'.join(c['hint'] for c in ready['checks'] if not c['ready']))
+    if not ready['ready']: raise HTTPException(409,'; '.join(c['hint'] for c in ready['checks'] if not c['ready']))
     with s.connect() as db:
         changed=db.execute("UPDATE tasks SET status='queued',stage='Starting command-line worker',updated=? WHERE id=? AND status='draft'",(s.now(),tid)).rowcount
     if changed:

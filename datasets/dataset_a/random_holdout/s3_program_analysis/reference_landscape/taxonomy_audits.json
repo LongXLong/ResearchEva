@@ -1005,7 +1005,7 @@
       "stage": "taxonomy_layer_audit",
       "tree": "solution",
       "parent_id": "category_534e57734011b83f",
-      "error": "PermissionDeniedError: Error code: 403 - {'error': {'message': 'need pre-deduct ＄0.028, balance ＄0.024 is insufficient (request id: 2026092223432099877987392761669)', 'type': 'v_api_error', 'param': '', 'code': 'insufficient_user_quota'}}"
+      "error": "PermissionDeniedError: Error code: 403 - {'error': {'message': 'need pre-deduct $0.028, balance $0.024 is insufficient (request id: 2026092223432099877987392761669)', 'type': 'v_api_error', 'param': '', 'code': 'insufficient_user_quota'}}"
     },
     {
       "stage": "taxonomy_layer_audit",

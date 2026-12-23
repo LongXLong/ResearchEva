@@ -13,8 +13,6 @@ dist/
 node_modules/
 playwright-report/
 test-results/
-frontend/verification/zip-check.json
-frontend/verification/fixtures/built.zip
 
 # Local settings, credentials, and runtime records
 .env
@@ -24,6 +22,8 @@ integration/data/
 *.sqlite
 *.sqlite3
 *.log
+output/
+*.whl
 
 # Editor and operating-system files
 .DS_Store
@@ -38,8 +38,10 @@ translation.local.env
 
 # Private knowledge and encryption keys must stay outside the public repository.
 validity/long_term_memory/**
-!validity/long_term_memory/README.md
+!validity/long_term_memory/*.f32
 *.key
 *.dpapi
+*.pem
+*.pfx
 private_runtime/
 knowledge.sqlite*

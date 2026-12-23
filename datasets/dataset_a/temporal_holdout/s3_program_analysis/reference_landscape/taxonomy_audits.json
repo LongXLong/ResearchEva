@@ -28,7 +28,7 @@
       "stage": "taxonomy_layer_audit",
       "tree": "problem",
       "parent_id": "category_f9f03a200cfa2f2f",
-      "error": "APIStatusError: Error code: 402 - {'error': {'message': '当前通道不可用，请稍后重试或切换线路', 'type': 'bad_response_status_code', 'param': '', 'code': 'bad_response_status_code'}}"
+      "error": "APIStatusError: Error code: 402 - {'error': {'message': 'The current channel is unavailable. Try again later or switch to another route.', 'type': 'bad_response_status_code', 'param': '', 'code': 'bad_response_status_code'}}"
     },
     {
       "stage": "taxonomy_layer_audit",

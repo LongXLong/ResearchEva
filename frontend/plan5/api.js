@@ -3,8 +3,8 @@ const configuredBase = window.RESEARCH_EVA_API_BASE;
 // For a separate deployment, set window.RESEARCH_EVA_API_BASE before loading the modules to configure the service URL.
 export const apiBase = configuredBase || "/api";
 
-// Credential management is available only through the local admin service (（127.0.0.1  on a separate port); only its URL and admin token are cached here.，
-// The token stays in page memory; it is not written to  localStorage/sessionStorage， and contains no API keys.
+// The admin API runs on a separate loopback port. Cache only its address and token.
+// Keep the token in page memory. API keys are never stored in browser storage.
 let adminBase = "";
 let adminToken = "";
 const ADMIN_TOKEN_HEADER = "X-Research-Eva-Admin-Token";
@@ -45,8 +45,8 @@ async function requestAbsolute(path, options = {}) {
   }
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
-    // Application-level  404” responses from admin endpoints include a  detail（ValueError → 400/403）；
-    // A response without  detail  field in a  404， usually means the backend is older than the frontend and does not expose this route.
+    // A missing detail field typically means the server has no matching route.
+    // This can occur when the web interface is newer than the backend.
     if (response.status === 404 && (!payload.detail || payload.detail === "Not Found")) {
       throw new Error("This admin endpoint is unavailable. Restart the assessment service and refresh the page to load the current version.");
     }
@@ -136,7 +136,7 @@ export const startCompositeScore = (id,body) => request(`/evaluations/${encodeUR
 export const listApplicability = (id,runId="") => request(`/evaluations/${encodeURIComponent(id)}/scores/applicability?source_run_id=${encodeURIComponent(runId)}`);
 export const addApplicability = (id,body) => request(`/evaluations/${encodeURIComponent(id)}/scores/applicability`,{method:"POST",body:JSON.stringify(body)});
 
-// Model settings are read through the main service (names, masked URLs, and key-presence flags only).），Writes use the local admin service only.
+// Read safe connection summaries from the main API. The local admin API handles writes.
 export async function getModelSettings() {
   const payload = await request("/model-settings");
   setAdminBase(payload.admin_base || "");
@@ -146,9 +146,9 @@ export const createModelCredential = (body) => requestAbsolute("/api/admin/model
 export const updateModelCredential = (id, body) => requestAbsolute(`/api/admin/model-settings/credentials/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(body) });
 export const testModelCredential = (id, model) => requestAbsolute(`/api/admin/model-settings/credentials/${encodeURIComponent(id)}/test`, { method: "POST", body: JSON.stringify({ model }) });
 export const saveModelDefaults = (defaults) => requestAbsolute("/api/admin/model-settings/defaults", { method: "PUT", body: JSON.stringify(defaults) });
-// Literature settings and connectivity checks use the local admin service; reads are included in  GET /model-settings  responses.
+// Literature settings and connectivity checks use the local admin service; reads are included in GET /model-settings responses.
 export const saveLiteratureSettings = (body) => requestAbsolute("/api/admin/literature-settings", { method: "PUT", body: JSON.stringify(body) });
 export const checkLiteratureSettings = () => requestAbsolute("/api/admin/literature-settings/check", { method: "POST", body: "{}" });
-// The backend fetches the model catalog using the saved URL and  Key  to retrieve  /models；Manual model  ID  registrations are stored separately.
+// Fetch the remote model catalog using saved credentials. Store manual IDs separately.
 export const refreshCredentialModels = (id) => requestAbsolute(`/api/admin/model-settings/credentials/${encodeURIComponent(id)}/models/refresh`, { method: "POST", body: "{}" });
 export const addCredentialModel = (id, model) => requestAbsolute(`/api/admin/model-settings/credentials/${encodeURIComponent(id)}/models`, { method: "POST", body: JSON.stringify({ model }) });

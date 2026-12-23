@@ -422,7 +422,7 @@ def locate_paper_system_sections(
         }
         caveats.append(
             "Paper sections excluded from input (with sentence counts): "
-            + "，".join(f"{name}（{counts.get(name, 0)}）" for name in omitted_sections)
+            + ", ".join(f"{name} ({counts.get(name, 0)})" for name in omitted_sections)
         )
     return PaperSystemSelection(
         source_sha256=source_sha256,
@@ -738,7 +738,7 @@ _PARAGRAPH_SEPARATOR = re.compile(r"(?:\r?\n)[ \t]*(?:\r?\n)+")
 #: sentence in Chinese by themselves: without this half, a whole Chinese
 #: paragraph stayed one span and one result cue hid the operational sentence
 #: next to it.
-_SENTENCE_END = re.compile(r"[.!?]+[\"'”’\)\]]*(?=\s|$)|[。！？]+[\"'”’\)\]]*")
+_SENTENCE_END = re.compile(r"[.!?]+[\"'”’\)\]]*(?=\s|$)|[\u3002\uff01\uff1f]+[\"'”’\)\]]*")
 
 
 def _is_heading_only_paragraph(value: str) -> bool:
@@ -1041,7 +1041,7 @@ def _strip_markdown_emphasis(value: str) -> str:
 #: At most this many words after a colon read as a name or subtitle
 #: ("3 Proposed Method: RACE") rather than as prose ("Method: we first ...").
 _COLON_TAIL_WORDS = 4
-_COLON_SPLIT = re.compile(r"[:：]")
+_COLON_SPLIT = re.compile(r"[:\uff1a]")
 
 
 def _heading_role_texts(value: str) -> tuple[str, ...]:
@@ -1065,7 +1065,7 @@ def _heading_role_texts(value: str) -> tuple[str, ...]:
 
 def _strip_trailing_colon(value: str) -> str:
     """A heading that ends in a colon sizes its own label."""
-    return value.rstrip("：:").strip()
+    return value.rstrip("\uff1a:").strip()
 
 
 def _is_markdown_heading_text(value: str) -> bool:
@@ -1078,7 +1078,7 @@ def _is_markdown_heading_text(value: str) -> bool:
     """
     if not value or len(value) > 90:
         return False
-    if value.endswith((":", "：")):
+    if value.endswith((":", "\uff1a")):
         # A colon-suffixed heading still states its role before the colon. A
         # numbered one is trusted like its un-suffixed twin; an unnumbered one
         # keeps the colon only when it names a known role ("Related Work:",
@@ -1094,9 +1094,9 @@ def _is_markdown_heading_text(value: str) -> bool:
             return False
     if _has_markup_punctuation(value):
         return False
-    if value.endswith((".", ",", ";", "。", "，", "；", "！", "？", "]", ")", "-")):
+    if value.endswith((".", ",", ";", "\u3002", "\uff0c", "\uff1b", "\uff01", "\uff1f", "]", ")", "-")):
         return False
-    if re.search(r"[.!?。！？；;]\s", value):
+    if re.search(r"[.!?\u3002\uff01\uff1f\uff1b;]\s", value):
         return False
     # A title carries words; a stray number or symbol does not.
     return re.search(r"[A-Za-z\u4e00-\u9fff]", value) is not None
@@ -1104,7 +1104,7 @@ def _is_markdown_heading_text(value: str) -> bool:
 
 def _colon_suffix_core(value: str) -> str:
     """The label a colon-suffixed heading states, or "" when it states none."""
-    if not value.endswith((":", "：")):
+    if not value.endswith((":", "\uff1a")):
         return ""
     core = _strip_trailing_colon(value)
     return core if core and _is_known_heading(core) else ""
@@ -1119,8 +1119,8 @@ def _is_heading_candidate(value: str) -> bool:
         or _has_markup_punctuation(value)
         or value.startswith("(")
         or value.endswith("-")
-        or value.endswith((".", ",", ";", ":", "。", "，", "；", "：", "！", "？"))
-        or re.search(r"[.!?。！？；;]\s", value)
+        or value.endswith((".", ",", ";", ":", "\u3002", "\uff0c", "\uff1b", "\uff1a", "\uff01", "\uff1f"))
+        or re.search(r"[.!?\u3002\uff01\uff1f\uff1b;]\s", value)
     ):
         return False
     words = value.split()
@@ -1151,7 +1151,7 @@ def _is_numbered_heading(value: str) -> bool:
         or _has_markup_punctuation(value)
         or value.startswith("(")
         or value.endswith("-")
-        or value.endswith((".", ",", ";", ":", "。", "，", "；", "：", "！", "？"))
+        or value.endswith((".", ",", ";", ":", "\u3002", "\uff0c", "\uff1b", "\uff1a", "\uff01", "\uff1f"))
     ):
         return False
     return _is_known_heading(value) or _looks_like_numbered_section(value)
@@ -1285,7 +1285,7 @@ def _looks_like_numbered_section(value: str) -> bool:
     words = value.split()
     if not 1 <= len(words) <= 12:
         return False
-    if any(char in value for char in ".,;:!?。；：！？"):
+    if any(char in value for char in ".,;:!?\u3002\uff1b\uff1a\uff01\uff1f"):
         return False
     first = words[0]
     return bool(first) and (first[0].isupper() or "\u4e00" <= first[0] <= "\u9fff")

@@ -24,17 +24,12 @@ def effectiveness(output,mode,strict=True):
         return {'mode':mode,'publication':result,'conclusion':assessment.get('conclusion'),'plan':plan,'requirements':experiments,
                 'author_experiments':author.get('experiments',[]),'assessments':assessment.get('assessments',[]),'paper_source':read(output/'paper_source.json',{}),
                 'report_path':'output/report.md'}
-    plan=read(output/'to_plan'/'evaluation_plan.json',{}); wm=read(output/'wm_state.json',{}).get('collections',{})
+    plan=read(output/'to_plan'/'evaluation_plan.json',{})
     health=read(output/'health_report.json',{}); checkpoints=read(output/'wm_checkpoint.json',{})
     if strict and (not plan.get('structured_plan') or not (output/'to_plan'/'evaluation_plan.md').is_file()): raise ValueError('Missing structured evaluation plan or plan document')
-    if strict and mode=='execute' and (not health or checkpoints.get('results_extraction',{}).get('status')!='completed'): raise ValueError('Script workflow has not completed result extraction')
-    executions=list(wm.get('run_records',{}).values()); raw_results=list(wm.get('experiment_results',{}).values())
-    # Preserve raw extraction records; show measurements only if the module validated them AND execution exists.
-    measured=[r for r in raw_results if r.get('validated') is True and r.get('status') in {'final','partial'}] if executions and mode=='execute' else []
-    return {'mode':mode,'plan':plan,'planned_experiments':plan.get('structured_plan',{}),'script_plans':list(wm.get('script_plans',{}).values()),
-            'execution_records':executions,'extracted_records':raw_results,'measured_results':measured,'health':health,'checkpoints':checkpoints,
-            'conclusion':'Plan generated' if mode=='plan' else 'Execution artifacts available' if executions else 'No execution artifacts yet',
-            'report_path':'output/health_report.md' if (output/'health_report.md').exists() else 'output/to_plan/evaluation_plan.md'}
+    return {'mode':mode,'plan':plan,'planned_experiments':plan.get('structured_plan',{}),
+            'health':health,'checkpoints':checkpoints,'conclusion':'Plan generated',
+            'report_path':'output/to_plan/evaluation_plan.md'}
 
 def space_snapshot(space):
     return {'problems':read(space/'problem_taxonomy.json',{}).get('nodes',[]),'solutions':read(space/'solution_taxonomy.json',{}).get('nodes',[]),'edges':read(space/'contribution_edges.json',{}).get('edges',[])}

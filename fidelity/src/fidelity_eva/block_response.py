@@ -85,7 +85,7 @@ BLOCK_REVIEW_TEMPLATE = {
     "unresolved": ["<one concrete missing link, e.g. the server-side entry that handles a seen request path>"],
     "missing_stages": [],
     "evidence_ids": ["<supplied evidence ID>"],
-    "rationale": "<two to four sentences in Simplified Chinese>",
+    "rationale": "<two to four sentences in English>",
 }
 
 
@@ -578,7 +578,7 @@ def build_gap_completion_prompt(
                 "lists that check_id in core_gap_check_ids. Never reuse another commitment's gap. "
             )
     template["unresolved"] = ["<only for insufficient_evidence>"]
-    template["rationale"] = "<two to four sentences in Simplified Chinese>"
+    template["rationale"] = "<two to four sentences in English>"
     prefix = (
         "The gap claims of the original review were withheld: the validator found the listed "
         "evidence-structure violations. Correct ONLY the structure using the original supplied "

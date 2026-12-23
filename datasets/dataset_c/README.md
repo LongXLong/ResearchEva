@@ -1,11 +1,22 @@
-# Dataset C: Idea Effectiveness
+# Dataset C · Idea Effectiveness
 
-`papers.en.csv` is the English metadata view of `papers.csv`. Both describe the same 200 papers; do not concatenate them as separate samples. Original annotations and metadata remain unchanged for provenance.
+[papers.csv](papers.csv) lists 200 papers in ten computer science areas. [reference_experiments.json](reference_experiments.json) contains 1,689 records indexed by paper. The pair `(paper_id, experiment_id)` identifies an experiment. Identifiers such as `R001` recur across papers.
 
-`papers.csv` lists 200 papers across ten computer-science areas. `reference_experiments.json` contains 1,689 annotated records: **1,683 experiments conducted in the papers** and **six reviews of prior work**. Only the former enter the paper's experiment-coverage denominator. The six prior-work records are retained for provenance and must not be silently counted as new experiments.
+## Inclusion rule
 
-Each paper record is indexed by `paper_id`; its `experiments` list contains the reference experiment identifiers, objectives, factors, procedures, attribution, and evidence. Preserve the pairing of `paper_id` and `experiment_id`, since experiment identifiers repeat across papers.
+| Value of `attribution` | Rows | Used in the coverage denominator |
+| --- | ---: | --- |
+| New experiment | 1,683 | Yes |
+| Review of prior work | 6 | No |
 
-The planning model should receive a research-idea input that excludes the paper's experiment designs and results. Reference experiments are evaluation targets and must not be passed to the planner as input.
+The paper-level counts in `new_experiments` and `prior_work_reviews` correspond to these labels. A paper's coverage is the fraction of its new experiments covered by the plan. Overall experiment coverage uses the sum of covered experiments divided by 1,683. Averaging the individual paper fractions gives equal weight to each paper.
 
-This bundle does not supply the complete PDF collection, the exact experiment-excluded planning inputs, all generated plans, or per-experiment coverage decisions. Reference annotations alone cannot reproduce the reported 87.9% coverage. A new English-language assessment is a new run; it is not a replay of the original predictions.
+## Reading the annotations
+
+Each record describes the claim, objective, experimental factors, and procedure. The `evidence` fields link these descriptions to paper excerpts and paragraph identifiers. Use the reference annotations as evaluation targets. An input to the planner should exclude the paper's experiment designs and results.
+
+## English edition
+
+The release uses one English metadata table. Descriptive annotations were translated locally with machine assistance and selected terminology checks. The original experiment IDs, field structure, paper membership, and inclusion labels were retained. English evidence passages retain the extracted source wording with corrections to byte-swapped PDF ligatures. The annotations have not undergone a new independent human review. For technical details, consult the cited passages and original papers.
+
+This collection omits the original PDF corpus, the complete set of planning inputs and predictions, and the individual coverage decisions. Reference annotations alone cannot reproduce the reported 87.9% coverage.

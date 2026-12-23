@@ -120,7 +120,9 @@ def inspect(root):
     roots = [c['path'] for c in code_candidates]
     proposals = [p.relative_to(root).as_posix() for p in files
                  if p.suffix.lower() in PROPOSAL_SUFFIXES
-                 and p.name not in {'problem_taxonomy.json','solution_taxonomy.json','contribution_edges.json'}]
+                 and p.name not in {'problem_taxonomy.json', 'solution_taxonomy.json',
+                                    'contribution_edges.json', 'taxonomy_audits.json',
+                                    'taxonomy_build_state.json', 'taxonomy_scope_exclusions.json'}]
     spaces = sorted({p.parent.relative_to(root).as_posix() for p in files if p.name=='problem_taxonomy.json' and (p.parent/'solution_taxonomy.json').is_file() and (p.parent/'contribution_edges.json').is_file()})
     chosen={}
     if len(docs)==1: chosen['paper']=docs[0]

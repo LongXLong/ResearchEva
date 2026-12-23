@@ -24,7 +24,7 @@ def _fragments(text: str) -> list[str]:
     """Bounded continuous source windows; retain literal PDF text and formulas."""
     if len(text) <= 600:
         return [text] if text.strip() else []
-    starts = [0] + [m.end() for m in re.finditer(r"(?<=[.!?;。！？；])\s+", text)]
+    starts = [0] + [m.end() for m in re.finditer(r"(?<=[.!?;])\s+", text)]
     starts += list(range(0, len(text), 300))
     return list(dict.fromkeys(text[start:start + 600] for start in sorted(set(starts))
                              if text[start:start + 600].strip()))

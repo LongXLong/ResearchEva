@@ -133,7 +133,7 @@
 .cmp-rail-slot b{display:block;font-size:var(--fs-sm)}
 .cmp-rail-slot code{display:block;margin-top:2px;color:#63716a;font:var(--fs-xs) "DM Mono",monospace;overflow-wrap:anywhere}
 .cmp-rail-slot small{color:#6d7970;font-size:var(--fs-xs)}
-.cmp-rail-use{color:#6d7970;font:var(--fs-2xs) "DM Mono",monospace;white-space:nowrap}
+.cmp-rail-use{max-width:130px;text-align:right;line-height:1.5;color:#6d7970;font:var(--fs-2xs) "DM Mono",monospace;white-space:normal}
 .cmp-rail-slot.is-used .cmp-rail-use{color:var(--cmp-green)}
 .cmp-facts{display:grid;gap:7px;margin:12px 0 0}
 .cmp-facts div{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
@@ -189,4 +189,4 @@ html::-webkit-scrollbar-thumb:hover{background:#0d5e48}
 .top-create:hover{background:#0a4c3a;transform:translateY(-1px);box-shadow:0 10px 22px rgba(13,94,72,.26)}
 .top-create:active{transform:translateY(0)}
 @media(max-width:1120px){.top-create{padding:8px 11px;font-size:var(--fs-sm)}}
-@media(max-width:760px){.top-actions{display:flex;gap:8px}.top-actions .runtime,.top-actions .avatar{display:none}.top-create{padding:8px 10px;font-size:var(--fs-sm)}}
+@media(max-width:760px){.top-actions{display:flex;gap:8px}.top-actions .runtime{display:none}.top-create{padding:8px 10px;font-size:var(--fs-sm)}}

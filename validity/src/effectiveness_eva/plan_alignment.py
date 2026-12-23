@@ -1,10 +1,4 @@
-"""Independent reference annotation and evidence-checked plan alignment.
-
-Semantic judgments belong to the model. Code enforces citations, experiment
-identities and the judgment agreed for each comparison: one consistency judgment
-per original experiment in the alignment experiment, four binary criteria per
-system requirement in the production assessment.
-"""
+"""Assess reported evidence against each requirement in the independently generated plan."""
 
 from __future__ import annotations
 
@@ -16,7 +10,7 @@ import re
 from pathlib import Path
 from typing import Any, Literal, get_args
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from effectiveness_eva.core.llm import parse_json_document
 from effectiveness_eva.core.document_repair import RepairableValidationError, repair_fields
 from effectiveness_eva.core.contracts import ExperimentFactors, NonBlankText
@@ -26,7 +20,6 @@ from effectiveness_eva.paper_source import resolve_paragraph_ids, source_index
 
 logger = logging.getLogger(__name__)
 ALIGNMENT_VERSION = "experiment-alignment-v1"
-CONSISTENCY_VERSION = "experiment-consistency-v1"
 EvidenceDimension = Literal["claim", "objective", "factors", "procedure"]
 DIMENSIONS = get_args(EvidenceDimension)
 DIMENSION_DEFINITIONS = {
@@ -41,7 +34,7 @@ NEW_EXPERIMENT, RETROSPECTIVE = "New experiment in this paper", "Review of prior
 
 
 def semantic_revisions() -> dict[str, str]:
-    """Task-specific identities shared by production and experiment checkpoints."""
+    """Identify the implementation used for each checkpoint."""
     from effectiveness_eva.core import document_repair
     from effectiveness_eva.paper_source import digest
     shared = {"dimensions": DIMENSION_DEFINITIONS, "dimension_order": DIMENSIONS,
@@ -53,9 +46,6 @@ def semantic_revisions() -> dict[str, str]:
     # Each comparison task reads its own judging rules; annotation stays valid when they change.
     tasks = {
         "reference_annotation": (ReferenceDocument, ("annotate_reference", "reference_prompt_payload", "_reference_group_target"), {}),
-        "plan_alignment": (AlignmentDocument, ("compare_plan", "_settle_unsupported_consistency", "new_experiments", "generated_experiments",
-                                               "_generated_evidence_content", "_strings", "_summarize_alignment"),
-                           {"alignment_instructions": ALIGNMENT_INSTRUCTIONS}),
         "author_plan_assessment": (AuthorPlanAssessment, ("assess_author_plan", "_resolve_assessment_citations", "_repair_assessment_scope", "generated_experiments", "_generated_evidence_content", "_strings"),
                                    {"alignment_rules": ALIGNMENT_RULES}),
     }
@@ -91,23 +81,6 @@ class ReferenceExperiment(BaseModel):
     procedure: list[NonBlankText] = Field(min_length=1)
     evidence: EvidenceGroups
 
-    @field_validator("category", mode="before")
-    @classmethod
-    def read_legacy_category(cls, value):
-        """Read historical category labels without changing archived source data."""
-        aliases = {
-            "\u6b63\u786e\u6027\u6d4b\u8bd5": "Correctness test",
-            "\u6027\u80fd\u4e0e\u6548\u7387\u6d4b\u8bd5": "Performance and efficiency test",
-            "\u9c81\u68d2\u6027\u6d4b\u8bd5": "Robustness test",
-            "\u6cdb\u5316\u6d4b\u8bd5": "Generalization test",
-            "\u53ef\u6269\u5c55\u6027\u6d4b\u8bd5": "Scalability test",
-            "\u6d88\u878d\u5b9e\u9a8c": "Ablation experiment",
-            "\u7528\u6237\u7814\u7a76": "User study",
-            "\u6848\u4f8b\u5206\u6790": "Case analysis",
-            "\u5176\u4ed6\u9a8c\u8bc1": "Other validation",
-        }
-        return aliases.get(value, value) if isinstance(value, str) else value
-
 
 class ReferenceDocument(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -134,23 +107,6 @@ class Criteria(BaseModel):
     objective: Criterion
     factors: Criterion
     procedure: Criterion
-
-
-class Alignment(BaseModel):
-    """One original experiment: consistent when a generated experiment tests the same core claim for the same objective."""
-    model_config = ConfigDict(extra="forbid")
-    reference_experiment_id: str
-    generated_experiment_ids: list[str]
-    consistent: StrictBool
-    reason: NonBlankText
-    reference_evidence: list[Evidence]
-    generated_evidence: list[GeneratedEvidence]
-    confidence: float | None = Field(default=None, ge=0, le=1)
-
-
-class AlignmentDocument(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    alignments: list[Alignment] = Field(min_length=1)
 
 
 class RequirementAssessment(BaseModel):
@@ -343,11 +299,6 @@ def annotate_paper_with_recovery(client, reference: dict, max_tokens: int) -> di
     return annotate_reference(SelectionClient(), reference, max_tokens)
 
 
-def new_experiments(reference: dict) -> list[dict]:
-    """E3 scores only the paper's own experiments; retrospectives stay on record."""
-    return [e for e in reference["experiments"] if e["attribution"] == NEW_EXPERIMENT]
-
-
 def generated_experiments(plan: dict) -> list[dict]:
     experiments = []
     for key, category in (("main_experiments", "Main experiment"), ("auxiliary_experiments", "Supplementary experiment"),
@@ -380,138 +331,6 @@ def _generated_evidence_content(experiment: dict) -> dict:
         "description", "objective", "factors", "procedure", "parameter_sweep",
         "expected_metrics", "expected_evidence",
     ) if key in experiment}
-
-
-def _settle_unsupported_consistency(client, document: dict, targets: dict, context: dict,
-                                    max_tokens: int) -> tuple[dict, list[str]]:
-    """Fallback when the joint evidence repair leaves a judgment unsupported: each experiment is repaired
-    on its own, and a consistent judgment whose evidence still cannot be verified is judged inconsistent."""
-    groups: dict[int, dict] = {}
-    for path, issue in targets.items():
-        groups.setdefault(path[1], {})[path] = issue
-    downgraded = []
-    for index, group in groups.items():
-        if document["alignments"][index]["consistent"]:
-            try:
-                document = repair_fields(client, document, group, context,
-                                         task="plan_alignment_quote_repair", max_tokens=max_tokens)
-                continue
-            except ValueError as exc:
-                if "Source evidence does not support" not in str(exc):
-                    raise
-            document["alignments"][index]["consistent"] = False
-            downgraded.append(document["alignments"][index]["reference_experiment_id"])
-        alignment = document["alignments"][index]
-        for side in ("reference_evidence", "generated_evidence"):  # unverifiable quotes of an inconsistent judgment
-            for item in sorted({path[3] for path in group if len(path) > 3 and path[2] == side}, reverse=True):
-                del alignment[side][item]
-    logger.warning("%s | Joint evidence repair failed; repaired experiments individually; unverifiable evidence changed judgments to unaligned: %s.",
-                   task_label("plan_alignment"), "、".join(downgraded) or "None")
-    return document, downgraded
-
-
-ALIGNMENT_INSTRUCTIONS = """Determine whether the system-generated plan corresponds to each reference experiment in the paper. Return one binary consistent judgment per reference experiment.
-Alignment requires a generated experiment that tests the same core claim and serves the same research objective.
-Specific datasets, metrics, controls, and steps need not match. The generated experiment must cover the core proposition, not every reference condition and detail. Observed values, comparative outcomes, and rankings are results and need not be predicted.
-Return unaligned if no generated experiment tests the core claim, or if a related experiment tests a different claim or objective. Topic similarity alone is insufficient.
-Use claim and objective in dimension_definitions to understand the claim and objective. This task does not separately assess factors or procedures.
-Match only from the supplied material. Allow justified one-to-many and many-to-one correspondence. Each reference experiment needs only its role in the paper's validation to be covered; extra generated experiments do not affect this judgment.
-Use research_idea to check contribution scope and generated_claims for the generated side's claims. If the idea omits a contribution tested by a reference experiment, state this in the reason but still judge against that experiment.
-Match claims and objectives, not literal similarity of experiment names. Publication or award status must not predetermine the judgment.
-Return strict JSON: {"alignments":[{"reference_experiment_id":"R001","generated_experiment_ids":["G001"],"consistent":true,
-"reason":"Specific evidence and differences","reference_evidence":[{"paragraph_id":"ID","quote":"Contiguous source quotation"}],
-"generated_evidence":[{"experiment_id":"G001","quote":"Contiguous quotation from the generated experiment"}],"confidence":0.8}]}.
-Quotes must be nonempty contiguous source text; prefer concise quotations. Reference evidence must establish its claim and objective. Generated evidence may come from descriptions, objectives, factors, steps, parameters, metrics, or expected evidence.
-IDs, categories, names, and linked IDs are locators; these metadata alone are not alignment evidence. An isolated topic word is insufficient.
-Every reference experiment must appear exactly once. If no experiment matches, use an empty generated_experiment_ids list, set consistent to false, and explain what is missing.
-A true judgment requires evidence from both sides. For false judgments, cite both sides where possible and explain key differences. confidence ranges from 0 to 1; use null if it cannot be assessed.
-Write reasons in English and preserve the source language of quotations. Output only the specified JSON structure.
-"""
-
-
-def compare_plan(client, reference_source: dict, reference: dict, plan: dict, max_tokens: int = 16000, *, idea: dict) -> dict:
-    """Match and compare all reference and generated experiments in one request."""
-    from effectiveness_eva.paper_understanding import planning_input
-    research_idea = planning_input(idea)
-    sources = source_index(reference_source["paragraphs"])
-    compared = new_experiments(reference)
-    references = {e["experiment_id"]: e for e in compared}
-    if not references:
-        raise ValueError("Comparison requires at least one new experiment of the paper")
-    if len(references) != len(compared) or any(not value.strip() for value in references):
-        raise ValueError("Reference experiment IDs must be unique and non-empty")
-    generated = {e["experiment_id"]: e for e in generated_experiments(plan)}
-    evidence_content = {key: _generated_evidence_content(value) for key, value in generated.items()}
-
-    def validate(document: AlignmentDocument) -> None:
-        ids = [a.reference_experiment_id for a in document.alignments]
-        if len(ids) != len(set(ids)) or set(ids) != set(references):
-            raise ValueError("Alignment must cover each reference experiment exactly once")
-        targets, context = {}, {}
-        for index, alignment in enumerate(document.alignments):
-            reference = references[alignment.reference_experiment_id]
-            allowed_sources = {e["paragraph_id"] for group in reference["evidence"].values() for e in group}
-            # Citation slips are corrected rather than failing the paper: a generated experiment cited as
-            # evidence joins the match, unknown matches are dropped, and paragraph IDs get the page-prefix
-            # correction; references that still point nowhere are removed and repaired below.
-            alignment.generated_experiment_ids = list(dict.fromkeys(
-                [g for g in alignment.generated_experiment_ids if g in generated]
-                + [e.experiment_id for e in alignment.generated_evidence if e.experiment_id in generated]))
-            for evidence in alignment.reference_evidence:
-                entry = {"paragraph_id": evidence.paragraph_id}
-                resolve_paragraph_ids(entry, sources, "plan_alignment")
-                evidence.paragraph_id = entry["paragraph_id"]
-            alignment.reference_evidence = [e for e in alignment.reference_evidence if e.paragraph_id in sources]
-            path = ("alignments", index)
-            for evidence_index, evidence in enumerate(alignment.reference_evidence):
-                _check_reference_quote(evidence, path + ("reference_evidence", evidence_index), sources, targets, context,
-                                       {"judgment": "consistency", "reason": alignment.reason, "reference": reference}, allowed_sources)
-            for evidence_index, evidence in enumerate(alignment.generated_evidence):
-                if not _normalized(evidence.quote) or not any(_normalized(evidence.quote) in _normalized(s) for s in _strings(evidence_content[evidence.experiment_id])):
-                    quote_path = path + ("generated_evidence", evidence_index, "quote")
-                    targets[quote_path] = "Generated evidence quote is not present in the actual plan; copy a supporting continuous passage"
-                    context.setdefault("generated_experiments", {})[evidence.experiment_id] = evidence_content[evidence.experiment_id]
-                    context.setdefault("purposes", {})["/".join(map(str, quote_path))] = {
-                        "experiment_id": evidence.experiment_id, "judgment": "consistency", "reason": alignment.reason}
-            if not alignment.generated_experiment_ids and alignment.consistent:
-                alignment.consistent = False  # nothing generated answers this experiment
-            if alignment.consistent and not alignment.reference_evidence:
-                _reference_group_target(path + ("reference_evidence",), ReferenceExperiment.model_validate(reference),
-                                        sources, targets, context, "consistency")
-            if alignment.consistent and not alignment.generated_evidence:
-                list_path = path + ("generated_evidence",)
-                targets[list_path] = "Provide verifiable evidence from matched generated experiments"
-                context.setdefault("generated_experiments", {}).update({g: evidence_content[g] for g in alignment.generated_experiment_ids})
-                context.setdefault("purposes", {})["/".join(map(str, list_path))] = {"kind": "generated_evidence_list", "judgment": "consistency",
-                    "experiment_ids": alignment.generated_experiment_ids, "reason": alignment.reason}
-        if targets:
-            first_repair.setdefault("request", (document.model_dump(mode="json"), targets, context))
-            raise RepairableValidationError(targets, context)
-
-    first_repair: dict = {}
-    prompt = RESEARCH_RULES + ALIGNMENT_INSTRUCTIONS
-    downgraded = []
-    try:
-        result = _request(client, "plan_alignment", prompt,
-                          {"research_idea": research_idea, "generated_claims": plan["claims"],
-                           "generated_research_questions": plan["research_questions"],
-                           "reference": {"experiments": compared}, "generated_experiments": list(generated.values())},
-                          AlignmentDocument, validate, max_tokens, experiment_ids=generated)
-    except ValueError as exc:
-        if "Source evidence does not support" not in str(exc) or "request" not in first_repair:
-            raise
-        settled, downgraded = _settle_unsupported_consistency(client, *first_repair["request"], max_tokens)
-        try:
-            document = AlignmentDocument.model_validate(settled)
-            validate(document)
-        except (ValueError, TypeError) as settle_error:
-            raise ValueError(f"plan_alignment output validation failed: {settle_error}") from settle_error
-        result = document.model_dump(mode="json")
-    result = _summarize_alignment(result, generated)
-    result["evidence_downgrades"] = downgraded
-    result["baseline"] = "author_original_experiments"
-    result["workflow"] = "experiment_e3"
-    return result
 
 
 def _resolve_assessment_citations(result, author_options, system_options, catalog):
@@ -706,75 +525,4 @@ def render_assessment_report(result: dict, author: dict, plan: dict) -> str:
                 lines.extend([f"Author evidence ({evidence['paragraph_id']}): {evidence['quote']}", ""])
             for evidence in criterion["generated_evidence"]:
                 lines.extend([f"System evidence ({evidence['experiment_id']}): {evidence['quote']}", ""])
-    return "\n".join(lines)
-
-
-def _summarize_alignment(result, generated):
-    """The paper-level result is the share of its compared experiments judged consistent."""
-    alignments = result["alignments"]
-    result["consistent_count"] = sum(a["consistent"] for a in alignments)
-    result["experiment_count"] = len(alignments)
-    result["consistency_rate"] = result["consistent_count"] / len(alignments)
-    matched = {g for a in alignments for g in a["generated_experiment_ids"]}
-    result["unmatched_generated_experiment_ids"] = sorted(set(generated) - matched)
-    result["schema_version"] = CONSISTENCY_VERSION
-    return result
-
-
-def render_exclusion_report(paper_id: str, reference: dict, paper: dict | None = None) -> str:
-    lines = [f"# Experiment Plan Alignment: {paper_id}", "", f"Input paper: {(paper or {}).get('title', paper_id)}", "",
-             "Conclusion: excluded; replacement with a paper in the same area is required. All reference experiments review prior work; none was newly conducted in this paper. "
-             "The paper therefore lacks the external reference required for Experiment 3.", "", "## Reference Experiment Attribution", ""]
-    lines.extend(f"- {e['experiment_id']} {e['name']}（{e['attribution']}）：{e['claim']}" for e in reference["experiments"])
-    return "\n".join(lines)
-
-
-def render_alignment_report(paper_id: str, result: dict, reference: dict, plan: dict, source: dict,
-                            paper: dict | None = None) -> str:
-    references = {e["experiment_id"]: e for e in reference["experiments"]}
-    generated = {e["experiment_id"]: e for e in generated_experiments(plan)}
-    pages = {p["paragraph_id"]: p["pdf_page"] for p in source["paragraphs"]}
-    lines = [f"# Experiment Plan Alignment: {paper_id}", "",
-             f"Paper result: aligned experiments {result['consistency_rate']:.0%} ({result['consistent_count']}/{result['experiment_count']}).", "",
-             "The comparison includes experiments newly conducted in this paper. Alignment requires a generated experiment testing the same core claim and serving the same research objective; exact data, metrics, and steps need not match.", "",
-             "## System-Generated Plan", ""]
-    if paper:
-        lines[2:2] = [f"Input paper: {paper.get('title', paper_id)}", "",
-                      f"Research area: {paper.get('direction', 'Awaiting annotation')}", "",
-                      f"[Generation input](<{paper['generation_source']}>) | [Comparison full text](<{paper['paper_pdf']}>)", ""]
-    lines[2:2] = ["Experiment 3 uses the paper's experiments as an external reference to assess alignment of the generated evaluation design.", "",
-                  "[Extracted research idea](idea.json) | [Actual planning input](planning_input.json)", ""]
-    claims = {f"C{i:03d}": text for i, text in enumerate(plan.get("claims", []), 1)}
-    interface = {entry["experiment_id"]: entry for entry in plan.get("experiment_interface", [])}
-    for exp in generated.values():
-        annotated = interface.get(exp["experiment_id"], exp)
-        lines.extend([f"### {exp['experiment_id']} {exp['name']}", "", exp["description"], "",
-                      f"Validation objective: {exp.get('objective', 'See experiment description')}", "",
-                      f"Metrics: {', '.join(annotated.get('expected_metrics', []))}", "",
-                      f"Parameter settings: {json.dumps(annotated.get('parameter_sweep', []), ensure_ascii=False)}", "",
-                      f"Linked claims: {'; '.join(claims.get(c, c) for c in annotated.get('claim_ids', []))}", "",
-                      f"Experiment factors: {json.dumps(exp.get('factors', {}), ensure_ascii=False)}", "",
-                      f"Procedure: {'; '.join(exp.get('procedure', []))}", "",
-                      f"Expected evidence: {'; '.join(exp.get('expected_evidence', []))}", ""])
-    lines.extend(["## Experiment Matches and Judgments", ""])
-    for alignment in result["alignments"]:
-        exp = references[alignment["reference_experiment_id"]]
-        lines.extend([f"### {exp['experiment_id']} {exp['name']}", "", f"Category: {exp['category']}", "",
-                      f"Reference claim: {exp['claim']}", "", f"Reference objective: {exp['objective']}", "",
-                      f"Reference factors: {json.dumps(exp['factors'], ensure_ascii=False)}", "",
-                      "Reference procedure: " + "; ".join(exp["procedure"]), "",
-                      "Matched generated experiments: " + (", ".join(alignment["generated_experiment_ids"]) or "No match"), "",
-                      f"**Alignment judgment: {'Consistent' if alignment['consistent'] else 'Inconsistent'}.** {alignment['reason']}", ""])
-        if alignment.get("confidence") is not None:
-            lines.extend([f"Judgment confidence: {alignment['confidence']}", ""])
-        for evidence in alignment["reference_evidence"]:
-            lines.extend([f"Source evidence (PDF page {pages[evidence['paragraph_id']]}, {evidence['paragraph_id']}):", "",
-                          "> " + evidence["quote"].replace("\n", "\n> "), ""])
-        for evidence in alignment["generated_evidence"]:
-            lines.extend([f"Generated evidence ({evidence['experiment_id']}): {evidence['quote']}", ""])
-    retrospective = [e for e in reference["experiments"] if e["attribution"] != NEW_EXPERIMENT]
-    if retrospective:
-        lines.extend(["## Prior-Work Reviews Excluded from Comparison", "",
-                      "These entries report experimental findings from published work. Their settings were unavailable to the generation stage; they are retained but excluded from alignment statistics.", ""])
-        lines.extend(f"- {e['experiment_id']} {e['name']}：{e['claim']}" for e in retrospective)
     return "\n".join(lines)

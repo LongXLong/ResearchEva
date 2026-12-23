@@ -25,7 +25,7 @@ from .credentials import safe_url
 
 MODES = {
     "fidelity": ("presence",),
-    "effectiveness": ("paper", "plan", "execute"),
+    "effectiveness": ("paper", "plan"),
     "novelty": ("reuse", "build"),
 }
 DEFAULT_MODES = {"fidelity": "presence", "effectiveness": "paper", "novelty": "reuse"}
@@ -296,7 +296,8 @@ def resolve(module: str, settings: dict | None = None, *, include_secret: bool =
     if module == "fidelity":
         roles = [_fidelity_role(settings)]
     elif module == "effectiveness":
-        roles = [_effectiveness_role(settings)]
+        if mode != "plan" or settings.get("offline") is not True:
+            roles = [_effectiveness_role(settings)]
     else:
         if mode == "build":
             roles.append(_construction_role(settings))
@@ -510,7 +511,7 @@ def _timeouts(names_flags: tuple[tuple[str, str], ...]) -> list[str]:
 def fidelity_cli_options(settings: dict | None = None, resolved: dict | None = None) -> list[str]:
     resolved = resolved or resolve("fidelity", settings or {"mode": "presence"})
     if not resolved["configured"]:
-        raise ValueError("；".join(resolved["missing"]))
+        raise ValueError("; ".join(resolved["missing"]))
     dep = role_by_name(resolved, "fidelity")
     # Credential keys travel under a dedicated per-run variable; the historical
     # service-default path keeps reading the variable it already resolves.
@@ -534,13 +535,13 @@ def fidelity_cli_options(settings: dict | None = None, resolved: dict | None = N
 def effectiveness_cli_options(settings: dict | None = None, resolved: dict | None = None) -> list[str]:
     resolved = resolved or resolve("effectiveness", settings)
     if not resolved["configured"]:
-        raise ValueError("；".join(resolved["missing"]))
+        raise ValueError("; ".join(resolved["missing"]))
+    if (settings or {}).get("mode") == "plan" and settings.get("offline") is True:
+        return ["--no-llm"]
     dep = role_by_name(resolved, "effectiveness")
     options = ["--base-url", dep["base_url"], "--model", dep["model"]]
     options.extend(_timeouts((
         ("EFFECTIVENESS_REQUEST_TIMEOUT", "--request-timeout"),
-        ("EFFECTIVENESS_SCRIPT_TIMEOUT", "--timeout"),
-        ("EFFECTIVENESS_MAX_RETRIES", "--max-retries"),
     )))
     return options
 
@@ -554,12 +555,14 @@ def child_environment(module: str, settings: dict | None = None, resolved: dict 
     """
     resolved = resolved or resolve(module, settings or {"mode": DEFAULT_MODES[module]})
     if not resolved["configured"]:
-        raise ValueError("；".join(resolved["missing"]))
+        raise ValueError("; ".join(resolved["missing"]))
     env: dict[str, str] = {}
     if module == "fidelity":
         dep = role_by_name(resolved, "fidelity")
         env[FIDELITY_KEY_ENV] = dep["api_key"]
     elif module == "effectiveness":
+        if settings and settings.get("mode") == "plan" and settings.get("offline") is True:
+            return {}
         dep = role_by_name(resolved, "effectiveness")
         env["OPENAI_BASE_URL"] = dep["base_url"]
         env["OPENAI_MODEL"] = dep["model"]
@@ -596,6 +599,8 @@ def child_environment(module: str, settings: dict | None = None, resolved: dict 
 
 def child_env_removals(module: str, settings: dict | None = None) -> list[str]:
     """Inherited variables that must not be visible to this child process."""
+    if module == "effectiveness" and (settings or {}).get("mode") == "plan" and settings.get("offline") is True:
+        return [key for key in os.environ if key.upper().endswith(("API_KEY", "_SECRET"))]
     if module == "novelty" and (settings or {}).get("mode", "reuse") != "build":
         # A reuse run never builds a space: drop construction settings entirely.
         return ["NOVELTY_QWEN_BASE_URL", "NOVELTY_QWEN_MODEL", "NOVELTY_QWEN_API_KEY"]
@@ -626,7 +631,7 @@ def snapshot(module: str, resolved: dict, *, captured: str = "") -> dict:
             "model_source": role["model_source"],
         })
     step_models: dict[str, str] = {}
-    resolution = ""
+    resolution = "Offline planning preview with local vectors" if module == "effectiveness" and not roles else ""
     reasoning = role_by_name(resolved, "novelty_reasoning")
     if module == "novelty" and reasoning:
         for step in novelty_step_models(resolved):

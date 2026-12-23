@@ -78,9 +78,9 @@ def render_markdown(result: dict) -> str:
     lines += ["| Block | adjusted_score | Effective block score | critical_missing | Grade | Review required | Conflict | Notes |", "|---|---:|---:|---|---|---|---|---|"]
     for block in fidelity.get("blocks") or []:
         lines.append(f"| {block.get('block_id')} {block.get('block_name') or ''} | {block.get('adjusted_score') if block.get('adjusted_score') is not None else '—'} | "
-                     f"{block.get('effective_score') if block.get('effective_score') is not None else '—'} | {'、'.join(map(str, block.get('critical_missing') or [])) or '—'} | "
+                     f"{block.get('effective_score') if block.get('effective_score') is not None else '—'} | {', '.join(map(str, block.get('critical_missing') or [])) or '—'} | "
                      f"{block.get('level') or 'Not scored'} | {block.get('review_required')} | "
-                     f"{'；'.join(map(str, block.get('conflicts') or [])) or 'None'} | {block.get('review_hint') or 'None'} |")
+                     f"{'; '.join(map(str, block.get('conflicts') or [])) or 'None'} | {block.get('review_hint') or 'None'} |")
     blend_detail = (f"; block mean: {_num(coverage.get('block_mean_score'))}; "
                     f"minimum block score: {_num(coverage.get('block_min_score'))}; "
                     f"weakest block IDs: {', '.join(coverage.get('min_block_ids') or []) or '—'}"
@@ -89,7 +89,7 @@ def render_markdown(result: dict) -> str:
                   f"missing score values: {', '.join(map(str, coverage.get('missing_block_ids') or [])) or 'None'}; "
                   f"missing scoring records: {', '.join(map(str, coverage.get('missing_scoring_ids') or [])) or 'None'}; "
                   f"missing mappings: {', '.join(map(str, coverage.get('missing_mapping_ids') or [])) or 'None'}"
-                  f"{blend_detail}。", ""]
+                  f"{blend_detail}.", ""]
 
     lines += ["White-grade semantics awaiting independent audit: " + (", ".join(coverage.get("pending_white_audit_block_ids") or []) or "None"),
               "White-grade gates awaiting human review: " + (", ".join(coverage.get("white_gate_review_block_ids") or []) or "None"), ""]
@@ -100,7 +100,7 @@ def render_markdown(result: dict) -> str:
               f"{_num(coverage.get('full_coverage_display'))}%",
               f"- Excluded requirements: {coverage.get('excluded')}"]
     if coverage.get("deduplicated_count", 0) > 0:
-        mappings = "、".join(f"{item['dropped_id']} → {item['kept_id']}"
+        mappings = ", ".join(f"{item['dropped_id']} → {item['kept_id']}"
                             for item in effectiveness["deduplicated_requirements"])
         lines.append(f"- Requirements before deduplication: {coverage['raw_requirement_total']}. "
                      f"Removed duplicates: {coverage['deduplicated_count']} ({mappings}).")
@@ -132,7 +132,7 @@ def render_markdown(result: dict) -> str:
         lines.append("- Matched experiments: " + (", ".join(requirement.get("author_experiment_ids") or []) or "No match"))
         for dimension, label in EFFECTIVENESS_DIMENSION_LABELS.items():
             criterion = (requirement.get("criteria") or {}).get(dimension) or {}
-            lines.append(f"- {label}：{criterion.get('aligned')}；{criterion.get('reason') or ''}")
+            lines.append(f"- {label}: {criterion.get('aligned')}; {criterion.get('reason') or ''}")
         for issue in requirement.get("evidence_issues") or []:
             lines.append(f"- Evidence issue: {issue}")
         lines.append("")
@@ -149,7 +149,7 @@ def render_markdown(result: dict) -> str:
     for code in ("P", "M", "R"):
         item = (novelty.get("dimensions") or {}).get(code) or {}
         lines.append(f"| {code} {item.get('label')} | {_num(item.get('score'))} | {item.get('weight')} | "
-                     f"{_num(item.get('weighted_contribution'))} | {'、'.join(map(str, item.get('comparison_ids') or []))} |")
+                     f"{_num(item.get('weighted_contribution'))} | {', '.join(map(str, item.get('comparison_ids') or []))} |")
     lines += ["", "### Component Evidence"]
     for code in ("P", "M", "R"):
         item = (novelty.get("dimensions") or {}).get(code) or {}
@@ -157,7 +157,7 @@ def render_markdown(result: dict) -> str:
                   f"justification: {item.get('justification') or item.get('reason') or '—'}; next tier not reached: {item.get('next_tier_reason') or '—'}"]
     relation = (novelty.get("dimensions") or {}).get("R") or {}
     if "implemented_and_validated" in relation:
-        lines.append(f"- implemented_and_validated：{relation['implemented_and_validated']}")
+        lines.append(f"- implemented_and_validated: {relation['implemented_and_validated']}")
     if relation.get("capped_reason"):
         lines.append(f"- R cap: {relation['capped_from']} -> {relation['score']}. {relation['capped_reason']}")
     lines += ["", "Model, reference landscape, and source judgment status:", "```json",

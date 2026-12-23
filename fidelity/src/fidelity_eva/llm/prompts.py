@@ -15,7 +15,7 @@ SYSTEM_EVIDENCE_REPAIR_PROMPT_VERSION = "2026-10-09.system-evidence-repair.offer
 #: Links unattached steps to a parent unit, only with cited evidence.
 SYSTEM_LINK_REVIEW_PROMPT_VERSION = "2026-10-09.system-link-review.containment.v2"
 #: Groups functions into the coarse blocks one code review each will cover.
-#: v2 asks for the block name and purpose in Chinese, because they become the
+#: v2 asks for the block name and purpose in English, because they become the
 #: report's headings and its description column; function names stay as the
 #: extraction wrote them, since those drive code retrieval.
 #: v6 restores the September 30 grouping inputs and coarse capability prompt,
@@ -29,7 +29,7 @@ SYSTEM_BLOCK_PROJECTION_PROMPT_VERSION = "2026-10-10.system-block-projection.fun
 #: reports as absent, so the run can search the repository for them before the
 #: verdict stands. v4 labels vendored candidates so library internals are not
 #: read as the project's own implementation. v5 asks for the rationale and
-#: unconfirmed details in Chinese (they are quoted in the report), keeps
+#: unconfirmed details in English (they are quoted in the report), keeps
 #: missing_stages in the code's language (the whole-index search matches them
 #: against identifiers), and stops requesting the unused inputs/outputs.
 # v6 judges the existence of the headline capability, not the completeness of

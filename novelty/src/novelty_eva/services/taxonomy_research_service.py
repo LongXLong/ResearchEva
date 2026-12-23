@@ -5,10 +5,7 @@ from __future__ import annotations
 import json
 import hashlib
 import re
-import csv
-from calendar import monthrange
-from copy import deepcopy
-from datetime import date, datetime
+from datetime import datetime
 from pathlib import Path
 from typing import Callable
 
@@ -26,7 +23,7 @@ from novelty_eva.research.query import (
     scholarly_query_from_text,
 )
 from novelty_eva.research.scope_card import ScopeCardBuilder
-from novelty_eva.schemas.research import CorpusPaperRecord, DownloadedPaper, ParsedPaper, ResearchQueryPlan, ResearchRequest, ScopeCard, SeedPaperIdentity
+from novelty_eva.schemas.research import CorpusPaperRecord, DownloadedPaper, ParsedPaper, ResearchQueryPlan, ResearchRequest, ScopeCard
 from novelty_eva.schemas.taxonomy import PaperTaxonomyExtraction, TaxonomyLayerAudit, TaxonomyReconciliationState, TaxonomyTreeKind
 from novelty_eva.services.run_logger import RunLogger
 from novelty_eva.storage.taxonomy_repository import TaxonomyIntegrityChecker, TaxonomySpaceRepository
@@ -150,354 +147,6 @@ class TaxonomyResearchService:
         self.logger.write_json("scope_card.json", payload)
         self.logger.write_json("collection_manifest.json", collection_manifest)
         return self.run_dir / "scope_card.json"
-
-    @classmethod
-    def prepare_holdout_collection(
-        cls,
-        collection_dir: Path,
-        holdout_manifest: Path,
-        output_dir: Path,
-        *,
-        progress_callback: Callable[[str, str], None] | None = None,
-    ) -> Path:
-        """Create an immutable-derived training collection for a paper holdout.
-
-        The frozen source space supplies the authoritative contribution set.  The
-        derived collection retains only contribution papers that survived source
-        construction, then excludes the manifest entries.  Download, parse, and
-        extraction artifacts are reused by reference, so taxonomy construction is
-        the only subsequent model-intensive stage.
-        """
-        collection_dir = Path(collection_dir)
-        holdout_manifest = Path(holdout_manifest)
-        output_dir = Path(output_dir)
-        if output_dir.exists():
-            raise FileExistsError(f"holdout output directory already exists: {output_dir}")
-        source_manifest_path = collection_dir / "space_manifest.json"
-        source_collection_path = collection_dir / "collection_manifest.json"
-        source_records_path = collection_dir / "candidate_pool" / "space_records.csv"
-        source_edges_path = collection_dir / "space" / "contribution_edges.json"
-        required_paths = (source_manifest_path, source_collection_path, source_records_path, source_edges_path, holdout_manifest)
-        missing_paths = [str(path) for path in required_paths if not path.exists()]
-        if missing_paths:
-            raise FileNotFoundError(f"holdout preparation requires: {', '.join(missing_paths)}")
-
-        source_manifest = json.loads(source_manifest_path.read_text(encoding="utf-8"))
-        if source_manifest.get("status") != "space_built":
-            raise ValueError("holdout preparation requires a frozen source space with status space_built")
-        source_repository = TaxonomySpaceRepository(collection_dir / "space")
-        integrity = TaxonomyIntegrityChecker().check(source_repository)
-        if not integrity["valid"]:
-            raise ValueError("holdout preparation requires a valid frozen source taxonomy space")
-
-        holdout = _read_holdout_manifest(holdout_manifest)
-        holdout_pairs = {(entry["paper_id"], entry["contribution_id"]) for entry in holdout}
-        if len(holdout_pairs) != len(holdout):
-            raise ValueError("holdout manifest contains duplicate paper_id/contribution_id pairs")
-        source_edges = source_repository.edges().edges
-        edge_pairs = {(edge.paper_id, edge.contribution_id) for edge in source_edges}
-        unknown_pairs = sorted(holdout_pairs - edge_pairs)
-        if unknown_pairs:
-            rendered = ", ".join(f"{paper_id}/{contribution_id}" for paper_id, contribution_id in unknown_pairs[:5])
-            raise ValueError(f"holdout manifest references contributions absent from frozen space: {rendered}")
-
-        normalizer = RecordNormalizer()
-        source_records = normalizer.from_csv(source_records_path)
-        record_by_identity: dict[str, CorpusPaperRecord] = {}
-        duplicate_identities: set[str] = set()
-        for record in source_records:
-            # Manual curation may legitimately lack a DOI or repository paper
-            # identifier.  Its stable record_id then remains the authoritative
-            # identity used by the construction pipeline and contribution edge.
-            identities = {
-                _canonical_paper_identity(value)
-                for value in (record.paper_id, record.record_id)
-                if _canonical_paper_identity(value)
-            }
-            for identity in identities:
-                existing = record_by_identity.get(identity)
-                if existing and existing.record_id != record.record_id:
-                    duplicate_identities.add(identity)
-                record_by_identity[identity] = record
-        frozen_records: list[CorpusPaperRecord] = []
-        record_for_edge: dict[tuple[str, str], CorpusPaperRecord] = {}
-        for edge in source_edges:
-            identity = _canonical_paper_identity(edge.paper_id)
-            if identity in duplicate_identities or identity not in record_by_identity:
-                raise ValueError(f"frozen contribution {edge.paper_id}/{edge.contribution_id} has no unique screened-paper record")
-            record = record_by_identity[identity]
-            record_for_edge[(edge.paper_id, edge.contribution_id)] = record
-            frozen_records.append(record)
-        if len({record.record_id for record in frozen_records}) != len(frozen_records):
-            raise ValueError("frozen contribution set maps multiple edges to one screened-paper record")
-
-        train_edges = [edge for edge in source_edges if (edge.paper_id, edge.contribution_id) not in holdout_pairs]
-        train_records = [record_for_edge[(edge.paper_id, edge.contribution_id)] for edge in train_edges]
-        if not train_records:
-            raise ValueError("holdout manifest removes every frozen contribution")
-
-        source_collection = json.loads(source_collection_path.read_text(encoding="utf-8"))
-        logger = RunLogger(output_dir)
-        source_automatic_path = collection_dir / "candidate_pool" / "automatic_candidates.csv"
-        if source_automatic_path.exists():
-            normalizer.write_csv(normalizer.from_csv(source_automatic_path), output_dir / "candidate_pool" / "automatic_candidates.csv")
-        normalizer.write_csv(train_records, output_dir / "candidate_pool" / "space_records.csv")
-        source_merged_path = collection_dir / "candidate_pool" / "merged_candidates.csv"
-        if source_merged_path.exists():
-            normalizer.write_csv(normalizer.from_csv(source_merged_path), output_dir / "candidate_pool" / "merged_candidates.csv")
-
-        train_record_ids = {record.record_id for record in train_records}
-        source_downloads = _read_json_list(collection_dir / "corpus" / "download_results.json")
-        train_downloads = [item for item in source_downloads if str(item.get("record_id", "")) in train_record_ids]
-        download_paper_ids = {str(item.get("paper_id", "")) for item in train_downloads if item.get("success")}
-        source_parsed = _read_json_list(collection_dir / "corpus" / "parsed_papers.json")
-        train_parsed = [item for item in source_parsed if str(item.get("paper_id", "")) in download_paper_ids]
-        parsed_paper_ids = {str(item.get("paper_id", "")) for item in train_parsed}
-        source_extractions = _read_json_list(collection_dir / "paper_cards" / "extractions.json")
-        train_extractions = [item for item in source_extractions if str(item.get("paper_id", "")) in parsed_paper_ids]
-        _validate_reusable_construction_artifacts(train_records, train_downloads, train_parsed, train_extractions)
-        logger.write_json("corpus/download_results.json", train_downloads)
-        logger.write_json("corpus/parsed_papers.json", train_parsed)
-        logger.write_json("paper_cards/extractions.json", train_extractions)
-        logger.write_json("paper_cards/extraction_failures.json", [])
-        logger.write_text("holdout/manifest.tsv", holdout_manifest.read_text(encoding="utf-8"))
-
-        audit_rows = []
-        problem_nodes = {node.node_id: node for node in source_repository.tree(TaxonomyTreeKind.PROBLEM).nodes}
-        solution_nodes = {node.node_id: node for node in source_repository.tree(TaxonomyTreeKind.SOLUTION).nodes}
-        for entry in holdout:
-            edge = next(edge for edge in source_edges if (edge.paper_id, edge.contribution_id) == (entry["paper_id"], entry["contribution_id"]))
-            audit_rows.append({
-                **entry,
-                "record_id": record_for_edge[(edge.paper_id, edge.contribution_id)].record_id,
-                "title": edge.evidence[0].title if edge.evidence else record_for_edge[(edge.paper_id, edge.contribution_id)].title,
-                "problem_leaf_id": edge.problem_leaf_id,
-                "solution_leaf_id": edge.solution_leaf_id,
-                "problem_parent_id": problem_nodes[edge.problem_leaf_id].parent_id,
-                "solution_parent_id": solution_nodes[edge.solution_leaf_id].parent_id,
-            })
-        derived_at = datetime.now().isoformat()
-        derived_collection_manifest = {
-            **source_collection,
-            "status": "corpus_collected",
-            "derived_at": derived_at,
-            "derived_from": str(collection_dir),
-            "holdout_manifest": str(holdout_manifest),
-            "frozen_contribution_count": len(source_edges),
-            "holdout_contribution_count": len(holdout),
-            "derived_candidate_count": len(train_records),
-            "scope_membership_mode": "inherit_frozen",
-        }
-        derived_space_manifest = {
-            **source_collection,
-            "status": "screening_completed",
-            "derived_at": derived_at,
-            "derived_from": str(collection_dir),
-            "holdout_manifest": "holdout/manifest.tsv",
-            "holdout_audit": "holdout/selection_audit.json",
-            "frozen_contribution_count": len(source_edges),
-            "holdout_contribution_count": len(holdout),
-            "screened_candidate_count": len(train_records),
-            "selected_paper_count": len(train_records),
-            "scope_membership_mode": "inherit_frozen",
-            "scope_membership_source": "frozen_source_space",
-            "selection_config": deepcopy(source_manifest.get("selection_config") or {}),
-            "reused_artifacts": {
-                "source_collection_dir": str(collection_dir),
-                "download_count": len(train_downloads),
-                "parsed_paper_count": len(train_parsed),
-                "extraction_count": len(train_extractions),
-            },
-        }
-        logger.write_json("collection_manifest.json", derived_collection_manifest)
-        logger.write_json("space_manifest.json", derived_space_manifest)
-        logger.write_json("holdout/selection_audit.json", {
-            "source_collection_dir": str(collection_dir),
-            "source_space_status": source_manifest.get("status"),
-            "frozen_contribution_count": len(source_edges),
-            "holdout_contribution_count": len(holdout),
-            "derived_contribution_count": len(train_records),
-            "entries": audit_rows,
-        })
-        if progress_callback:
-            progress_callback(
-                f"Hold-out construction pool ready: frozen contributions={len(source_edges)}, held out={len(holdout)}, retained={len(train_records)}.",
-                "space",
-            )
-        return output_dir
-
-    @classmethod
-    def prepare_cutoff_collection(
-        cls,
-        collection_dir: Path,
-        cutoff_date: date,
-        output_dir: Path,
-        *,
-        date_audit_path: Path | None = None,
-        progress_callback: Callable[[str, str], None] | None = None,
-    ) -> Path:
-        """Derive an immutable historical corpus from a frozen taxonomy space.
-
-        The source space, rather than a mutable screening CSV, defines the
-        contribution papers eligible for partitioning.  This preserves the
-        provenance of a completed construction run when its candidate pool has
-        later been re-screened.  Download, parse, and extraction artifacts are
-        retained by reference so the follow-up build only constructs new trees.
-        """
-        collection_dir = Path(collection_dir)
-        output_dir = Path(output_dir)
-        date_audit_path = Path(date_audit_path) if date_audit_path else None
-        if output_dir.exists():
-            raise FileExistsError(f"cutoff output directory already exists: {output_dir}")
-        source_manifest_path = collection_dir / "space_manifest.json"
-        source_collection_path = collection_dir / "collection_manifest.json"
-        source_records_path = collection_dir / "candidate_pool" / "space_records.csv"
-        required_paths = (source_manifest_path, source_collection_path, source_records_path)
-        missing_paths = [str(path) for path in required_paths if not path.exists()]
-        if date_audit_path and not date_audit_path.exists():
-            missing_paths.append(str(date_audit_path))
-        if missing_paths:
-            raise FileNotFoundError(f"cutoff preparation requires: {', '.join(missing_paths)}")
-
-        source_manifest = json.loads(source_manifest_path.read_text(encoding="utf-8"))
-        if source_manifest.get("status") != "space_built":
-            raise ValueError("cutoff preparation requires a frozen source space with status space_built")
-        source_repository = TaxonomySpaceRepository(collection_dir / "space")
-        integrity = TaxonomyIntegrityChecker().check(source_repository)
-        if not integrity["valid"]:
-            raise ValueError("cutoff preparation requires a valid frozen source taxonomy space")
-
-        source_collection = json.loads(source_collection_path.read_text(encoding="utf-8"))
-        normalizer = RecordNormalizer()
-        source_records = normalizer.from_csv(source_records_path)
-        records_by_id = {record.record_id: record for record in source_records}
-        if len(records_by_id) != len(source_records):
-            raise ValueError("source screening records contain duplicate record_id values")
-        source_downloads = _read_json_list(collection_dir / "corpus" / "download_results.json")
-        successful_downloads_by_paper = {
-            str(item.get("paper_id", "")): item
-            for item in source_downloads
-            if item.get("success") and item.get("paper_id")
-        }
-        source_parsed = _read_json_list(collection_dir / "corpus" / "parsed_papers.json")
-        source_extractions = _read_json_list(collection_dir / "paper_cards" / "extractions.json")
-        audit_by_record = _read_cutoff_date_audit(date_audit_path, cutoff_date) if date_audit_path else {}
-
-        frozen_paper_ids = sorted({edge.paper_id for edge in source_repository.edges().edges})
-        frozen_records: list[CorpusPaperRecord] = []
-        temporal_rows: list[dict[str, object]] = []
-        unresolved: list[dict[str, str]] = []
-        for paper_id in frozen_paper_ids:
-            download = successful_downloads_by_paper.get(paper_id)
-            if download is None:
-                raise ValueError(f"frozen contribution {paper_id} has no successful source download")
-            record_id = str(download.get("record_id", ""))
-            record = records_by_id.get(record_id)
-            if record is None:
-                raise ValueError(f"frozen contribution {paper_id} has no screened-paper record for {record_id}")
-            partition = _resolve_cutoff_partition(
-                record,
-                paper_id,
-                cutoff_date,
-                audit_by_record.get(record.record_id),
-            )
-            temporal_rows.append({
-                "record_id": record.record_id,
-                "paper_id": paper_id,
-                "title": record.title,
-                "year": record.year,
-                **partition,
-            })
-            if partition["partition"] == "unresolved":
-                unresolved.append({"record_id": record.record_id, "paper_id": paper_id, "title": record.title})
-            elif partition["partition"] == "historical":
-                frozen_records.append(record)
-        if unresolved:
-            examples = "; ".join(f"{item['record_id']} ({item['title']})" for item in unresolved[:5])
-            raise ValueError(
-                "cutoff preparation needs an exact public-date audit for papers in the cutoff year; "
-                f"unresolved: {examples}"
-            )
-        if not frozen_records:
-            raise ValueError("cutoff preparation retained no historical contribution papers")
-
-        selected_record_ids = {record.record_id for record in frozen_records}
-        downloads = [item for item in source_downloads if str(item.get("record_id", "")) in selected_record_ids]
-        paper_ids = {str(item.get("paper_id", "")) for item in downloads if item.get("success")}
-        parsed = [item for item in source_parsed if str(item.get("paper_id", "")) in paper_ids]
-        extractions = [item for item in source_extractions if str(item.get("paper_id", "")) in paper_ids]
-        _validate_reusable_construction_artifacts(frozen_records, downloads, parsed, extractions)
-
-        logger = RunLogger(output_dir)
-        normalizer.write_csv(frozen_records, output_dir / "candidate_pool" / "automatic_candidates.csv")
-        normalizer.write_csv(frozen_records, output_dir / "candidate_pool" / "merged_candidates.csv")
-        normalizer.write_csv(frozen_records, output_dir / "candidate_pool" / "space_records.csv")
-        logger.write_json("corpus/download_results.json", downloads)
-        logger.write_json("corpus/parsed_papers.json", parsed)
-        logger.write_json("paper_cards/extractions.json", extractions)
-        logger.write_json("paper_cards/extraction_failures.json", [])
-
-        derived_at = datetime.now().isoformat()
-        cutoff_text = cutoff_date.isoformat()
-        selection_config = deepcopy(source_manifest.get("selection_config") or {
-            "min_space_papers": source_collection.get("request", {}).get("min_space_papers", 300),
-            "max_space_papers": source_collection.get("request", {}).get("max_space_papers", 1000),
-        })
-        derived_collection_manifest = {
-            **source_collection,
-            "status": "corpus_collected",
-            "derived_at": derived_at,
-            "derived_from": str(collection_dir),
-            "temporal_cutoff_manifest": "temporal_cutoff/selection_audit.json",
-            "temporal_cutoff_date": cutoff_text,
-            "frozen_contribution_count": len(frozen_paper_ids),
-            "historical_contribution_count": len(frozen_records),
-            "derived_candidate_count": len(frozen_records),
-            "scope_membership_mode": "inherit_frozen",
-        }
-        derived_space_manifest = {
-            **source_collection,
-            "status": "screening_completed",
-            "derived_at": derived_at,
-            "derived_from": str(collection_dir),
-            "temporal_cutoff_manifest": "temporal_cutoff/selection_audit.json",
-            "temporal_cutoff_date": cutoff_text,
-            "frozen_contribution_count": len(frozen_paper_ids),
-            "historical_contribution_count": len(frozen_records),
-            "screened_candidate_count": len(frozen_records),
-            "selected_paper_count": len(frozen_records),
-            "scope_membership_mode": "inherit_frozen",
-            "scope_membership_source": "frozen_source_space_temporal_partition",
-            "selection_config": selection_config,
-            "reused_artifacts": {
-                "source_collection_dir": str(collection_dir),
-                "download_count": len(downloads),
-                "parsed_paper_count": len(parsed),
-                "extraction_count": len(extractions),
-            },
-        }
-        logger.write_json("collection_manifest.json", derived_collection_manifest)
-        logger.write_json("space_manifest.json", derived_space_manifest)
-        logger.write_json("temporal_cutoff/selection_audit.json", {
-            "source_collection_dir": str(collection_dir),
-            "source_space_status": source_manifest.get("status"),
-            "cutoff_date": cutoff_text,
-            "frozen_contribution_count": len(frozen_paper_ids),
-            "historical_contribution_count": len(frozen_records),
-            "future_contribution_count": len(frozen_paper_ids) - len(frozen_records),
-            "date_audit_path": str(date_audit_path) if date_audit_path else None,
-            "entries": temporal_rows,
-        })
-        logger.write_text(
-            "temporal_cutoff/selection_audit.tsv",
-            _cutoff_audit_tsv(temporal_rows),
-        )
-        if progress_callback:
-            progress_callback(
-                f"Historical pool ready at {cutoff_text}: frozen contributions={len(frozen_paper_ids)}, retained={len(frozen_records)}.",
-                "space",
-            )
-        return output_dir
 
     def run(self) -> Path:
         """Execute collection, merged pool preparation and one screening round.
@@ -921,7 +570,6 @@ class TaxonomyResearchService:
         rebuild_taxonomy: bool = False,
         resume_taxonomy: bool = False,
         retry_review_tree: str | None = None,
-        scope_membership_mode: str | None = None,
         accept_over_limit: bool = False,
     ) -> Path:
         """Construct a taxonomy space from an already screened paper selection."""
@@ -939,7 +587,9 @@ class TaxonomyResearchService:
             raise FileNotFoundError("build-space requires completed screening and space_records.csv")
         selected = self.normalizer.from_csv(selected_path)
         space_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        membership_mode = _resolve_scope_membership_mode(space_manifest, scope_membership_mode)
+        if space_manifest.get("scope_membership_mode") not in (None, "revalidate"):
+            raise ValueError("The public builder requires scope revalidation. Use evaluate-space to reuse a frozen landscape.")
+        membership_mode = "revalidate"
         selected_fingerprint = _selected_records_fingerprint(selected)
         existing_taxonomy_fingerprint = str(space_manifest.get("taxonomy_selection_fingerprint") or "")
         selection_changed = bool(existing_taxonomy_fingerprint) and existing_taxonomy_fingerprint != selected_fingerprint
@@ -1014,11 +664,7 @@ class TaxonomyResearchService:
             "space_started_at": datetime.now().isoformat(),
             "build_selection_fingerprint": selected_fingerprint,
             "scope_membership_mode": membership_mode,
-            "scope_membership_source": (
-                "frozen_source_space"
-                if membership_mode == "inherit_frozen"
-                else "taxonomy_scope_revalidation"
-            ),
+            "scope_membership_source": "taxonomy_scope_revalidation",
             "model_routes": router.manifest(),
         })
         self.logger.write_json("space_manifest.json", space_manifest)
@@ -1095,23 +741,16 @@ class TaxonomyResearchService:
         repository.initialize()
         admitted = [item for item in extractions if item.contributions and not item.needs_more_evidence]
         exclusion_path = self.run_dir / "space" / "taxonomy_scope_exclusions.json"
-        if membership_mode == "inherit_frozen":
-            # The holdout-derived corpus already fixed its membership against a
-            # frozen source space.  Tree rebuilding changes taxonomy placement,
-            # while this policy preserves the declared train/test split.
-            persisted_exclusions: set[tuple[str, str]] = set()
-            exclusion_path.unlink(missing_ok=True)
-        else:
-            persisted_exclusions = (
-                set()
-                if rebuild_taxonomy or selection_changed
-                else _load_taxonomy_scope_exclusions(exclusion_path)
+        persisted_exclusions = (
+            set()
+            if rebuild_taxonomy or selection_changed
+            else _load_taxonomy_scope_exclusions(exclusion_path)
+        )
+        if not rebuild_taxonomy and not selection_changed:
+            persisted_exclusions.update(
+                (item.paper_id, item.contribution_id)
+                for item in repository.reconciliation_state().scope_exclusions
             )
-            if not rebuild_taxonomy and not selection_changed:
-                persisted_exclusions.update(
-                    (item.paper_id, item.contribution_id)
-                    for item in repository.reconciliation_state().scope_exclusions
-                )
         if persisted_exclusions:
             admitted = _without_excluded_contributions(admitted, persisted_exclusions)
         primary_contribution_count = sum(
@@ -1249,7 +888,7 @@ class TaxonomyResearchService:
             ).reconcile(
                 admitted,
                 scope_card,
-                allow_scope_exclusion=membership_mode == "revalidate",
+                allow_scope_exclusion=True,
             )
         except TaxonomyReconciliationOutputInvalid as exc:
             persist_interrupted_taxonomy_status("taxonomy_reconciliation_output_invalid", reason=str(exc))
@@ -1688,197 +1327,6 @@ def _canonical_paper_identity(value: str | None) -> str:
     return re.sub(r"[^a-z0-9]+", "", str(value or "").casefold())
 
 
-def _read_holdout_manifest(path: Path) -> list[dict[str, str]]:
-    """Read a tabular contribution holdout manifest with explicit atomic keys."""
-    delimiter = "\t" if path.suffix.casefold() == ".tsv" else ","
-    with path.open(encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle, delimiter=delimiter))
-    required_fields = {"paper_id"}
-    if not rows or not required_fields.issubset(rows[0]):
-        raise ValueError("holdout manifest requires a paper_id column")
-    normalized: list[dict[str, str]] = []
-    for index, row in enumerate(rows, start=2):
-        paper_id = str(row.get("paper_id") or "").strip()
-        contribution_id = str(row.get("contribution_id") or "primary").strip() or "primary"
-        if not paper_id:
-            raise ValueError(f"holdout manifest row {index} has an empty paper_id")
-        normalized.append({
-            "case_id": str(row.get("case_id") or f"holdout_{index - 1:03d}").strip(),
-            "paper_id": paper_id,
-            "contribution_id": contribution_id,
-            "reference_stratum": str(row.get("reference_stratum") or "").strip(),
-        })
-    return normalized
-
-
-def _read_json_list(path: Path) -> list[dict[str, object]]:
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except FileNotFoundError as exc:
-        raise FileNotFoundError(f"reusable holdout artifact is missing: {path}") from exc
-    if not isinstance(payload, list) or not all(isinstance(item, dict) for item in payload):
-        raise ValueError(f"reusable holdout artifact must contain a JSON object list: {path}")
-    return payload
-
-
-def _validate_reusable_construction_artifacts(
-    train_records: list[CorpusPaperRecord],
-    downloads: list[dict[str, object]],
-    parsed: list[dict[str, object]],
-    extractions: list[dict[str, object]],
-) -> None:
-    """Verify that an immutable-derived collection can reuse frozen artifacts."""
-    record_ids = {record.record_id for record in train_records}
-    download_by_record = {str(item.get("record_id", "")): item for item in downloads}
-    missing_downloads = sorted(record_ids - set(download_by_record))
-    unsuccessful = [record_id for record_id, item in download_by_record.items() if not item.get("success")]
-    if missing_downloads or unsuccessful:
-        detail = missing_downloads[:3] or unsuccessful[:3]
-        raise ValueError(f"derived collection lacks reusable successful downloads: {detail}")
-    paper_ids = {str(item.get("paper_id", "")) for item in downloads}
-    parsed_ids = {str(item.get("paper_id", "")) for item in parsed}
-    extraction_ids = {str(item.get("paper_id", "")) for item in extractions}
-    if paper_ids - parsed_ids:
-        raise ValueError("derived collection lacks reusable parsed papers")
-    if paper_ids - extraction_ids:
-        raise ValueError("derived collection lacks reusable contribution extractions")
-
-
-def _read_cutoff_date_audit(path: Path, cutoff_date: date) -> dict[str, dict[str, str]]:
-    """Load reviewed paper dates and verify their declared cutoff partition."""
-    with path.open(newline="", encoding="utf-8") as handle:
-        rows = list(csv.DictReader(handle, delimiter="\t"))
-    required_fields = {"record_id", "first_public_date", "cutoff_partition"}
-    if not rows or not required_fields.issubset(rows[0]):
-        raise ValueError(f"cutoff date audit requires columns: {', '.join(sorted(required_fields))}")
-    by_record: dict[str, dict[str, str]] = {}
-    for row in rows:
-        record_id = str(row.get("record_id") or "").strip()
-        if not record_id:
-            continue
-        if record_id in by_record:
-            raise ValueError(f"cutoff date audit contains duplicate record_id: {record_id}")
-        raw_date = str(row.get("first_public_date") or "").strip()
-        precision = str(row.get("date_precision") or "day").strip().casefold()
-        expected = _partition_audited_date(raw_date, precision, cutoff_date, record_id)
-        declared = str(row.get("cutoff_partition") or "").strip()
-        accepted = _declared_cutoff_partition(declared, cutoff_date)
-        if accepted != expected:
-            raise ValueError(
-                f"cutoff date audit partition conflicts with {record_id}: {declared} vs {raw_date}"
-            )
-        by_record[record_id] = {
-            "partition": expected,
-            "first_public_date": raw_date,
-            "date_basis": str(row.get("date_basis") or "reviewed date audit").strip(),
-            "metadata_source_url": str(row.get("metadata_source_url") or "").strip(),
-        }
-    return by_record
-
-
-def _declared_cutoff_partition(value: str, cutoff_date: date) -> str | None:
-    """Interpret a ledger partition label only when it names the active cutoff."""
-    if value in {"historical", "future"}:
-        return value
-    for prefix, partition in (("at_or_before_", "historical"), ("after_", "future")):
-        if value.startswith(prefix) and value.removeprefix(prefix) == cutoff_date.isoformat():
-            return partition
-    return None
-
-
-def _partition_audited_date(raw_date: str, precision: str, cutoff_date: date, record_id: str) -> str:
-    """Partition a reviewed day, month, or year date without inventing precision."""
-    if precision == "day":
-        try:
-            return "historical" if date.fromisoformat(raw_date) <= cutoff_date else "future"
-        except ValueError as exc:
-            raise ValueError(f"cutoff date audit has invalid day date for {record_id}: {raw_date}") from exc
-    if precision == "month":
-        match = re.fullmatch(r"(\d{4})-(\d{2})", raw_date)
-        if match is None:
-            raise ValueError(f"cutoff date audit has invalid month date for {record_id}: {raw_date}")
-        year, month = (int(value) for value in match.groups())
-        if not 1 <= month <= 12:
-            raise ValueError(f"cutoff date audit has invalid month date for {record_id}: {raw_date}")
-        if (year, month) < (cutoff_date.year, cutoff_date.month):
-            return "historical"
-        if (year, month) > (cutoff_date.year, cutoff_date.month):
-            return "future"
-        if cutoff_date.day == monthrange(year, month)[1]:
-            return "historical"
-        raise ValueError(f"cutoff date audit month precision is insufficient for {record_id}: {raw_date}")
-    if precision == "year":
-        if not re.fullmatch(r"\d{4}", raw_date):
-            raise ValueError(f"cutoff date audit has invalid year date for {record_id}: {raw_date}")
-        year = int(raw_date)
-        if year < cutoff_date.year:
-            return "historical"
-        if year > cutoff_date.year:
-            return "future"
-        raise ValueError(f"cutoff date audit year precision is insufficient for {record_id}: {raw_date}")
-    raise ValueError(f"cutoff date audit has unsupported date_precision for {record_id}: {precision}")
-
-
-def _resolve_cutoff_partition(
-    record: CorpusPaperRecord,
-    frozen_paper_id: str,
-    cutoff_date: date,
-    audited: dict[str, str] | None,
-) -> dict[str, str]:
-    """Resolve one paper's temporal membership without guessing in the cutoff year."""
-    if audited is not None:
-        return audited
-    arxiv_match = re.search(r"(?<!\d)(\d{2})(0[1-9]|1[0-2])_\d{4,5}(?:v\d+)?", frozen_paper_id)
-    if arxiv_match:
-        year = 2000 + int(arxiv_match.group(1))
-        month = int(arxiv_match.group(2))
-        first_public_date = date(year, month, 1)
-        return {
-            "partition": "historical" if first_public_date <= cutoff_date else "future",
-            "first_public_date": first_public_date.isoformat(),
-            "date_basis": "arXiv identifier month",
-            "metadata_source_url": record.url,
-        }
-    if record.year < cutoff_date.year:
-        return {
-            "partition": "historical",
-            "first_public_date": f"{record.year:04d}-01-01",
-            "date_basis": "metadata publication year before cutoff year",
-            "metadata_source_url": record.url,
-        }
-    if record.year > cutoff_date.year:
-        return {
-            "partition": "future",
-            "first_public_date": f"{record.year:04d}-01-01",
-            "date_basis": "metadata publication year after cutoff year",
-            "metadata_source_url": record.url,
-        }
-    return {
-        "partition": "unresolved",
-        "first_public_date": "",
-        "date_basis": "exact date required for cutoff year",
-        "metadata_source_url": record.url,
-    }
-
-
-def _cutoff_audit_tsv(rows: list[dict[str, object]]) -> str:
-    """Serialize the temporal decision ledger in a reviewable tabular form."""
-    fields = [
-        "record_id",
-        "paper_id",
-        "title",
-        "year",
-        "partition",
-        "first_public_date",
-        "date_basis",
-        "metadata_source_url",
-    ]
-    rendered = ["\t".join(fields)]
-    for row in rows:
-        rendered.append("\t".join(str(row.get(field, "")).replace("\t", " ").replace("\n", " ") for field in fields))
-    return "\n".join(rendered) + "\n"
-
-
 def _interleave_record_batches(batches: list[list[CorpusPaperRecord]]) -> list[CorpusPaperRecord]:
     """Preserve representation from every planned query before candidate capping."""
     records: list[CorpusPaperRecord] = []
@@ -1994,7 +1442,7 @@ def _format_taxonomy_progress(payload: dict[str, object]) -> str:
         ("approved", "Approved"),
         ("error_type", "Error type"),
     )
-    return "，".join(
+    return ", ".join(
         f"{label}={payload[key]}"
         for key, label in fields
         if key in payload and payload[key] not in {None, ""}
@@ -2043,17 +1491,6 @@ def _without_excluded_contributions(
         if contributions:
             retained.append(extraction.model_copy(update={"contributions": contributions}))
     return retained
-
-
-def _resolve_scope_membership_mode(manifest: dict[str, object], override: str | None) -> str:
-    """Resolve an explicit membership policy before taxonomy mutations begin."""
-    mode = str(override or manifest.get("scope_membership_mode") or "revalidate")
-    if mode not in {"revalidate", "inherit_frozen"}:
-        raise ValueError(f"unsupported scope membership mode: {mode}")
-    immutable_derivation = manifest.get("holdout_manifest") or manifest.get("temporal_cutoff_manifest")
-    if mode == "inherit_frozen" and not (manifest.get("derived_from") and immutable_derivation):
-        raise ValueError("inherit_frozen scope membership requires immutable holdout or temporal-cutoff provenance")
-    return mode
 
 
 def _recover_taxonomy_audits_from_traces(repository: TaxonomySpaceRepository, trace_dir: Path) -> int:

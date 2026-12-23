@@ -404,7 +404,7 @@ def _citation_text(citation: dict[str, object]) -> str:
         parts.append(str(citation["year"]))
     if citation.get("venue"):
         parts.append(str(citation["venue"]))
-    return "，".join(parts)
+    return ", ".join(parts)
 
 
 def _node_label(value: str) -> str:

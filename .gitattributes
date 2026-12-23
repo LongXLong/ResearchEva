@@ -1,4 +1,6 @@
-# Preserve the byte-for-byte baseline of the three evaluation modules.
-fidelity/** -text
-validity/** -text
-novelty/** -text
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.f32 binary
+datasets/** -text
